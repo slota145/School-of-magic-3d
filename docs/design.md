@@ -7,7 +7,7 @@ Przygodowa gra 3D w stylu cel shaded. Gracz jest uczniem szkoły magii w zamku.
 Rdzeń: zręcznościowe rzucanie zaklęć gestami myszy + rozwój przez praktykę.
 Świat i nazwy całkowicie własne.
 - [?] Nazwa szkoły/świata, ton (baśniowy / poważniejszy)
-- [?] Kamera: TPP czy FPP
+- Kamera: TPP (trzecia osoba)
 
 ## 2. Główna pętla gry
 Dzień w szkole: eksploracja zamku → zajęcia (nauka zaklęć/receptur) →
@@ -17,21 +17,19 @@ praktyka (pojedynki, mikstury, zadania) → wzrost mocy → nowe zajęcia/obszar
 
 ## 3. System zaklęć
 ### Kreski
-- Kreska = prosty ruch myszą od wciśnięcia do zwolnienia przycisku (lub do pauzy).
+- Całe zaklęcie = jeden gest: wciśnięcie LPM rozpoczyna, puszczenie kończy sekwencję.
+- Kreski w obrębie gestu rozdzielane po zmianie kierunku (narożnik) lub krótkiej pauzie.
 - Kierunek z kąta wektora start→koniec, kwantyzowany do 8 sektorów po 45°:
   `N, NE, E, SE, S, SW, W, NW`.
 - Minimalna długość kreski (filtr przypadkowych ruchów).
 
 ### Sekwencje
 - Zaklęcie = sekwencja kierunków dowolnej długości, np. `[E]`, `[N, S]`, `[NE, W, SE, N]`.
-- Proste zaklęcia: 1–2 kreski, potężne: 3–4.
+- Większość zaklęć: 2–3 kreski, najpotężniejsze: 4–5.
 - Definicje w `data/spells/` (nazwa, sekwencja, efekt, koszt, bazowa moc).
-- Rozpoznawanie: dopasowanie do najdłuższej pasującej sekwencji / prefiksu.
-- [?] Ostateczna liczba kresek na zaklęcie i maks. długość
-- [?] Limit czasu między kreskami? (np. 1 s, potem sekwencja się resetuje)
-- [?] Jak kończy się sekwencja: timeout, osobny klawisz, czy automatycznie po dopasowaniu
-- [?] Co przy błędzie: fizzle bez kosztu, utrata many, efekt uboczny/losowy?
-- [?] Konflikty prefiksów (`[N]` vs `[N, S]`) – czekać na timeout czy blokować takie pary
+- Rozpoznawanie: dokładne dopasowanie całej sekwencji po puszczeniu LPM (`[N]` ≠ `[N, S]`), brak konfliktu prefiksów.
+- Błąd (brak dopasowania): iskry z różdżki, krótka blokada kolejnego zaklęcia.
+- [?] Limit czasu: „komfortowy” – wartość do testów (maks. czas gestu / pauzy)
 - [?] Tolerancja kąta: sztywne 45° czy martwe strefy przy granicach sektorów
 - [?] Czy celowanie odbywa się osobno (kamera) czy wynika z gestu
 
