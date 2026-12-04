@@ -17,12 +17,13 @@ albo przenieś układ do skryptu.
 ## Konwencje (współrzędne Godota)
 - Siatka **4 m**, ściany wys. **7 m**, grubość **0.7 m**; sklepienie krzyżowo-żebrowe (`vault_16` = jedno
   przęsło 16×4 m z żebrami przekątnymi, lunetami i zwornikiem; `vault_rib_16` = żebro poprzeczne nad filarami).
-- Ściany pełne mają 3 warianty (`wall`, `wall_b`, `wall_c`) – losuj, żeby się nie powtarzały. `wainscot` = boazeria.
+- Ściany pełne mają 3 warianty (`wall`, `wall_b`, `wall_c`) – losuj, żeby się nie powtarzały; `wall_half` = 2 m. `wainscot`/`wainscot_half` = boazeria.
+- `wall_window`: parapet 1.15 m, szczyt łuku ~6.2 m, szyby w romby (`glass_lattice`).
 - Ściana (`wall`, `wall_window`, `wall_door`, `wall_door_raised`): początek w lewym-dolnym rogu lica,
   biegnie w +X, wnętrze po stronie +Z (mur w z −0.7..0). Obrót Y: 90° = ściana lewa, −90° = prawa, 180° = tylna.
 - `wall_corner` wypełnia zewnętrzny narożnik 0.7×0.7.
 - `pillar`, `torch`, `banner_*`, `chalkboard`, `bookshelf`, `fireplace`: tył na licu ściany, wystają w +Z.
-- Podłogi `floor_*`, `stage_floor`: 4×4, x 0..4, z −4..0. Podest 0.8 m (`stage_edge`, `stage_stairs`, `tower_stairs`).
+- Podłogi `floor_*`, `stage_floor`: 4×4, x 0..4, z −4..0. Podest 0.8 m (`stage_edge`, `stage_stairs`, `tower_stairs` – kręcone, ze spiralną poręczą i kolizją pochwytu).
 - Kolizje są w modelach (obiekty `-colonly`); schody mają niewidoczne rampy.
 - Nazwy materiałów stałe (`Stone`, `Planks`, `Wood`, `Glass`…). Szyby (emisyjne) nie są zamieniane na toon
   i nie rzucają cienia (`ToonMaterialApplier`).
@@ -35,7 +36,7 @@ albo przenieś układ do skryptu.
 - Cele zaklęć: grupa `spell_target` + metoda `receive_spell(spell)`; wybiera je `SpellTargeting` gracza (oś kamery).
 
 ## Połączenia z resztą zamku
-Sala ma węzły `Connections/EntranceDoor` (tył, za ławkami), `Connections/OfficeDoor` (gabinet nad schodami)
+Sala ma węzły `Connections/EntranceDoor` (tył, na środku w osi przejścia między ławkami), `Connections/OfficeDoor` (gabinet nad schodami)
 i `PlayerSpawn` – do dopinania korytarzy i kolejnych pomieszczeń.
 
 ## Wygląd

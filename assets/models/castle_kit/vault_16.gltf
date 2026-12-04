@@ -80,7 +80,7 @@
 	],
 	"meshes":[
 		{
-			"name":"part.209",
+			"name":"part.156",
 			"primitives":[
 				{
 					"attributes":{
@@ -256,14 +256,14 @@
 		{
 			"bufferView":10,
 			"componentType":5123,
-			"count":3630,
+			"count":3629,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":11,
 			"componentType":5126,
-			"count":3630,
+			"count":3629,
 			"max":[
 				8.699999809265137,
 				12.666563034057617,
@@ -279,13 +279,13 @@
 		{
 			"bufferView":12,
 			"componentType":5126,
-			"count":3630,
+			"count":3629,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":13,
 			"componentType":5126,
-			"count":3630,
+			"count":3629,
 			"type":"VEC2"
 		},
 		{
@@ -440,92 +440,92 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":29040,
+			"byteLength":29032,
 			"byteOffset":645344,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":43560,
-			"byteOffset":674384,
+			"byteLength":43548,
+			"byteOffset":674376,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":43560,
-			"byteOffset":717944,
+			"byteLength":43548,
+			"byteOffset":717924,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":29040,
-			"byteOffset":761504,
+			"byteLength":29032,
+			"byteOffset":761472,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":28896,
-			"byteOffset":790544,
+			"byteOffset":790504,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":544,
-			"byteOffset":819440,
+			"byteOffset":819400,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":816,
-			"byteOffset":819984,
+			"byteOffset":819944,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":816,
-			"byteOffset":820800,
+			"byteOffset":820760,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":544,
-			"byteOffset":821616,
+			"byteOffset":821576,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":372,
-			"byteOffset":822160,
+			"byteOffset":822120,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":768,
-			"byteOffset":822532,
+			"byteOffset":822492,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1152,
-			"byteOffset":823300,
+			"byteOffset":823260,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1152,
-			"byteOffset":824452,
+			"byteOffset":824412,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":768,
-			"byteOffset":825604,
+			"byteOffset":825564,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":600,
-			"byteOffset":826372,
+			"byteOffset":826332,
 			"target":34963
 		}
 	],
@@ -537,7 +537,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":826972,
+			"byteLength":826932,
 			"uri":"vault_16.bin"
 		}
 	]

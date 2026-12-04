@@ -35,7 +35,7 @@ def gold():
 
 
 def glass():
-	return material("Glass", color=(0.85, 0.92, 0.9), tex="glass_lattice.png", tile=0.7, emission=0.75)
+	return material("Glass", color=(1, 1, 1), tex="glass_lattice.png", tile=0.7, emission=0.55)
 
 
 def soot():

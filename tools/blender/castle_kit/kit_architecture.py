@@ -5,7 +5,7 @@ import random
 import bmesh
 import kit_materials as M
 import kit_vault
-from kit_common import arch_curve, arch_pts, box, cut, cyl, export, jitter, prism, transform, _obj
+from kit_common import arch_curve, arch_pts, box, cut, cyl, export, jitter, prism, sphere, sweep, transform, _obj
 
 G: float = 4.0
 H: float = 7.0
@@ -49,6 +49,11 @@ def wall(out: str) -> None:
 		parts: list = []
 		parts.insert(0, _wall_base(parts, 100 + i))
 		export(name, parts, [((0, 0, 0), (G, T, H))], out)
+	parts = []
+	w = box((0, 0, 0), (G / 2, T, H), M.stone())
+	parts += [w, box((0, -0.12, 0), (G / 2, 0.01, 0.45), M.stone_trim()), box((0, -0.18, H - 0.4), (G / 2, 0.01, H), M.stone_trim())]
+	_stones(parts, 300, ((G / 2 - 0.05, 0, G + 1, H),), 4)
+	export("wall_half", parts, [((0, 0, 0), (G / 2, T, H))], out)
 
 
 def _shift(pts: list, dx: float) -> list:
@@ -91,19 +96,23 @@ def wall_corner(out: str) -> None:
 	export("wall_corner", [box((0, 0, 0), (T, T, H), M.stone())], [((0, 0, 0), (T, T, H))], out)
 
 
+WIN_SILL: float = 1.15
+WIN_SPRING: float = 4.85  # klucz łuku ~6.2 m, tuż pod gzymsem
+
+
 def wall_window(out: str) -> None:
-	inner = _shift(arch_pts(2.0, 1.3, 4.3, 1.4), G / 2)
+	inner = _shift(arch_pts(2.0, WIN_SILL, WIN_SPRING, 1.4), G / 2)
 	apex = max(z for _, z in inner)
 	parts: list = []
 	w = _wall_base(parts, 7, ((G / 2 - 1.5, 0.9, G / 2 + 1.5, apex + 0.5),))
-	_surround(parts, G / 2, 2.0, 1.3, 4.3, 1.4, 8)
+	_surround(parts, G / 2, 2.0, WIN_SILL, WIN_SPRING, 1.4, 8)
 	cut(w, prism(inner, -1, T + 1, None))
 	gy = T * 0.6
 	glass = prism(inner, gy - 0.02, gy + 0.02, M.glass())
 	parts += [w,
-		box((G / 2 - 0.05, gy - 0.07, 1.3), (G / 2 + 0.05, gy + 0.07, apex), M.stone_trim()),
-		box((G / 2 - 1.0, gy - 0.07, 3.3), (G / 2 + 1.0, gy + 0.07, 3.4), M.stone_trim()),
-		jitter(box((G / 2 - 1.3, -0.3, 1.16), (G / 2 + 1.3, 0.05, 1.3), M.stone_trim()), 0.01, 3)]
+		box((G / 2 - 0.05, gy - 0.07, WIN_SILL), (G / 2 + 0.05, gy + 0.07, apex), M.stone_trim()),
+		box((G / 2 - 1.0, gy - 0.07, 3.6), (G / 2 + 1.0, gy + 0.07, 3.7), M.stone_trim()),
+		jitter(box((G / 2 - 1.3, -0.3, WIN_SILL - 0.14), (G / 2 + 1.3, 0.05, WIN_SILL), M.stone_trim()), 0.01, 3)]
 	export("wall_window", parts, [((0, 0, 0), (G, T, H))], out, separate=(glass,))
 
 
@@ -138,18 +147,19 @@ def wall_door_raised(out: str) -> None:
 	_wall_door("wall_door_raised", 2.4, out)
 
 
-def wainscot(out: str, h: float = 1.15) -> None:
-	"""Drewniana boazeria 4 m przed licem ściany (przed cokołem 0.12 m)."""
-	o = -0.12
-	p = [box((0, o - 0.04, 0), (G, o + 0.12, h), M.wood_dark()),
-		box((0, o - 0.11, h - 0.08), (G, o + 0.12, h), M.wood()),
-		box((0, o - 0.09, 0), (G, o + 0.12, 0.16), M.wood())]
-	for i in range(5):
-		x = min(max(float(i), 0.05), G - 0.05)
-		p.append(box((x - 0.05, o - 0.08, 0.16), (x + 0.05, o, h - 0.08), M.wood()))
-	for i in range(4):
-		p.append(box((i + 0.14, o - 0.07, 0.3), (i + 0.86, o - 0.03, h - 0.2), M.wood()))
-	export("wainscot", p, [], out, ao="wall")
+def wainscot(out: str, h: float = 1.0) -> None:
+	"""Drewniana boazeria przed licem ściany (przed cokołem 0.12 m): 4 m i połówka 2 m."""
+	for name, ln in (("wainscot", G), ("wainscot_half", G / 2)):
+		o = -0.12
+		p = [box((0, o - 0.04, 0), (ln, o + 0.12, h), M.wood_dark()),
+			box((0, o - 0.11, h - 0.08), (ln, o + 0.12, h), M.wood()),
+			box((0, o - 0.09, 0), (ln, o + 0.12, 0.16), M.wood())]
+		for i in range(int(ln) + 1):
+			x = min(max(float(i), 0.05), ln - 0.05)
+			p.append(box((x - 0.05, o - 0.08, 0.16), (x + 0.05, o, h - 0.08), M.wood()))
+		for i in range(int(ln)):
+			p.append(box((i + 0.14, o - 0.07, 0.3), (i + 0.86, o - 0.03, h - 0.2), M.wood()))
+		export(name, p, [], out, ao="wall")
 
 
 def pillar(out: str) -> None:
@@ -237,6 +247,48 @@ def _helix_ramp(r0: float, r1: float, a0: float, a1: float, z0: float, z1: float
 	return _obj(bm, None, False)
 
 
+def _spiral_rail(rise: float, r_out: float, n: int) -> tuple:
+	"""Spiralna poręcz po zewnętrznej krawędzi stopni: drewniany pochwyt, kute tralki,
+	słupek z wolutą na dole (dwa najniższe stopnie otwarte – wejście z boku)."""
+	rr = r_out - 0.1
+	step = math.pi / n
+	a0 = -step * 6
+	ramp = lambda a: rise * (1 + a / math.pi)  # noqa: E731
+	top = lambda a: ramp(a) + 0.95  # noqa: E731
+	pos = lambda a, z: (rr * math.cos(a), rr * math.sin(a), z)  # noqa: E731
+	# woluta: pozioma spirala wokół słupka startowego
+	ac = a0 - 0.16
+	c = pos(ac, top(a0))
+	p0 = pos(a0, top(a0))
+	th0 = math.atan2(p0[1] - c[1], p0[0] - c[0])
+	r0 = math.dist(p0[:2], c[:2])
+	spiral = []
+	for k in range(25):
+		t = k / 24
+		th = th0 + (1 - t) * math.tau * 1.15
+		r = 0.05 + (r0 - 0.05) * t
+		spiral.append((c[0] + r * math.cos(th), c[1] + r * math.sin(th), c[2]))
+	helix = [pos(a0 + (0.1 - a0) * k / 40, top(a0 + (0.1 - a0) * k / 40)) for k in range(1, 41)]
+	parts = [sweep(spiral + helix, 0.085, 0.07, M.wood_dark())]
+	# słupki: dolny (pod wolutą) i górny na podeście
+	for a, base in ((ac, rise / n), (0.12, rise)):
+		x, y, _ = pos(a, 0)
+		parts.append(cyl((x, y, (base + top(min(a, 0.1)) - 0.06) / 2), 0.06, top(min(a, 0.1)) - 0.06 - base, M.wood(), seg=10))
+		parts.append(sphere((x, y, top(min(a, 0.1)) + 0.06), 0.075, M.wood_dark(), seg=10))
+	# kute tralki, po dwie na stopień
+	for k in range(12):
+		a = -(k + 0.5) * step / 2
+		i = int(-a / step)
+		base = rise - rise / n * (i + 1)
+		x, y, _ = pos(a, 0)
+		h = top(a) - base
+		parts.append(cyl((x, y, base + h / 2), 0.016, h, M.iron(), seg=6))
+		parts.append(sphere((x, y, base + h * 0.4), 0.035, M.iron(), seg=8))
+		parts.append(cyl((x, y, base + 0.03), 0.035, 0.06, M.iron(), seg=8))
+	col = _helix_ramp(rr - 0.06, rr + 0.06, a0, 0.0, top(a0) + 0.05, top(0) + 0.05)
+	return parts, col
+
+
 def tower_stairs(out: str, rise: float = 1.6, r_in: float = 1.1, r_out: float = 1.95, wall_y: float = 2.0) -> None:
 	"""Kręcone schody wokół bębna; podest od strony ściany (+Y), dół po lewej (-X)."""
 	n = 8
@@ -250,7 +302,9 @@ def tower_stairs(out: str, rise: float = 1.6, r_in: float = 1.1, r_out: float = 
 	par = _sector(r_out - 0.22, r_out, math.radians(105), math.pi, 8)
 	parts.append(prism(par, rise, rise + 0.85, M.stone_trim(), plane="XY"))
 	parts.append(prism(_sector(r_out - 0.25, r_out + 0.03, math.radians(105), math.pi, 8), rise + 0.85, rise + 0.95, M.wood(), plane="XY"))
-	cols = (cyl((0, 0, rise / 2), r_in, rise, None, seg=16, smooth=False),
+	rail_parts, rail_col = _spiral_rail(rise, r_out, n)
+	parts += rail_parts
+	cols = (rail_col, cyl((0, 0, rise / 2), r_in, rise, None, seg=16, smooth=False),
 		prism(half, 0, rise, None, plane="XY"),
 		prism(par, rise, rise + 0.95, None, plane="XY"),
 		_helix_ramp(r_in * 0.95, r_out, -math.pi, 0.0, 0.0, rise + 0.02),

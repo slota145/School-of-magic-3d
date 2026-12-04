@@ -221,3 +221,23 @@ def jitter(o: bpy.types.Object, amount: float, seed: int) -> bpy.types.Object:
 		v.co.y += rng.uniform(-amount, amount) * 0.5
 		v.co.z += rng.uniform(-amount, amount)
 	return o
+
+
+def sweep(points: list, width: float, depth: float, mat) -> object:
+	"""Żebro: prostokątny profil (szer. width, w dół o depth) wzdłuż krzywej 3D."""
+	bm = bmesh.new()
+	secs = []
+	for k, p in enumerate(points):
+		p = Vector(p)
+		t = (Vector(points[min(k + 1, len(points) - 1)]) - Vector(points[max(k - 1, 0)])).normalized()
+		side = t.cross(Vector((0, 0, 1)))
+		side = side.normalized() if side.length > 1e-4 else Vector((1, 0, 0))
+		up = Vector((0, 0, 1))
+		secs.append([bm.verts.new(p + side * s * width / 2 + up * z) for s, z in ((-1, 0.05), (1, 0.05), (1, -depth), (-1, -depth))])
+	for k in range(len(secs) - 1):
+		a, b = secs[k], secs[k + 1]
+		for i in range(4):
+			bm.faces.new((a[i], a[(i + 1) % 4], b[(i + 1) % 4], b[i]))
+	bm.faces.new(secs[0][::-1])
+	bm.faces.new(secs[-1])
+	return _obj(bm, mat, False)

@@ -69,9 +69,12 @@ func _build_shell(g: Node3D) -> void:
 	for i in 4:
 		var x: float = -W + i * 4.0
 		_place(g, "wall_door_raised" if i == 3 else _wall(), Vector3(x, 0, -L))  # przód (scena)
-		_place(g, "wall_door" if i == 1 else _wall(), Vector3(-x, 0, L), 180)  # tył (wejście)
-		if i != 1:
-			_place(g, "wainscot", Vector3(-x, 0, L), 180)
+	# tył: drzwi wejściowe na środku (w osi przejścia), po bokach połówki ścian
+	for e in [["wall_half", 8.0], ["", 6.0], ["wall_door", 2.0], ["", -2.0], ["wall_half", -6.0]]:
+		var piece: String = e[0] if e[0] != "" else _wall()
+		_place(g, piece, Vector3(e[1], 0, L), 180)
+		if piece != "wall_door":
+			_place(g, "wainscot_half" if piece == "wall_half" else "wainscot", Vector3(e[1], 0, L), 180)
 	for i in 6:
 		var z: float = L - i * 4.0
 		_place(g, "wall_window" if z in window_bays else _wall(), Vector3(-W, 0, z), 90)
@@ -130,8 +133,8 @@ func _build_stains(g: Node3D) -> void:
 func _build_furniture(g: Node3D) -> void:
 	var items: Array = ["book_closed", "book_open", "inkwell", "book_stack", "scroll", "candle"]
 	var weights: Array = [3.0, 2.0, 2.0, 1.0, 2.0, 1.0]
-	for x in [-5.0, 0.0, 5.0]:
-		for z in [0.8, 4.2, 7.6]:
+	for x in [-5.2, -3.0, 3.0, 5.2]:  # przejście środkiem sali
+		for z in [0.2, 1.9, 3.6, 5.3, 7.0, 8.7]:
 			_place(g, "desk", Vector3(x, 0, z))
 			_place(g, "bench", Vector3(x, 0, z + 0.85))
 			var top: Rect2 = Rect2(x - 0.95, z - 0.25, 1.9, 0.5)
@@ -172,8 +175,8 @@ func _build_lighting(g: Node3D) -> void:
 	for z in [-8.0, 0.0, 8.0]:
 		_place(g, torch, Vector3(-W + 0.65, 3.4, z), 90)
 		_place(g, torch, Vector3(W - 0.65, 3.4, z), -90)
-	_place(g, torch, Vector3(0.3, 2.6, L), 180)
-	_place(g, torch, Vector3(3.7, 2.6, L), 180)
+	_place(g, torch, Vector3(-1.7, 2.6, L), 180)
+	_place(g, torch, Vector3(1.7, 2.6, L), 180)
 	_place(g, torch, Vector3(4.3, STAGE_H + 2.6, -L))
 	var candle: String = "res://scenes/castle/kit/candle_lit.tscn"
 	var top: float = STAGE_H + 0.86
@@ -188,7 +191,7 @@ func _build_lighting(g: Node3D) -> void:
 	sun.directional_shadow_max_distance = 45.0
 	sun.light_volumetric_fog_energy = 2.5
 	_add(g, sun)
-	sun.basis = Basis.looking_at(Vector3(1.0, -0.75, -0.35).normalized(), Vector3.UP)
+	sun.basis = Basis.looking_at(Vector3(1.0, -0.75, 0.12).normalized(), Vector3.UP)
 	sun.position = Vector3(0, 10, 0)
 	sun.light_energy = 1.9
 	var lm: LightmapGI = LightmapGI.new()
@@ -213,8 +216,8 @@ func _build_training(g: Node3D) -> void:
 
 func _build_markers(g: Node3D) -> void:
 	## Punkty łączenia z resztą zamku (przyszłe korytarze / gabinet) i start gracza.
-	var marks: Array = [["EntranceDoor", Vector3(2, 0, L + 0.7), 0.0], ["OfficeDoor", Vector3(6, STAGE_H + 1.6, -L - 0.7), 180.0],
-		["PlayerSpawn", Vector3(2, 0, 10.0), 0.0]]
+	var marks: Array = [["EntranceDoor", Vector3(0, 0, L + 0.7), 0.0], ["OfficeDoor", Vector3(6, STAGE_H + 1.6, -L - 0.7), 180.0],
+		["PlayerSpawn", Vector3(0, 0, 10.0), 0.0]]
 	for m in marks:
 		var mk: Marker3D = Marker3D.new()
 		mk.name = m[0]
@@ -251,7 +254,7 @@ func _build_decor(g: Node3D) -> void:
 	_on_wall(g, "star_chart", "left", 10.0, 1.9)
 	_on_wall(g, "wall_shelf", "left", -6.0, s + 1.6)
 	_on_wall(g, "coat_rack", "back", 6.0, 1.75, 0.25)
-	_on_wall(g, "portrait_c", "back", -2.0, 1.75, 0.05, 1.4)
+	_on_wall(g, "portrait_c", "back", -4.0, 1.75, 0.05, 1.4)
 	_on_wall(g, "grandfather_clock", "back", -6.2, 0.0, 0.26)
 	# sufit
 	var chandelier: String = "res://scenes/castle/kit/chandelier_lit.tscn"
@@ -260,26 +263,26 @@ func _build_decor(g: Node3D) -> void:
 	for x in [-4.5, 4.5]:
 		_place(g, "res://scenes/castle/kit/lantern_lit.tscn", Vector3(x, 3.8, 4.0))
 	# podłoga
-	_place(g, "rug_runner", Vector3(2.5, 0.0, 11.4))
+	_place(g, "rug_runner", Vector3(0.0, 0.0, 11.4))
 	_place(g, "chest", Vector3(-7.3, 0, 10.6), 90)
 	_place(g, "chest", Vector3(-7.3, s, -8.6), 80)
 	_place(g, "res://scenes/castle/kit/cauldron_brew.tscn", Vector3(-6.5, s, -5.2))
 	_place(g, "plant_pot", Vector3(7.2, s, -4.7))
-	_place(g, "plant_pot", Vector3(-0.4, 0, 11.2))
-	_place(g, "plant_pot", Vector3(4.4, 0, 11.2), 40)
-	_place(g, "telescope", Vector3(-6.95, 0, 2.2), 90)
+	_place(g, "plant_pot", Vector3(-1.7, 0, 11.2))
+	_place(g, "plant_pot", Vector3(1.7, 0, 11.2), 40)
+	_place(g, "telescope", Vector3(6.8, 0, 10.6), -120)
 	_place(g, "scroll_basket", Vector3(-3.1, s, -8.2))
 	# parapety okien (lewa ściana)
-	_place(g, "plant_small", Vector3(-7.85, 1.3, 6.6))
-	_place(g, "book_stack", Vector3(-7.85, 1.3, 1.4), 20)
-	_place(g, "candle", Vector3(-7.85, 1.3, -2.6))
-	_place(g, "plant_small", Vector3(-7.85, 1.3, -10.6), 60)
+	_place(g, "plant_small", Vector3(-7.85, 1.15, 6.6))
+	_place(g, "book_stack", Vector3(-7.85, 1.15, 1.4), 20)
+	_place(g, "candle", Vector3(-7.85, 1.15, -2.6))
+	_place(g, "plant_small", Vector3(-7.85, 1.15, -10.6), 60)
 	# losowe drobiazgi przy ścianach
 	var clutter: Array = ["book_stack", "scroll", "scroll_basket", "plant_small", "book_closed"]
 	var cw: Array = [3.0, 3.0, 1.0, 1.0, 2.0]
 	var pillars: Array = []
 	for z in [-4.0, 0.0, 4.0, 8.0]:
 		pillars.append(Rect2(6.7, z - 0.8, 1.3, 1.6))
-	_place_all(g, PropScatter.scatter(_rng, Rect2(7.0, -3.3, 0.5, 13.8), 0.0, clutter, 5, 1.4, pillars, cw))
-	_place_all(g, PropScatter.scatter(_rng, Rect2(-5.2, 11.1, 4.6, 0.4), 0.0, clutter, 3, 1.0, [], cw))
+	_place_all(g, PropScatter.scatter(_rng, Rect2(7.0, -3.3, 0.5, 12.6), 0.0, clutter, 5, 1.4, pillars, cw))
+	_place_all(g, PropScatter.scatter(_rng, Rect2(-5.2, 11.1, 3.0, 0.4), 0.0, clutter, 3, 1.0, [], cw))
 	_place_all(g, PropScatter.scatter(_rng, Rect2(-7.6, -11.5, 1.2, 1.5), s, ["book_stack", "scroll"], 2, 0.5))

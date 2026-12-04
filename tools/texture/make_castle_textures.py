@@ -114,12 +114,19 @@ def wood() -> None:
 
 
 def glass() -> None:
+	"""Witraż ołowiany: romby w lekko różnych odcieniach (blady błękit/zieleń, kilka bursztynowych)."""
 	s = 256
 	yy, xx = np.mgrid[0:s, 0:s] / s
 	d = np.maximum(np.abs(((xx + yy) * 4) % 1 - 0.5), np.abs(((xx - yy) * 4) % 1 - 0.5))
 	lead = d > 0.46
-	base = np.array([0.86, 0.92, 0.95]) * (1 + 0.04 * noise(s, 6)[..., None])
-	img = np.where(lead[..., None], np.array([0.12, 0.12, 0.14]), base)
+	ca = np.floor((xx + yy) * 4).astype(int) % 8
+	cb = np.floor((xx - yy) * 4).astype(int) % 8
+	h = (np.sin(ca * 12.9898 + cb * 78.233) * 43758.5453) % 1.0
+	palette = np.array([[0.62, 0.76, 0.8], [0.58, 0.72, 0.7], [0.66, 0.78, 0.74], [0.7, 0.74, 0.82], [0.86, 0.7, 0.42]])
+	idx = np.where(h > 0.9, 4, (h * 4.4).astype(int) % 4)
+	base = palette[idx] * (1 + 0.06 * noise(s, 6)[..., None])
+	base *= (0.85 + 0.3 * (1 - np.abs(((xx + yy) * 4) % 1 - 0.5) * 2))[..., None] ** 0.3  # jaśniej w środku rombu
+	img = np.where(lead[..., None], np.array([0.1, 0.09, 0.1]), base)
 	save("glass_lattice.png", img)
 
 
