@@ -38,7 +38,7 @@
 	],
 	"meshes":[
 		{
-			"name":"part.205",
+			"name":"part.191",
 			"primitives":[
 				{
 					"attributes":{
@@ -52,7 +52,7 @@
 			]
 		},
 		{
-			"name":"part.206",
+			"name":"part.192",
 			"primitives":[
 				{
 					"attributes":{

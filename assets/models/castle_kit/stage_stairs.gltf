@@ -48,7 +48,7 @@
 	],
 	"meshes":[
 		{
-			"name":"part.214",
+			"name":"part.200",
 			"primitives":[
 				{
 					"attributes":{
@@ -63,7 +63,7 @@
 			]
 		},
 		{
-			"name":"part.219",
+			"name":"part.205",
 			"primitives":[
 				{
 					"attributes":{
@@ -75,26 +75,26 @@
 			]
 		},
 		{
-			"name":"part.221",
+			"name":"part.207",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":8,
 						"NORMAL":9
 					},
-					"indices":7
+					"indices":10
 				}
 			]
 		},
 		{
-			"name":"part.222",
+			"name":"part.208",
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":10,
-						"NORMAL":11
+						"POSITION":11,
+						"NORMAL":12
 					},
-					"indices":12
+					"indices":10
 				}
 			]
 		}
@@ -206,6 +206,12 @@
 		},
 		{
 			"bufferView":10,
+			"componentType":5123,
+			"count":36,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":11,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -221,16 +227,10 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":11,
+			"bufferView":12,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
-		},
-		{
-			"bufferView":12,
-			"componentType":5123,
-			"count":36,
-			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
@@ -296,21 +296,21 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
-			"byteOffset":80736,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":81024,
-			"target":34962
-		},
-		{
-			"buffer":0,
 			"byteLength":72,
-			"byteOffset":81312,
+			"byteOffset":80736,
 			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":80808,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":81096,
+			"target":34962
 		}
 	],
 	"samplers":[

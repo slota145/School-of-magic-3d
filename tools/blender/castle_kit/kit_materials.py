@@ -68,3 +68,8 @@ STONE_BLOCK_TINTS = ((0.92, 0.9, 0.86), (0.8, 0.78, 0.76), (0.98, 0.93, 0.85))
 def stone_block(i: int):
 	"""Gładki kamień (pojedyncze bloki) – kilka odcieni."""
 	return material(f"StoneBlock{i}", color=STONE_BLOCK_TINTS[i % 3], tex="stone_plain.png", tile=1.0)
+
+
+def material_tex(name: str, tex: str):
+	"""Materiał z pełną teksturą (UV ustawiane przez fit_uv)."""
+	return material(name, tex=tex, tile=1.0)

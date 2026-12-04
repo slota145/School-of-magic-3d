@@ -121,7 +121,7 @@
 	],
 	"meshes":[
 		{
-			"name":"part.400",
+			"name":"part.391",
 			"primitives":[
 				{
 					"attributes":{
@@ -196,7 +196,7 @@
 			]
 		},
 		{
-			"name":"part.414",
+			"name":"part.405",
 			"primitives":[
 				{
 					"attributes":{
@@ -208,7 +208,7 @@
 			]
 		},
 		{
-			"name":"part.415",
+			"name":"part.406",
 			"primitives":[
 				{
 					"attributes":{

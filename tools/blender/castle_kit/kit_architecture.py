@@ -4,6 +4,7 @@ import math
 import random
 import bmesh
 import kit_materials as M
+import kit_vault
 from kit_common import arch_curve, arch_pts, box, cut, cyl, export, jitter, prism, transform, _obj
 
 G: float = 4.0
@@ -202,17 +203,9 @@ def _vault_r(w: float) -> float:
 
 
 def vault(out: str, w: float = 16.0) -> None:
-	"""Sklepienie ostrołukowe na całą szerokość sali; y 0..4, środek w x=0."""
+	"""Sklepienie krzyżowo-żebrowe przęsła (y 0..4, środek w x=0) + żebro poprzeczne + szczyt."""
 	r = _vault_r(w)
-	ci = arch_curve(w, H, r, VAULT_ZSCALE)
-	co = arch_curve(w + 0.6, H, r + 0.3, VAULT_ZSCALE)
-	shell = prism(co + ci[::-1], 0, G, M.vault())
-	apex = max(z for _, z in ci)
-	beams = [shell, box((-0.18, 0, apex - 0.3), (0.18, G, apex + 0.05), M.wood_dark())]  # kalenica
-	for sx in (-1, 1):  # murłaty na koronie ścian
-		x0, x1 = sorted((sx * (w / 2 - 0.22), sx * (w / 2 + 0.05)))
-		beams.append(box((x0, 0, H - 0.02), (x1, G, H + 0.26), M.wood_dark()))
-	export(f"vault_{int(w)}", beams, [], out)
+	export(f"vault_{int(w)}", kit_vault.build(w, G, H, VAULT_ZSCALE, T), [], out)
 	rib_in = arch_curve(w - 0.7, H, r - 0.35, VAULT_ZSCALE)
 	rib_out = arch_curve(w + 0.2, H, r + 0.1, VAULT_ZSCALE)
 	export(f"vault_rib_{int(w)}", [prism(rib_out + rib_in[::-1], -0.2, 0.2, M.wood())], [], out)

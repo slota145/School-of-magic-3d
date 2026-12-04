@@ -20,6 +20,7 @@ func _init() -> void:
 	_build_shell(_group("Architecture"))
 	_build_furniture(_group("Furniture"))
 	_build_props(_group("Props"))
+	_build_decor(_group("Decor"))
 	_build_lighting(_group("Lighting"))
 	_build_training(_group("Training"))
 	_build_markers(_group("Connections"))
@@ -127,16 +128,14 @@ func _build_stains(g: Node3D) -> void:
 
 
 func _build_furniture(g: Node3D) -> void:
-	var items: Array = ["book_closed", "book_open", "inkwell", "book_stack"]
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = 11
+	var items: Array = ["book_closed", "book_open", "inkwell", "book_stack", "scroll", "candle"]
+	var weights: Array = [3.0, 2.0, 2.0, 1.0, 2.0, 1.0]
 	for x in [-5.0, 0.0, 5.0]:
 		for z in [0.8, 4.2, 7.6]:
 			_place(g, "desk", Vector3(x, 0, z))
 			_place(g, "bench", Vector3(x, 0, z + 0.85))
-			for side in [-0.5, 0.5]:
-				var item: String = items[rng.randi() % items.size()]
-				_place(g, item, Vector3(x + side + rng.randf_range(-0.2, 0.2), 0.8, z + rng.randf_range(-0.1, 0.12)), rng.randf_range(-25, 25))
+			var top: Rect2 = Rect2(x - 0.95, z - 0.25, 1.9, 0.5)
+			_place_all(g, PropScatter.scatter(_rng, top, 0.8, items, _rng.randi_range(2, 4), 0.42, [], weights, 35.0))
 	var s: float = STAGE_H
 	_place(g, "teacher_desk", Vector3(-4.6, s, -7.2))
 	_place(g, "teacher_chair", Vector3(-4.6, s, -8.2))
@@ -213,3 +212,65 @@ func _build_markers(g: Node3D) -> void:
 		mk.position = m[1]
 		mk.rotation_degrees.y = m[2]
 		_add(g, mk)
+
+
+func _place_all(g: Node3D, placements: Array) -> void:
+	for e in placements:
+		_place(g, e["name"], e["pos"], e["rot"])
+
+
+func _on_wall(g: Node3D, item: String, side: String, along: float, y: float, off: float = 0.05, sc: float = 1.0) -> void:
+	## Przedmiot przyścienny: side = left/right/back/front, along = z (boczne) lub x (tył/przód).
+	match side:
+		"left":
+			_place(g, item, Vector3(-W + off, y, along), 90, sc)
+		"right":
+			_place(g, item, Vector3(W - off, y, along), -90, sc)
+		"back":
+			_place(g, item, Vector3(along, y, L - off), 180, sc)
+		_:
+			_place(g, item, Vector3(along, y, -L + off), 0, sc)
+
+
+func _build_decor(g: Node3D) -> void:
+	var s: float = STAGE_H
+	# ściany
+	_on_wall(g, "portrait_a", "right", 2.0, 1.75, 0.05, 1.4)
+	_on_wall(g, "wall_shelf", "right", -2.0, 1.9)
+	_on_wall(g, "portrait_b", "right", 6.0, 1.75, 0.05, 1.4)
+	_on_wall(g, "world_map", "right", 10.0, 1.8, 0.05, 1.3)
+	_on_wall(g, "star_chart", "left", 10.0, 1.9)
+	_on_wall(g, "wall_shelf", "left", -6.0, s + 1.6)
+	_on_wall(g, "coat_rack", "back", 6.0, 1.75, 0.25)
+	_on_wall(g, "portrait_c", "back", -2.0, 1.75, 0.05, 1.4)
+	_on_wall(g, "grandfather_clock", "back", -6.2, 0.0, 0.26)
+	# sufit
+	var chandelier: String = "res://scenes/castle/kit/chandelier_lit.tscn"
+	for z in [-6.0, 2.0, 8.0]:
+		_place(g, chandelier, Vector3(0, 5.2, z), 22.5)
+	for x in [-4.5, 4.5]:
+		_place(g, "res://scenes/castle/kit/lantern_lit.tscn", Vector3(x, 3.8, 4.0))
+	# podłoga
+	_place(g, "rug_runner", Vector3(2.5, 0.0, 11.4))
+	_place(g, "chest", Vector3(-7.3, 0, 10.6), 90)
+	_place(g, "chest", Vector3(-7.3, s, -8.6), 80)
+	_place(g, "res://scenes/castle/kit/cauldron_brew.tscn", Vector3(-6.5, s, -5.2))
+	_place(g, "plant_pot", Vector3(7.2, s, -4.7))
+	_place(g, "plant_pot", Vector3(-0.4, 0, 11.2))
+	_place(g, "plant_pot", Vector3(4.4, 0, 11.2), 40)
+	_place(g, "telescope", Vector3(-6.95, 0, 2.2), 90)
+	_place(g, "scroll_basket", Vector3(-3.1, s, -8.2))
+	# parapety okien (lewa ściana)
+	_place(g, "plant_small", Vector3(-7.85, 1.3, 6.6))
+	_place(g, "book_stack", Vector3(-7.85, 1.3, 1.4), 20)
+	_place(g, "candle", Vector3(-7.85, 1.3, -2.6))
+	_place(g, "plant_small", Vector3(-7.85, 1.3, -10.6), 60)
+	# losowe drobiazgi przy ścianach
+	var clutter: Array = ["book_stack", "scroll", "scroll_basket", "plant_small", "book_closed"]
+	var cw: Array = [3.0, 3.0, 1.0, 1.0, 2.0]
+	var pillars: Array = []
+	for z in [-4.0, 0.0, 4.0, 8.0]:
+		pillars.append(Rect2(6.7, z - 0.8, 1.3, 1.6))
+	_place_all(g, PropScatter.scatter(_rng, Rect2(7.0, -3.3, 0.5, 13.8), 0.0, clutter, 5, 1.4, pillars, cw))
+	_place_all(g, PropScatter.scatter(_rng, Rect2(-5.2, 11.1, 4.6, 0.4), 0.0, clutter, 3, 1.0, [], cw))
+	_place_all(g, PropScatter.scatter(_rng, Rect2(-7.6, -11.5, 1.2, 1.5), s, ["book_stack", "scroll"], 2, 0.5))
