@@ -118,7 +118,7 @@
 	],
 	"meshes":[
 		{
-			"name":"part.131",
+			"name":"part.162",
 			"primitives":[
 				{
 					"attributes":{
@@ -203,7 +203,7 @@
 			]
 		},
 		{
-			"name":"part.178",
+			"name":"part.209",
 			"primitives":[
 				{
 					"attributes":{
@@ -222,19 +222,19 @@
 		},
 		{
 			"sampler":0,
+			"source":1
+		},
+		{
+			"sampler":0,
 			"source":0
 		},
 		{
 			"sampler":0,
-			"source":1
+			"source":0
 		},
 		{
 			"sampler":0,
-			"source":1
-		},
-		{
-			"sampler":0,
-			"source":1
+			"source":0
 		},
 		{
 			"sampler":0,
@@ -248,13 +248,13 @@
 	"images":[
 		{
 			"mimeType":"image/png",
-			"name":"stone_wall.png",
-			"uri":"../../textures/castle/stone_wall.png"
+			"name":"stone_plain.png",
+			"uri":"../../textures/castle/stone_plain.png"
 		},
 		{
 			"mimeType":"image/png",
-			"name":"stone_plain.png",
-			"uri":"../../textures/castle/stone_plain.png"
+			"name":"stone_wall.png",
+			"uri":"../../textures/castle/stone_wall.png"
 		},
 		{
 			"mimeType":"image/png",

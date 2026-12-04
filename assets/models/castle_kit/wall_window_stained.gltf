@@ -82,7 +82,7 @@
 	],
 	"meshes":[
 		{
-			"name":"part.034",
+			"name":"part.080",
 			"primitives":[
 				{
 					"attributes":{
@@ -107,7 +107,7 @@
 			]
 		},
 		{
-			"name":"part.061",
+			"name":"part.107",
 			"primitives":[
 				{
 					"attributes":{
@@ -121,7 +121,7 @@
 			]
 		},
 		{
-			"name":"part.065",
+			"name":"part.111",
 			"primitives":[
 				{
 					"attributes":{
@@ -140,18 +140,23 @@
 		},
 		{
 			"sampler":0,
-			"source":0
-		},
-		{
-			"sampler":0,
 			"source":1
 		},
 		{
 			"sampler":0,
-			"source":1
+			"source":2
+		},
+		{
+			"sampler":0,
+			"source":2
 		}
 	],
 	"images":[
+		{
+			"mimeType":"image/png",
+			"name":"stone_plain.png",
+			"uri":"../../textures/castle/stone_plain.png"
+		},
 		{
 			"mimeType":"image/png",
 			"name":"stone_wall.png",
@@ -208,14 +213,14 @@
 		{
 			"bufferView":5,
 			"componentType":5123,
-			"count":2486,
+			"count":2488,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":2486,
+			"count":2488,
 			"max":[
 				4,
 				7,
@@ -231,13 +236,13 @@
 		{
 			"bufferView":7,
 			"componentType":5126,
-			"count":2486,
+			"count":2488,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":8,
 			"componentType":5126,
-			"count":2486,
+			"count":2488,
 			"type":"VEC2"
 		},
 		{
@@ -342,74 +347,74 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":19888,
+			"byteLength":19904,
 			"byteOffset":73700,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":29832,
-			"byteOffset":93588,
+			"byteLength":29856,
+			"byteOffset":93604,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":29832,
-			"byteOffset":123420,
+			"byteLength":29856,
+			"byteOffset":123460,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":19888,
-			"byteOffset":153252,
+			"byteLength":19904,
+			"byteOffset":153316,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":22752,
-			"byteOffset":173140,
+			"byteOffset":173220,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":1656,
-			"byteOffset":195892,
+			"byteOffset":195972,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1656,
-			"byteOffset":197548,
+			"byteOffset":197628,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1104,
-			"byteOffset":199204,
+			"byteOffset":199284,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":528,
-			"byteOffset":200308,
+			"byteOffset":200388,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":200836,
+			"byteOffset":200916,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":201124,
+			"byteOffset":201204,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":201412,
+			"byteOffset":201492,
 			"target":34963
 		}
 	],
@@ -421,7 +426,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":201484,
+			"byteLength":201564,
 			"uri":"wall_window_stained.bin"
 		}
 	]

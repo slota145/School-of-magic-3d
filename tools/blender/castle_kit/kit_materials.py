@@ -7,7 +7,7 @@ def stone():
 
 
 def stone_trim():
-	return material("StoneTrim", color=(0.92, 0.88, 0.8), tex="stone_wall.png", tile=1.0)
+	return material("StoneTrim", color=(0.92, 0.88, 0.8), tex="stone_plain.png", tile=1.0)  # pojedyncze ciosy, bez spoin
 
 
 def flagstone():

@@ -74,7 +74,7 @@
 	],
 	"meshes":[
 		{
-			"name":"part.001",
+			"name":"part.047",
 			"primitives":[
 				{
 					"attributes":{
@@ -99,7 +99,7 @@
 			]
 		},
 		{
-			"name":"part.028",
+			"name":"part.074",
 			"primitives":[
 				{
 					"attributes":{
@@ -113,7 +113,7 @@
 			]
 		},
 		{
-			"name":"part.032",
+			"name":"part.078",
 			"primitives":[
 				{
 					"attributes":{
@@ -132,18 +132,23 @@
 		},
 		{
 			"sampler":0,
-			"source":0
-		},
-		{
-			"sampler":0,
 			"source":1
 		},
 		{
 			"sampler":0,
-			"source":1
+			"source":2
+		},
+		{
+			"sampler":0,
+			"source":2
 		}
 	],
 	"images":[
+		{
+			"mimeType":"image/png",
+			"name":"stone_plain.png",
+			"uri":"../../textures/castle/stone_plain.png"
+		},
 		{
 			"mimeType":"image/png",
 			"name":"stone_wall.png",
@@ -159,14 +164,14 @@
 		{
 			"bufferView":0,
 			"componentType":5123,
-			"count":1688,
+			"count":1982,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":1688,
+			"count":1982,
 			"max":[
 				4,
 				7,
@@ -175,39 +180,39 @@
 			"min":[
 				0,
 				0,
-				-0.4899999797344208
+				-0.699999988079071
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":1688,
+			"count":1982,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":3,
 			"componentType":5126,
-			"count":1688,
+			"count":1982,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":4,
 			"componentType":5123,
-			"count":3450,
+			"count":4170,
 			"type":"SCALAR"
 		},
 		{
 			"bufferView":5,
 			"componentType":5123,
-			"count":2520,
+			"count":2229,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":2520,
+			"count":2229,
 			"max":[
 				4,
 				7,
@@ -223,19 +228,19 @@
 		{
 			"bufferView":7,
 			"componentType":5126,
-			"count":2520,
+			"count":2229,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":8,
 			"componentType":5126,
-			"count":2520,
+			"count":2229,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":9,
 			"componentType":5123,
-			"count":11376,
+			"count":10656,
 			"type":"SCALAR"
 		},
 		{
@@ -304,104 +309,104 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":13504,
+			"byteLength":15856,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":20256,
-			"byteOffset":13504,
+			"byteLength":23784,
+			"byteOffset":15856,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":20256,
-			"byteOffset":33760,
+			"byteLength":23784,
+			"byteOffset":39640,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":13504,
-			"byteOffset":54016,
+			"byteLength":15856,
+			"byteOffset":63424,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":6900,
-			"byteOffset":67520,
+			"byteLength":8340,
+			"byteOffset":79280,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":20160,
-			"byteOffset":74420,
+			"byteLength":17832,
+			"byteOffset":87620,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":30240,
-			"byteOffset":94580,
+			"byteLength":26748,
+			"byteOffset":105452,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":30240,
-			"byteOffset":124820,
+			"byteLength":26748,
+			"byteOffset":132200,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":20160,
-			"byteOffset":155060,
+			"byteLength":17832,
+			"byteOffset":158948,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":22752,
-			"byteOffset":175220,
+			"byteLength":21312,
+			"byteOffset":176780,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":1656,
-			"byteOffset":197972,
+			"byteOffset":198092,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1656,
-			"byteOffset":199628,
+			"byteOffset":199748,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1104,
-			"byteOffset":201284,
+			"byteOffset":201404,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":528,
-			"byteOffset":202388,
+			"byteOffset":202508,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":202916,
+			"byteOffset":203036,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":203204,
+			"byteOffset":203324,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":203492,
+			"byteOffset":203612,
 			"target":34963
 		}
 	],
@@ -413,7 +418,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":203564,
+			"byteLength":203684,
 			"uri":"wall_window.bin"
 		}
 	]

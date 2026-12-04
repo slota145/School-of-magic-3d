@@ -49,7 +49,7 @@
 	],
 	"meshes":[
 		{
-			"name":"part.179",
+			"name":"part.210",
 			"primitives":[
 				{
 					"attributes":{
@@ -74,7 +74,7 @@
 			]
 		},
 		{
-			"name":"part.186",
+			"name":"part.217",
 			"primitives":[
 				{
 					"attributes":{
@@ -93,7 +93,7 @@
 		},
 		{
 			"sampler":0,
-			"source":0
+			"source":1
 		}
 	],
 	"images":[
@@ -101,20 +101,25 @@
 			"mimeType":"image/png",
 			"name":"stone_wall.png",
 			"uri":"../../textures/castle/stone_wall.png"
+		},
+		{
+			"mimeType":"image/png",
+			"name":"stone_plain.png",
+			"uri":"../../textures/castle/stone_plain.png"
 		}
 	],
 	"accessors":[
 		{
 			"bufferView":0,
 			"componentType":5123,
-			"count":641,
+			"count":644,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":641,
+			"count":644,
 			"max":[
 				0.4000000059604645,
 				6.5,
@@ -130,13 +135,13 @@
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":641,
+			"count":644,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":3,
 			"componentType":5126,
-			"count":641,
+			"count":644,
 			"type":"VEC2"
 		},
 		{
@@ -218,80 +223,80 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":5128,
+			"byteLength":5152,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":7692,
-			"byteOffset":5128,
+			"byteLength":7728,
+			"byteOffset":5152,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":7692,
-			"byteOffset":12820,
+			"byteLength":7728,
+			"byteOffset":12880,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":5128,
-			"byteOffset":20512,
+			"byteLength":5152,
+			"byteOffset":20608,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":4920,
-			"byteOffset":25640,
+			"byteOffset":25760,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":7408,
-			"byteOffset":30560,
+			"byteOffset":30680,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":11112,
-			"byteOffset":37968,
+			"byteOffset":38088,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":11112,
-			"byteOffset":49080,
+			"byteOffset":49200,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":7408,
-			"byteOffset":60192,
+			"byteOffset":60312,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2784,
-			"byteOffset":67600,
+			"byteOffset":67720,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":70384,
+			"byteOffset":70504,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":70672,
+			"byteOffset":70792,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":70960,
+			"byteOffset":71080,
 			"target":34963
 		}
 	],
@@ -303,7 +308,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":71032,
+			"byteLength":71152,
 			"uri":"pillar.bin"
 		}
 	]
