@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cs1vvpn5stehq"
-path="res://.godot/imported/student_texture_pbr_20250901.png-3bbbaba3c8461e1bc453a18f3892d86c.ctex"
+uid="uid://df7dntuo4iydp"
+path="res://.godot/imported/student_basecolor.png-ad9a886e255ac5e88de61420408a5f12.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "8259ca096ecbe6c55948cead2debbc94"
+"md5": "68526f24465e86ce34aeb2550a3c23d5"
 }
 
 [deps]
 
-source_file="res://assets/models/student/student_texture_pbr_20250901.png"
-dest_files=["res://.godot/imported/student_texture_pbr_20250901.png-3bbbaba3c8461e1bc453a18f3892d86c.ctex"]
+source_file="res://assets/models/student/student_basecolor.png"
+dest_files=["res://.godot/imported/student_basecolor.png-ad9a886e255ac5e88de61420408a5f12.ctex"]
 
 [params]
 
