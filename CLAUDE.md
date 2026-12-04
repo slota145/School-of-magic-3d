@@ -1,0 +1,44 @@
+# School of Magic 3D
+
+Gra 3D w Godot 4 (GDScript), styl cel shaded. Gracz to uczeń szkoły magii:
+zwiedza zamek, chodzi na zajęcia, uczy się zaklęć, pojedynkuje się, warzy mikstury.
+Zaklęcia rzuca się sekwencją prostych kresek myszką (8 kierunków, rozpoznawanie po kącie),
+sekwencje dowolnej długości. Zaklęcia rosną w siłę z użyciem. Świat własny,
+bez nazw z Harry'ego Pottera.
+
+Dokument projektowy: `docs/design.md` — czytaj TYLKO gdy zadanie dotyczy
+mechaniki/designu i nie da się go wykonać bez niego.
+
+## Struktura
+- `scenes/` – sceny `.tscn` (podfoldery wg modułu: `player/`, `castle/`, `ui/`, `duel/`…)
+- `scripts/` – skrypty `.gd`, układ jak w `scenes/`; `scripts/autoload/` dla singletonów
+- `shaders/` – shadery (cel shading, outline)
+- `assets/models/`, `assets/textures/` – zasoby graficzne
+- `data/` – dane gry; `data/spells/` definicje zaklęć (`.tres` lub JSON)
+- `docs/` – dokumentacja
+
+## Konwencje kodu
+- Pliki i foldery: `snake_case` (`spell_caster.gd`, `main_menu.tscn`)
+- Klasy (`class_name`) i węzły w scenie: `PascalCase`
+- Zmienne/funkcje: `snake_case`; stałe i enumy wartości: `UPPER_SNAKE_CASE`
+- Prywatne pola/metody: prefiks `_`; sygnały: czas przeszły (`spell_cast`, `stroke_recognized`)
+- Zawsze statyczne typowanie (`var hp: int = 10`, `func f(x: float) -> void`)
+- Kolejność w pliku: `class_name`, `extends`, sygnały, enumy, stałe, `@export`, zmienne, `_ready`, metody
+- Wcięcia tabami (standard Godota); komentarze krótkie, po polsku lub angielsku
+- Wartości do strojenia jako `@export` lub w `data/`, nie hardkodowane
+
+## Zasada małych, modułowych skryptów
+- Jeden skrypt = jedna odpowiedzialność; cel < ~150 linii
+- Komunikacja przez sygnały, nie przez sztywne ścieżki do węzłów
+- Logika (np. rozpoznawanie kresek) oddzielona od wejścia i UI – testowalna osobno
+- Dane (zaklęcia, mikstury) w zasobach, nie w kodzie
+- Autoloady tylko dla naprawdę globalnego stanu
+
+## Oszczędzanie tokenów
+- Czytaj tylko pliki potrzebne do zadania, nie przeglądaj całego repo.
+- Przy edycji zmieniaj tylko potrzebne fragmenty, nie przepisuj całych plików.
+- Odpowiadaj krótko: co zrobiłeś i co dalej, bez długich wyjaśnień.
+- Nie uruchamiaj komend zwracających dużo tekstu (pełne logi, drzewa katalogów);
+  filtruj wynik do tego, co istotne.
+- Jeśli zadanie jest niejasne, zadaj krótkie pytanie zamiast zgadywać.
+- Rób jedno zadanie naraz i zatrzymaj się po nim.
