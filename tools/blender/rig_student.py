@@ -1,0 +1,189 @@
+# Rig humanoidalny (nazwy kości wg SkeletonProfileHumanoid Godota) + automatyczne wagi.
+# Użycie: blender -b -P rig_student.py -- <in.glb> <out.glb> [test_pose_out.glb]
+import sys
+from math import atan2, cos, pi, radians, sin
+import bpy
+from mathutils import Matrix, Vector
+
+args: list = sys.argv[sys.argv.index("--") + 1:]
+
+# Pozycje stawów we współrzędnych glTF (x: lewa postaci +, y: góra, z: przód). A-pose, wzrost 1.7 m.
+SPINE: list = [
+	("Hips", None, (0, 0.90, 0.0), (0, 1.02, 0.0)),
+	("Spine", "Hips", (0, 1.02, 0.0), (0, 1.15, -0.01)),
+	("Chest", "Spine", (0, 1.15, -0.01), (0, 1.27, -0.02)),
+	("UpperChest", "Chest", (0, 1.27, -0.02), (0, 1.40, -0.03)),
+	("Neck", "UpperChest", (0, 1.40, -0.03), (0, 1.48, -0.02)),
+	("Head", "Neck", (0, 1.48, -0.02), (0, 1.70, -0.01)),
+]
+# Strona lewa (+x); prawa to lustro.
+SIDE: list = [
+	("Shoulder", "UpperChest", (0.03, 1.38, -0.03), (0.17, 1.37, -0.03)),
+	("UpperArm", "Shoulder", (0.17, 1.37, -0.03), (0.32, 1.15, 0.0)),
+	("LowerArm", "UpperArm", (0.32, 1.15, 0.0), (0.46, 0.94, 0.06)),
+	("Hand", "LowerArm", (0.46, 0.94, 0.06), (0.53, 0.82, 0.10)),
+	("UpperLeg", "Hips", (0.09, 0.90, 0.0), (0.10, 0.49, 0.0)),
+	("LowerLeg", "UpperLeg", (0.10, 0.49, 0.0), (0.11, 0.09, -0.04)),
+	("Foot", "LowerLeg", (0.11, 0.09, -0.04), (0.12, 0.03, 0.07)),
+	("Toes", "Foot", (0.12, 0.03, 0.07), (0.12, 0.02, 0.15)),
+]
+
+
+# Łańcuchy szaty: (nazwa, kąt wokół bioder w stopniach; 0 = przód, 90 = lewa strona postaci)
+ROBE_CHAINS: list = [("RobeFL", 35.0), ("RobeFR", -35.0), ("RobeBL", 145.0), ("RobeBR", -145.0)]
+ROBE_TOP: float = 0.88
+ROBE_HEM: float = 0.25
+ROBE_SEGMENTS: int = 3
+ROBE_RADIUS: float = 0.17
+LEG_CORE: float = 0.055  # bliżej osi nogi = noga
+LEG_BLEND: float = 0.09  # strefa przejścia noga -> szata
+
+
+def to_blender(p: tuple) -> Vector:
+	return Vector((p[0], -p[2], p[1]))
+
+
+def build_bones() -> list:
+	bones: list = list(SPINE)
+	for side, sx in (("Left", 1), ("Right", -1)):
+		for name, parent, h, t in SIDE:
+			par = parent if parent in ("UpperChest", "Hips") else side + parent
+			bones.append((side + name, par, (h[0] * sx, h[1], h[2]), (t[0] * sx, t[1], t[2])))
+	return bones
+
+
+def robe_bones() -> list:
+	bones: list = []
+	step: float = (ROBE_TOP - ROBE_HEM) / ROBE_SEGMENTS
+	for name, ang in ROBE_CHAINS:
+		x, z = ROBE_RADIUS * sin(radians(ang)), ROBE_RADIUS * cos(radians(ang))
+		for i in range(ROBE_SEGMENTS):
+			par = "Hips" if i == 0 else "%s%d" % (name, i)
+			bones.append(("%s%d" % (name, i + 1), par, (x, ROBE_TOP - i * step, z), (x, ROBE_TOP - (i + 1) * step, z)))
+	return bones
+
+
+def seg_dist(p: Vector, a: Vector, b: Vector) -> tuple:
+	ab = b - a; t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
+	return (p - (a + ab * t)).length, t
+
+
+def weight_robe(mesh, arm_data) -> int:
+	# Wierzchołki szaty (daleko od nóg, poniżej bioder) -> łańcuchy szaty zamiast nóg
+	legs = [arm_data.bones[n] for n in ("LeftUpperLeg", "LeftLowerLeg", "RightUpperLeg", "RightLowerLeg")]
+	groups = {g.name: g for g in mesh.vertex_groups}
+	for name, _ang in ROBE_CHAINS:
+		for i in range(ROBE_SEGMENTS):
+			n = "%s%d" % (name, i + 1)
+			if n not in groups:
+				groups[n] = mesh.vertex_groups.new(name=n)
+	angs = [(n, radians(a)) for n, a in ROBE_CHAINS]
+	step: float = (ROBE_TOP - ROBE_HEM) / ROBE_SEGMENTS
+	count = 0
+	for v in mesh.data.vertices:
+		x, z, y = v.co.x, -v.co.y, v.co.z  # -> glTF
+		if y > ROBE_TOP + 0.03 or y < ROBE_HEM - 0.08:
+			continue
+		arm_w = sum(g.weight for g in v.groups if "Arm" in mesh.vertex_groups[g.group].name or "Hand" in mesh.vertex_groups[g.group].name)
+		if arm_w > 0.2 and abs(x) > 0.23:  # dłonie i rękawy (z dala od tułowia) zostają przy rękach
+			continue
+		d = min(seg_dist(v.co, b.head_local, b.tail_local)[0] for b in legs)
+		robe = max(0.0, min(1.0, (d - LEG_CORE) / LEG_BLEND))
+		top_fade = max(0.0, min(1.0, (ROBE_TOP + 0.03 - y) / 0.08))
+		robe *= top_fade
+		if robe <= 0.0:
+			continue
+		# interpolacja między dwoma najbliższymi łańcuchami po kącie
+		a = atan2(x, z)
+		ds = sorted(((abs((a - ca + pi) % (2 * pi) - pi), n) for n, ca in angs))[:2]
+		w1 = ds[1][0] / (ds[0][0] + ds[1][0] + 1e-6)
+		seg = min(ROBE_SEGMENTS - 1, max(0, int((ROBE_TOP - y) / step)))
+		for vg in list(v.groups):
+			vg.weight *= (1.0 - robe)
+		for (dd, n), w in ((ds[0], w1), (ds[1], 1.0 - w1)):
+			groups["%s%d" % (n, seg + 1)].add([v.index], robe * w, "ADD")
+		count += 1
+	return count
+
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=args[0])
+mesh = [o for o in bpy.context.scene.objects if o.type == "MESH"][0]
+
+# Zespawanie szwów UV, żeby bone heat widział jedną bryłę (UV zostają w pętlach)
+bpy.context.view_layer.objects.active = mesh
+bpy.ops.object.mode_set(mode="EDIT")
+bpy.ops.mesh.select_all(action="SELECT")
+bpy.ops.mesh.remove_doubles(threshold=0.0001)
+bpy.ops.object.mode_set(mode="OBJECT")
+
+arm_data = bpy.data.armatures.new("StudentSkeleton")
+arm = bpy.data.objects.new("Skeleton", arm_data)
+bpy.context.scene.collection.objects.link(arm)
+bpy.context.view_layer.objects.active = arm
+
+
+def add_bones(bones: list) -> None:
+	bpy.context.view_layer.objects.active = arm
+	bpy.ops.object.mode_set(mode="EDIT")
+	for name, parent, h, t in bones:
+		eb = arm_data.edit_bones.new(name)
+		eb.head, eb.tail = to_blender(h), to_blender(t)
+		if parent:
+			eb.parent = arm_data.edit_bones[parent]
+			eb.use_connect = (eb.parent.tail - eb.head).length < 1e-4
+	bpy.ops.object.mode_set(mode="OBJECT")
+
+
+add_bones(build_bones())
+
+bpy.ops.object.select_all(action="DESELECT")
+mesh.select_set(True); arm.select_set(True)
+bpy.context.view_layer.objects.active = arm
+bpy.ops.object.parent_set(type="ARMATURE_AUTO")
+
+# Wierzchołki bez wag -> najbliższa kość
+bone_segs = [(b.name, b.head_local, b.tail_local) for b in arm_data.bones]
+groups = {g.name: g for g in mesh.vertex_groups}
+fixed = 0
+for v in mesh.data.vertices:
+	if any(g.weight > 0.001 for g in v.groups):
+		continue
+	best, bd = None, 1e9
+	for name, a, b in bone_segs:
+		ab = b - a; t = max(0.0, min(1.0, (v.co - a).dot(ab) / ab.length_squared))
+		d = (v.co - (a + ab * t)).length
+		if d < bd:
+			best, bd = name, d
+	groups[best].add([v.index], 1.0, "REPLACE"); fixed += 1
+add_bones(robe_bones())
+robe_count: int = weight_robe(mesh, arm_data)
+bpy.ops.object.select_all(action="DESELECT")
+mesh.select_set(True)
+bpy.context.view_layer.objects.active = mesh
+bpy.ops.object.vertex_group_limit_total(limit=4)
+bpy.ops.object.vertex_group_normalize_all(lock_active=False)
+print("RIG_OK bones=%d unweighted_fixed=%d robe_verts=%d" % (len(arm_data.bones), fixed, robe_count))
+
+bpy.ops.object.select_all(action="SELECT")
+bpy.ops.export_scene.gltf(filepath=args[1], export_format="GLB", export_image_format="AUTO", export_animations=False)
+
+def rot_world(pb, axis: tuple, deg: float) -> None:
+	# obrót kości wokół osi świata (Blender), niezależnie od rolla
+	r = pb.bone.matrix_local.to_3x3()
+	q = (r.inverted() @ Matrix.Rotation(radians(deg), 3, Vector(axis)) @ r).to_quaternion()
+	pb.rotation_mode = "QUATERNION"; pb.rotation_quaternion = q
+
+
+if len(args) > 2:  # poza testowa: ręce w dół, krok, skręt głowy
+	pb = arm.pose.bones
+	rot_world(pb["LeftUpperArm"], (0, 1, 0), 40); rot_world(pb["RightUpperArm"], (0, 1, 0), -40)
+	rot_world(pb["LeftLowerArm"], (1, 0, 0), -50); rot_world(pb["RightLowerArm"], (1, 0, 0), -50)
+	rot_world(pb["LeftUpperLeg"], (1, 0, 0), -35); rot_world(pb["LeftLowerLeg"], (1, 0, 0), 45)
+	rot_world(pb["Head"], (0, 0, 1), 35)
+	bpy.context.view_layer.update()
+	bpy.ops.object.select_all(action="DESELECT")
+	mesh.select_set(True)
+	bpy.ops.export_scene.gltf(filepath=args[2], export_format="GLB", use_selection=True, export_apply=True,
+		export_skins=False, export_animations=False)
+	print("POSE_OK")
