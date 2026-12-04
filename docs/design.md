@@ -31,7 +31,7 @@ praktyka (pojedynki, mikstury, zadania) → wzrost mocy → nowe zajęcia/obszar
 - Błąd (brak dopasowania): iskry z różdżki, krótka blokada kolejnego zaklęcia.
 - [?] Limit czasu: „komfortowy” – wartość do testów (maks. czas gestu / pauzy)
 - [?] Tolerancja kąta: sztywne 45° czy martwe strefy przy granicach sektorów
-- [?] Czy celowanie odbywa się osobno (kamera) czy wynika z gestu
+- Celowanie: celownik kamery (środek ekranu); podczas rysowania gestu kamera stoi.
 
 ### Rozwój mocy
 - Każde użycie zaklęcia daje mu doświadczenie; poziomy zwiększają moc/zasięg/czas.
@@ -44,7 +44,7 @@ Starcia 1v1 z uczniami/nauczycielami (trening, turnieje).
 - Zaklęcia ofensywne, obronne (tarcze), kontry.
 - [?] Czas rzeczywisty czy z elementami turowymi
 - [?] Zasób: mana / stamina / cooldowny
-- [?] Spowolnienie czasu podczas rysowania kresek?
+- Podczas rysowania gestu czas lekko zwalnia (ok. 50%, do strojenia).
 - [?] Czy przeciwnik widzi/odczytuje gest (możliwość kontry)
 
 ## 5. Zajęcia
