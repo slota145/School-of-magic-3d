@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/dust_mote.tres" id="1"]
+
+[sub_resource type="ParticleProcessMaterial" id="process"]
+emission_shape = 3
+emission_box_extents = Vector3(3, 2.5, 1.6)
+direction = Vector3(0.3, 0.2, 0)
+spread = 180.0
+initial_velocity_min = 0.02
+initial_velocity_max = 0.08
+gravity = Vector3(0, -0.005, 0)
+scale_min = 0.5
+scale_max = 1.2
+turbulence_enabled = true
+turbulence_noise_strength = 0.3
+turbulence_noise_scale = 4.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.05
+
+[sub_resource type="QuadMesh" id="quad"]
+material = ExtResource("1")
+size = Vector2(0.025, 0.025)
+
+[node name="DustMotes" type="GPUParticles3D"]
+cast_shadow = 0
+amount = 260
+lifetime = 14.0
+preprocess = 14.0
+visibility_aabb = AABB(-3.5, -3, -2, 7, 6, 4)
+process_material = SubResource("process")
+draw_pass_1 = SubResource("quad")

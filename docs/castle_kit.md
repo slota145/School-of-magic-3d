@@ -5,6 +5,7 @@ Elementy generowane skryptem Blendera; sala zaklęć jest z nich składana skryp
 ## Regeneracja
 ```
 python3 tools/texture/make_castle_textures.py                       # tekstury → assets/textures/castle
+python3 tools/texture/make_decor_textures.py                        # portrety, mapy, chodnik, zegar
 blender -b -P tools/blender/make_castle_kit.py -- assets/textures/castle assets/models/castle_kit [funkcja ...]
 godot --headless --import --path .
 godot --headless -s tools/godot/build_spell_classroom.gd            # → scenes/castle/rooms/spell_classroom.tscn
@@ -14,7 +15,9 @@ Uwaga: `build_spell_classroom.gd` nadpisuje scenę sali – ręczne zmiany w edy
 albo przenieś układ do skryptu.
 
 ## Konwencje (współrzędne Godota)
-- Siatka **4 m**, ściany wys. **7 m**, grubość **0.7 m**; sklepienie ostrołukowe (`vault_16`, rozpiętość 16 m).
+- Siatka **4 m**, ściany wys. **7 m**, grubość **0.7 m**; sklepienie krzyżowo-żebrowe (`vault_16` = jedno
+  przęsło 16×4 m z żebrami przekątnymi, lunetami i zwornikiem; `vault_rib_16` = żebro poprzeczne nad filarami).
+- Ściany pełne mają 3 warianty (`wall`, `wall_b`, `wall_c`) – losuj, żeby się nie powtarzały. `wainscot` = boazeria.
 - Ściana (`wall`, `wall_window`, `wall_door`, `wall_door_raised`): początek w lewym-dolnym rogu lica,
   biegnie w +X, wnętrze po stronie +Z (mur w z −0.7..0). Obrót Y: 90° = ściana lewa, −90° = prawa, 180° = tylna.
 - `wall_corner` wypełnia zewnętrzny narożnik 0.7×0.7.
@@ -34,3 +37,12 @@ albo przenieś układ do skryptu.
 ## Połączenia z resztą zamku
 Sala ma węzły `Connections/EntranceDoor` (tył, za ławkami), `Connections/OfficeDoor` (gabinet nad schodami)
 i `PlayerSpawn` – do dopinania korytarzy i kolejnych pomieszczeń.
+
+## Wygląd
+- AO wypalane w Blenderze do kolorów wierzchołków (`kit_ao.py`, Cycles) – shader toon je mnoży.
+- `ToonMaterialApplier`: `macro_noise` + `macro_strength` (plamy w skali świata), `grime_height` (ciemniejszy dół ścian).
+- Rekwizyty dekoracyjne: `kit_decor.py`; drobiazgi rozrzuca `tools/godot/prop_scatter.gd` (`PropScatter`).
+- Post-process gracza: kontury z głębi (`scenes/visual/post_cel.tscn`) i winieta (`vignette.tscn`).
+- **Wypalone światło**: sala ma węzeł `Lighting/LightmapGI`. W edytorze (Forward+) zaznacz go i kliknij
+  **Bake Lightmaps** – architektura i duże meble mają UV2 (import `light_baking=2`), drobiazgi biorą światło z sond.
+  Po ponownym `build_spell_classroom.gd` trzeba wypalić jeszcze raz.

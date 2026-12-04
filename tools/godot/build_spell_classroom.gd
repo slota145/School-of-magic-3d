@@ -190,6 +190,15 @@ func _build_lighting(g: Node3D) -> void:
 	_add(g, sun)
 	sun.basis = Basis.looking_at(Vector3(1.0, -0.75, -0.35).normalized(), Vector3.UP)
 	sun.position = Vector3(0, 10, 0)
+	sun.light_energy = 1.9
+	var lm: LightmapGI = LightmapGI.new()
+	lm.name = "LightmapGI"  # wypal w edytorze: zaznacz węzeł -> Bake Lightmaps
+	lm.quality = LightmapGI.BAKE_QUALITY_MEDIUM
+	lm.bounces = 3
+	lm.directional = true
+	_add(g, lm)
+	for z in [6.0, 2.0, -2.0, -10.0]:  # kurz w smugach słońca z okien
+		_place(g, "res://scenes/castle/kit/dust_motes.tscn", Vector3(-5.0, 2.6 if z > -8.0 else 3.2, z - 0.8))
 	var env: WorldEnvironment = WorldEnvironment.new()
 	env.name = "WorldEnvironment"
 	env.environment = load("res://assets/materials/classroom_environment.tres")

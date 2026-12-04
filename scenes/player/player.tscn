@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/student_model.tscn" id="2"]
@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://scripts/spells/gesture_input.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/spells/spell_caster.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/spells/spell_targeting.gd" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/visual/post_cel.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/visual/vignette.tscn" id="9"]
 
 [sub_resource type="CapsuleShape3D" id="capsule"]
 radius = 0.3
@@ -35,6 +37,11 @@ margin = 0.2
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D"]
 fov = 65.0
+
+
+[node name="PostCel" parent="CameraRig/SpringArm3D/Camera3D" instance=ExtResource("8")]
+
+[node name="Vignette" parent="." instance=ExtResource("9")]
 
 [node name="PlayerAnimator" type="Node" parent="." node_paths=PackedStringArray("body", "model")]
 script = ExtResource("4")
