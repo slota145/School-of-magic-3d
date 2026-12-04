@@ -1,0 +1,33 @@
+class_name PlayerController
+extends CharacterBody3D
+## Ruch gracza względem kamery (WASD, Shift = bieg). Obraca tylko warstwę wizualną.
+
+@export var camera_rig: Node3D
+@export var visual: Node3D
+@export var walk_speed: float = 1.5
+@export var run_speed: float = 4.2
+@export var acceleration: float = 10.0
+@export var turn_speed: float = 10.0
+
+var is_running: bool = false
+
+var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+
+func _physics_process(delta: float) -> void:
+	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var basis_ref: Basis = camera_rig.global_basis if camera_rig else global_basis
+	var dir: Vector3 = basis_ref * Vector3(input.x, 0.0, input.y)
+	dir.y = 0.0
+	dir = dir.normalized() * minf(input.length(), 1.0)
+	is_running = Input.is_action_pressed("sprint")
+	var target: Vector3 = dir * (run_speed if is_running else walk_speed)
+	var blend: float = 1.0 - exp(-acceleration * delta)
+	velocity.x = lerpf(velocity.x, target.x, blend)
+	velocity.z = lerpf(velocity.z, target.z, blend)
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
+	move_and_slide()
+	if visual and dir.length() > 0.1:
+		var yaw: float = atan2(dir.x, dir.z)  # model patrzy w +Z
+		visual.rotation.y = lerp_angle(visual.rotation.y, yaw, 1.0 - exp(-turn_speed * delta))

@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player/student_model.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/player/third_person_camera.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/player/player_animator.gd" id="4"]
+
+[sub_resource type="CapsuleShape3D" id="capsule"]
+radius = 0.3
+height = 1.7
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("camera_rig", "visual")]
+script = ExtResource("1")
+camera_rig = NodePath("CameraRig")
+visual = NodePath("StudentModel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("capsule")
+
+[node name="StudentModel" parent="." instance=ExtResource("2")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+script = ExtResource("3")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.966, -0.259, 0, 0.259, 0.966, 0.35, 0, 0)
+spring_length = 2.6
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D"]
+fov = 65.0
+
+[node name="PlayerAnimator" type="Node" parent="." node_paths=PackedStringArray("body", "model")]
+script = ExtResource("4")
+body = NodePath("..")
+model = NodePath("../StudentModel")
