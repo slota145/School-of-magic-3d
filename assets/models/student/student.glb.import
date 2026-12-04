@@ -39,7 +39,18 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"nodes": {
+"PATH:Skeleton/Skeleton3D": {
+"retarget/bone_map": Resource("res://assets/models/student/student_bone_map.tres"),
+"retarget/bone_renamer/unique_node/make_unique": true,
+"retarget/bone_renamer/unique_node/skeleton_name": "GeneralSkeleton",
+"retarget/remove_tracks/unmapped_bones": false,
+"retarget/rest_fixer/fix_silhouette/enable": true,
+"retarget/rest_fixer/overwrite_axis": true
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

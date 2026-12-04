@@ -1,0 +1,34 @@
+class_name ToonMaterialApplier
+extends Node
+## Zamienia materiały siatek w celu (domyślnie: rodzic) na shader toon z obrysem.
+## Tekstura i kolor są przejmowane z oryginalnego materiału.
+
+@export var target: Node
+@export var toon_shader: Shader = preload("res://shaders/toon.gdshader")
+@export var outline_shader: Shader = preload("res://shaders/outline.gdshader")
+@export var outline_color: Color = Color(0.07, 0.05, 0.1)
+@export_range(0.0, 0.05, 0.0005) var outline_width: float = 0.004
+
+
+func _ready() -> void:
+	var root: Node = target if target else get_parent()
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		_apply(node as MeshInstance3D)
+
+
+func _apply(mesh_instance: MeshInstance3D) -> void:
+	for i in mesh_instance.mesh.get_surface_count():
+		var src: BaseMaterial3D = mesh_instance.get_active_material(i) as BaseMaterial3D
+		if src == null:
+			continue
+		var toon: ShaderMaterial = ShaderMaterial.new()
+		toon.shader = toon_shader
+		toon.set_shader_parameter("albedo_texture", src.albedo_texture)
+		toon.set_shader_parameter("albedo_color", src.albedo_color)
+		if outline_width > 0.0:
+			var outline: ShaderMaterial = ShaderMaterial.new()
+			outline.shader = outline_shader
+			outline.set_shader_parameter("outline_color", outline_color)
+			outline.set_shader_parameter("outline_width", outline_width)
+			toon.next_pass = outline
+		mesh_instance.set_surface_override_material(i, toon)

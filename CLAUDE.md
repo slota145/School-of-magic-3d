@@ -16,7 +16,8 @@ mechaniki/designu i nie da się go wykonać bez niego.
 - `assets/models/`, `assets/textures/` – zasoby graficzne
 - `data/` – dane gry; `data/spells/` definicje zaklęć (`.tres` lub JSON)
 - `docs/` – dokumentacja
-- `tools/blender/` – skrypty Blendera (`blender -b -P skrypt.py -- args`)
+- `assets/animations/` – biblioteki animacji (Mixamo → `tools/blender/pack_mixamo.py`, retarget przez BoneMap)
+- `tools/blender/` – skrypty Blendera (`blender -b -P skrypt.py -- args`); `tools/godot/` – skrypty `godot --headless -s`
 
 ## Konwencje kodu
 - Pliki i foldery: `snake_case` (`spell_caster.gd`, `main_menu.tscn`)
