@@ -91,7 +91,7 @@ def bookshelf(out: str) -> None:
 		if i > 0:
 			p.append(box((-w / 2, -d, z - 0.04), (w / 2, 0, z), M.wood()))
 		_books_row(p, -w / 2 + 0.05, w / 2 - 0.05, z, 0.3, rng)
-	export("bookshelf", p, [((-w / 2, -d, 0), (w / 2, 0, h))], out)
+	export("bookshelf", p, [((-w / 2, -d, 0), (w / 2, 0, h))], out, ao="wall")
 
 
 def fireplace(out: str) -> None:
@@ -112,7 +112,7 @@ def fireplace(out: str) -> None:
 	for i, (x, rz) in enumerate(((-0.12, 0.3), (0.15, -0.25), (0.0, 0.05))):
 		log = cyl((0, 0, 0), 0.07, 0.75, M.wood_dark(), seg=8, axis="X")
 		p.append(transform(log, (x, -0.55, 0.2 + (0.12 if i == 2 else 0)), rot_z=rz))
-	export("fireplace", p, [((-1.3, -0.9, 0), (1.3, 0, 1.76)), ((-1.05, -0.65, 1.76), (1.05, 0, 6.2))], out)
+	export("fireplace", p, [((-1.3, -0.9, 0), (1.3, 0, 1.76)), ((-1.05, -0.65, 1.76), (1.05, 0, 6.2))], out, ao="wall")
 
 
 def chalkboard(out: str) -> None:
@@ -126,7 +126,7 @@ def chalkboard(out: str) -> None:
 		box((-w / 2, -0.2, -0.13), (w / 2, -0.02, -0.08), M.wood_dark())]
 	for x in (-0.9, 0.9):
 		p.append(transform(box((-0.01, -0.01, 0), (0.01, 0.01, 0.6), M.iron()), (x, -0.04, h + 0.1), rot_y=math.copysign(0.5, x)))
-	export("chalkboard", p, [], out)
+	export("chalkboard", p, [], out, ao="wall")
 
 
 def banner(out: str, color: str) -> None:
@@ -155,7 +155,7 @@ def banner(out: str, color: str) -> None:
 	p = [cloth, cyl((0, -0.05, 0.02), 0.025, 1.2, M.wood_dark(), seg=8, axis="X")]
 	for x in (-0.62, 0.62):
 		p.append(sphere((x, -0.05, 0.02), 0.045, M.gold(), seg=8))
-	export(f"banner_{color}", p, [], out)
+	export(f"banner_{color}", p, [], out, ao="none")
 
 
 def torch(out: str) -> None:
@@ -165,7 +165,7 @@ def torch(out: str) -> None:
 		cyl((0, -0.3, 0.05), 0.05, 0.12, M.iron(), seg=8, r2=0.08),
 		cyl((0, -0.3, 0.22), 0.035, 0.42, M.wood_dark(), seg=8),
 		cyl((0, -0.3, 0.42), 0.055, 0.1, M.soot(), seg=8)]
-	export("torch", p, [], out)
+	export("torch", p, [], out, ao="none")
 
 
 def candle(out: str) -> None:

@@ -10,6 +10,12 @@ extends Node
 @export_range(0.0, 0.05, 0.0005) var outline_width: float = 0.004
 ## Materiały świecące (np. szyby) zostają bez zmian.
 @export var keep_emissive: bool = true
+@export_group("World variation")
+## Szum wielkoskalowy (R jasność, G odcień, B brud) – rozbija powtarzalność tekstur.
+@export var macro_noise: Texture2D
+@export_range(0.0, 1.0) var macro_strength: float = 0.0
+@export var grime_height: float = 0.0
+@export_group("")
 
 var _cache: Dictionary = {}  # BaseMaterial3D -> ShaderMaterial (wspólne dla powtarzanych modeli)
 
@@ -27,6 +33,8 @@ func _apply(mesh_instance: MeshInstance3D) -> void:
 		all_emissive = all_emissive and src != null and src.emission_enabled
 		if src == null or (keep_emissive and src.emission_enabled):
 			continue
+		if src.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+			continue  # plamy/naklejki z alfą zostają jak są
 		if _cache.has(src):
 			mesh_instance.set_surface_override_material(i, _cache[src])
 			continue
@@ -34,6 +42,10 @@ func _apply(mesh_instance: MeshInstance3D) -> void:
 		toon.shader = toon_shader
 		toon.set_shader_parameter("albedo_texture", src.albedo_texture)
 		toon.set_shader_parameter("albedo_color", src.albedo_color)
+		if macro_noise:
+			toon.set_shader_parameter("macro_noise", macro_noise)
+			toon.set_shader_parameter("macro_strength", macro_strength)
+		toon.set_shader_parameter("grime_height", grime_height)
 		if outline_width > 0.0:
 			var outline: ShaderMaterial = ShaderMaterial.new()
 			outline.shader = outline_shader

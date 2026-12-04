@@ -10,9 +10,11 @@ const W: float = 8.0  # połowa szerokości
 const L: float = 12.0  # połowa długości
 
 var _root: Node3D
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _init() -> void:
+	_rng.seed = 2024
 	_root = Node3D.new()
 	_root.name = "SpellClassroom"
 	_build_shell(_group("Architecture"))
@@ -24,6 +26,9 @@ func _init() -> void:
 	var toon: Node = load("res://scripts/visual/toon_material_applier.gd").new()
 	toon.name = "ToonMaterials"
 	toon.set("outline_width", 0.006)
+	toon.set("macro_noise", load("res://assets/textures/castle/macro_noise.png"))
+	toon.set("macro_strength", 0.6)
+	toon.set("grime_height", 1.6)
 	_add(_root, toon)
 	var packed: PackedScene = PackedScene.new()
 	var err: int = packed.pack(_root)
@@ -62,12 +67,18 @@ func _build_shell(g: Node3D) -> void:
 	var window_bays: Array = [8.0, 4.0, 0.0, -8.0]  # lewa ściana (okna), z początku elementu
 	for i in 4:
 		var x: float = -W + i * 4.0
-		_place(g, "wall_door_raised" if i == 3 else "wall", Vector3(x, 0, -L))  # przód (scena)
-		_place(g, "wall_door" if i == 1 else "wall", Vector3(-x, 0, L), 180)  # tył (wejście)
+		_place(g, "wall_door_raised" if i == 3 else _wall(), Vector3(x, 0, -L))  # przód (scena)
+		_place(g, "wall_door" if i == 1 else _wall(), Vector3(-x, 0, L), 180)  # tył (wejście)
+		if i != 1:
+			_place(g, "wainscot", Vector3(-x, 0, L), 180)
 	for i in 6:
 		var z: float = L - i * 4.0
-		_place(g, "wall_window" if z in window_bays else "wall", Vector3(-W, 0, z), 90)
-		_place(g, "wall", Vector3(W, 0, -z), -90)
+		_place(g, "wall_window" if z in window_bays else _wall(), Vector3(-W, 0, z), 90)
+		_place(g, _wall(), Vector3(W, 0, -z), -90)
+		if z >= 0.0:  # boazeria w części dla uczniów
+			_place(g, "wainscot", Vector3(-W, 0, z), 90)
+		if -z >= -4.0:
+			_place(g, "wainscot", Vector3(W, 0, -z), -90)
 	for c in [Vector3(-W - 0.7, 0, -L), Vector3(W, 0, -L), Vector3(-W - 0.7, 0, L + 0.7), Vector3(W, 0, L + 0.7)]:
 		_place(g, "wall_corner", c)
 	for z in [-8.0, -4.0, 0.0, 4.0, 8.0]:
@@ -87,6 +98,32 @@ func _build_shell(g: Node3D) -> void:
 		_place(g, "stage_edge", Vector3(x, 0, -4))
 	_place(g, "stage_stairs", Vector3(0, 0, -4))
 	_place(g, "tower_stairs", Vector3(6, STAGE_H, -10))
+	_build_stains(g)
+
+
+func _wall() -> String:
+	return ["wall", "wall_b", "wall_c"][_rng.randi() % 3]
+
+
+func _build_stains(g: Node3D) -> void:
+	## Zacieki wilgoci na ścianach bocznych (płaskie quady z alfą tuż przed licem).
+	var mat: Material = load("res://assets/materials/damp_stain.tres")
+	for i in 10:
+		var side: float = -1.0 if i % 2 == 0 else 1.0
+		var z: float = _rng.randf_range(-L + 1.0, L - 1.0)
+		if side < 0.0 and fposmod(z, 4.0) > 0.6 and fposmod(z, 4.0) < 3.4 and z > -8.0 and z < 8.0:
+			continue  # okna po lewej
+		var q: MeshInstance3D = MeshInstance3D.new()
+		var quad: QuadMesh = QuadMesh.new()
+		var sz: float = _rng.randf_range(0.8, 1.6)
+		quad.size = Vector2(sz, sz * 2.0)
+		q.mesh = quad
+		q.material_override = mat
+		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		q.name = "DampStain"
+		_add(g, q)
+		q.position = Vector3(side * (W - 0.02), _rng.randf_range(4.8, 6.0), z)
+		q.rotation_degrees.y = -90.0 * side
 
 
 func _build_furniture(g: Node3D) -> void:

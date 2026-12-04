@@ -10,9 +10,46 @@ uniform vec4 rim_color : source_color = vec4(1.0, 0.95, 1.0, 1.0);
 uniform float rim_amount : hint_range(0.0, 1.0) = 0.72;
 uniform float rim_strength : hint_range(0.0, 1.0) = 0.25;
 uniform float point_light_bands : hint_range(1.0, 8.0) = 3.0;
+// Wariacja w skali świata (rozbija powtarzalność tekstur); 0 = wyłączone (np. postacie).
+uniform sampler2D macro_noise : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform float macro_scale = 0.11;               // kafelki szumu na metr
+uniform float macro_strength : hint_range(0.0, 1.0) = 0.0;
+uniform float grime_height = 0.0;               // wys. ciemnienia ścian przy podłodze (m)
+uniform float grime_strength : hint_range(0.0, 1.0) = 0.35;
+uniform float vertex_ao_strength : hint_range(0.0, 1.0) = 1.0;  // AO wypalone w kolorach wierzchołków
+
+varying vec3 v_world_pos;
+varying vec3 v_world_normal;
+
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+vec3 triplanar_noise(vec3 p, vec3 n) {
+	vec3 w = pow(abs(n), vec3(4.0));
+	w /= (w.x + w.y + w.z);
+	return texture(macro_noise, p.zy * macro_scale).rgb * w.x
+		+ texture(macro_noise, p.xz * macro_scale).rgb * w.y
+		+ texture(macro_noise, p.xy * macro_scale).rgb * w.z;
+}
 
 void fragment() {
-	ALBEDO = texture(albedo_texture, UV).rgb * albedo_color.rgb;
+	vec3 col = texture(albedo_texture, UV).rgb * albedo_color.rgb;
+	col *= mix(vec3(1.0), COLOR.rgb, vertex_ao_strength);
+	if (macro_strength > 0.0) {
+		vec3 n = triplanar_noise(v_world_pos, v_world_normal);
+		vec3 n2 = triplanar_noise(v_world_pos * 3.1 + 7.0, v_world_normal);
+		float bright = mix(1.0, 0.72 + 0.5 * n.r * (0.7 + 0.6 * n2.r), macro_strength);
+		vec3 tint = mix(vec3(1.06, 0.98, 0.9), vec3(0.92, 0.97, 1.04), n.g);  // ciepłe/zimne plamy
+		col *= bright * mix(vec3(1.0), tint, macro_strength);
+		col *= 1.0 - smoothstep(0.55, 0.9, n.b * n2.b * 1.6) * 0.3 * macro_strength;  // brud
+	}
+	if (grime_height > 0.0) {
+		float vertical = 1.0 - abs(v_world_normal.y);
+		col *= 1.0 - (1.0 - smoothstep(0.0, grime_height, v_world_pos.y)) * grime_strength * vertical;
+	}
+	ALBEDO = col;
 }
 
 void light() {

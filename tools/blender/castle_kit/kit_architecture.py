@@ -1,31 +1,88 @@
 # Elementy architektury kitu. Siatka 4 m, ściany 7 m, grubość 0.7 m.
 # Ściana: x 0..4, lico wewnętrzne na y=0 (patrzy w -Y = +Z w Godot), mur w y 0..T.
 import math
+import random
 import bmesh
 import kit_materials as M
-from kit_common import arch_curve, arch_pts, box, cut, cyl, export, prism, transform, _obj
+from kit_common import arch_curve, arch_pts, box, cut, cyl, export, jitter, prism, transform, _obj
 
 G: float = 4.0
 H: float = 7.0
 T: float = 0.7
 VAULT_ZSCALE: float = 0.5
+WALL_VARIANTS: tuple = ("wall", "wall_b", "wall_c")
 
 
-def _wall_base(parts: list) -> object:
+def _overlap(a: tuple, b: tuple) -> bool:
+	return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def _stones(parts: list, seed: int, avoid: tuple = (), n: int = 8) -> None:
+	"""Pojedyncze kamienie wystające z lica – łamią płaską ścianę."""
+	rng = random.Random(seed)
+	placed: list = []
+	for _ in range(300):
+		if len(placed) >= n:
+			break
+		w, h = rng.uniform(0.35, 0.85), rng.uniform(0.22, 0.38)
+		x, z = rng.uniform(0.05, G - w - 0.05), rng.uniform(0.55, H - 0.6 - h)
+		r = (x - 0.08, z - 0.08, x + w + 0.08, z + h + 0.08)
+		if any(_overlap(r, a) for a in tuple(avoid) + tuple(placed)):
+			continue
+		placed.append(r)
+		d = rng.uniform(0.015, 0.04)
+		parts.append(jitter(box((x, -d, z), (x + w, 0.02, z + h), M.stone_block(rng.randrange(3))), 0.012, rng.randrange(9999)))
+
+
+def _wall_base(parts: list, seed: int = 0, avoid: tuple = ()) -> object:
 	w = box((0, 0, 0), (G, T, H), M.stone())
 	parts.append(box((0, -0.12, 0), (G, 0.01, 0.45), M.stone_trim()))
 	parts.append(box((0, -0.18, H - 0.4), (G, 0.01, H), M.stone_trim()))
+	_stones(parts, seed, avoid)
 	return w
 
 
 def wall(out: str) -> None:
-	parts: list = []
-	parts.insert(0, _wall_base(parts))
-	export("wall", parts, [((0, 0, 0), (G, T, H))], out)
+	"""Trzy warianty pełnej ściany (inny układ wystających kamieni)."""
+	for i, name in enumerate(WALL_VARIANTS):
+		parts: list = []
+		parts.insert(0, _wall_base(parts, 100 + i))
+		export(name, parts, [((0, 0, 0), (G, T, H))], out)
 
 
 def _shift(pts: list, dx: float) -> list:
 	return [(x + dx, z) for x, z in pts]
+
+
+def _shrink(poly: list, k: float = 0.94) -> list:
+	cx = sum(p[0] for p in poly) / len(poly)
+	cz = sum(p[1] for p in poly) / len(poly)
+	return [(cx + (x - cx) * k, cz + (z - cz) * k) for x, z in poly]
+
+
+def _surround(parts: list, cx: float, w: float, sill: float, zs: float, r: float, seed: int) -> None:
+	"""Obramienie otworu z osobnych bloków (węgary + kliny łuku), jak w murze."""
+	rng = random.Random(seed)
+	n = 5
+	inner = arch_curve(w, zs, r, n=n)
+	depths = [0.36 if k in (n - 1, n) else (0.24 if k % 2 == 0 else 0.33) for k in range(2 * n)]
+	for k in range(2 * n):
+		d = depths[k]
+		outer = arch_curve(w + 2 * d, zs, r + d, n=n)
+		poly = _shift([inner[k], inner[k + 1], outer[k + 1], outer[k]], cx)
+		parts.append(jitter(prism(_shrink(poly), -0.1, 0.05, M.stone_trim()), 0.008, rng.randrange(9999)))
+	z = sill
+	k = 0
+	while z < zs - 0.05:
+		h = min(rng.uniform(0.42, 0.6), zs - z)
+		d = 0.24 if k % 2 == 0 else 0.34
+		for side in (-1, 1):
+			x0 = cx + side * w / 2
+			x1 = x0 + side * d
+			poly = [(min(x0, x1), z), (max(x0, x1), z), (max(x0, x1), z + h), (min(x0, x1), z + h)]
+			parts.append(jitter(prism(_shrink(poly, 0.95), -0.1, 0.05, M.stone_trim()), 0.008, rng.randrange(9999)))
+		z += h
+		k += 1
 
 
 def wall_corner(out: str) -> None:
@@ -34,37 +91,41 @@ def wall_corner(out: str) -> None:
 
 
 def wall_window(out: str) -> None:
-	parts: list = []
-	w = _wall_base(parts)
 	inner = _shift(arch_pts(2.0, 1.3, 4.3, 1.4), G / 2)
-	outer = _shift(arch_pts(2.44, 1.08, 4.3, 1.62), G / 2)
-	trim = prism(outer, -0.1, 0.05, M.stone_trim())
-	cut(trim, prism(inner, -1, 1, None))
-	cut(w, prism(inner, -1, T + 1, None))
 	apex = max(z for _, z in inner)
+	parts: list = []
+	w = _wall_base(parts, 7, ((G / 2 - 1.5, 0.9, G / 2 + 1.5, apex + 0.5),))
+	_surround(parts, G / 2, 2.0, 1.3, 4.3, 1.4, 8)
+	cut(w, prism(inner, -1, T + 1, None))
 	gy = T * 0.6
 	glass = prism(inner, gy - 0.02, gy + 0.02, M.glass())
-	parts += [w, trim,
+	parts += [w,
 		box((G / 2 - 0.05, gy - 0.07, 1.3), (G / 2 + 0.05, gy + 0.07, apex), M.stone_trim()),
 		box((G / 2 - 1.0, gy - 0.07, 3.3), (G / 2 + 1.0, gy + 0.07, 3.4), M.stone_trim()),
-		box((G / 2 - 1.25, -0.28, 1.18), (G / 2 + 1.25, 0.05, 1.3), M.stone_trim())]
+		jitter(box((G / 2 - 1.3, -0.3, 1.16), (G / 2 + 1.3, 0.05, 1.3), M.stone_trim()), 0.01, 3)]
 	export("wall_window", parts, [((0, 0, 0), (G, T, H))], out, separate=(glass,))
 
 
 def _wall_door(name: str, sill: float, out: str) -> None:
 	parts: list = []
-	w = _wall_base(parts)
+	w = _wall_base(parts, int(sill * 10) + 20, ((G / 2 - 1.5, sill - 0.2, G / 2 + 1.5, sill + 3.5),))
 	inner = _shift(arch_pts(1.8, sill, sill + 2.2, 1.2), G / 2)
-	outer = _shift(arch_pts(2.4, sill, sill + 2.2, 1.5), G / 2)
-	trim = prism(outer, -0.12, 0.05, M.stone_trim())
-	cut(trim, prism(inner, -1, 1, None))
+	_surround(parts, G / 2, 1.8, sill, sill + 2.2, 1.2, 21)
 	cut(w, prism(inner, -1, 0.3, None))
-	parts += [w, trim, prism(inner, 0.25, 0.32, M.wood_dark())]
+	parts += [w, prism(inner, 0.25, 0.32, M.wood_dark())]
+	for x in (-0.45, 0.0, 0.45):  # deski drzwi
+		parts.append(box((G / 2 + x - 0.012, 0.235, sill), (G / 2 + x + 0.012, 0.25, sill + 2.6), M.wood()))
 	for z in (sill + 0.45, sill + 1.75):
 		parts.append(box((G / 2 - 0.85, 0.2, z), (G / 2 + 0.6, 0.26, z + 0.1), M.iron()))
+		for x in (-0.7, -0.3, 0.1, 0.45):
+			parts.append(sphere_stud(G / 2 + x, 0.19, z + 0.05))
 	parts.append(cyl((G / 2 + 0.55, 0.18, sill + 1.1), 0.09, 0.03, M.iron(), axis="Y", seg=10))
 	parts.append(box((G / 2 - 1.0, -0.25, sill - 0.08), (G / 2 + 1.0, 0.25, sill + 0.02), M.stone_trim()))
 	export(name, parts, [((0, 0, 0), (G, T, H))], out)
+
+
+def sphere_stud(x: float, y: float, z: float) -> object:
+	return cyl((x, y, z), 0.025, 0.03, M.iron(), axis="Y", seg=6)
 
 
 def wall_door(out: str) -> None:
@@ -76,25 +137,40 @@ def wall_door_raised(out: str) -> None:
 	_wall_door("wall_door_raised", 2.4, out)
 
 
+def wainscot(out: str, h: float = 1.15) -> None:
+	"""Drewniana boazeria 4 m przed licem ściany (przed cokołem 0.12 m)."""
+	o = -0.12
+	p = [box((0, o - 0.04, 0), (G, o + 0.12, h), M.wood_dark()),
+		box((0, o - 0.11, h - 0.08), (G, o + 0.12, h), M.wood()),
+		box((0, o - 0.09, 0), (G, o + 0.12, 0.16), M.wood())]
+	for i in range(5):
+		x = min(max(float(i), 0.05), G - 0.05)
+		p.append(box((x - 0.05, o - 0.08, 0.16), (x + 0.05, o, h - 0.08), M.wood()))
+	for i in range(4):
+		p.append(box((i + 0.14, o - 0.07, 0.3), (i + 0.86, o - 0.03, h - 0.2), M.wood()))
+	export("wainscot", p, [], out, ao="wall")
+
+
 def pillar(out: str) -> None:
-	"""Filar przyścienny; początek na licu ściany (y=0), wystaje w -Y."""
-	parts = [
-		box((-0.4, -0.5, 0.6), (0.4, 0.05, H - 0.5), M.stone()),
-		box((-0.55, -0.65, 0), (0.55, 0.05, 0.6), M.stone_trim()),
-		box((-0.48, -0.58, 0.6), (0.48, 0.05, 0.75), M.stone_trim()),
-		box((-0.48, -0.58, H - 0.65), (0.48, 0.05, H - 0.5), M.stone_trim()),
-		box((-0.55, -0.65, H - 0.5), (0.55, 0.05, H), M.stone_trim()),
-	]
+	"""Filar przyścienny; początek na licu ściany (y=0), wystaje w -Y. Fazowane krawędzie, opaski."""
+	c = 0.09
+	shaft = [(-0.4, 0.05), (-0.4, -0.5 + c), (-0.4 + c, -0.5), (0.4 - c, -0.5), (0.4, -0.5 + c), (0.4, 0.05)]
+	parts = [prism(shaft, 0.6, H - 0.5, M.stone(), plane="XY")]
+	for z in (2.3, 4.3):
+		parts.append(jitter(box((-0.45, -0.55, z), (0.45, 0.05, z + 0.14), M.stone_trim()), 0.01, int(z * 10)))
+	for i, (mn, mx) in enumerate(((( -0.55, -0.65, 0), (0.55, 0.05, 0.6)), ((-0.48, -0.58, 0.6), (0.48, 0.05, 0.75)),
+			((-0.48, -0.58, H - 0.65), (0.48, 0.05, H - 0.5)), ((-0.55, -0.65, H - 0.5), (0.55, 0.05, H)))):
+		parts.append(jitter(box(mn, mx, M.stone_trim()), 0.012, i))
 	export("pillar", parts, [((-0.55, -0.65, 0), (0.55, 0, H))], out)
 
 
 def floors(out: str) -> None:
-	export("floor_stone", [box((0, 0, -0.3), (G, G, 0), M.flagstone())], [((0, 0, -0.3), (G, G, 0))], out)
-	export("floor_wood", [box((0, 0, -0.3), (G, G, 0), M.planks())], [((0, 0, -0.3), (G, G, 0))], out)
+	export("floor_stone", [box((0, 0, -0.3), (G, G, 0), M.flagstone())], [((0, 0, -0.3), (G, G, 0))], out, ao="none")
+	export("floor_wood", [box((0, 0, -0.3), (G, G, 0), M.planks())], [((0, 0, -0.3), (G, G, 0))], out, ao="none")
 
 
 def stage(out: str, h: float = 0.8) -> None:
-	export("stage_floor", [box((0, 0, 0), (G, G, h), M.planks())], [((0, 0, 0), (G, G, h))], out)
+	export("stage_floor", [box((0, 0, 0), (G, G, h), M.planks())], [((0, 0, 0), (G, G, h))], out, ao="none")
 	parts = [box((0, -0.14, h - 0.08), (G, 0.02, h + 0.04), M.wood_dark()),
 		box((0, -0.1, 0), (G, 0.01, 0.12), M.wood_dark())]
 	for i in range(5):
@@ -130,13 +206,18 @@ def vault(out: str, w: float = 16.0) -> None:
 	r = _vault_r(w)
 	ci = arch_curve(w, H, r, VAULT_ZSCALE)
 	co = arch_curve(w + 0.6, H, r + 0.3, VAULT_ZSCALE)
-	shell = prism(co + ci[::-1], 0, G, M.stone())
-	export(f"vault_{int(w)}", [shell], [], out)
+	shell = prism(co + ci[::-1], 0, G, M.vault())
+	apex = max(z for _, z in ci)
+	beams = [shell, box((-0.18, 0, apex - 0.3), (0.18, G, apex + 0.05), M.wood_dark())]  # kalenica
+	for sx in (-1, 1):  # murłaty na koronie ścian
+		x0, x1 = sorted((sx * (w / 2 - 0.22), sx * (w / 2 + 0.05)))
+		beams.append(box((x0, 0, H - 0.02), (x1, G, H + 0.26), M.wood_dark()))
+	export(f"vault_{int(w)}", beams, [], out)
 	rib_in = arch_curve(w - 0.7, H, r - 0.35, VAULT_ZSCALE)
 	rib_out = arch_curve(w + 0.2, H, r + 0.1, VAULT_ZSCALE)
 	export(f"vault_rib_{int(w)}", [prism(rib_out + rib_in[::-1], -0.2, 0.2, M.wood())], [], out)
 	gable = prism(arch_pts(w + 2 * T, H, H, r + T, VAULT_ZSCALE), 0, T, M.stone())
-	export(f"vault_end_{int(w)}", [gable], [], out)
+	export(f"vault_end_{int(w)}", [gable], [], out, ao="none")
 
 
 def _sector(r0: float, r1: float, a0: float, a1: float, n: int = 6) -> list:
@@ -186,6 +267,7 @@ def tower_stairs(out: str, rise: float = 1.6, r_in: float = 1.1, r_out: float = 
 
 def build_all(out: str) -> None:
 	wall(out)
+	wainscot(out)
 	wall_corner(out)
 	wall_window(out)
 	wall_door(out)

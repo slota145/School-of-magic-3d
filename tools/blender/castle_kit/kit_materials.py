@@ -35,7 +35,7 @@ def gold():
 
 
 def glass():
-	return material("Glass", tex="glass_lattice.png", tile=0.7, emission=1.4)
+	return material("Glass", color=(0.85, 0.92, 0.9), tex="glass_lattice.png", tile=0.7, emission=0.75)
 
 
 def soot():
@@ -56,3 +56,15 @@ def flat(name: str, rgb: tuple):
 
 def glow(name: str, rgb: tuple, strength: float = 3.0):
 	return material(name, color=rgb, emission=strength)
+
+
+def vault():
+	return material("Vault", tex="vault_brick.png", tile=2.0)
+
+
+STONE_BLOCK_TINTS = ((0.92, 0.9, 0.86), (0.8, 0.78, 0.76), (0.98, 0.93, 0.85))
+
+
+def stone_block(i: int):
+	"""Gładki kamień (pojedyncze bloki) – kilka odcieni."""
+	return material(f"StoneBlock{i}", color=STONE_BLOCK_TINTS[i % 3], tex="stone_plain.png", tile=1.0)

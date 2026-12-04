@@ -6,7 +6,10 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
+import kit_ao
+
 TEX_DIR: str = ""  # ustawiane przez make_castle_kit.py
+BAKE_AO: bool = True
 _mats: dict = {}
 
 
@@ -161,9 +164,10 @@ def transform(o: bpy.types.Object, loc=(0, 0, 0), rot_z: float = 0.0, rot_x: flo
 	return o
 
 
-def export(name: str, parts: list, colliders: list, out_dir: str, extra_cols: tuple = (), separate: tuple = ()) -> None:
+def export(name: str, parts: list, colliders: list, out_dir: str, extra_cols: tuple = (), separate: tuple = (), ao: str = "ground") -> None:
 	"""Łączy części w jeden mesh, dodaje kolizje (-colonly) i eksportuje glTF.
-	separate: osobne obiekty (np. szyby – w Godot bez rzucania cienia)."""
+	separate: osobne obiekty (np. szyby – w Godot bez rzucania cienia).
+	ao: tryb wypalania AO do kolorów wierzchołków (kit_ao.bake), "none" wyłącza."""
 	bpy.ops.object.select_all(action="DESELECT")
 	for p in parts:
 		p.select_set(True)
@@ -172,6 +176,8 @@ def export(name: str, parts: list, colliders: list, out_dir: str, extra_cols: tu
 		bpy.ops.object.join()
 	vis = parts[0]
 	vis.name = name
+	if BAKE_AO:
+		kit_ao.bake(vis, ao)
 	cols = []
 	for i, (mn, mx) in enumerate(colliders):
 		c = box(mn, mx, None)
@@ -187,7 +193,7 @@ def export(name: str, parts: list, colliders: list, out_dir: str, extra_cols: tu
 	for c in [vis] + cols:
 		c.select_set(True)
 	bpy.ops.export_scene.gltf(filepath=os.path.join(out_dir, name + ".gltf"), export_format="GLTF_SEPARATE",
-		use_selection=True, export_keep_originals=True, export_apply=True)
+		use_selection=True, export_keep_originals=True, export_apply=True, export_colors=True)
 	for o in list(bpy.data.objects):
 		bpy.data.objects.remove(o)
 	print("KIT", name)
@@ -204,3 +210,14 @@ def fit_uv(o: bpy.types.Object, ax_u: int = 0, ax_v: int = 2) -> None:
 	for lp in me.loops:
 		v = me.vertices[lp.vertex_index].co
 		uv.data[lp.index].uv = ((v[ax_u] - lo[ax_u]) / (hi[ax_u] - lo[ax_u]), (v[ax_v] - lo[ax_v]) / (hi[ax_v] - lo[ax_v]))
+
+
+def jitter(o: bpy.types.Object, amount: float, seed: int) -> bpy.types.Object:
+	"""Lekko przesuwa wierzchołki – krawędzie „rysowane ręcznie”, mniej sztuczne."""
+	import random
+	rng = random.Random(seed)
+	for v in o.data.vertices:
+		v.co.x += rng.uniform(-amount, amount)
+		v.co.y += rng.uniform(-amount, amount) * 0.5
+		v.co.z += rng.uniform(-amount, amount)
+	return o

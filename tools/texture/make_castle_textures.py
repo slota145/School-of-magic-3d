@@ -173,6 +173,53 @@ def banner(name: str, col: tuple, emblem: str) -> None:
 	save(name, arr)
 
 
+def vault_brick() -> None:
+	"""Drobniejsza, ciemniejsza cegła/kamień sklepienia (2 m na kafelek)."""
+	s = 1024
+	img, mask = blocks(s, [64] * 16, (90, 170), 4, (0.5, 0.45, 0.4), 0.09, 0.3)
+	img = np.where(mask[..., None] > 0, img, np.array([0.26, 0.23, 0.21]))
+	img *= 1 + 0.05 * noise(s, 2)[..., None] + 0.1 * noise(s, 50)[..., None]
+	save("vault_brick.png", img)
+
+
+def macro_noise() -> None:
+	"""Szum wielkoskalowy do shadera: R jasność, G odcień, B brud (kafelkowalny)."""
+	s = 512
+	ch = []
+	for sig in ((14, 40), (30, 70), (5, 22)):
+		n = 0.6 * noise(s, sig[1]) + 0.4 * noise(s, sig[0])
+		n = (n - n.min()) / (n.max() - n.min())
+		ch.append(n)
+	save("macro_noise.png", np.stack(ch, -1))
+
+
+def stain(name: str, rgb: tuple, streak: bool) -> None:
+	"""Plama z kanałem alfa: sadza (smuga w górę) albo zaciek wilgoci (w dół)."""
+	w, h = 256, 512
+	yy, xx = np.mgrid[0:h, 0:w]
+	u = (xx / w - 0.5) * 2
+	v = yy / h
+	n = blur(rng.standard_normal((h, w)), 8)
+	n = n / n.std()
+	if streak:  # sadza: najgęstsza na dole, rozszerza się w górę
+		a = np.clip(1 - np.abs(u) / (0.25 + 0.6 * (1 - v)), 0, 1) * np.clip(v * 1.4, 0, 1) ** 1.5
+	else:  # zaciek: od góry w dół, poszarpane smugi
+		cols = blur(rng.standard_normal((1, w)).repeat(h, 0), 6)
+		a = np.clip(1 - np.abs(u) * 1.1, 0, 1) * np.clip(1 - v * (1.1 + 0.6 * np.tanh(cols * 3)), 0, 1)
+	a = np.clip(a * (0.85 + 0.15 * n), 0, 1) ** 1.2
+	img = np.dstack([np.ones((h, w, 3)) * np.array(rgb), a])
+	Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGBA").save(os.path.join(OUT, name))
+	print("saved", name)
+
+
+def stone_plain() -> None:
+	"""Powierzchnia pojedynczego kamienia bez spoin (1 m na kafelek)."""
+	s = 512
+	img = np.ones((s, s, 3)) * np.array([0.62, 0.57, 0.5])
+	img *= 1 + (0.07 * noise(s, 2) + 0.1 * noise(s, 18) + 0.06 * noise(s, 60))[..., None]
+	save("stone_plain.png", img)
+
+
 os.makedirs(OUT, exist_ok=True)
 stone_wall()
 flagstone()
@@ -183,3 +230,8 @@ chalkboard()
 banner("banner_green.png", (0.16, 0.33, 0.25), "star")
 banner("banner_red.png", (0.5, 0.14, 0.12), "moon")
 banner("banner_purple.png", (0.32, 0.17, 0.42), "diamond")
+vault_brick()
+macro_noise()
+stain("soot.png", (0.05, 0.04, 0.035), True)
+stain("damp.png", (0.22, 0.24, 0.2), False)
+stone_plain()

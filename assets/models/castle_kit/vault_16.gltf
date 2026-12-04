@@ -21,10 +21,21 @@
 	"materials":[
 		{
 			"doubleSided":true,
-			"name":"Stone",
+			"name":"Vault",
 			"pbrMetallicRoughness":{
 				"baseColorTexture":{
 					"index":0
+				},
+				"metallicFactor":0,
+				"roughnessFactor":0.8500000238418579
+			}
+		},
+		{
+			"doubleSided":true,
+			"name":"WoodDark",
+			"pbrMetallicRoughness":{
+				"baseColorTexture":{
+					"index":1
 				},
 				"metallicFactor":0,
 				"roughnessFactor":0.8500000238418579
@@ -33,16 +44,27 @@
 	],
 	"meshes":[
 		{
-			"name":"part",
+			"name":"part.223",
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":0,
-						"NORMAL":1,
-						"TEXCOORD_0":2
+						"COLOR_0":0,
+						"POSITION":1,
+						"NORMAL":2,
+						"TEXCOORD_0":3
 					},
-					"indices":3,
+					"indices":4,
 					"material":0
+				},
+				{
+					"attributes":{
+						"COLOR_0":5,
+						"POSITION":6,
+						"NORMAL":7,
+						"TEXCOORD_0":8
+					},
+					"indices":9,
+					"material":1
 				}
 			]
 		}
@@ -51,20 +73,36 @@
 		{
 			"sampler":0,
 			"source":0
+		},
+		{
+			"sampler":0,
+			"source":1
 		}
 	],
 	"images":[
 		{
 			"mimeType":"image/png",
-			"name":"stone_wall.png",
-			"uri":"../../textures/castle/stone_wall.png"
+			"name":"vault_brick.png",
+			"uri":"../../textures/castle/vault_brick.png"
+		},
+		{
+			"mimeType":"image/png",
+			"name":"wood.png",
+			"uri":"../../textures/castle/wood.png"
 		}
 	],
 	"accessors":[
 		{
 			"bufferView":0,
+			"componentType":5123,
+			"count":4261,
+			"normalized":true,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":1,
 			"componentType":5126,
-			"count":300,
+			"count":4261,
 			"max":[
 				8.300000190734863,
 				12.522907257080078,
@@ -78,47 +116,124 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":1,
+			"bufferView":2,
 			"componentType":5126,
-			"count":300,
+			"count":4261,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":2,
+			"bufferView":3,
 			"componentType":5126,
-			"count":300,
+			"count":4261,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":3,
+			"bufferView":4,
 			"componentType":5123,
-			"count":588,
+			"count":17952,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":5,
+			"componentType":5123,
+			"count":511,
+			"normalized":true,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":6,
+			"componentType":5126,
+			"count":511,
+			"max":[
+				8.050000190734863,
+				12.416563034057617,
+				0
+			],
+			"min":[
+				-8.050000190734863,
+				6.980000019073486,
+				-4
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":7,
+			"componentType":5126,
+			"count":511,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":8,
+			"componentType":5126,
+			"count":511,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":9,
+			"componentType":5123,
+			"count":1608,
 			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":3600,
+			"byteLength":34088,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3600,
-			"byteOffset":3600,
+			"byteLength":51132,
+			"byteOffset":34088,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2400,
-			"byteOffset":7200,
+			"byteLength":51132,
+			"byteOffset":85220,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1176,
-			"byteOffset":9600,
+			"byteLength":34088,
+			"byteOffset":136352,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":35904,
+			"byteOffset":170440,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":4088,
+			"byteOffset":206344,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":6132,
+			"byteOffset":210432,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":6132,
+			"byteOffset":216564,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":4088,
+			"byteOffset":222696,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3216,
+			"byteOffset":226784,
 			"target":34963
 		}
 	],
@@ -130,7 +245,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":10776,
+			"byteLength":230000,
 			"uri":"vault_16.bin"
 		}
 	]
