@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/spells/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"plomien"
+display_name = "Płomień"
+description = "Strumień ognia."
+sequence = PackedStringArray("NE", "SE", "W")
+base_power = 15.0
+color = Color(1, 0.5, 0.2, 1)

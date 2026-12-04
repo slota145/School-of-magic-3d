@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/spells/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"kometa"
+display_name = "Kometa"
+description = "Najpotężniejsze zaklęcie ofensywne."
+sequence = PackedStringArray("N", "SE", "W", "NE", "S")
+base_power = 50.0
+color = Color(0.8, 0.4, 1, 1)

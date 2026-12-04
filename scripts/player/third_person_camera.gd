@@ -18,6 +18,14 @@ func _ready() -> void:
 		_arm.add_excluded_object(body.get_rid())
 
 
+func freeze_look() -> void:
+	look_enabled = false
+
+
+func unfreeze_look() -> void:
+	look_enabled = true
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and look_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion: Vector2 = (event as InputEventMouseMotion).relative * mouse_sensitivity

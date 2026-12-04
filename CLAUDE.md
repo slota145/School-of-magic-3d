@@ -18,6 +18,7 @@ mechaniki/designu i nie da się go wykonać bez niego.
 - `docs/` – dokumentacja
 - `assets/animations/` – biblioteki animacji (Mixamo → `tools/blender/pack_mixamo.py`, retarget przez BoneMap)
 - `tools/blender/` – skrypty Blendera (`blender -b -P skrypt.py -- args`); `tools/godot/` – skrypty `godot --headless -s`
+- Testy: `godot --headless -s tools/godot/test_*.gd` (np. `test_stroke_recognizer.gd`) – uruchamiaj po zmianach w logice
 
 ## Konwencje kodu
 - Pliki i foldery: `snake_case` (`spell_caster.gd`, `main_menu.tscn`)
