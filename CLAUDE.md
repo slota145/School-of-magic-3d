@@ -16,6 +16,7 @@ mechaniki/designu i nie da się go wykonać bez niego.
 - `assets/models/`, `assets/textures/` – zasoby graficzne
 - `data/` – dane gry; `data/spells/` definicje zaklęć (`.tres` lub JSON)
 - `docs/` – dokumentacja
+- `tools/blender/` – skrypty Blendera (`blender -b -P skrypt.py -- args`)
 
 ## Konwencje kodu
 - Pliki i foldery: `snake_case` (`spell_caster.gd`, `main_menu.tscn`)
