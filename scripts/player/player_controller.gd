@@ -1,6 +1,8 @@
 class_name PlayerController
 extends CharacterBody3D
-## Ruch gracza względem kamery (WASD, Shift = bieg). Obraca tylko warstwę wizualną.
+## Ruch gracza względem kamery (WASD, Shift = bieg, Spacja = skok). Obraca tylko warstwę wizualną.
+
+signal jumped
 
 @export var camera_rig: Node3D
 @export var visual: Node3D
@@ -8,6 +10,7 @@ extends CharacterBody3D
 @export var run_speed: float = 4.2
 @export var acceleration: float = 10.0
 @export var turn_speed: float = 10.0
+@export var jump_velocity: float = 3.2
 
 var is_running: bool = false
 
@@ -27,6 +30,9 @@ func _physics_process(delta: float) -> void:
 	velocity.z = lerpf(velocity.z, target.z, blend)
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
+	elif Input.is_action_just_pressed("jump"):
+		velocity.y = jump_velocity
+		jumped.emit()
 	move_and_slide()
 	if visual and dir.length() > 0.1:
 		var yaw: float = atan2(dir.x, dir.z)  # model patrzy w +Z
