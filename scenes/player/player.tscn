@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/student_model.tscn" id="2"]
@@ -10,6 +10,13 @@
 [ext_resource type="PackedScene" path="res://scenes/visual/post_cel.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/visual/vignette.tscn" id="9"]
 [ext_resource type="Script" path="res://scripts/spells/spell_effect_spawner.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/player/player_hurt.gd" id="12"]
+[ext_resource type="Shader" path="res://shaders/damage_overlay.gdshader" id="13"]
+[ext_resource type="Script" path="res://scripts/ui/damage_overlay.gd" id="14"]
+
+[sub_resource type="ShaderMaterial" id="damage_mat"]
+shader = ExtResource("13")
 
 [sub_resource type="CapsuleShape3D" id="capsule"]
 radius = 0.3
@@ -66,6 +73,28 @@ targeting = NodePath("../SpellTargeting")
 caster_body = NodePath("..")
 aim = NodePath("../CameraRig/SpringArm3D/Camera3D")
 
+[node name="Health" type="Node" parent="."]
+script = ExtResource("11")
+
+[node name="PlayerHurt" type="Node" parent="." node_paths=PackedStringArray("body", "health", "model", "camera_rig")]
+script = ExtResource("12")
+body = NodePath("..")
+health = NodePath("../Health")
+model = NodePath("../StudentModel")
+camera_rig = NodePath("../CameraRig")
+
+[node name="DamageOverlay" type="CanvasLayer" parent="."]
+
+[node name="Rect" type="ColorRect" parent="DamageOverlay"]
+material = SubResource("damage_mat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("14")
+
 [connection signal="gesture_finished" from="GestureInput" to="SpellCaster" method="on_gesture_finished"]
 [connection signal="spell_cast" from="SpellCaster" to="SpellTargeting" method="on_spell_cast"]
 [connection signal="lock_changed" from="SpellCaster" to="GestureInput" method="set_blocked"]
@@ -73,3 +102,7 @@ aim = NodePath("../CameraRig/SpringArm3D/Camera3D")
 [connection signal="gesture_finished" from="GestureInput" to="CameraRig" method="unfreeze_look" unbinds=1]
 [connection signal="gesture_cancelled" from="GestureInput" to="CameraRig" method="unfreeze_look"]
 [connection signal="spell_cast" from="SpellCaster" to="SpellEffectSpawner" method="on_spell_cast"]
+[connection signal="health_changed" from="Health" to="DamageOverlay/Rect" method="on_health_changed"]
+[connection signal="damaged" from="Health" to="DamageOverlay/Rect" method="on_damaged"]
+[connection signal="stun_changed" from="PlayerHurt" to="DamageOverlay/Rect" method="on_stun_changed"]
+[connection signal="stun_changed" from="PlayerHurt" to="GestureInput" method="set_blocked"]

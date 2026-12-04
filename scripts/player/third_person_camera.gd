@@ -9,6 +9,11 @@ extends Node3D
 @export var look_enabled: bool = true
 
 @onready var _arm: SpringArm3D = $SpringArm3D
+@onready var _cam: Camera3D = $SpringArm3D/Camera3D
+
+var _shake: float = 0.0
+var _shake_time: float = 0.0
+var _shake_left: float = 0.0
 
 
 func _ready() -> void:
@@ -16,6 +21,22 @@ func _ready() -> void:
 	var body: CollisionObject3D = get_parent() as CollisionObject3D
 	if body:
 		_arm.add_excluded_object(body.get_rid())
+
+
+## Krótki wstrząs kamery (przesunięcie h/v_offset), zanika liniowo.
+func shake(strength: float, time: float) -> void:
+	_shake = maxf(strength, _shake * _shake_left / maxf(_shake_time, 0.001))
+	_shake_time = time
+	_shake_left = time
+
+
+func _process(delta: float) -> void:
+	if _shake_left <= 0.0:
+		return
+	_shake_left -= delta
+	var k: float = _shake * maxf(_shake_left, 0.0) / _shake_time
+	_cam.h_offset = randf_range(-k, k)
+	_cam.v_offset = randf_range(-k, k)
 
 
 func freeze_look() -> void:

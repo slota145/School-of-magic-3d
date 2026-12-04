@@ -3,6 +3,7 @@ extends CharacterBody3D
 ## Ruch gracza względem kamery (WASD, Shift = bieg, Spacja = skok). Obraca tylko warstwę wizualną.
 
 signal jumped
+signal hit_taken(damage: float, direction: Vector3)
 
 @export var camera_rig: Node3D
 @export var visual: Node3D
@@ -13,12 +14,14 @@ signal jumped
 @export var jump_velocity: float = 3.2
 
 var is_running: bool = false
+## Ogłuszenie: brak sterowania (ustawia PlayerHurt).
+var stunned: bool = false
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 
 func _physics_process(delta: float) -> void:
-	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var input: Vector2 = Vector2.ZERO if stunned else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var basis_ref: Basis = camera_rig.global_basis if camera_rig else global_basis
 	var dir: Vector3 = basis_ref * Vector3(input.x, 0.0, input.y)
 	dir.y = 0.0
@@ -30,10 +33,19 @@ func _physics_process(delta: float) -> void:
 	velocity.z = lerpf(velocity.z, target.z, blend)
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
-	elif Input.is_action_just_pressed("jump"):
+	elif not stunned and Input.is_action_just_pressed("jump"):
 		velocity.y = jump_velocity
 		jumped.emit()
 	move_and_slide()
 	if visual and dir.length() > 0.1:
 		var yaw: float = atan2(dir.x, dir.z)  # model patrzy w +Z
 		visual.rotation.y = lerp_angle(visual.rotation.y, yaw, 1.0 - exp(-turn_speed * delta))
+
+
+## Trafienie pociskiem/piłką; direction = kierunek lotu.
+func take_hit(damage: float, direction: Vector3) -> void:
+	hit_taken.emit(damage, direction)
+
+
+func apply_knockback(impulse: Vector3) -> void:
+	velocity += impulse

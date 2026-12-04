@@ -107,3 +107,4 @@ surface_material_override/0 = SubResource("pillar_mat")
 [connection signal="gesture_cancelled" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_gesture_ended"]
 [connection signal="spell_cast" from="Player/SpellCaster" to="SpellHud/SpellFeedback" method="on_spell_cast"]
 [connection signal="spell_failed" from="Player/SpellCaster" to="SpellHud/SpellFeedback" method="on_spell_failed"]
+[connection signal="health_changed" from="Player/Health" to="SpellHud/HealthBar" method="on_health_changed"]

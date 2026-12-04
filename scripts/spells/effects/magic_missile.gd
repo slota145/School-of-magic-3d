@@ -68,6 +68,8 @@ func _physics_process(delta: float) -> void:
 		global_position = next
 	else:
 		global_position = hit.position
+		if hit.collider.has_method(&"take_hit"):
+			hit.collider.take_hit(spell.base_power, _velocity.normalized())
 		_impact(_spell_target_of(hit.collider))
 
 

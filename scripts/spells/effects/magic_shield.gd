@@ -108,6 +108,8 @@ func _on_hit(node: Node3D) -> void:
 		if body.linear_velocity.dot(forward) > 0.0:
 			return  # leci od gracza
 		body.linear_velocity = body.linear_velocity.bounce(forward) * bounce_damping
+		if "spent" in body:
+			body.spent = true
 	elif node.has_method(&"block"):
 		node.block()
 	_add_ripple(node.global_position)
