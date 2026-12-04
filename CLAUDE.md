@@ -45,3 +45,8 @@ mechaniki/designu i nie da się go wykonać bez niego.
   filtruj wynik do tego, co istotne.
 - Jeśli zadanie jest niejasne, zadaj krótkie pytanie zamiast zgadywać.
 - Rób jedno zadanie naraz i zatrzymaj się po nim.
+
+## Git
+- Główna gałąź: `main`. Masz stałą zgodę użytkownika na scalanie do `main` bez pytania:
+  po skończonym zadaniu (testy przechodzą) scal gałąź roboczą do `main` i wypchnij.
+- Kit zamku i sala zaklęć: patrz `docs/castle_kit.md` (regeneracja, konwencje, współrzędne).
