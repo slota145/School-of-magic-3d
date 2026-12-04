@@ -1,0 +1,144 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/spells/effects/magic_missile.gd" id="1"]
+
+[sub_resource type="SphereShape3D" id="shape"]
+radius = 0.15
+
+[sub_resource type="StandardMaterial3D" id="core_mat"]
+shading_mode = 0
+albedo_color = Color(0.85, 0.95, 1, 1)
+emission_enabled = true
+emission = Color(0.55, 0.85, 1, 1)
+emission_energy_multiplier = 6.0
+
+[sub_resource type="SphereMesh" id="core_mesh"]
+material = SubResource("core_mat")
+radius = 0.07
+height = 0.14
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="halo_mat"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.3, 0.65, 1, 0.35)
+cull_mode = 2
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="halo_mesh"]
+material = SubResource("halo_mat")
+radius = 0.17
+height = 0.34
+radial_segments = 16
+rings = 8
+
+[sub_resource type="Gradient" id="trail_grad"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.75, 0.92, 1, 1, 0.15, 0.4, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="trail_ramp"]
+gradient = SubResource("trail_grad")
+
+[sub_resource type="Curve" id="shrink"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="shrink_tex"]
+curve = SubResource("shrink")
+
+[sub_resource type="ParticleProcessMaterial" id="trail_proc"]
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.3
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.2
+scale_curve = SubResource("shrink_tex")
+color_ramp = SubResource("trail_ramp")
+
+[sub_resource type="StandardMaterial3D" id="spark_mat"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 1)
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="spark_mesh"]
+material = SubResource("spark_mat")
+radius = 0.06
+height = 0.12
+radial_segments = 8
+rings = 4
+
+[sub_resource type="ParticleProcessMaterial" id="burst_proc"]
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.5
+gravity = Vector3(0, -2, 0)
+damping_min = 4.0
+damping_max = 6.0
+scale_min = 0.4
+scale_max = 0.9
+scale_curve = SubResource("shrink_tex")
+color_ramp = SubResource("trail_ramp")
+
+[sub_resource type="SphereMesh" id="burst_mesh"]
+material = SubResource("spark_mat")
+radius = 0.04
+height = 0.08
+radial_segments = 6
+rings = 3
+
+[node name="MagicMissile" type="Area3D" node_paths=PackedStringArray("core", "light", "trail", "burst")]
+monitoring = false
+script = ExtResource("1")
+core = NodePath("Core")
+light = NodePath("Light")
+trail = NodePath("Trail")
+burst = NodePath("Burst")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("shape")
+
+[node name="Core" type="Node3D" parent="."]
+
+[node name="Center" type="MeshInstance3D" parent="Core"]
+cast_shadow = 0
+mesh = SubResource("core_mesh")
+
+[node name="Halo" type="MeshInstance3D" parent="Core"]
+cast_shadow = 0
+mesh = SubResource("halo_mesh")
+
+[node name="Light" type="OmniLight3D" parent="."]
+light_color = Color(0.4, 0.72, 1, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 5.0
+
+[node name="Trail" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 64
+lifetime = 0.35
+local_coords = false
+fixed_fps = 60
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("trail_proc")
+draw_pass_1 = SubResource("spark_mesh")
+
+[node name="Burst" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 40
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("burst_proc")
+draw_pass_1 = SubResource("burst_mesh")

@@ -9,6 +9,10 @@ extends Resource
 @export var base_power: float = 10.0
 @export var cooldown: float = 1.0
 @export var color: Color = Color(0.7, 0.5, 1.0)
+## Scena efektu (np. pocisk, zasłona) z metodą setup(); bez niej – trafienie natychmiastowe.
+@export var effect_scene: PackedScene
+## Czas działania efektu w sekundach (0 = domyślny efektu).
+@export var duration: float = 0.0
 
 
 func sequence_key() -> String:

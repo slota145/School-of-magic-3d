@@ -36,7 +36,7 @@ albo przenieś układ do skryptu.
 ## Elementy interaktywne
 - `scenes/castle/kit/*_lit.tscn` – `Lightable`: zapala „Płomień”/„Piorun”, gasi „Odepchnięcie”.
 - `scenes/training/training_dummy.tscn` – kukła (cel zaklęć); **E** obok niej włącza strzelanie piłkami
-  (`practice_ball`, grupa `projectile` – pod przyszłą tarczę).
+  (`practice_ball`, grupa `projectile`) – odbija je zaklęcie Zasłona (SW,NE).
 - `scenes/castle/kit/rune_frame.tscn` – rama runiczna, rozjaśnia się, gdy gracz w niej stoi.
 - Cele zaklęć: grupa `spell_target` + metoda `receive_spell(spell)`; wybiera je `SpellTargeting` gracza (oś kamery).
 

@@ -1,7 +1,8 @@
 class_name SpellTargeting
 extends Node
 ## Po rzuceniu zaklęcia wybiera cel z grupy "spell_target" najbliżej osi celowania
-## (kamera) i wywołuje na nim receive_spell(spell).
+## (kamera) i wywołuje na nim receive_spell(spell). Zaklęcia z effect_scene trafiają
+## same (SpellEffectSpawner) – tu są pomijane.
 
 signal target_hit(target: Node3D, spell: SpellData)
 signal target_missed(spell: SpellData)
@@ -14,6 +15,8 @@ signal target_missed(spell: SpellData)
 
 
 func on_spell_cast(spell: SpellData) -> void:
+	if spell.effect_scene:
+		return
 	var target: Node3D = find_target()
 	if target:
 		target.receive_spell(spell)

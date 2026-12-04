@@ -11,3 +11,6 @@
 script = ExtResource("2")
 target = NodePath("../Model")
 outline_width = 0.0012
+
+[node name="Tip" type="Marker3D" parent="." groups=["wand_tip"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/student_model.tscn" id="2"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/spells/spell_targeting.gd" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/visual/post_cel.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/visual/vignette.tscn" id="9"]
+[ext_resource type="Script" path="res://scripts/spells/spell_effect_spawner.gd" id="10"]
 
 [sub_resource type="CapsuleShape3D" id="capsule"]
 radius = 0.3
@@ -59,9 +60,16 @@ script = ExtResource("7")
 aim = NodePath("../CameraRig/SpringArm3D/Camera3D")
 caster_body = NodePath("..")
 
+[node name="SpellEffectSpawner" type="Node" parent="." node_paths=PackedStringArray("targeting", "caster_body", "aim")]
+script = ExtResource("10")
+targeting = NodePath("../SpellTargeting")
+caster_body = NodePath("..")
+aim = NodePath("../CameraRig/SpringArm3D/Camera3D")
+
 [connection signal="gesture_finished" from="GestureInput" to="SpellCaster" method="on_gesture_finished"]
 [connection signal="spell_cast" from="SpellCaster" to="SpellTargeting" method="on_spell_cast"]
 [connection signal="lock_changed" from="SpellCaster" to="GestureInput" method="set_blocked"]
 [connection signal="gesture_started" from="GestureInput" to="CameraRig" method="freeze_look"]
 [connection signal="gesture_finished" from="GestureInput" to="CameraRig" method="unfreeze_look" unbinds=1]
 [connection signal="gesture_cancelled" from="GestureInput" to="CameraRig" method="unfreeze_look"]
+[connection signal="spell_cast" from="SpellCaster" to="SpellEffectSpawner" method="on_spell_cast"]
