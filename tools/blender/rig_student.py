@@ -1,7 +1,7 @@
 # Rig humanoidalny (nazwy kości wg SkeletonProfileHumanoid Godota) + automatyczne wagi.
 # Użycie: blender -b -P rig_student.py -- <in.glb> <out.glb> [test_pose_out.glb]
 import sys
-from math import atan2, cos, pi, radians, sin
+from math import atan2, cos, degrees, pi, radians, sin
 import bpy
 from mathutils import Matrix, Vector
 
@@ -30,7 +30,11 @@ SIDE: list = [
 
 
 # Łańcuchy szaty: (nazwa, kąt wokół bioder w stopniach; 0 = przód, 90 = lewa strona postaci)
-ROBE_CHAINS: list = [("RobeFL", 35.0), ("RobeFR", -35.0), ("RobeBL", 145.0), ("RobeBR", -145.0)]
+ROBE_CHAINS: list = [("RobeL", 90.0), ("RobeR", -90.0), ("RobeBL", 150.0), ("RobeBR", -150.0)]
+# Przednie poły (|kąt| < FRONT_ANGLE) idą za udem, żeby noga nie przebijała szaty
+FRONT_ANGLE: float = 45.0
+FRONT_BLEND: float = 30.0
+FRONT_LEG_FOLLOW: float = 0.8
 ROBE_TOP: float = 0.88
 ROBE_HEM: float = 0.25
 ROBE_SEGMENTS: int = 3
@@ -93,15 +97,24 @@ def weight_robe(mesh, arm_data) -> int:
 		robe *= top_fade
 		if robe <= 0.0:
 			continue
-		# interpolacja między dwoma najbliższymi łańcuchami po kącie
 		a = atan2(x, z)
+		front = max(0.0, min(1.0, (FRONT_ANGLE + FRONT_BLEND - degrees(abs(a))) / FRONT_BLEND))
+		for vg in list(v.groups):
+			vg.weight *= (1.0 - robe)
+		if front > 0.0:  # przednia poła: udo + biodra
+			leg = "LeftUpperLeg" if x >= 0.0 else "RightUpperLeg"
+			groups[leg].add([v.index], robe * front * FRONT_LEG_FOLLOW, "ADD")
+			groups["Hips"].add([v.index], robe * front * (1.0 - FRONT_LEG_FOLLOW), "ADD")
+		chain_w: float = robe * (1.0 - front)
+		if chain_w <= 0.0:
+			count += 1
+			continue
+		# interpolacja między dwoma najbliższymi łańcuchami po kącie
 		ds = sorted(((abs((a - ca + pi) % (2 * pi) - pi), n) for n, ca in angs))[:2]
 		w1 = ds[1][0] / (ds[0][0] + ds[1][0] + 1e-6)
 		seg = min(ROBE_SEGMENTS - 1, max(0, int((ROBE_TOP - y) / step)))
-		for vg in list(v.groups):
-			vg.weight *= (1.0 - robe)
 		for (dd, n), w in ((ds[0], w1), (ds[1], 1.0 - w1)):
-			groups["%s%d" % (n, seg + 1)].add([v.index], robe * w, "ADD")
+			groups["%s%d" % (n, seg + 1)].add([v.index], chain_w * w, "ADD")
 		count += 1
 	return count
 

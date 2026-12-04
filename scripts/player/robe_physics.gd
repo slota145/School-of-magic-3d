@@ -3,7 +3,7 @@ extends Node
 ## Dodaje SpringBoneSimulator3D do łańcuchów kości szaty + kapsuły kolizji na nogach.
 
 @export var target: Node
-@export var chains: PackedStringArray = ["RobeFL", "RobeFR", "RobeBL", "RobeBR"]
+@export var chains: PackedStringArray = ["RobeL", "RobeR", "RobeBL", "RobeBR"]
 @export var segments: int = 3
 @export_range(0.0, 4.0, 0.05) var stiffness: float = 1.2
 @export_range(0.0, 1.0, 0.05) var drag: float = 0.5
