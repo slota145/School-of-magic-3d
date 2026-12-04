@@ -6,6 +6,7 @@ Elementy generowane skryptem Blendera; sala zaklęć jest z nich składana skryp
 ```
 python3 tools/texture/make_castle_textures.py                       # tekstury → assets/textures/castle
 python3 tools/texture/make_decor_textures.py                        # portrety, mapy, chodnik, zegar
+python3 tools/texture/make_window_textures.py                       # szyby, witraż, widok za oknem, księga
 blender -b -P tools/blender/make_castle_kit.py -- assets/textures/castle assets/models/castle_kit [funkcja ...]
 godot --headless --import --path .
 godot --headless -s tools/godot/build_spell_classroom.gd            # → scenes/castle/rooms/spell_classroom.tscn
@@ -18,15 +19,19 @@ albo przenieś układ do skryptu.
 - Siatka **4 m**, ściany wys. **7 m**, grubość **0.7 m**; sklepienie krzyżowo-żebrowe (`vault_16` = jedno
   przęsło 16×4 m z żebrami przekątnymi, lunetami i zwornikiem; `vault_rib_16` = żebro poprzeczne nad filarami).
 - Ściany pełne mają 3 warianty (`wall`, `wall_b`, `wall_c`) – losuj, żeby się nie powtarzały; `wall_half` = 2 m. `wainscot`/`wainscot_half` = boazeria.
-- `wall_window`: parapet 1.15 m, szczyt łuku ~6.2 m, szyby w romby (`glass_lattice`).
+- `wall_window`: parapet 1.15 m, szczyt łuku ~6.2 m, szyby w romby (`glass_lattice`, półprzezroczyste).
+  `wall_window_stained`: to samo okno z witrażem (`stained_glass.png` rozciągnięty na cały otwór).
+- Widok za oknami: `scenes/castle/kit/window_backdrop.tscn` (płaski obraz unshaded, bez cienia) –
+  podmień `backdrop_view.png` na własny obraz 2:1 (horyzont ok. 2/3 wysokości).
+- `lectern`: pulpit z otwartą księgą (`book_pages.png` = rozkładówka 1024×640).
 - Ściana (`wall`, `wall_window`, `wall_door`, `wall_door_raised`): początek w lewym-dolnym rogu lica,
   biegnie w +X, wnętrze po stronie +Z (mur w z −0.7..0). Obrót Y: 90° = ściana lewa, −90° = prawa, 180° = tylna.
 - `wall_corner` wypełnia zewnętrzny narożnik 0.7×0.7.
 - `pillar`, `torch`, `banner_*`, `chalkboard`, `bookshelf`, `fireplace`: tył na licu ściany, wystają w +Z.
 - Podłogi `floor_*`, `stage_floor`: 4×4, x 0..4, z −4..0. Podest 0.8 m (`stage_edge`, `stage_stairs`, `tower_stairs` – kręcone, ze spiralną poręczą i kolizją pochwytu).
 - Kolizje są w modelach (obiekty `-colonly`); schody mają niewidoczne rampy.
-- Nazwy materiałów stałe (`Stone`, `Planks`, `Wood`, `Glass`…). Szyby (emisyjne) nie są zamieniane na toon
-  i nie rzucają cienia (`ToonMaterialApplier`).
+- Nazwy materiałów stałe (`Stone`, `Planks`, `Wood`, `Glass`…). Szyby (emisyjne), materiały z alfą i unshaded
+  nie są zamieniane na toon; szyby nie rzucają cienia (`ToonMaterialApplier`).
 
 ## Elementy interaktywne
 - `scenes/castle/kit/*_lit.tscn` – `Lightable`: zapala „Płomień”/„Piorun”, gasi „Odepchnięcie”.

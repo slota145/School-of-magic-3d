@@ -77,12 +77,14 @@ func _build_shell(g: Node3D) -> void:
 			_place(g, "wainscot_half" if piece == "wall_half" else "wainscot", Vector3(e[1], 0, L), 180)
 	for i in 6:
 		var z: float = L - i * 4.0
-		_place(g, "wall_window" if z in window_bays else _wall(), Vector3(-W, 0, z), 90)
-		_place(g, _wall(), Vector3(W, 0, -z), -90)
+		var win: String = "wall_window_stained" if z < -4.0 else "wall_window"  # witraż przy scenie
+		_place(g, win if z in window_bays else _wall(), Vector3(-W, 0, z), 90)
+		_place(g, "wall_window_stained" if -z < -8.0 else _wall(), Vector3(W, 0, -z), -90)
 		if z >= 0.0:  # boazeria w części dla uczniów
 			_place(g, "wainscot", Vector3(-W, 0, z), 90)
 		if -z >= -4.0:
 			_place(g, "wainscot", Vector3(W, 0, -z), -90)
+	_place(g, "res://scenes/castle/kit/window_backdrop.tscn", Vector3(-30.0, 12.0, 0.0), 90)  # widok za oknami
 	for c in [Vector3(-W - 0.7, 0, -L), Vector3(W, 0, -L), Vector3(-W - 0.7, 0, L + 0.7), Vector3(W, 0, L + 0.7)]:
 		_place(g, "wall_corner", c)
 	for z in [-8.0, -4.0, 0.0, 4.0, 8.0]:
@@ -145,6 +147,7 @@ func _build_furniture(g: Node3D) -> void:
 	_place(g, "chalkboard", Vector3(-4.6, s + 1.4, -L))
 	_place(g, "res://scenes/castle/kit/fireplace_lit.tscn", Vector3(1.0, s, -L))
 	_place(g, "bookshelf", Vector3(-1.6, s, -L))
+	_place(g, "lectern", Vector3(-2.9, s, -10.6), 25)  # pulpit z księgą zaklęć
 	_place(g, "bookshelf", Vector3(3.6, s, -L))
 	_place(g, "side_table", Vector3(-6.7, s, -10.6))
 	_place(g, "stool", Vector3(-5.8, s, -10.2))
@@ -162,7 +165,7 @@ func _build_props(g: Node3D) -> void:
 	_place(g, "book_stack", Vector3(-6.3, STAGE_H, -6.8), 40)
 	_place(g, "book_stack", Vector3(-6.3, STAGE_H + 0.18, -6.8), 75)
 	_place(g, "book_stack", Vector3(-2.7, STAGE_H, -11.6), -15)
-	var banners: Array = [["banner_green", Vector3(W, 6.3, -10), -90], ["banner_red", Vector3(W, 6.3, -2), -90],
+	var banners: Array = [["banner_green", Vector3(W, 6.3, -6), -90], ["banner_red", Vector3(W, 6.3, -2), -90],
 		["banner_purple", Vector3(W, 6.3, 6), -90], ["banner_red", Vector3(-W, 6.3, 10), 90],
 		["banner_green", Vector3(-W, 6.3, -6), 90], ["banner_purple", Vector3(-7.0, 6.3, -L), 0],
 		["banner_green", Vector3(-W + 4.0, 6.3, L), 180], ["banner_purple", Vector3(W - 1.0, 6.3, L), 180]]

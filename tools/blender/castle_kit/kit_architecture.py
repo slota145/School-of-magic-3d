@@ -5,7 +5,7 @@ import random
 import bmesh
 import kit_materials as M
 import kit_vault
-from kit_common import arch_curve, arch_pts, box, cut, cyl, export, jitter, prism, sphere, sweep, transform, _obj
+from kit_common import arch_curve, arch_pts, box, cut, cyl, export, fit_uv, jitter, prism, sphere, sweep, transform, _obj
 
 G: float = 4.0
 H: float = 7.0
@@ -101,6 +101,15 @@ WIN_SPRING: float = 4.85  # klucz łuku ~6.2 m, tuż pod gzymsem
 
 
 def wall_window(out: str) -> None:
+	_wall_window("wall_window", M.glass(), out)
+
+
+def wall_window_stained(out: str) -> None:
+	"""Okno z witrażem (jeden obraz na całe okno, UV dopasowane do otworu)."""
+	_wall_window("wall_window_stained", M.stained_glass(), out)
+
+
+def _wall_window(name: str, glass_mat, out: str) -> None:
 	inner = _shift(arch_pts(2.0, WIN_SILL, WIN_SPRING, 1.4), G / 2)
 	apex = max(z for _, z in inner)
 	parts: list = []
@@ -108,12 +117,14 @@ def wall_window(out: str) -> None:
 	_surround(parts, G / 2, 2.0, WIN_SILL, WIN_SPRING, 1.4, 8)
 	cut(w, prism(inner, -1, T + 1, None))
 	gy = T * 0.6
-	glass = prism(inner, gy - 0.02, gy + 0.02, M.glass())
+	glass = prism(inner, gy - 0.02, gy + 0.02, glass_mat)
+	if glass_mat.name == "StainedGlass":
+		fit_uv(glass, 0, 2)
 	parts += [w,
 		box((G / 2 - 0.05, gy - 0.07, WIN_SILL), (G / 2 + 0.05, gy + 0.07, apex), M.stone_trim()),
 		box((G / 2 - 1.0, gy - 0.07, 3.6), (G / 2 + 1.0, gy + 0.07, 3.7), M.stone_trim()),
 		jitter(box((G / 2 - 1.3, -0.3, WIN_SILL - 0.14), (G / 2 + 1.3, 0.05, WIN_SILL), M.stone_trim()), 0.01, 3)]
-	export("wall_window", parts, [((0, 0, 0), (G, T, H))], out, separate=(glass,))
+	export(name, parts, [((0, 0, 0), (G, T, H))], out, separate=(glass,))
 
 
 def _wall_door(name: str, sill: float, out: str) -> None:
@@ -317,6 +328,7 @@ def build_all(out: str) -> None:
 	wainscot(out)
 	wall_corner(out)
 	wall_window(out)
+	wall_window_stained(out)
 	wall_door(out)
 	wall_door_raised(out)
 	pillar(out)

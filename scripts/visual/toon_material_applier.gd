@@ -33,8 +33,8 @@ func _apply(mesh_instance: MeshInstance3D) -> void:
 		all_emissive = all_emissive and src != null and src.emission_enabled
 		if src == null or (keep_emissive and src.emission_enabled):
 			continue
-		if src.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
-			continue  # plamy/naklejki z alfą zostają jak są
+		if src.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED or src.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
+			continue  # plamy/naklejki z alfą i tła (unshaded) zostają jak są
 		if _cache.has(src):
 			mesh_instance.set_surface_override_material(i, _cache[src])
 			continue

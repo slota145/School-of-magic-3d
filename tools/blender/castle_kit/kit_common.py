@@ -13,8 +13,8 @@ BAKE_AO: bool = True
 _mats: dict = {}
 
 
-def material(name: str, color=(1, 1, 1), tex: str = "", tile: float = 1.0, emission: float = 0.0):
-	"""Materiał; tile = ile metrów pokrywa jeden kafelek tekstury (dla UV)."""
+def material(name: str, color=(1, 1, 1), tex: str = "", tile: float = 1.0, emission: float = 0.0, alpha: bool = False):
+	"""Materiał; tile = ile metrów pokrywa jeden kafelek tekstury (dla UV); alpha = przezroczystość z tekstury."""
 	if name in _mats:
 		return _mats[name]
 	m = bpy.data.materials.new(name)
@@ -30,6 +30,9 @@ def material(name: str, color=(1, 1, 1), tex: str = "", tile: float = 1.0, emiss
 		nt.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
 		if emission > 0:
 			nt.links.new(node.outputs["Color"], bsdf.inputs["Emission Color"])
+		if alpha:
+			nt.links.new(node.outputs["Alpha"], bsdf.inputs["Alpha"])
+			m.blend_method = "BLEND"
 	if emission > 0:
 		if not tex:
 			bsdf.inputs["Emission Color"].default_value = (*color, 1.0)

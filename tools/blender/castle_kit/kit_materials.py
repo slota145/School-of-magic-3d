@@ -35,7 +35,15 @@ def gold():
 
 
 def glass():
-	return material("Glass", color=(1, 1, 1), tex="glass_lattice.png", tile=0.7, emission=0.55)
+	return material("Glass", color=(1, 1, 1), tex="glass_lattice.png", tile=1.1, emission=0.3, alpha=True)
+
+
+def stained_glass():
+	return material("StainedGlass", tex="stained_glass.png", tile=1.0, emission=1.1, alpha=True)
+
+
+def book_pages():
+	return material("BookPages", tex="book_pages.png", tile=1.0)
 
 
 def soot():
