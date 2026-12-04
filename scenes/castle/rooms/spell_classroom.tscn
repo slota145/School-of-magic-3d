@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_window_stained.gltf" id="9_fg5ft"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_window.gltf" id="10_7trs3"]
 [ext_resource type="PackedScene" path="res://scenes/castle/kit/window_backdrop.tscn" id="11_mxaqs"]
+[ext_resource type="PackedScene" path="res://scenes/castle/kit/courtyard_view.tscn" id="cv_courtyard"]
 [ext_resource type="Texture2D" path="res://assets/textures/castle/backdrop_view.png" id="12_w50ye"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_corner.gltf" id="13_aq3s4"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/pillar.gltf" id="14_p4h2i"]
@@ -234,10 +235,12 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, 8)
 
 [node name="WindowBackdrop" type="MeshInstance3D" parent="Architecture" unique_id=2031885433 instance=ExtResource("11_mxaqs")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -30, 12, 0)
+transform = Transform3D(-1.3113417e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113417e-07, -130, 40, -10)
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("quad")
+
+[node name="CourtyardView" parent="Architecture" instance=ExtResource("cv_courtyard")]
 
 [node name="wall_corner2" type="Node3D" parent="Architecture" unique_id=1767127311 instance=ExtResource("13_aq3s4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0, -12)

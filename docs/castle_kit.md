@@ -7,8 +7,10 @@ Elementy generowane skryptem Blendera; sala zaklęć jest z nich składana skryp
 python3 tools/texture/make_castle_textures.py                       # tekstury → assets/textures/castle
 python3 tools/texture/make_decor_textures.py                        # portrety, mapy, chodnik, zegar
 python3 tools/texture/make_window_textures.py                       # szyby, witraż, widok za oknem, księga
+python3 tools/texture/make_courtyard_textures.py                    # fasada, dachówka, bruk, liście dziedzińca
 blender -b -P tools/blender/make_castle_kit.py -- assets/textures/castle assets/models/castle_kit [funkcja ...]
 godot --headless --import --path .
+godot --headless -s tools/godot/build_courtyard_view.gd             # → scenes/castle/kit/courtyard_view.tscn
 godot --headless -s tools/godot/build_spell_classroom.gd            # → scenes/castle/rooms/spell_classroom.tscn
 godot --headless -s tools/godot/test_spell_classroom.gd             # test sali
 ```
@@ -21,8 +23,11 @@ albo przenieś układ do skryptu.
 - Ściany pełne mają 3 warianty (`wall`, `wall_b`, `wall_c`) – losuj, żeby się nie powtarzały; `wall_half` = 2 m. `wainscot`/`wainscot_half` = boazeria.
 - `wall_window`: parapet 1.15 m, szczyt łuku ~6.2 m, szyby w romby (`glass_lattice`, półprzezroczyste).
   `wall_window_stained`: to samo okno z witrażem (`stained_glass.png` rozciągnięty na cały otwór).
-- Widok za oknami: `scenes/castle/kit/window_backdrop.tscn` (płaski obraz unshaded, bez cienia) –
-  podmień `backdrop_view.png` na własny obraz 2:1 (horyzont ok. 2/3 wysokości).
+- Widok za oknami (zachód): dziedziniec 3D `scenes/castle/kit/courtyard_view.tscn` (bruk, krużganki,
+  dachy, wieże, drzewo, studnia; unshaded z malowanym światłem, bez GI/mgły) – generuje
+  `tools/godot/build_courtyard_view.gd`, tekstury `tools/texture/make_courtyard_textures.py`.
+  Dalej krajobraz `window_backdrop.tscn` (płaski obraz 2:1, `backdrop_view.png`) nad dachami.
+  Układ zamku wg szkicu: sala zaklęć we wschodnim skrzydle, okna na dziedziniec, prawa ściana od korytarza.
 - `lectern`: pulpit z otwartą księgą (`book_pages.png` = rozkładówka 1024×640).
 - Ściana (`wall`, `wall_window`, `wall_door`, `wall_door_raised`): początek w lewym-dolnym rogu lica,
   biegnie w +X, wnętrze po stronie +Z (mur w z −0.7..0). Obrót Y: 90° = ściana lewa, −90° = prawa, 180° = tylna.
