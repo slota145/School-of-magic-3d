@@ -1,7 +1,7 @@
 // Cel shading: twarde przejście światło/cień + rim light.
 shader_type spatial;
 
-uniform sampler2D albedo_texture : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D albedo_texture : source_color, hint_default_white, filter_linear_mipmap, repeat_enable;
 uniform vec4 albedo_color : source_color = vec4(1.0);
 uniform float shade_threshold : hint_range(-1.0, 1.0) = 0.05;
 uniform float shade_softness : hint_range(0.0, 0.5) = 0.04;
