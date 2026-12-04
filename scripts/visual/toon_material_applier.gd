@@ -8,6 +8,10 @@ extends Node
 @export var outline_shader: Shader = preload("res://shaders/outline.gdshader")
 @export var outline_color: Color = Color(0.07, 0.05, 0.1)
 @export_range(0.0, 0.05, 0.0005) var outline_width: float = 0.004
+## Materiały świecące (np. szyby) zostają bez zmian.
+@export var keep_emissive: bool = true
+
+var _cache: Dictionary = {}  # BaseMaterial3D -> ShaderMaterial (wspólne dla powtarzanych modeli)
 
 
 func _ready() -> void:
@@ -17,9 +21,14 @@ func _ready() -> void:
 
 
 func _apply(mesh_instance: MeshInstance3D) -> void:
+	var all_emissive: bool = true
 	for i in mesh_instance.mesh.get_surface_count():
 		var src: BaseMaterial3D = mesh_instance.get_active_material(i) as BaseMaterial3D
-		if src == null:
+		all_emissive = all_emissive and src != null and src.emission_enabled
+		if src == null or (keep_emissive and src.emission_enabled):
+			continue
+		if _cache.has(src):
+			mesh_instance.set_surface_override_material(i, _cache[src])
 			continue
 		var toon: ShaderMaterial = ShaderMaterial.new()
 		toon.shader = toon_shader
@@ -31,4 +40,7 @@ func _apply(mesh_instance: MeshInstance3D) -> void:
 			outline.set_shader_parameter("outline_color", outline_color)
 			outline.set_shader_parameter("outline_width", outline_width)
 			toon.next_pass = outline
+		_cache[src] = toon
 		mesh_instance.set_surface_override_material(i, toon)
+	if all_emissive and keep_emissive:
+		mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # szyby przepuszczają słońce
