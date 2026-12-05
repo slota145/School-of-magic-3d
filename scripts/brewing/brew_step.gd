@@ -3,8 +3,8 @@ extends Resource
 ## Jeden krok przepisu. Na razie: dodanie składnika do kociołka (całego lub utłuczonego).
 
 enum Kind { ADD }
-## WHOLE = wrzucić w całości, GROUND = utłuc w moździerzu.
-enum Form { WHOLE, GROUND }
+## WHOLE = wrzucić w całości, GROUND = utłuc w moździerzu, CHOPPED = pokroić na `pieces` kawałków.
+enum Form { WHOLE, GROUND, CHOPPED }
 
 @export var kind: Kind = Kind.ADD
 @export var ingredient: IngredientData
@@ -12,6 +12,8 @@ enum Form { WHOLE, GROUND }
 @export var form: Form = Form.WHOLE
 ## Rozdrobnienie wystarczające do pełnej jakości (dla GROUND).
 @export_range(0.0, 1.0) var fineness_min: float = 0.8
+## Liczba kawałków (dla CHOPPED).
+@export var pieces: int = 3
 ## Krótki opis kroku (księga); pusty = generowany.
 @export var hint: String
 
@@ -22,11 +24,17 @@ func describe() -> String:
 	var ing_name: String = ingredient.display_name if ingredient else "?"
 	if form == Form.GROUND:
 		return "Utłucz w moździerzu i wsyp: %s ×%d" % [ing_name, amount]
+	if form == Form.CHOPPED:
+		return "Pokrój na %d równe kawałki i wsyp: %s ×%d" % [pieces, ing_name, amount]
 	return "Wrzuć do kociołka: %s ×%d" % [ing_name, amount]
 
 
 ## Jak bardzo porcja odbiega od wymaganej formy: 0 (idealnie) .. 1.
-func form_error(fineness: float) -> float:
-	if form == Form.GROUND:
-		return clampf((fineness_min - fineness) / maxf(fineness_min, 0.01), 0.0, 1.0)
-	return clampf(fineness, 0.0, 1.0)
+func form_error(p: IngredientPortion) -> float:
+	match form:
+		Form.GROUND:
+			return clampf((fineness_min - p.fineness) / maxf(fineness_min, 0.01), 0.0, 1.0)
+		Form.CHOPPED:
+			var piece_err: float = absf(p.pieces - pieces) / float(maxi(pieces - 1, 1))
+			return clampf(minf(piece_err, 1.0) * 0.7 + (1.0 - p.evenness) * 0.6 + p.fineness, 0.0, 1.0)
+	return clampf(p.fineness + (0.5 if p.pieces > 1 else 0.0), 0.0, 1.0)

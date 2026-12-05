@@ -13,7 +13,7 @@ enum AddResult { ACCEPTED, PENALIZED, RUINED, IGNORED }
 
 ## Kara za składnik z przepisu, ale nie w tym kroku (zła kolejność / za dużo).
 var wrong_step_penalty: float = 0.15
-## Kara za sztukę w złej formie (całkiem nieutłuczona / utłuczona, choć miała być cała), skalowana błędem.
+## Kara za sztukę w złej formie (np. nieutłuczona, źle pokrojona), skalowana błędem formy.
 var form_penalty: float = 0.2
 var recipe: PotionRecipe
 var step_index: int = 0
@@ -56,13 +56,18 @@ func progress() -> float:
 	return (step_index + part) / n
 
 
-## `fineness` – rozdrobnienie porcji 0 (całe) .. 1 (proszek).
+## Skrót: porcja o danym rozdrobnieniu 0 (całe) .. 1 (proszek).
 func add_ingredient(ingredient: IngredientData, fineness: float = 0.0) -> AddResult:
+	return add_portion(IngredientPortion.new(ingredient, fineness))
+
+
+func add_portion(portion: IngredientPortion) -> AddResult:
+	var ingredient: IngredientData = portion.ingredient
 	if is_finished or is_ruined or ingredient == null:
 		return AddResult.IGNORED
 	var step: BrewStep = current_step()
 	if step and step.kind == BrewStep.Kind.ADD and step.ingredient and step.ingredient.id == ingredient.id:
-		var err: float = step.form_error(fineness)
+		var err: float = step.form_error(portion)
 		if err > 0.0:
 			quality = maxf(quality - form_penalty * err, 0.0)
 			quality_changed.emit(quality)

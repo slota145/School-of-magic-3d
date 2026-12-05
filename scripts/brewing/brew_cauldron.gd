@@ -3,7 +3,7 @@ extends Node3D
 ## Kociołek na stanowisku: przyjmuje składniki ze strefy zrzutu, rozbłyskuje i zmienia kolor wywaru
 ## (tafla `liquid` + bąbel modelu z materiałem `brew_material_name`).
 
-signal ingredient_added(ingredient: IngredientData, fineness: float)
+signal ingredient_added(portion: IngredientPortion)
 
 @export var zone: DropZone
 @export var model: Node3D
@@ -54,19 +54,19 @@ func set_liquid_color(color: Color) -> void:
 
 
 ## Składnik wsypany bez animacji spadania (np. z moździerza).
-func add_portion(ingredient: IngredientData, fineness: float) -> void:
+func add_portion(portion: IngredientPortion) -> void:
 	_splash()
-	ingredient_added.emit(ingredient, fineness)
+	ingredient_added.emit(portion)
 
 
 func _on_item_received(item: StationItem) -> void:
-	if item is BrewMortar:
-		(item as BrewMortar).pour_into(self, zone.global_position + Vector3(-0.06, 0.1, 0.0))
+	if item is BrewContainer:
+		(item as BrewContainer).pour_into(self, zone.global_position + Vector3(-0.06, 0.1, 0.0))
 		return
 	var piece: PickableIngredient = item as PickableIngredient
 	if piece == null:
 		return
-	piece.landed.connect(add_portion.bind(piece.ingredient, piece.fineness), CONNECT_ONE_SHOT)
+	piece.landed.connect(func() -> void: add_portion(piece.portion()), CONNECT_ONE_SHOT)
 	piece.sink_into(zone.surface_point(piece.global_position))
 
 

@@ -4,7 +4,7 @@ import math
 import random
 import bmesh
 import kit_materials as M
-from kit_common import _obj, box, cut, cyl, export, fit_uv, jitter, sphere, transform
+from kit_common import _obj, box, cut, cyl, export, prism, fit_uv, jitter, sphere, transform
 
 PARCH = (0.88, 0.8, 0.62)
 
@@ -225,6 +225,16 @@ def mortar(out: str) -> None:
 	export("pestle", [_lathe(pest, stone, 12)], [], out)
 
 
+def cutting_board(out: str) -> None:
+	"""Deska do krojenia (blat na z=0.016) i nóż (początek na środku ostrza, ostrze wzdłuż X, rękojeść w -X)."""
+	wood = M.flat("BoardWood", (0.55, 0.38, 0.22))
+	board = [box((-0.14, -0.085, 0), (0.14, 0.085, 0.016), wood), box((0.14, -0.025, 0), (0.185, 0.025, 0.016), wood)]
+	export("cutting_board", board, [((-0.14, -0.085, 0), (0.14, 0.085, 0.016))], out)
+	blade = prism([(-0.05, 0.0), (0.04, 0.0), (0.062, 0.007), (0.078, 0.028), (-0.05, 0.03)], -0.001, 0.001, M.iron())
+	handle = cyl((-0.1, 0, 0.019), 0.009, 0.1, M.wood_dark(), seg=10, axis="X")
+	export("knife", [blade, handle], [], out)
+
+
 def plant(out: str, name: str = "plant_pot", leaves: int = 11, scale: float = 1.0, seed: int = 4) -> None:
 	rng = random.Random(seed)
 	s = scale
@@ -283,6 +293,7 @@ def build_all(out: str) -> None:
 	cauldron(out)
 	cauldron_open(out)
 	mortar(out)
+	cutting_board(out)
 	plant(out)
 	plant(out, "plant_small", 7, 0.55, 8)
 	telescope(out)

@@ -1,6 +1,7 @@
 class_name PickableIngredient
 extends StationItem
-## Składnik leżący na stanowisku: można go podnieść, upuścić (animowany spadek z odbiciem), utłuc i zniknąć w kociołku.
+## Składnik leżący na stanowisku: można go podnieść, upuścić (animowany spadek z odbiciem), utłuc,
+## pokroić i wrzucić do kociołka.
 
 signal landed
 
@@ -14,7 +15,7 @@ var ingredient: IngredientData
 ## Rozdrobnienie 0 (całe) .. 1 (proszek).
 var fineness: float = 0.0
 
-var _visual: MeshInstance3D
+var visual: IngredientVisual
 var _tween: Tween
 
 
@@ -27,15 +28,10 @@ func setup(p_ingredient: IngredientData) -> void:
 	sphere.radius = pick_radius
 	shape.shape = sphere
 	add_child(shape)
-	_visual = MeshInstance3D.new()
-	_visual.mesh = ingredient.mesh
-	_visual.scale = Vector3.ONE * ingredient.mesh_scale
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = ingredient.color
-	mat.roughness = 0.8
-	_visual.material_override = mat
-	_visual.rotation_degrees = Vector3(randf_range(-20, 20), randf_range(0, 360), randf_range(-20, 20))
-	add_child(_visual)
+	visual = IngredientVisual.new()
+	add_child(visual)
+	visual.setup(ingredient)
+	visual.rotation_degrees = Vector3(randf_range(-20, 20), randf_range(0, 360), randf_range(-20, 20))
 
 
 func set_held(value: bool) -> void:
@@ -43,7 +39,7 @@ func set_held(value: bool) -> void:
 	if _tween:
 		_tween.kill()
 	_tween = create_tween()
-	_tween.tween_property(_visual, "scale", _base_scale() * (1.15 if value else 1.0), 0.1)
+	_tween.tween_property(visual, "scale", Vector3.ONE * (1.15 if value else 1.0), 0.1)
 
 
 func release(landing: Dictionary) -> void:
@@ -54,22 +50,29 @@ func release(landing: Dictionary) -> void:
 
 
 func hover_text() -> String:
-	return ingredient.display_name + (" (utłuczone %d%%)" % roundi(fineness * 100.0) if fineness > 0.0 else "")
+	var text: String = ingredient.display_name
+	if visual.cuts.size() > 0:
+		text += " (kawałki: %d)" % (visual.cuts.size() + 1)
+	if fineness > 0.0:
+		text += " (utłuczone %d%%)" % roundi(fineness * 100.0)
+	return text
+
+
+func portion() -> IngredientPortion:
+	var lengths: PackedFloat32Array = visual.piece_lengths()
+	return IngredientPortion.new(ingredient, fineness, lengths.size(), IngredientPortion.evenness_of(lengths))
 
 
 ## Zmienia rozdrobnienie i zmniejsza bryłkę.
 func set_fineness(value: float) -> void:
 	fineness = clampf(value, 0.0, 1.0)
-	_visual.scale = _base_scale()
+	visual.set_shrink(lerpf(1.0, ground_scale, fineness))
 
 
 ## Wyłącza podnoszenie (np. leży w moździerzu).
 func set_pickable(value: bool) -> void:
 	collision_layer = (1 << 4) if value else 0
 
-
-func _base_scale() -> Vector3:
-	return Vector3.ONE * ingredient.mesh_scale * lerpf(1.0, ground_scale, fineness)
 
 
 ## Spadek do punktu (globalnie) i małe odbicie.
@@ -97,5 +100,5 @@ func sink_into(point: Vector3) -> void:
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_tween.tween_callback(landed.emit)
 	_tween.tween_property(self, "global_position:y", point.y - 0.06, 0.35)
-	_tween.parallel().tween_property(_visual, "scale", Vector3.ZERO, 0.35)
+	_tween.parallel().tween_property(visual, "scale", Vector3.ZERO, 0.35)
 	_tween.tween_callback(queue_free)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3]
+[gd_scene load_steps=44 format=3]
 
 [ext_resource type="Script" path="res://scripts/brewing/brewing_station.gd" id="1"]
 [ext_resource type="Resource" path="res://data/potions/refreshing_draught.tres" id="2"]
@@ -21,6 +21,11 @@
 [ext_resource type="Script" path="res://scripts/brewing/brew_pestle.gd" id="19"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/mortar.gltf" id="20"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/pestle.gltf" id="21"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_board.gd" id="22"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_knife.gd" id="23"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/cutting_board.gltf" id="24"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/knife.gltf" id="25"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/silverstem.tres" id="26"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -86,6 +91,15 @@ rings = 6
 radius = 0.03
 height = 0.19
 
+[sub_resource type="BoxShape3D" id="board_pick"]
+size = Vector3(0.3, 0.03, 0.17)
+
+[sub_resource type="BoxShape3D" id="board_zone"]
+size = Vector3(0.28, 0.05, 0.17)
+
+[sub_resource type="BoxShape3D" id="knife_pick"]
+size = Vector3(0.24, 0.035, 0.04)
+
 [sub_resource type="LabelSettings" id="hud_small"]
 font_size = 18
 outline_size = 5
@@ -96,10 +110,11 @@ font_size = 22
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
-[node name="BrewingStation" type="Node3D" node_paths=PackedStringArray("cauldron")]
+[node name="BrewingStation" type="Node3D" node_paths=PackedStringArray("cauldron", "board")]
 script = ExtResource("1")
 recipe = ExtResource("2")
 cauldron = NodePath("Props/Cauldron")
+board = NodePath("Props/Board")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")
@@ -173,7 +188,7 @@ surface_height = -0.067
 shape = SubResource("zone_shape")
 
 [node name="Mortar" type="Area3D" parent="Props" node_paths=PackedStringArray("zone", "model", "powder", "contents_root")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.8, 0.17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.8, 0.2)
 script = ExtResource("18")
 zone = NodePath("Zone")
 model = NodePath("Model")
@@ -202,7 +217,7 @@ surface_height = -0.04
 shape = SubResource("mortar_zone")
 
 [node name="Pestle" type="Area3D" parent="Props" node_paths=PackedStringArray("mortar")]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.02, 0.83, 0.2)
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.25, 0.83, 0.0)
 script = ExtResource("19")
 mortar = NodePath("../Mortar")
 
@@ -213,30 +228,73 @@ shape = SubResource("pestle_pick")
 [node name="Model" parent="Props/Pestle" instance=ExtResource("21")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
 
+[node name="Board" type="Area3D" parent="Props" node_paths=PackedStringArray("zone", "model", "contents_root")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.8, 0.2)
+script = ExtResource("22")
+zone = NodePath("Zone")
+model = NodePath("Model")
+contents_root = NodePath("Contents")
+pour_angle_deg = 100.0
+capacity = 1
+surface_height = 0.016
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+shape = SubResource("board_pick")
+
+[node name="Model" parent="Props/Board" instance=ExtResource("24")]
+
+[node name="Contents" type="Node3D" parent="Props/Board"]
+
+[node name="Zone" type="Area3D" parent="Props/Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+script = ExtResource("4")
+surface_height = -0.024
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Board/Zone"]
+shape = SubResource("board_zone")
+
+[node name="Knife" type="Area3D" parent="Props" node_paths=PackedStringArray("board")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.08, 0.81, 0.33)
+script = ExtResource("23")
+board = NodePath("../Board")
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Knife"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.015, 0)
+shape = SubResource("knife_pick")
+
+[node name="Model" parent="Props/Knife" instance=ExtResource("25")]
+
 [node name="Jars" type="Node3D" parent="."]
 
 [node name="Glowmoss" type="Area3D" parent="Jars"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.8, -0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.8, -0.16)
 script = ExtResource("5")
 ingredient = ExtResource("13")
 count = 6
 
 [node name="Sunroot" type="Area3D" parent="Jars"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.8, -0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.8, -0.16)
 script = ExtResource("5")
 ingredient = ExtResource("14")
 count = 4
 
 [node name="MoonPetal" type="Area3D" parent="Jars"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.8, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.8, 0.0)
 script = ExtResource("5")
 ingredient = ExtResource("15")
 count = 4
 
 [node name="EmberAsh" type="Area3D" parent="Jars"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.8, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.8, 0.16)
 script = ExtResource("5")
 ingredient = ExtResource("16")
+count = 3
+
+[node name="Silverstem" type="Area3D" parent="Jars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.8, 0.0)
+script = ExtResource("5")
+ingredient = ExtResource("26")
 count = 3
 
 [node name="Items" type="Node3D" parent="."]

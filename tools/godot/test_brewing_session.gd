@@ -55,6 +55,17 @@ func _init() -> void:
 	_check("utłuczony mech = połowa kary", is_equal_approx(s4.quality, 1.0 - s4.form_penalty * 1.5))
 	_check("opis kroku GROUND", ground.describe().begins_with("Utłucz"))
 
+	var chop: BrewStep = _step(root_, 1)
+	chop.form = BrewStep.Form.CHOPPED
+	chop.pieces = 4
+	_check("równe kawałki = 0 błędu", is_zero_approx(chop.form_error(IngredientPortion.new(root_, 0.0, 4, 1.0))))
+	_check("niepokrojone = pełny błąd", is_equal_approx(chop.form_error(IngredientPortion.new(root_, 0.0, 1, 1.0)), 0.7))
+	_check("o jeden kawałek za mało = mały błąd", chop.form_error(IngredientPortion.new(root_, 0.0, 3, 1.0)) < 0.3)
+	_check("równość kawałków", is_equal_approx(IngredientPortion.evenness_of([0.25, 0.25, 0.25, 0.25]), 1.0) \
+		and is_equal_approx(IngredientPortion.evenness_of([0.2, 0.3, 0.25, 0.25]), 0.8))
+	_check("pokrojone do WHOLE = kara", chop.form_error(IngredientPortion.new(root_, 0.0, 4, 1.0)) == 0.0 \
+		and _step(root_, 1).form_error(IngredientPortion.new(root_, 0.0, 2, 1.0)) > 0.0)
+
 	var real: PotionRecipe = load("res://data/potions/refreshing_draught.tres")
 	_check("przepis z data/ ma kroki", real != null and real.steps.size() > 0)
 	for st in real.steps if real else []:

@@ -53,6 +53,8 @@ func tool_motion(relative: Vector2) -> void:
 		return
 	var before: float = _lift
 	_lift = clampf(_lift - relative.y * sensitivity, 0.0, max_lift)
+	if _lift < 0.001:  # dociśnięty (bez resztek błędu zaokrągleń)
+		_lift = 0.0
 	_fall_from = maxf(_fall_from, _lift)  # najwyższy punkt od ostatniego uderzenia
 	if before > 0.0 and _lift <= 0.0:
 		var strength: float = clampf(_fall_from / max_lift, 0.0, 1.0)
