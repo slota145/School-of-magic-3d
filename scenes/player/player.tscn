@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/student_model.tscn" id="2"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://scripts/player/player_hurt.gd" id="12"]
 [ext_resource type="Shader" path="res://shaders/damage_overlay.gdshader" id="13"]
 [ext_resource type="Script" path="res://scripts/ui/damage_overlay.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/player/wand_toggle.gd" id="15"]
 
 [sub_resource type="ShaderMaterial" id="damage_mat"]
 shader = ExtResource("13")
@@ -95,6 +96,9 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("14")
 
+[node name="WandToggle" type="Node" parent="."]
+script = ExtResource("15")
+
 [connection signal="gesture_finished" from="GestureInput" to="SpellCaster" method="on_gesture_finished"]
 [connection signal="spell_cast" from="SpellCaster" to="SpellTargeting" method="on_spell_cast"]
 [connection signal="lock_changed" from="SpellCaster" to="GestureInput" method="set_blocked"]
@@ -106,3 +110,11 @@ script = ExtResource("14")
 [connection signal="damaged" from="Health" to="DamageOverlay/Rect" method="on_damaged"]
 [connection signal="stun_changed" from="PlayerHurt" to="DamageOverlay/Rect" method="on_stun_changed"]
 [connection signal="stun_changed" from="PlayerHurt" to="GestureInput" method="set_blocked"]
+
+[connection signal="wand_drawn_changed" from="WandToggle" to="StudentModel/WandHolder" method="set_drawn"]
+[connection signal="wand_drawn_changed" from="WandToggle" to="GestureInput" method="set_enabled"]
+[connection signal="wand_drawn_changed" from="WandToggle" to="CameraRig" method="set_aiming"]
+[connection signal="wand_drawn_changed" from="WandToggle" to="." method="set_aiming"]
+[connection signal="gesture_started" from="GestureInput" to="StudentModel/WandHolder" method="start_tip_glow"]
+[connection signal="gesture_finished" from="GestureInput" to="StudentModel/WandHolder" method="stop_tip_glow" unbinds=1]
+[connection signal="gesture_cancelled" from="GestureInput" to="StudentModel/WandHolder" method="stop_tip_glow"]

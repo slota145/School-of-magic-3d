@@ -1,6 +1,7 @@
 class_name PlayerController
 extends CharacterBody3D
 ## Ruch gracza względem kamery (WASD, Shift = bieg, Spacja = skok). Obraca tylko warstwę wizualną.
+## Przy celowaniu (wyciągnięta różdżka) postać patrzy tam, gdzie kamera.
 
 signal jumped
 signal hit_taken(damage: float, direction: Vector3)
@@ -16,8 +17,13 @@ signal hit_taken(damage: float, direction: Vector3)
 var is_running: bool = false
 ## Ogłuszenie: brak sterowania (ustawia PlayerHurt).
 var stunned: bool = false
+var is_aiming: bool = false
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+
+func set_aiming(value: bool) -> void:
+	is_aiming = value
 
 
 func _physics_process(delta: float) -> void:
@@ -37,7 +43,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 		jumped.emit()
 	move_and_slide()
-	if visual and dir.length() > 0.1:
+	if visual and is_aiming and camera_rig:
+		var yaw: float = camera_rig.global_rotation.y - global_rotation.y + PI  # kamera patrzy w -Z, model w +Z
+		visual.rotation.y = lerp_angle(visual.rotation.y, yaw, 1.0 - exp(-turn_speed * delta))
+	elif visual and dir.length() > 0.1:
 		var yaw: float = atan2(dir.x, dir.z)  # model patrzy w +Z
 		visual.rotation.y = lerp_angle(visual.rotation.y, yaw, 1.0 - exp(-turn_speed * delta))
 

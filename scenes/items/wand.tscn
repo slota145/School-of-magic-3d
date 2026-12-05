@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/models/wand/wand.glb" id="1"]
 [ext_resource type="Script" path="res://scripts/visual/toon_material_applier.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/items/wand_tip_glow.gd" id="3"]
 
 [node name="Wand" type="Node3D"]
 
@@ -14,3 +15,7 @@ outline_width = 0.0012
 
 [node name="Tip" type="Marker3D" parent="." groups=["wand_tip"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+
+[node name="TipGlow" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+script = ExtResource("3")
