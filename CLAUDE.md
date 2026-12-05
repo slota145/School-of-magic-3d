@@ -49,6 +49,9 @@ mechaniki/designu i nie da się go wykonać bez niego.
 - Rób jedno zadanie naraz i zatrzymaj się po nim.
 
 ## Git
+- Pracuj zawsze na kodzie zgodnym z najnowszym `main`. Hook `.claude/hooks/session-start.sh` scala
+  `origin/main` na starcie sesji; jeśli wypisał UWAGĘ (lub hook nie działał), najpierw
+  `git fetch origin main && git merge origin/main`. Przed scaleniem do `main` też dociągnij `main`.
 - Główna gałąź: `main`. Masz stałą zgodę użytkownika na scalanie do `main` bez pytania:
   po skończonym zadaniu (testy przechodzą) scal gałąź roboczą do `main` i wypchnij.
 - Kit zamku i sala zaklęć: patrz `docs/castle_kit.md` (regeneracja, konwencje, współrzędne).

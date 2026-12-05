@@ -8,8 +8,8 @@ extends Node
 @export var grip_offset: Vector3 = Vector3(0.0, 0.08, 0.0)
 @export var grip_rotation_deg: Vector3 = Vector3.ZERO
 @export var belt_bone: StringName = &"Hips"
-@export var belt_offset: Vector3 = Vector3(-0.17, 0.02, 0.06)  # +X = lewa strona postaci, +Z = przód
-@export var belt_rotation_deg: Vector3 = Vector3(200.0, 0.0, -12.0)
+@export var belt_offset: Vector3 = Vector3(-0.07, 0.03, 0.15)  # +X = lewa strona postaci, +Z = przód
+@export var belt_rotation_deg: Vector3 = Vector3(205.0, 0.0, -30.0)
 @export var drawn: bool = false
 @export var draw_time: float = 0.25
 @export_range(0.0, 1.0, 0.01) var pose_weight: float = 1.0:
