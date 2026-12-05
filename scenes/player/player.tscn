@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/student_model.tscn" id="2"]
@@ -15,6 +15,7 @@
 [ext_resource type="Shader" path="res://shaders/damage_overlay.gdshader" id="13"]
 [ext_resource type="Script" path="res://scripts/ui/damage_overlay.gd" id="14"]
 [ext_resource type="Script" path="res://scripts/player/wand_toggle.gd" id="15"]
+[ext_resource type="Script" path="res://scripts/player/wand_aimer.gd" id="16"]
 
 [sub_resource type="ShaderMaterial" id="damage_mat"]
 shader = ExtResource("13")
@@ -99,6 +100,13 @@ script = ExtResource("14")
 [node name="WandToggle" type="Node" parent="."]
 script = ExtResource("15")
 
+[node name="WandAimer" type="Node" parent="." node_paths=PackedStringArray("holder", "targeting", "aim", "caster_body")]
+script = ExtResource("16")
+holder = NodePath("../StudentModel/WandHolder")
+targeting = NodePath("../SpellTargeting")
+aim = NodePath("../CameraRig/SpringArm3D/Camera3D")
+caster_body = NodePath("..")
+
 [connection signal="gesture_finished" from="GestureInput" to="SpellCaster" method="on_gesture_finished"]
 [connection signal="spell_cast" from="SpellCaster" to="SpellTargeting" method="on_spell_cast"]
 [connection signal="lock_changed" from="SpellCaster" to="GestureInput" method="set_blocked"]
@@ -118,3 +126,7 @@ script = ExtResource("15")
 [connection signal="gesture_started" from="GestureInput" to="StudentModel/WandHolder" method="start_tip_glow"]
 [connection signal="gesture_finished" from="GestureInput" to="StudentModel/WandHolder" method="stop_tip_glow" unbinds=1]
 [connection signal="gesture_cancelled" from="GestureInput" to="StudentModel/WandHolder" method="stop_tip_glow"]
+[connection signal="gesture_started" from="GestureInput" to="WandAimer" method="on_gesture_started"]
+[connection signal="gesture_point_added" from="GestureInput" to="WandAimer" method="on_point_added"]
+[connection signal="gesture_finished" from="GestureInput" to="WandAimer" method="on_gesture_ended" unbinds=1]
+[connection signal="gesture_cancelled" from="GestureInput" to="WandAimer" method="on_gesture_ended"]

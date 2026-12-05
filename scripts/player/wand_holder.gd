@@ -5,8 +5,9 @@ extends Node
 @export var target: Node
 @export var wand_scene: PackedScene = preload("res://scenes/items/wand.tscn")
 @export var hand_bone: StringName = &"RightHand"
-@export var grip_offset: Vector3 = Vector3(0.0, 0.08, 0.0)
-@export var grip_rotation_deg: Vector3 = Vector3.ZERO
+## Chwyt w przestrzeni kości dłoni: +Y = palce, +X = kciuk, +Z = wnętrze dłoni.
+@export var grip_offset: Vector3 = Vector3(0.01, 0.05, 0.04)
+@export var grip_rotation_deg: Vector3 = Vector3(15.0, 0.0, -75.0)  # różdżka wychodzi między kciukiem a palcem wskazującym
 @export var belt_bone: StringName = &"Hips"
 @export var belt_offset: Vector3 = Vector3(-0.07, 0.03, 0.15)  # +X = lewa strona postaci, +Z = przód
 @export var belt_rotation_deg: Vector3 = Vector3(205.0, 0.0, -30.0)
@@ -38,6 +39,9 @@ func _ready() -> void:
 	_wand = wand_scene.instantiate()
 	_place(drawn)
 	_pose.influence = pose_weight if drawn else 0.0
+	var axes: PackedVector3Array = _pose.axes
+	axes[axes.size() - 1] = Basis.from_euler(grip_rotation_deg * PI / 180.0) * Vector3.UP  # oś różdżki w dłoni
+	_pose.axes = axes
 
 
 func set_drawn(value: bool) -> void:
@@ -64,6 +68,14 @@ func start_tip_glow() -> void:
 
 func stop_tip_glow() -> void:
 	_set_glow(false)
+
+
+## Celowanie różdżką: weight 0..1, point globalnie, wiggle = drobne odchylenie (rad).
+func set_aim(weight: float, point: Vector3, wiggle: Vector2) -> void:
+	if _pose:
+		_pose.aim_weight = weight if drawn else 0.0
+		_pose.aim_point = point
+		_pose.wiggle = wiggle
 
 
 func set_pose_weight(value: float) -> void:
