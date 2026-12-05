@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/student_model.tscn" id="2"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/player/player_animator.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/spells/gesture_input.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/spells/spell_caster.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/audio/spell_sfx.gd" id="7"]
 
 [sub_resource type="CapsuleShape3D" id="capsule"]
 radius = 0.3
@@ -46,7 +47,12 @@ script = ExtResource("5")
 [node name="SpellCaster" type="Node" parent="."]
 script = ExtResource("6")
 
+[node name="SpellSfx" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+script = ExtResource("7")
+
 [connection signal="gesture_finished" from="GestureInput" to="SpellCaster" method="on_gesture_finished"]
+[connection signal="spell_cast" from="SpellCaster" to="SpellSfx" method="on_spell_cast"]
 [connection signal="lock_changed" from="SpellCaster" to="GestureInput" method="set_blocked"]
 [connection signal="gesture_started" from="GestureInput" to="CameraRig" method="freeze_look"]
 [connection signal="gesture_finished" from="GestureInput" to="CameraRig" method="unfreeze_look" unbinds=1]

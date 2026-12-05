@@ -9,6 +9,9 @@ extends Resource
 @export var base_power: float = 10.0
 @export var cooldown: float = 1.0
 @export var color: Color = Color(0.7, 0.5, 1.0)
+## Opcjonalne dźwięki; puste = domyślne z SpellSfx.
+@export var cast_sound: AudioStream
+@export var hit_sound: AudioStream
 
 
 func sequence_key() -> String:
