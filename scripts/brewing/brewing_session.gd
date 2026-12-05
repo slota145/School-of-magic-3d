@@ -15,6 +15,9 @@ enum AddResult { ACCEPTED, PENALIZED, RUINED, IGNORED }
 var wrong_step_penalty: float = 0.15
 ## Kara za sztukę w złej formie (np. nieutłuczona, źle pokrojona), skalowana błędem formy.
 var form_penalty: float = 0.2
+## Powyżej tej temperatury wywar się przypala i traci jakość (na sekundę).
+var burn_temp: float = 0.92
+var burn_rate: float = 0.04
 var recipe: PotionRecipe
 var step_index: int = 0
 var quality: float = 1.0
@@ -22,6 +25,8 @@ var is_finished: bool = false
 var is_ruined: bool = false
 
 var _done: int = 0
+var _heat_time: float = 0.0
+var _burning: bool = false
 
 
 func _init(p_recipe: PotionRecipe) -> void:
@@ -31,6 +36,7 @@ func _init(p_recipe: PotionRecipe) -> void:
 func start() -> void:
 	step_index = 0
 	_done = 0
+	_heat_time = 0.0
 	if recipe.steps.is_empty():
 		_finish()
 	else:
@@ -52,7 +58,11 @@ func progress() -> float:
 	if n == 0 or is_finished:
 		return 1.0
 	var step: BrewStep = current_step()
-	var part: float = float(_done) / maxf(step.amount, 1) if step else 0.0
+	var part: float = 0.0
+	if step and step.kind == BrewStep.Kind.HEAT:
+		part = _heat_time / maxf(step.duration, 0.01)
+	elif step:
+		part = float(_done) / maxf(step.amount, 1)
 	return (step_index + part) / n
 
 
@@ -85,9 +95,35 @@ func add_portion(portion: IngredientPortion) -> AddResult:
 	return AddResult.RUINED
 
 
+## Ile sekund gotowania w zakresie już zaliczono (krok HEAT).
+func heat_time() -> float:
+	return _heat_time
+
+
+func is_burning() -> bool:
+	return _burning
+
+
+## Co klatkę: temperatura kociołka 0..1. Nalicza czas kroku HEAT i przypalanie.
+func update_heat(temp: float, delta: float) -> void:
+	if is_finished or is_ruined:
+		return
+	_burning = temp > burn_temp
+	if _burning:
+		quality = maxf(quality - burn_rate * delta, 0.0)
+		quality_changed.emit(quality)
+	var step: BrewStep = current_step()
+	if step and step.kind == BrewStep.Kind.HEAT and temp >= step.temp_min and temp <= step.temp_max:
+		_heat_time += delta
+		step_progressed.emit(step_index, floori(_heat_time), ceili(step.duration))
+		if _heat_time >= step.duration:
+			_advance()
+
+
 func _advance() -> void:
 	step_index += 1
 	_done = 0
+	_heat_time = 0.0
 	if step_index >= recipe.steps.size():
 		_finish()
 	else:

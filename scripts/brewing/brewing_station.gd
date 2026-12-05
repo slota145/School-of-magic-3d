@@ -7,15 +7,17 @@ signal brew_finished(recipe: PotionRecipe, quality: float)
 signal step_text_changed(text: String)
 signal hint_text_changed(text: String)
 
-const DEFAULT_HINT: String = "LPM – przenoś składniki, moździerz i deskę (nad kociołkiem wsypują) · tłuczek i nóż: LPM + ruch myszy · Esc – wyjście"
+const DEFAULT_HINT: String = "LPM – przenoś składniki, moździerz i deskę (nad kociołkiem wsypują) · tłuczek, nóż, pokrętło ognia: LPM + ruch myszy · Esc – wyjście"
 
 @export var recipe: PotionRecipe
 @export var cauldron: BrewCauldron
 ## Deska: dostaje linie pomocnicze z najbliższego kroku krojenia.
 @export var board: BrewBoard
+@export var fire: BrewFire
 @export var ruined_color: Color = Color(0.3, 0.25, 0.15)
 
 var session: BrewingSession
+var _shown_temp: int = -1
 
 
 func _ready() -> void:
@@ -36,6 +38,15 @@ func _ready() -> void:
 ## Nazwa przedmiotu pod kursorem (z BrewDragController) albo domyślna podpowiedź.
 func on_hover_changed(text: String) -> void:
 	hint_text_changed.emit(text if text != "" else DEFAULT_HINT)
+
+
+func _process(delta: float) -> void:
+	if fire == null:
+		return
+	session.update_heat(fire.temperature, delta)
+	cauldron.set_temperature(fire.temperature)
+	if roundi(fire.temperature * 100.0) != _shown_temp:
+		_refresh()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -79,7 +90,13 @@ func _refresh() -> void:
 		lines.append("Gotowe! Jakość: %d%%" % roundi(session.quality * 100.0))
 	else:
 		var step: BrewStep = session.current_step()
-		lines.append("Krok %d/%d: %s  (%d/%d)" % [session.step_index + 1, recipe.steps.size(), step.describe(),
-			session.step_done(), step.amount])
+		var done: String = "%d/%d" % [session.step_done(), step.amount]
+		if step.kind == BrewStep.Kind.HEAT:
+			done = "%.1f/%d s" % [session.heat_time(), roundi(step.duration)]
+		lines.append("Krok %d/%d: %s  (%s)" % [session.step_index + 1, recipe.steps.size(), step.describe(), done])
 		lines.append("Jakość: %d%%" % roundi(session.quality * 100.0))
+	if fire:
+		_shown_temp = roundi(fire.temperature * 100.0)
+		lines.append("Wywar: %s (%d%%)%s" % [BrewStep.temp_name(fire.temperature), _shown_temp,
+			"  – przypala się!" if session.is_burning() else ""])
 	step_text_changed.emit("\n".join(lines))

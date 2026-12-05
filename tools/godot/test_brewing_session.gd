@@ -66,10 +66,28 @@ func _init() -> void:
 	_check("pokrojone do WHOLE = kara", chop.form_error(IngredientPortion.new(root_, 0.0, 4, 1.0)) == 0.0 \
 		and _step(root_, 1).form_error(IngredientPortion.new(root_, 0.0, 2, 1.0)) > 0.0)
 
+	var heat: BrewStep = BrewStep.new()
+	heat.kind = BrewStep.Kind.HEAT
+	heat.temp_min = 0.5
+	heat.temp_max = 0.8
+	heat.duration = 2.0
+	var r5: PotionRecipe = PotionRecipe.new()
+	r5.steps = [heat, _step(moss, 1)]
+	var s5: BrewingSession = BrewingSession.new(r5)
+	s5.start()
+	s5.update_heat(0.3, 5.0)
+	_check("za zimno nie liczy czasu", s5.step_index == 0 and is_zero_approx(s5.heat_time()))
+	s5.update_heat(0.6, 1.5)
+	_check("w zakresie liczy czas", is_equal_approx(s5.heat_time(), 1.5) and is_equal_approx(s5.progress(), 0.375))
+	s5.update_heat(0.6, 0.6)
+	_check("po czasie następny krok", s5.step_index == 1)
+	s5.update_heat(0.99, 2.0)
+	_check("przypalanie obniża jakość", s5.is_burning() and is_equal_approx(s5.quality, 1.0 - s5.burn_rate * 2.0))
+
 	var real: PotionRecipe = load("res://data/potions/refreshing_draught.tres")
 	_check("przepis z data/ ma kroki", real != null and real.steps.size() > 0)
 	for st in real.steps if real else []:
-		_check("krok ma składnik", st.ingredient != null and st.amount > 0)
+		_check("krok poprawny", st.kind == BrewStep.Kind.HEAT or (st.ingredient != null and st.amount > 0))
 	print("BREWING_TESTS ", "OK" if _fails == 0 else "FAILED %d" % _fails, " FAILS: ", _fails)
 	quit(1 if _fails else 0)
 

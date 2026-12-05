@@ -13,6 +13,11 @@ signal ingredient_added(portion: IngredientPortion)
 @export var base_color: Color = Color(0.25, 0.3, 0.35)
 @export var color_time: float = 0.8
 @export var splash_squash: float = 0.04
+## Bąble na tafli (od temperatury `bubble_temp`) i para (od `steam_temp`).
+@export var bubbles: CPUParticles3D
+@export var steam: CPUParticles3D
+@export var bubble_temp: float = 0.4
+@export var steam_temp: float = 0.7
 
 var _liquid_mat: StandardMaterial3D
 var _model_scale: Vector3
@@ -43,6 +48,15 @@ func _apply_brew_material() -> void:
 			var m: Material = mi.mesh.surface_get_material(i)
 			if m and m.resource_name == brew_material_name:
 				mi.set_surface_override_material(i, _liquid_mat)
+
+
+## Wygląd wrzenia wg temperatury 0..1.
+func set_temperature(t: float) -> void:
+	if bubbles:
+		bubbles.emitting = t > bubble_temp
+		bubbles.speed_scale = clampf(remap(t, bubble_temp, 1.0, 0.5, 1.6), 0.5, 1.6)
+	if steam:
+		steam.emitting = t > steam_temp
 
 
 func set_liquid_color(color: Color) -> void:

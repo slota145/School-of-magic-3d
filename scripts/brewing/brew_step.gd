@@ -1,8 +1,9 @@
 class_name BrewStep
 extends Resource
-## Jeden krok przepisu. Na razie: dodanie składnika do kociołka (całego lub utłuczonego).
+## Jeden krok przepisu: dodanie składnika (całego, utłuczonego, pokrojonego) albo gotowanie w temperaturze.
 
-enum Kind { ADD }
+## ADD = wrzucić składnik, HEAT = trzymać temperaturę w zakresie przez `duration` s.
+enum Kind { ADD, HEAT }
 ## WHOLE = wrzucić w całości, GROUND = utłuc w moździerzu, CHOPPED = pokroić na `pieces` kawałków.
 enum Form { WHOLE, GROUND, CHOPPED }
 
@@ -14,6 +15,10 @@ enum Form { WHOLE, GROUND, CHOPPED }
 @export_range(0.0, 1.0) var fineness_min: float = 0.8
 ## Liczba kawałków (dla CHOPPED).
 @export var pieces: int = 3
+## Zakres temperatury 0..1 i czas gotowania (dla HEAT).
+@export_range(0.0, 1.0) var temp_min: float = 0.5
+@export_range(0.0, 1.0) var temp_max: float = 0.8
+@export var duration: float = 4.0
 ## Krótki opis kroku (księga); pusty = generowany.
 @export var hint: String
 
@@ -21,6 +26,8 @@ enum Form { WHOLE, GROUND, CHOPPED }
 func describe() -> String:
 	if hint != "":
 		return hint
+	if kind == Kind.HEAT:
+		return "Gotuj na ogniu: %s przez %d s" % [temp_name((temp_min + temp_max) * 0.5), roundi(duration)]
 	var ing_name: String = ingredient.display_name if ingredient else "?"
 	if form == Form.GROUND:
 		return "Utłucz w moździerzu i wsyp: %s ×%d" % [ing_name, amount]
@@ -38,3 +45,14 @@ func form_error(p: IngredientPortion) -> float:
 			var piece_err: float = absf(p.pieces - pieces) / float(maxi(pieces - 1, 1))
 			return clampf(minf(piece_err, 1.0) * 0.7 + (1.0 - p.evenness) * 0.6 + p.fineness, 0.0, 1.0)
 	return clampf(p.fineness + (0.5 if p.pieces > 1 else 0.0), 0.0, 1.0)
+
+
+## Słowny opis temperatury 0..1.
+static func temp_name(t: float) -> String:
+	if t < 0.25:
+		return "zimny"
+	if t < 0.5:
+		return "ciepły"
+	if t < 0.8:
+		return "gorący"
+	return "wrzący"
