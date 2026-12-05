@@ -215,6 +215,16 @@ def cauldron_open(out: str) -> None:
 	export("cauldron_open", p, [((-0.45, -0.45, 0), (0.45, 0.45, 0.76))], out)
 
 
+def mortar(out: str) -> None:
+	"""Kamienny moździerz (misa otwarta, wnętrze do z≈0.025) i tłuczek (początek na końcu tłukącym)."""
+	stone = M.flat("MortarStone", (0.58, 0.55, 0.52))
+	prof = [(0.0, 0.0), (0.06, 0.0), (0.07, 0.01), (0.075, 0.04), (0.073, 0.066), (0.068, 0.076),
+		(0.058, 0.074), (0.053, 0.055), (0.04, 0.033), (0.02, 0.026), (0.0, 0.025)]
+	export("mortar", [_lathe(prof, stone, 20)], [((-0.075, -0.075, 0), (0.075, 0.075, 0.03))], out)
+	pest = [(0.0, 0.0), (0.017, 0.004), (0.021, 0.018), (0.016, 0.045), (0.011, 0.1), (0.012, 0.12), (0.0, 0.13)]
+	export("pestle", [_lathe(pest, stone, 12)], [], out)
+
+
 def plant(out: str, name: str = "plant_pot", leaves: int = 11, scale: float = 1.0, seed: int = 4) -> None:
 	rng = random.Random(seed)
 	s = scale
@@ -272,6 +282,7 @@ def build_all(out: str) -> None:
 	chest(out)
 	cauldron(out)
 	cauldron_open(out)
+	mortar(out)
 	plant(out)
 	plant(out, "plant_small", 7, 0.55, 8)
 	telescope(out)

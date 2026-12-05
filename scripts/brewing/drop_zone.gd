@@ -3,7 +3,7 @@ extends Area3D
 ## Miejsce, które przyjmuje upuszczony przedmiot (wlot kociołka, moździerz, deska).
 ## Znacznik lądowania pokazuje się na `surface_height` (lokalnie) zamiast na blacie.
 
-signal item_received(item: PickableIngredient)
+signal item_received(item: StationItem)
 
 @export var surface_height: float = 0.0
 
@@ -17,5 +17,5 @@ func surface_point(at: Vector3) -> Vector3:
 	return Vector3(at.x, (global_transform * Vector3(0, surface_height, 0)).y, at.z)
 
 
-func receive(item: PickableIngredient) -> void:
+func receive(item: StationItem) -> void:
 	item_received.emit(item)

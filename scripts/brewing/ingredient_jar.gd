@@ -1,5 +1,5 @@
 class_name IngredientJar
-extends Area3D
+extends StationItem
 ## Słoik ze składnikiem: kliknięcie wyjmuje jedną sztukę (PickableIngredient) do przeniesienia.
 
 signal count_changed(count: int)
@@ -32,6 +32,19 @@ func _ready() -> void:
 	_label.position.y = jar_height + 0.045
 	add_child(_label)
 	_update_label()
+
+
+## Wyjmuje sztukę i kładzie ją nad słoikiem.
+func grab(item_parent: Node3D) -> StationItem:
+	var item: PickableIngredient = take()
+	if item:
+		item_parent.add_child(item)
+		item.global_position = global_position + Vector3.UP * jar_height
+	return item
+
+
+func hover_text() -> String:
+	return "%s (zostało: %d)" % [ingredient.display_name, count] if ingredient else ""
 
 
 ## Zwraca nową sztukę składnika albo null, gdy słoik pusty.

@@ -78,7 +78,8 @@ Zbieranie składników w zamku/okolicy → warzenie w kociołku → efekty (lecz
 
 ### Etapy
 1. Scena, przenoszenie ze znacznikiem, kociołek, prosty przepis (dodaj składniki w kolejności). ✅
-2. Moździerz. 3. Deska. 4. Ogień i temperatura. 5. Mieszanie gestami. 6. Księga.
+2. Moździerz (StationItem: przenoszenie/narzędzie; tłuczek góra-dół myszą, forma GROUND + `fineness_min`). ✅
+3. Deska. 4. Ogień i temperatura. 5. Mieszanie gestami. 6. Księga.
 7. Jakość, ekwipunek, wejście z sali.
 - [?] Skąd składniki: sklep, zbieranie, nagrody
 

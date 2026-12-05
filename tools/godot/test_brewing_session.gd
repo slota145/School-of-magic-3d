@@ -37,6 +37,24 @@ func _init() -> void:
 	_check("sygnał ruined", ruined.size() == 1)
 	_check("zepsuta ignoruje", s2.add_ingredient(moss) == BrewingSession.AddResult.IGNORED)
 
+	var ground: BrewStep = _step(root_, 1)
+	ground.form = BrewStep.Form.GROUND
+	var r3: PotionRecipe = PotionRecipe.new()
+	r3.steps = [ground, _step(moss, 1)]
+	var s3: BrewingSession = BrewingSession.new(r3)
+	s3.start()
+	_check("utłuczony korzeń bez kary", s3.add_ingredient(root_, 0.9) == BrewingSession.AddResult.ACCEPTED \
+		and is_equal_approx(s3.quality, 1.0))
+	_check("cały mech do WHOLE bez kary", s3.add_ingredient(moss, 0.0) == BrewingSession.AddResult.ACCEPTED \
+		and is_equal_approx(s3.quality, 1.0))
+	var s4: BrewingSession = BrewingSession.new(r3)
+	s4.start()
+	s4.add_ingredient(root_, 0.0)
+	_check("nieutłuczony = pełna kara formy", is_equal_approx(s4.quality, 1.0 - s4.form_penalty))
+	s4.add_ingredient(moss, 0.5)
+	_check("utłuczony mech = połowa kary", is_equal_approx(s4.quality, 1.0 - s4.form_penalty * 1.5))
+	_check("opis kroku GROUND", ground.describe().begins_with("Utłucz"))
+
 	var real: PotionRecipe = load("res://data/potions/refreshing_draught.tres")
 	_check("przepis z data/ ma kroki", real != null and real.steps.size() > 0)
 	for st in real.steps if real else []:

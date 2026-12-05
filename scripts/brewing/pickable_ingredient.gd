@@ -1,15 +1,18 @@
 class_name PickableIngredient
-extends Area3D
-## Składnik leżący na stanowisku: można go podnieść, upuścić (animowany spadek z odbiciem) i zniknąć w kociołku.
+extends StationItem
+## Składnik leżący na stanowisku: można go podnieść, upuścić (animowany spadek z odbiciem), utłuc i zniknąć w kociołku.
 
 signal landed
 
 @export var fall_gravity: float = 9.0
 @export var bounce_height: float = 0.02
 @export var pick_radius: float = 0.05
+## Ile zostaje z bryłki po pełnym utłuczeniu (reszta to proszek w moździerzu).
+@export var ground_scale: float = 0.15
 
 var ingredient: IngredientData
-var held: bool = false
+## Rozdrobnienie 0 (całe) .. 1 (proszek).
+var fineness: float = 0.0
 
 var _visual: MeshInstance3D
 var _tween: Tween
@@ -40,7 +43,33 @@ func set_held(value: bool) -> void:
 	if _tween:
 		_tween.kill()
 	_tween = create_tween()
-	_tween.tween_property(_visual, "scale", Vector3.ONE * ingredient.mesh_scale * (1.15 if value else 1.0), 0.1)
+	_tween.tween_property(_visual, "scale", _base_scale() * (1.15 if value else 1.0), 0.1)
+
+
+func release(landing: Dictionary) -> void:
+	if landing.zone:
+		(landing.zone as DropZone).receive(self)
+	else:
+		drop_to(landing.point)
+
+
+func hover_text() -> String:
+	return ingredient.display_name + (" (utłuczone %d%%)" % roundi(fineness * 100.0) if fineness > 0.0 else "")
+
+
+## Zmienia rozdrobnienie i zmniejsza bryłkę.
+func set_fineness(value: float) -> void:
+	fineness = clampf(value, 0.0, 1.0)
+	_visual.scale = _base_scale()
+
+
+## Wyłącza podnoszenie (np. leży w moździerzu).
+func set_pickable(value: bool) -> void:
+	collision_layer = (1 << 4) if value else 0
+
+
+func _base_scale() -> Vector3:
+	return Vector3.ONE * ingredient.mesh_scale * lerpf(1.0, ground_scale, fineness)
 
 
 ## Spadek do punktu (globalnie) i małe odbicie.

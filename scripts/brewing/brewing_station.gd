@@ -7,7 +7,7 @@ signal brew_finished(recipe: PotionRecipe, quality: float)
 signal step_text_changed(text: String)
 signal hint_text_changed(text: String)
 
-const DEFAULT_HINT: String = "LPM – przenieś składnik (ze słoika) i upuść nad kociołkiem · Esc – wyjście"
+const DEFAULT_HINT: String = "LPM – przenoś składniki i moździerz (nad kociołkiem wsypuje) · tłuczek: LPM + mysz góra/dół · Esc – wyjście"
 
 @export var recipe: PotionRecipe
 @export var cauldron: BrewCauldron
@@ -40,8 +40,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		exited.emit()
 
 
-func _on_ingredient_added(ingredient: IngredientData) -> void:
-	session.add_ingredient(ingredient)
+func _on_ingredient_added(ingredient: IngredientData, fineness: float) -> void:
+	session.add_ingredient(ingredient, fineness)
 	if not session.is_ruined:
 		cauldron.set_liquid_color(cauldron.base_color.lerp(recipe.color, session.progress()))
 
