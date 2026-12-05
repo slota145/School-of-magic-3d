@@ -1107,7 +1107,7 @@ light_volumetric_fog_energy = 2.5
 shadow_enabled = true
 directional_shadow_max_distance = 45.0
 
-[node name="LightmapGI" type="LightmapGI" parent="Lighting" unique_id=1928502516]
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1928502516]
 directional = true
 
 [node name="DustMotes" type="GPUParticles3D" parent="Lighting" unique_id=1648901818 instance=ExtResource("66_aefs0")]
