@@ -55,9 +55,32 @@ Lekcje uczą nowych zaklęć i receptur w formie minigier (np. narysuj sekwencj�
 
 ## 6. Mikstury
 Zbieranie składników w zamku/okolicy → warzenie w kociołku → efekty (leczenie, buffy).
-- [?] Mechanika warzenia: kolejność składników, timing, mieszanie gestami myszy?
+
+### Ekran warzenia
+- Wejście: E przy kociołku → osobny ekran ze stałą kamerą (z góry, pod skosem) na blat; Esc = wyjście.
+- Stanowisko: kociołek na ogniu z pokrętłem, moździerz z tłuczkiem, deska z nożem, księga z przepisem,
+  półka/taca ze składnikami (słoiki z liczbą sztuk).
+- Przenoszenie: LPM podnosi przedmiot, unosi się nad blatem; znacznik na blacie pokazuje, gdzie upadnie.
+  Spadanie animowane skryptem (bez fizyki brył).
+- Moździerz: chwyt za tłuczek, **tłuczenie ruchem myszy w górę/dół**; składnik przechodzi z kawałków w proszek.
+- Deska: cięcie nożem ruchem w dół wzdłuż zaznaczonych linii (liczba i równość kawałków).
+- Moździerz/deskę przenosi się nad kociołek i przechyla, żeby wsypać zawartość.
+- Ogień: pokrętło ustawia siłę; temperatura kociołka goni ją z bezwładnością (widać po bąblach/parze/kolorze).
+- Mieszanie: łyżką gestami (kierunki jak w zaklęciach, np. „3× w prawo”).
+- Księga: strona renderowana z UI (SubViewport) – bieżący krok dużą ikoną + krótki tekst, poprzednie odhaczone;
+  klik przybliża księgę. Opcjonalna poświata na narzędziu do użycia.
+
+### Zasady
+- **Jakość zamiast porażki**: każdy krok ma tolerancję (drobność, kawałki, temperatura, kolejność);
+  błędy obniżają jakość. Zepsucie tylko przy grubym błędzie (zły składnik).
+- **Bez presji czasu**: spokojne warzenie, temperatura nie „ucieka” sama.
+- Przepisy jako dane (`data/potions/`), logika (`BrewingSession`) oddzielona od 3D i testowana osobno.
+
+### Etapy
+1. Scena, przenoszenie ze znacznikiem, kociołek, prosty przepis (dodaj składniki w kolejności). ✅
+2. Moździerz. 3. Deska. 4. Ogień i temperatura. 5. Mieszanie gestami. 6. Księga.
+7. Jakość, ekwipunek, wejście z sali.
 - [?] Skąd składniki: sklep, zbieranie, nagrody
-- [?] Jakość mikstury zależna od wykonania
 
 ## 7. Styl graficzny
 - Cel shading: shader toon (2–3 progi światła) + obrys (inverted hull lub post-process).

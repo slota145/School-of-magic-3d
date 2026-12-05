@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="IngredientData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/brewing/ingredient_data.gd" id="1"]
+
+[sub_resource type="CylinderMesh" id="mesh"]
+top_radius = 0.032
+bottom_radius = 0.028
+height = 0.006
+radial_segments = 5
+
+[resource]
+script = ExtResource("1")
+id = &"moon_petal"
+display_name = "Płatek księżycowej lilii"
+color = Color(0.8, 0.75, 1, 1)
+mesh = SubResource("mesh")
