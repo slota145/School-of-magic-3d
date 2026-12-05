@@ -80,6 +80,8 @@ func _build_shell(g: Node3D) -> void:
 		var win: String = "wall_window_stained" if z < -4.0 else "wall_window"  # witraż przy scenie
 		_place(g, win if z in window_bays else _wall(), Vector3(-W, 0, z), 90)
 		_place(g, "wall_window_stained" if -z < -8.0 else _wall(), Vector3(W, 0, -z), -90)
+		_place(g, "wall_crown", Vector3(-W, 0, z), 90)  # zasłania szczelinę pod sklepieniem
+		_place(g, "wall_crown", Vector3(W, 0, -z), -90)
 		if z >= 0.0:  # boazeria w części dla uczniów
 			_place(g, "wainscot", Vector3(-W, 0, z), 90)
 		if -z >= -4.0:

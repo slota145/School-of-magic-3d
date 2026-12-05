@@ -32,6 +32,8 @@ albo przenieś układ do skryptu.
 - Ściana (`wall`, `wall_window`, `wall_door`, `wall_door_raised`): początek w lewym-dolnym rogu lica,
   biegnie w +X, wnętrze po stronie +Z (mur w z −0.7..0). Obrót Y: 90° = ściana lewa, −90° = prawa, 180° = tylna.
 - `wall_corner` wypełnia zewnętrzny narożnik 0.7×0.7.
+- `wall_crown`: pas muru na koronie ściany bocznej (7.0–7.4 m) – zasłania szczelinę pod murem lunety `vault_16`.
+  Osobny element (import `light_baking=3`, światło z sond), żeby nie zmieniać siatki sklepienia i nie wypalać lightmapy od nowa.
 - `pillar`, `torch`, `banner_*`, `chalkboard`, `bookshelf`, `fireplace`: tył na licu ściany, wystają w +Z.
 - Podłogi `floor_*`, `stage_floor`: 4×4, x 0..4, z −4..0. Podest 0.8 m (`stage_edge`, `stage_stairs`, `tower_stairs` – kręcone, ze spiralną poręczą i kolizją pochwytu).
 - Kolizje są w modelach (obiekty `-colonly`); schody mają niewidoczne rampy.

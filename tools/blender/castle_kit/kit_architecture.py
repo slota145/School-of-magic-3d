@@ -96,6 +96,12 @@ def wall_corner(out: str) -> None:
 	export("wall_corner", [box((0, 0, 0), (T, T, H), M.stone())], [((0, 0, 0), (T, T, H))], out)
 
 
+def wall_crown(out: str) -> None:
+	"""Pas muru na koronie ściany bocznej: zasłania szczelinę pod murem lunety sklepienia (vault_16).
+	Osobny element, bo zmiana siatki sklepienia wymaga ponownego wypalenia lightmapy."""
+	export("wall_crown", [box((0, 0, H - 0.05), (G, T, H + kit_vault.SHELL + 0.08), M.stone())], [], out, ao="none")
+
+
 WIN_SILL: float = 1.15
 WIN_SPRING: float = 4.85  # klucz łuku ~6.2 m, tuż pod gzymsem
 
@@ -327,6 +333,7 @@ def build_all(out: str) -> None:
 	wall(out)
 	wainscot(out)
 	wall_corner(out)
+	wall_crown(out)
 	wall_window(out)
 	wall_window_stained(out)
 	wall_door(out)

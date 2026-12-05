@@ -82,6 +82,7 @@
 [ext_resource type="Script" path="res://scripts/training/training_dummy.gd" id="80_tujql"]
 [ext_resource type="Script" path="res://scripts/visual/toon_material_applier.gd" id="81_dqyqf"]
 [ext_resource type="Texture2D" path="res://assets/textures/castle/macro_noise.png" id="82_f2hn0"]
+[ext_resource type="PackedScene" uid="uid://clm0tc4fdhlrc" path="res://assets/models/castle_kit/wall_crown.gltf" id="wall_crown_1"]
 
 [sub_resource type="StandardMaterial3D" id="mat"]
 cull_mode = 2
@@ -614,6 +615,42 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.98
 material_override = ExtResource("24_1ck87")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_5jgro")
+
+[node name="wall_crown1" type="Node3D" parent="Architecture" instance=ExtResource("wall_crown_1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, 12)
+
+[node name="wall_crown2" type="Node3D" parent="Architecture" instance=ExtResource("wall_crown_1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -12)
+
+[node name="wall_crown3" type="Node3D" parent="Architecture" instance=ExtResource("wall_crown_1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, 8)
+
+[node name="wall_crown4" type="Node3D" parent="Architecture" instance=ExtResource("wall_crown_1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -8)
+
+[node name="wall_crown5" type="Node3D" parent="Architecture" instance=ExtResource("wall_crown_1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, 4)
+
+[node name="wall_crown6" type="Node3D" parent="Architecture" instance=ExtResource("wall_crown_1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -4)
+
+[node name="wall_crown7" type="Node3D" parent="Architecture" instance=ExtResource("wall_crown_1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, 0)
+
+[node name="wall_crown8" type="Node3D" parent="Architecture" instance=ExtResource("wall_crown_1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, 0)
+
+[node name="wall_crown9" type="Node3D" parent="Architecture" instance=ExtResource("wall_crown_1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -4)
+
+[node name="wall_crown10" type="Node3D" parent="Architecture" instance=ExtResource("wall_crown_1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, 4)
+
+[node name="wall_crown11" type="Node3D" parent="Architecture" instance=ExtResource("wall_crown_1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -8)
+
+[node name="wall_crown12" type="Node3D" parent="Architecture" instance=ExtResource("wall_crown_1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, 8)
 
 [node name="Furniture" type="Node3D" parent="." unique_id=1967045992]
 
