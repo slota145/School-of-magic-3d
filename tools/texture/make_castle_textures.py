@@ -103,6 +103,10 @@ def wood_planks() -> None:
 		for sx in (seam, (seam + s // 2 + int(rng.integers(-100, 100))) % s):
 			img[r * pw:(r + 1) * pw, sx:sx + 3] *= 0.5
 	img *= (1 + 0.13 * g)[..., None]
+	krea = os.path.join(OUT, "wood_planks_painted.png")  # deski z Krea mają pierwszeństwo (rng zużyty jak wcześniej)
+	if os.path.exists(krea):
+		Image.open(krea).convert("RGB").save(os.path.join(OUT, "wood_planks.png"))
+		return
 	save("wood_planks.png", img)
 
 
