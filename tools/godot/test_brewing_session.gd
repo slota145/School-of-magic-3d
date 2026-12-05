@@ -84,10 +84,38 @@ func _init() -> void:
 	s5.update_heat(0.99, 2.0)
 	_check("przypalanie obniża jakość", s5.is_burning() and is_equal_approx(s5.quality, 1.0 - s5.burn_rate * 2.0))
 
+	var stir: BrewStep = BrewStep.new()
+	stir.kind = BrewStep.Kind.STIR
+	stir.stir_pattern = ["CW", "CW", "E"]
+	var r6: PotionRecipe = PotionRecipe.new()
+	r6.steps = [stir]
+	var s6: BrewingSession = BrewingSession.new(r6)
+	s6.start()
+	_check("opis mieszania", stir.describe().contains("2× zgodnie z zegarem, w prawo"))
+	_check("dobry obrót", s6.add_stir("CW") == BrewingSession.AddResult.ACCEPTED and s6.step_done() == 1)
+	_check("zły ruch = kara", s6.add_stir("CCW") == BrewingSession.AddResult.PENALIZED \
+		and is_equal_approx(s6.quality, 1.0 - s6.stir_penalty))
+	s6.add_stir("CW")
+	s6.add_stir("E")
+	_check("mieszanie kończy przepis", s6.is_finished)
+	_check("mieszanie poza krokiem ignorowane", s5.add_stir("CW") == BrewingSession.AddResult.IGNORED)
+	var tr: StirTracker = StirTracker.new()
+	tr.reset(Vector2(0.8, 0))
+	var moves: PackedStringArray = []
+	for i in range(1, 2 * 36 + 1):
+		moves.append_array(tr.feed(Vector2(cos(TAU * i / 36.0), sin(TAU * i / 36.0)) * 0.8))
+	_check("2 obroty zgodnie z zegarem", moves == PackedStringArray(["CW", "CW"]))
+	tr.reset(Vector2(-0.9, 0))
+	moves = []
+	for x in [0.0, 0.9, 0.0, -0.9]:
+		moves.append_array(tr.feed(Vector2(x, 0.0)))
+	moves.append_array(tr.finish())
+	_check("pociągnięcia tam i z powrotem", moves == PackedStringArray(["E", "W"]))
+
 	var real: PotionRecipe = load("res://data/potions/refreshing_draught.tres")
 	_check("przepis z data/ ma kroki", real != null and real.steps.size() > 0)
 	for st in real.steps if real else []:
-		_check("krok poprawny", st.kind == BrewStep.Kind.HEAT or (st.ingredient != null and st.amount > 0))
+		_check("krok poprawny", st.kind != BrewStep.Kind.ADD or (st.ingredient != null and st.amount > 0))
 	print("BREWING_TESTS ", "OK" if _fails == 0 else "FAILED %d" % _fails, " FAILS: ", _fails)
 	quit(1 if _fails else 0)
 

@@ -59,6 +59,11 @@ func set_temperature(t: float) -> void:
 		steam.emitting = t > steam_temp
 
 
+## Krótki rozbłysk wywaru (np. udany ruch mieszania).
+func pulse() -> void:
+	create_tween().tween_property(_liquid_mat, "emission_energy_multiplier", 0.4, 0.4).from(1.6)
+
+
 func set_liquid_color(color: Color) -> void:
 	if _color_tween:
 		_color_tween.kill()

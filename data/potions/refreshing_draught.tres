@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="PotionRecipe" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="PotionRecipe" load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/brewing/potion_recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/brewing/brew_step.gd" id="2"]
@@ -37,10 +37,15 @@ script = ExtResource("2")
 ingredient = ExtResource("5")
 amount = 1
 
+[sub_resource type="Resource" id="s_stir"]
+script = ExtResource("2")
+kind = 2
+stir_pattern = PackedStringArray("CW", "CW", "CW")
+
 [resource]
 script = ExtResource("1")
 id = &"refreshing_draught"
 display_name = "Wywar orzeźwiający"
 description = "Prosty wywar dla początkujących: dodaje sił po długim dniu nauki."
 color = Color(0.35, 0.85, 0.85, 1)
-steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s_heat"), SubResource("s2"), SubResource("s_cut"), SubResource("s3")])
+steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s_heat"), SubResource("s2"), SubResource("s_cut"), SubResource("s3"), SubResource("s_stir")])

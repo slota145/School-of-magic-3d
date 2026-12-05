@@ -18,6 +18,8 @@ var form_penalty: float = 0.2
 ## Powyżej tej temperatury wywar się przypala i traci jakość (na sekundę).
 var burn_temp: float = 0.92
 var burn_rate: float = 0.04
+## Kara za ruch mieszania niezgodny z przepisem (w kroku mieszania).
+var stir_penalty: float = 0.05
 var recipe: PotionRecipe
 var step_index: int = 0
 var quality: float = 1.0
@@ -62,7 +64,7 @@ func progress() -> float:
 	if step and step.kind == BrewStep.Kind.HEAT:
 		part = _heat_time / maxf(step.duration, 0.01)
 	elif step:
-		part = float(_done) / maxf(step.amount, 1)
+		part = float(_done) / maxf(step.needed(), 1)
 	return (step_index + part) / n
 
 
@@ -93,6 +95,22 @@ func add_portion(portion: IngredientPortion) -> AddResult:
 	is_ruined = true
 	ruined.emit("%s nie pasuje do tego przepisu" % ingredient.display_name)
 	return AddResult.RUINED
+
+
+## Ruch mieszania ("CW", "E"…). Poza krokiem mieszania nic nie robi.
+func add_stir(move: String) -> AddResult:
+	var step: BrewStep = current_step()
+	if is_finished or is_ruined or step == null or step.kind != BrewStep.Kind.STIR:
+		return AddResult.IGNORED
+	if step.stir_pattern[_done] != move:
+		quality = maxf(quality - stir_penalty, 0.0)
+		quality_changed.emit(quality)
+		return AddResult.PENALIZED
+	_done += 1
+	step_progressed.emit(step_index, _done, step.needed())
+	if _done >= step.needed():
+		_advance()
+	return AddResult.ACCEPTED
 
 
 ## Ile sekund gotowania w zakresie już zaliczono (krok HEAT).

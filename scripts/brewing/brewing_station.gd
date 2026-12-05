@@ -7,7 +7,7 @@ signal brew_finished(recipe: PotionRecipe, quality: float)
 signal step_text_changed(text: String)
 signal hint_text_changed(text: String)
 
-const DEFAULT_HINT: String = "LPM – przenoś składniki, moździerz i deskę (nad kociołkiem wsypują) · tłuczek, nóż, pokrętło ognia: LPM + ruch myszy · Esc – wyjście"
+const DEFAULT_HINT: String = "LPM – przenoś składniki, moździerz i deskę (nad kociołkiem wsypują) · tłuczek, nóż, pokrętło, chochla: LPM + ruch myszy · Esc – wyjście"
 
 @export var recipe: PotionRecipe
 @export var cauldron: BrewCauldron
@@ -38,6 +38,12 @@ func _ready() -> void:
 ## Nazwa przedmiotu pod kursorem (z BrewDragController) albo domyślna podpowiedź.
 func on_hover_changed(text: String) -> void:
 	hint_text_changed.emit(text if text != "" else DEFAULT_HINT)
+
+
+## Ruch mieszania z chochli.
+func on_stirred(move: String) -> void:
+	if session.add_stir(move) == BrewingSession.AddResult.ACCEPTED:
+		cauldron.pulse()
 
 
 func _process(delta: float) -> void:
@@ -90,7 +96,7 @@ func _refresh() -> void:
 		lines.append("Gotowe! Jakość: %d%%" % roundi(session.quality * 100.0))
 	else:
 		var step: BrewStep = session.current_step()
-		var done: String = "%d/%d" % [session.step_done(), step.amount]
+		var done: String = "%d/%d" % [session.step_done(), step.needed()]
 		if step.kind == BrewStep.Kind.HEAT:
 			done = "%.1f/%d s" % [session.heat_time(), roundi(step.duration)]
 		lines.append("Krok %d/%d: %s  (%s)" % [session.step_index + 1, recipe.steps.size(), step.describe(), done])

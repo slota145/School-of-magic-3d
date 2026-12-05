@@ -1,4 +1,4 @@
-[gd_scene load_steps=64 format=3]
+[gd_scene load_steps=68 format=3]
 
 [ext_resource type="Script" path="res://scripts/brewing/brewing_station.gd" id="1"]
 [ext_resource type="Resource" path="res://data/potions/refreshing_draught.tres" id="2"]
@@ -28,6 +28,8 @@
 [ext_resource type="Resource" path="res://data/potions/ingredients/silverstem.tres" id="26"]
 [ext_resource type="Script" path="res://scripts/brewing/brew_fire.gd" id="27"]
 [ext_resource type="Script" path="res://scripts/brewing/brew_knob.gd" id="28"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_ladle.gd" id="29"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/ladle.gltf" id="30"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -201,6 +203,10 @@ emission_energy_multiplier = 0.6
 
 [sub_resource type="SphereShape3D" id="knob_pick"]
 radius = 0.035
+
+[sub_resource type="CapsuleShape3D" id="ladle_pick"]
+radius = 0.03
+height = 0.33
 
 [sub_resource type="LabelSettings" id="hud_small"]
 font_size = 18
@@ -461,6 +467,17 @@ shape = SubResource("knife_pick")
 
 [node name="Model" parent="Props/Knife" instance=ExtResource("25")]
 
+[node name="Ladle" type="Area3D" parent="Props" node_paths=PackedStringArray("cauldron")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.62, 0.825, 0.2)
+script = ExtResource("29")
+cauldron = NodePath("../Cauldron")
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Ladle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+shape = SubResource("ladle_pick")
+
+[node name="Model" parent="Props/Ladle" instance=ExtResource("30")]
+
 [node name="Jars" type="Node3D" parent="."]
 
 [node name="Glowmoss" type="Area3D" parent="Jars"]
@@ -542,3 +559,4 @@ label_settings = SubResource("hud_small")
 [connection signal="hint_text_changed" from="." to="Hud/HelpLabel" method="set_text"]
 [connection signal="hover_changed" from="DragController" to="." method="on_hover_changed"]
 [connection signal="level_changed" from="Props/Knob" to="Props/Fire" method="set_level"]
+[connection signal="stirred" from="Props/Ladle" to="." method="on_stirred"]

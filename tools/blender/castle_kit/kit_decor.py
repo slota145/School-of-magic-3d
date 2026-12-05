@@ -235,6 +235,15 @@ def cutting_board(out: str) -> None:
 	export("knife", [blade, handle], [], out)
 
 
+def ladle(out: str) -> None:
+	"""Drewniana chochla: początek na dnie czerpaka, trzonek wzdłuż +Z."""
+	wood = M.wood_dark()
+	bowl = _lathe([(0.0, 0.0), (0.016, 0.003), (0.024, 0.013), (0.025, 0.022), (0.021, 0.022), (0.018, 0.012),
+		(0.0, 0.007)], wood, 14)
+	handle = cyl((0, 0, 0.17), 0.0055, 0.3, wood, seg=8, r2=0.0045)
+	export("ladle", [bowl, handle], [], out)
+
+
 def plant(out: str, name: str = "plant_pot", leaves: int = 11, scale: float = 1.0, seed: int = 4) -> None:
 	rng = random.Random(seed)
 	s = scale
@@ -294,6 +303,7 @@ def build_all(out: str) -> None:
 	cauldron_open(out)
 	mortar(out)
 	cutting_board(out)
+	ladle(out)
 	plant(out)
 	plant(out, "plant_small", 7, 0.55, 8)
 	telescope(out)
