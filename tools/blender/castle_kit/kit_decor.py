@@ -2,8 +2,9 @@
 # rośliny, teleskop, kosz zwojów. Przyścienne: tył na y=0, wystają w -Y.
 import math
 import random
+import bmesh
 import kit_materials as M
-from kit_common import box, cut, cyl, export, fit_uv, jitter, sphere, transform
+from kit_common import _obj, box, cut, cyl, export, fit_uv, jitter, sphere, transform
 
 PARCH = (0.88, 0.8, 0.62)
 
@@ -179,6 +180,41 @@ def cauldron(out: str) -> None:
 	export("cauldron", p, [((-0.45, -0.45, 0), (0.45, 0.45, 0.75))], out)
 
 
+def _lathe(profile: list, mat, seg: int = 24) -> object:
+	"""Bryła obrotowa wokół osi Z z profilu [(r, z), ...]; punkty z r=0 zamykają biegun."""
+	bm = bmesh.new()
+	rings = []
+	for r, z in profile:
+		if r <= 1e-6:
+			rings.append([bm.verts.new((0, 0, z))])
+		else:
+			rings.append([bm.verts.new((r * math.cos(math.tau * k / seg), r * math.sin(math.tau * k / seg), z)) for k in range(seg)])
+	for a, b in zip(rings, rings[1:]):
+		for k in range(seg):
+			k2 = (k + 1) % seg
+			if len(a) == 1:
+				bm.faces.new((a[0], b[k2], b[k]))
+			elif len(b) == 1:
+				bm.faces.new((a[k], a[k2], b[0]))
+			else:
+				bm.faces.new((a[k], a[k2], b[k2], b[k]))
+	return _obj(bm, mat, True)
+
+
+def cauldron_open(out: str) -> None:
+	"""Kociołek pusty w środku, z otwartym wylotem (stanowisko warzenia: ciecz dodaje gra)."""
+	prof = [(0.45 * math.cos(math.radians(a)), 0.45 + 0.36 * math.sin(math.radians(a))) for a in range(-90, 49, 12)]
+	prof += [(0.33, 0.725), (0.335, 0.75), (0.30, 0.762), (0.27, 0.745), (0.27, 0.705)]
+	prof += [(0.42 * math.cos(math.radians(a)), 0.45 + 0.33 * math.sin(math.radians(a))) for a in range(48, -91, -12)]
+	prof[0] = (0.0, prof[0][1])
+	prof[-1] = (0.0, prof[-1][1])
+	p = [_lathe(prof, M.iron())]
+	for i in range(3):
+		a = math.tau * i / 3
+		p.append(transform(cyl((0, 0, 0.15), 0.04, 0.3, M.iron(), seg=6), (0.3 * math.cos(a), 0.3 * math.sin(a), 0)))
+	export("cauldron_open", p, [((-0.45, -0.45, 0), (0.45, 0.45, 0.76))], out)
+
+
 def plant(out: str, name: str = "plant_pot", leaves: int = 11, scale: float = 1.0, seed: int = 4) -> None:
 	rng = random.Random(seed)
 	s = scale
@@ -235,6 +271,7 @@ def build_all(out: str) -> None:
 	rug_runner(out)
 	chest(out)
 	cauldron(out)
+	cauldron_open(out)
 	plant(out)
 	plant(out, "plant_small", 7, 0.55, 8)
 	telescope(out)

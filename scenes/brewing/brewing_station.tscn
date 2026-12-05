@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://scripts/brewing/ingredient_jar.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/brewing/brew_drag_controller.gd" id="6"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/desk.gltf" id="7"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/cauldron.gltf" id="8"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/cauldron_open.gltf" id="8"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/book_open.gltf" id="9"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/floor_stone.gltf" id="10"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall.gltf" id="11"]
@@ -28,14 +28,14 @@ tonemap_mode = 2
 glow_enabled = true
 
 [sub_resource type="CylinderMesh" id="liquid_mesh"]
-top_radius = 0.125
-bottom_radius = 0.125
+top_radius = 0.133
+bottom_radius = 0.133
 height = 0.004
 radial_segments = 32
 
 [sub_resource type="CylinderShape3D" id="zone_shape"]
 height = 0.06
-radius = 0.13
+radius = 0.11
 
 [sub_resource type="TorusMesh" id="marker_ring"]
 inner_radius = 0.028
@@ -133,14 +133,14 @@ liquid = NodePath("Liquid")
 transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
 
 [node name="Liquid" type="MeshInstance3D" parent="Props/Cauldron"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.262, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.203, 0)
 mesh = SubResource("liquid_mesh")
 cast_shadow = 0
 
 [node name="Zone" type="Area3D" parent="Props/Cauldron"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
 script = ExtResource("4")
-surface_height = -0.006
+surface_height = -0.067
 
 [node name="Shape" type="CollisionShape3D" parent="Props/Cauldron/Zone"]
 shape = SubResource("zone_shape")
