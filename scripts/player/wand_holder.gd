@@ -1,13 +1,13 @@
 class_name WandHolder
 extends Node
-## Trzyma różdżkę: za pasem (schowana) albo w dłoni z pozą ręki (WandArmPose). Steruje poświatą końcówki.
+## Trzyma różdżkę: za pasem (schowana) albo w dłoni z pozą ręki (WandArmPose) i zaciśniętą dłonią (HandGrip). Steruje poświatą końcówki.
 
 @export var target: Node
 @export var wand_scene: PackedScene = preload("res://scenes/items/wand.tscn")
 @export var hand_bone: StringName = &"RightHand"
 ## Chwyt w przestrzeni kości dłoni: +Y = palce, +X = kciuk, +Z = wnętrze dłoni.
-@export var grip_offset: Vector3 = Vector3(0.01, 0.05, 0.04)
-@export var grip_rotation_deg: Vector3 = Vector3(15.0, 0.0, -75.0)  # różdżka wychodzi między kciukiem a palcem wskazującym
+@export var grip_offset: Vector3 = Vector3(0.0, 0.095, 0.035)
+@export var grip_rotation_deg: Vector3 = Vector3(10.0, 0.0, -80.0)  # przez pięść, wychodzi przy kciuku
 @export var belt_bone: StringName = &"Hips"
 @export var belt_offset: Vector3 = Vector3(-0.07, 0.03, 0.15)  # +X = lewa strona postaci, +Z = przód
 @export var belt_rotation_deg: Vector3 = Vector3(205.0, 0.0, -30.0)
@@ -17,6 +17,7 @@ extends Node
 	set = set_pose_weight
 
 var _pose: WandArmPose
+var _grip: HandGrip
 var _wand: Node3D
 var _hand: BoneAttachment3D
 var _belt: BoneAttachment3D
@@ -34,6 +35,11 @@ func _ready() -> void:
 	_pose.name = "WandArmPose"
 	skeleton.add_child(_pose)
 	skeleton.move_child(_pose, 0)  # przed fizyką szaty
+	_grip = HandGrip.new()
+	_grip.name = "HandGrip"
+	skeleton.add_child(_grip)
+	skeleton.move_child(_grip, 1)
+	_grip.influence = 1.0 if drawn else 0.0
 	_hand = _make_attachment(skeleton, "WandHandAttachment", hand_bone)
 	_belt = _make_attachment(skeleton, "WandBeltAttachment", belt_bone)
 	_wand = wand_scene.instantiate()
@@ -56,8 +62,10 @@ func set_drawn(value: bool) -> void:
 	if value:
 		_place(true)
 		_tween.tween_property(_pose, "influence", pose_weight, draw_time)
+		_tween.parallel().tween_property(_grip, "influence", 1.0, draw_time)
 	else:
 		_tween.tween_property(_pose, "influence", 0.0, draw_time)
+		_tween.parallel().tween_property(_grip, "influence", 0.0, draw_time)
 		_tween.tween_callback(_place.bind(false))
 
 
