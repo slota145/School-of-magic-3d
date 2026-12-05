@@ -203,7 +203,10 @@ func _build_lighting(g: Node3D) -> void:
 	lm.quality = LightmapGI.BAKE_QUALITY_MEDIUM
 	lm.bounces = 3
 	lm.directional = true
-	_add(g, lm)
+	var baked: String = OUT.get_basename() + ".lmbake"
+	if ResourceLoader.exists(baked):
+		lm.light_data = load(baked)  # zachowaj ostatnie wypalenie
+	_add(_root, lm)  # LightmapGI wypala tylko siatki pod swoim rodzicem -> musi być w korzeniu
 	for z in [6.0, 2.0, -2.0, -10.0]:  # kurz w smugach słońca z okien
 		_place(g, "res://scenes/castle/kit/dust_motes.tscn", Vector3(-5.0, 2.6 if z > -8.0 else 3.2, z - 0.8))
 	var env: WorldEnvironment = WorldEnvironment.new()
@@ -251,15 +254,11 @@ func _on_wall(g: Node3D, item: String, side: String, along: float, y: float, off
 func _build_decor(g: Node3D) -> void:
 	var s: float = STAGE_H
 	# ściany
-	_on_wall(g, "portrait_a", "right", 2.0, 1.75, 0.05, 1.4)
 	_on_wall(g, "wall_shelf", "right", -2.0, 1.9)
-	_on_wall(g, "portrait_b", "right", 6.0, 1.75, 0.05, 1.4)
-	_on_wall(g, "world_map", "right", 10.0, 1.8, 0.05, 1.3)
-	_on_wall(g, "star_chart", "left", 10.0, 1.9)
 	_on_wall(g, "wall_shelf", "left", -6.0, s + 1.6)
 	_on_wall(g, "coat_rack", "back", 6.0, 1.75, 0.25)
-	_on_wall(g, "portrait_c", "back", -4.0, 1.75, 0.05, 1.4)
 	_on_wall(g, "grandfather_clock", "back", -6.2, 0.0, 0.26)
+	_build_pictures(g)
 	# sufit
 	var chandelier: String = "res://scenes/castle/kit/chandelier_lit.tscn"
 	for z in [-6.0, 2.0, 8.0]:
@@ -290,3 +289,74 @@ func _build_decor(g: Node3D) -> void:
 	_place_all(g, PropScatter.scatter(_rng, Rect2(7.0, -3.3, 0.5, 12.6), 0.0, clutter, 5, 1.4, pillars, cw))
 	_place_all(g, PropScatter.scatter(_rng, Rect2(-5.2, 11.1, 3.0, 0.4), 0.0, clutter, 3, 1.0, [], cw))
 	_place_all(g, PropScatter.scatter(_rng, Rect2(-7.6, -11.5, 1.2, 1.5), s, ["book_stack", "scroll"], 2, 0.5))
+
+
+func _build_pictures(g: Node3D) -> void:
+	## Obrazy z assets/textures/decor: [plik, ściana, pozycja wzdłuż, dół obrazu (y), wysokość, przezroczysty]
+	var s: float = STAGE_H
+	var pics: Array = [
+		["portrait_headmaster", "right", 2.0, 1.5, 1.9, false],
+		["portrait_professor_witch", "right", 6.0, 1.5, 1.9, false],
+		["map_kingdom", "right", 10.0, 1.6, 1.3, false],
+		["painting_dragon", "right", -6.0, s + 1.0, 1.7, false],
+		["star_chart_constellations", "left", 10.0, 1.9, 1.8, false],
+		["portrait_headmaster_staff", "back", -4.0, 1.6, 1.9, false],
+		["notice_board", "back", 3.6, 1.4, 1.2, false],
+		["tapestry_wizards", "back", 3.6, 3.0, 2.4, false],
+		["crest_academy", "back", 0.0, 4.3, 1.3, true],
+		["poster_wand_gestures", "front", -7.1, s + 1.2, 1.5, false],
+		["painting_castle_cliff", "front", -1.6, s + 3.1, 1.8, false],
+	]
+	for p in pics:
+		var pic: Node3D = _picture(p[0], p[4], p[5])
+		_add(g, pic)
+		for c in pic.get_children():
+			c.owner = _root
+		match p[1]:
+			"left":
+				pic.position = Vector3(-W, p[3], p[2])
+				pic.rotation_degrees.y = 90
+			"right":
+				pic.position = Vector3(W, p[3], p[2])
+				pic.rotation_degrees.y = -90
+			"back":
+				pic.position = Vector3(p[2], p[3], L)
+				pic.rotation_degrees.y = 180
+			_:
+				pic.position = Vector3(p[2], p[3], -L)
+
+
+func _picture(file: String, height: float, transparent: bool) -> Node3D:
+	## Płaski obraz (rama jest namalowana) na cienkiej desce; dół-środek na licu ściany, przód w +Z.
+	var tex: Texture2D = load("res://assets/textures/decor/%s.png" % file)
+	var size: Vector2 = Vector2(height * tex.get_width() / tex.get_height(), height)
+	var root: Node3D = Node3D.new()
+	root.name = file.to_pascal_case()
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_texture = tex
+	mat.roughness = 1.0
+	if transparent:
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		mat.alpha_scissor_threshold = 0.5
+	var quad: QuadMesh = QuadMesh.new()
+	quad.size = size
+	quad.material = mat
+	var front: MeshInstance3D = MeshInstance3D.new()
+	front.name = "Picture"
+	front.mesh = quad
+	front.position = Vector3(0, size.y * 0.5, 0.05)
+	front.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC  # bez UV2: światło z sond lightmapy
+	root.add_child(front)
+	if not transparent:
+		var board: BoxMesh = BoxMesh.new()
+		board.size = Vector3(size.x * 0.98, size.y * 0.98, 0.045)
+		var wood: StandardMaterial3D = StandardMaterial3D.new()
+		wood.albedo_color = Color(0.22, 0.14, 0.08)
+		board.material = wood
+		var back: MeshInstance3D = MeshInstance3D.new()
+		back.name = "Board"
+		back.mesh = board
+		back.position = Vector3(0, size.y * 0.5, 0.025)
+		back.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		root.add_child(back)
+	return root

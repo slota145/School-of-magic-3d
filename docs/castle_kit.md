@@ -53,8 +53,10 @@ i `PlayerSpawn` – do dopinania korytarzy i kolejnych pomieszczeń.
 ## Wygląd
 - AO wypalane w Blenderze do kolorów wierzchołków (`kit_ao.py`, Cycles) – shader toon je mnoży.
 - `ToonMaterialApplier`: `macro_noise` + `macro_strength` (plamy w skali świata), `grime_height` (ciemniejszy dół ścian).
+- Obrazy na ścianach: `_build_pictures()` w `build_spell_classroom.gd` – płaskie obrazy z `assets/textures/decor/`
+  (rama namalowana, deska z tyłu), światło z sond lightmapy. Lista: plik, ściana, pozycja, dół, wysokość.
 - Rekwizyty dekoracyjne: `kit_decor.py`; drobiazgi rozrzuca `tools/godot/prop_scatter.gd` (`PropScatter`).
 - Post-process gracza: kontury z głębi (`scenes/visual/post_cel.tscn`) i winieta (`vignette.tscn`).
-- **Wypalone światło**: sala ma węzeł `Lighting/LightmapGI`. W edytorze (Forward+) zaznacz go i kliknij
+- **Wypalone światło**: sala ma węzeł `LightmapGI` w korzeniu sceny (wypala tylko siatki pod swoim rodzicem). W edytorze (Forward+) zaznacz go i kliknij
   **Bake Lightmaps** – architektura i duże meble mają UV2 (import `light_baking=2`), drobiazgi biorą światło z sond.
   Po ponownym `build_spell_classroom.gd` trzeba wypalić jeszcze raz.
