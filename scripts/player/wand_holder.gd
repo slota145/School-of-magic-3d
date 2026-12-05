@@ -6,8 +6,8 @@ extends Node
 @export var wand_scene: PackedScene = preload("res://scenes/items/wand.tscn")
 @export var hand_bone: StringName = &"RightHand"
 ## Chwyt w przestrzeni kości dłoni: +Y = palce, +X = kciuk, +Z = wnętrze dłoni.
-@export var grip_offset: Vector3 = Vector3(0.0, 0.095, 0.035)
-@export var grip_rotation_deg: Vector3 = Vector3(10.0, 0.0, -80.0)  # przez pięść, wychodzi przy kciuku
+@export var grip_offset: Vector3 = Vector3(0.027, 0.069, 0.031)  # środek otworu pięści
+@export var grip_rotation_deg: Vector3 = Vector3(0.0, 0.0, -99.0)  # wzdłuż otworu pięści, wychodzi przy kciuku
 @export var belt_bone: StringName = &"Hips"
 @export var belt_offset: Vector3 = Vector3(-0.07, 0.03, 0.15)  # +X = lewa strona postaci, +Z = przód
 @export var belt_rotation_deg: Vector3 = Vector3(205.0, 0.0, -30.0)
