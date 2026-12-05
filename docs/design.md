@@ -83,7 +83,7 @@ Zbieranie składników w zamku/okolicy → warzenie w kociołku → efekty (lecz
 4. Ogień: pokrętło (LPM + mysz), temperatura z bezwładnością, krok HEAT, przypalanie powyżej 92%. ✅
 5. Mieszanie chochlą: StirTracker (obroty CW/CCW, pociągnięcia w 8 kierunkach), krok STIR. ✅
 6. Księga: strony z SubViewport (lista kroków + bieżący krok), kliknięcie przybliża kamerę. ✅
-7. Jakość, ekwipunek, wejście z sali.
+7. Ocena (PotionGrade), ekwipunek (autoload Inventory, zapis user://inventory.cfg, lista w menu pauzy), wejście z sali: [E] przy kociołku → nakładka (SubViewport, pauza), Esc wraca. ✅
 - [?] Skąd składniki: sklep, zbieranie, nagrody
 
 ## 7. Styl graficzny

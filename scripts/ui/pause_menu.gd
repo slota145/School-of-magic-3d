@@ -9,6 +9,7 @@ signal pause_toggled(paused: bool)
 @onready var _main_panel: Control = %MainPanel
 @onready var _settings: SettingsMenu = %SettingsMenu
 @onready var _resume_button: Button = %ResumeButton
+@onready var _potions_label: Label = %PotionsLabel
 
 
 func _ready() -> void:
@@ -35,6 +36,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func pause() -> void:
 	get_tree().paused = true
 	visible = true
+	_update_potions()
 	_close_settings()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	pause_toggled.emit(true)
@@ -56,3 +58,11 @@ func _close_settings() -> void:
 	_settings.visible = false
 	_main_panel.visible = true
 	_resume_button.grab_focus()
+
+
+## Mikstury z ekwipunku (autoload Inventory, jeśli jest).
+func _update_potions() -> void:
+	var inventory: Node = get_node_or_null(^"/root/Inventory")
+	var lines: PackedStringArray = inventory.describe() if inventory else PackedStringArray()
+	_potions_label.text = "Mikstury:\n" + "\n".join(lines) if lines.size() > 0 else "Mikstury: brak"
+	_potions_label.visible = inventory != null

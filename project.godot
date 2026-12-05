@@ -12,6 +12,7 @@ renderer/rendering_method="forward_plus"
 [autoload]
 
 GameSettings="*res://scripts/autoload/game_settings.gd"
+Inventory="*res://scripts/autoload/inventory.gd"
 
 [input]
 

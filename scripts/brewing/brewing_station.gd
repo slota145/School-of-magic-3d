@@ -39,6 +39,8 @@ func _ready() -> void:
 
 ## Nazwa przedmiotu pod kursorem (z BrewDragController) albo domyślna podpowiedź.
 func on_hover_changed(text: String) -> void:
+	if session.is_finished or session.is_ruined:
+		return
 	hint_text_changed.emit(text if text != "" else DEFAULT_HINT)
 
 
@@ -82,12 +84,14 @@ func _update_board_guides() -> void:
 
 func _on_finished(quality: float) -> void:
 	_refresh()
+	hint_text_changed.emit("Mikstura gotowa: %s! Esc – zabierz ją i wyjdź" % PotionGrade.describe(quality))
 	brew_finished.emit(recipe, quality)
 
 
-func _on_ruined(_reason: String) -> void:
+func _on_ruined(reason: String) -> void:
 	cauldron.set_liquid_color(ruined_color)
 	_refresh()
+	hint_text_changed.emit("Mikstura zepsuta: %s. Esc – wyjście" % reason)
 
 
 func _refresh() -> void:
@@ -95,8 +99,10 @@ func _refresh() -> void:
 	var status: String = "Jakość: %d%%" % roundi(session.quality * 100.0)
 	if session.is_ruined:
 		head += " · zepsuta!"
+		status = "Składniki przepadły.\nEsc – wyjście"
 	elif session.is_finished:
-		head += " · gotowe!"
+		head += " · gotowe: " + PotionGrade.describe(session.quality)
+		status = "Ocena: %s\n\nEsc – zabierz miksturę" % PotionGrade.describe(session.quality)
 	else:
 		var step: BrewStep = session.current_step()
 		var done: String = "%d/%d" % [session.step_done(), step.needed()]

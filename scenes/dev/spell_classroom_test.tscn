@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/castle/rooms/spell_classroom.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/brewing_spot.tscn" id="brew_spot"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/spell_hud.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4"]
@@ -15,6 +16,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 10.5)
 [node name="SpellHud" parent="." instance=ExtResource("3")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("4")]
+
+[node name="BrewingSpot" parent="." instance=ExtResource("brew_spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.8, -5.2)
 
 [connection signal="gesture_started" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_gesture_started"]
 [connection signal="gesture_point_added" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_point_added"]

@@ -112,6 +112,16 @@ func _init() -> void:
 	moves.append_array(tr.finish())
 	_check("pociągnięcia tam i z powrotem", moves == PackedStringArray(["E", "W"]))
 
+	_check("ocena jakości", PotionGrade.name_of(0.95) == "Wyborna" and PotionGrade.name_of(0.7) == "Dobra" \
+		and PotionGrade.name_of(0.5) == "Przeciętna" and PotionGrade.name_of(0.1) == "Słaba")
+	var inv: Node = load("res://scripts/autoload/inventory.gd").new()
+	inv.persistent = false
+	var named: PotionRecipe = PotionRecipe.new()
+	named.display_name = "Test"
+	inv.add_potion(named, 0.98)
+	_check("ekwipunek dodaje miksturę", inv.potions.size() == 1 and inv.describe()[0] == "Test – Wyborna (98%)")
+	inv.free()
+
 	var real: PotionRecipe = load("res://data/potions/refreshing_draught.tres")
 	_check("przepis z data/ ma kroki", real != null and real.steps.size() > 0)
 	for st in real.steps if real else []:
