@@ -7,13 +7,15 @@ signal brew_finished(recipe: PotionRecipe, quality: float)
 signal step_text_changed(text: String)
 signal hint_text_changed(text: String)
 
-const DEFAULT_HINT: String = "LPM – przenoś składniki, moździerz i deskę (nad kociołkiem wsypują) · tłuczek, nóż, pokrętło, chochla: LPM + ruch myszy · Esc – wyjście"
+const DEFAULT_HINT: String = "Księga: kliknij · LPM: przenoś (naczynia nad kociołkiem wsypują) · narzędzia: LPM + ruch myszy · Esc: wyjście"
 
 @export var recipe: PotionRecipe
 @export var cauldron: BrewCauldron
 ## Deska: dostaje linie pomocnicze z najbliższego kroku krojenia.
 @export var board: BrewBoard
 @export var fire: BrewFire
+## Księga: pokazuje kroki przepisu.
+@export var book: BrewRecipeBook
 @export var ruined_color: Color = Color(0.3, 0.25, 0.15)
 
 var session: BrewingSession
@@ -89,20 +91,24 @@ func _on_ruined(_reason: String) -> void:
 
 
 func _refresh() -> void:
-	var lines: PackedStringArray = [recipe.display_name]
+	var head: String = recipe.display_name
+	var status: String = "Jakość: %d%%" % roundi(session.quality * 100.0)
 	if session.is_ruined:
-		lines.append("Mikstura zepsuta!")
+		head += " · zepsuta!"
 	elif session.is_finished:
-		lines.append("Gotowe! Jakość: %d%%" % roundi(session.quality * 100.0))
+		head += " · gotowe!"
 	else:
 		var step: BrewStep = session.current_step()
 		var done: String = "%d/%d" % [session.step_done(), step.needed()]
 		if step.kind == BrewStep.Kind.HEAT:
 			done = "%.1f/%d s" % [session.heat_time(), roundi(step.duration)]
-		lines.append("Krok %d/%d: %s  (%s)" % [session.step_index + 1, recipe.steps.size(), step.describe(), done])
-		lines.append("Jakość: %d%%" % roundi(session.quality * 100.0))
+		head += " · krok %d/%d (%s)" % [session.step_index + 1, recipe.steps.size(), done]
+		status = "Postęp: %s\n%s" % [done, status]
+	var lines: PackedStringArray = [head + " · jakość %d%%" % roundi(session.quality * 100.0)]
 	if fire:
 		_shown_temp = roundi(fire.temperature * 100.0)
 		lines.append("Wywar: %s (%d%%)%s" % [BrewStep.temp_name(fire.temperature), _shown_temp,
 			"  – przypala się!" if session.is_burning() else ""])
 	step_text_changed.emit("\n".join(lines))
+	if book:
+		book.show_state(recipe, session.step_index, status, session.is_finished, session.is_ruined)

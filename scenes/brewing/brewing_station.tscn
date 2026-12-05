@@ -1,4 +1,4 @@
-[gd_scene load_steps=68 format=3]
+[gd_scene load_steps=70 format=3]
 
 [ext_resource type="Script" path="res://scripts/brewing/brewing_station.gd" id="1"]
 [ext_resource type="Resource" path="res://data/potions/refreshing_draught.tres" id="2"]
@@ -30,6 +30,8 @@
 [ext_resource type="Script" path="res://scripts/brewing/brew_knob.gd" id="28"]
 [ext_resource type="Script" path="res://scripts/brewing/brew_ladle.gd" id="29"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/ladle.gltf" id="30"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_recipe_book.gd" id="31"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_camera_zoom.gd" id="32"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -218,12 +220,13 @@ font_size = 22
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
-[node name="BrewingStation" type="Node3D" node_paths=PackedStringArray("cauldron", "board", "fire")]
+[node name="BrewingStation" type="Node3D" node_paths=PackedStringArray("cauldron", "board", "fire", "book")]
 script = ExtResource("1")
 recipe = ExtResource("2")
 cauldron = NodePath("Props/Cauldron")
 board = NodePath("Props/Board")
 fire = NodePath("Props/Fire")
+book = NodePath("Props/Book/RecipeBook")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")
@@ -245,10 +248,12 @@ shadow_bias = 0.02
 shadow_normal_bias = 0.3
 
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 0.759, 0.651, 0, -0.651, 0.759, 0, 1.7, 1.0)
 current = true
 fov = 50.0
+script = ExtResource("32")
+target = NodePath("../Props/Book")
 
 [node name="Props" type="Node3D" parent="."]
 
@@ -261,7 +266,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -0.6)
 [node name="Desk" parent="Props" instance=ExtResource("7")]
 
 [node name="Book" parent="Props" instance=ExtResource("9")]
-transform = Transform3D(0.985, 0, 0.174, 0, 1, 0, -0.174, 0, 0.985, -0.08, 0.8, -0.2)
+transform = Transform3D(0.995, 0, 0.1, 0, 1, 0, -0.1, 0, 0.995, -0.06, 0.8, -0.2)
+
+[node name="RecipeBook" type="Area3D" parent="Props/Book"]
+script = ExtResource("31")
 
 [node name="Candle" parent="Props" instance=ExtResource("17")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.8, -0.3)
@@ -560,3 +568,4 @@ label_settings = SubResource("hud_small")
 [connection signal="hover_changed" from="DragController" to="." method="on_hover_changed"]
 [connection signal="level_changed" from="Props/Knob" to="Props/Fire" method="set_level"]
 [connection signal="stirred" from="Props/Ladle" to="." method="on_stirred"]
+[connection signal="zoom_toggled" from="Props/Book/RecipeBook" to="Camera3D" method="toggle"]

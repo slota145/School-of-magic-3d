@@ -11,7 +11,11 @@ signal stirred(move: String)
 @export var stir_radius: float = 0.1
 ## Ułamek promienia na piksel ruchu myszy.
 @export var sensitivity: float = 0.006
-@export var tilt_deg: float = 18.0
+## Wysokość i promień wylotu kociołka (lokalnie): trzonek zawsze przechodzi przez otwór.
+@export var rim_height: float = 0.26
+@export var rim_clear_radius: float = 0.07
+## Pochylenie trzonka w stronę gracza (przesunięcie na wysokości wylotu).
+@export var lean: Vector3 = Vector3(0.02, 0.0, 0.035)
 ## Zanurzenie czerpaka pod taflą.
 @export var dip: float = 0.03
 
@@ -59,11 +63,12 @@ func tool_motion(relative: Vector2) -> void:
 	global_transform = _pose()
 
 
-## Czerpak w punkcie `_pos` dysku, trzonek pochylony na zewnątrz kociołka.
+## Czerpak w punkcie `_pos` dysku; trzonek celuje w punkt wylotu leżący wewnątrz otworu.
 func _pose() -> Transform3D:
 	var c: Transform3D = cauldron.global_transform
 	var flat: Vector3 = Vector3(_pos.x, 0.0, _pos.y) * stir_radius
-	var tip: Vector3 = c * Vector3(flat.x, liquid_height - dip, flat.z)
-	var out: Vector3 = Vector3(_pos.x, 0.0, _pos.y)
-	var axis: Vector3 = Vector3.UP.cross(out.normalized()) if out.length() > 0.05 else Vector3.RIGHT
-	return Transform3D(Basis(axis, deg_to_rad(tilt_deg) * clampf(out.length() + 0.3, 0.0, 1.0)), tip)
+	var tip: Vector3 = Vector3(flat.x, liquid_height - dip, flat.z)
+	var rim: Vector3 = (flat * 0.6 + lean).limit_length(rim_clear_radius)
+	rim.y = rim_height
+	var up: Vector3 = c.basis * (rim - tip).normalized()
+	return Transform3D(Basis(Quaternion(Vector3.UP, up)), c * tip)
