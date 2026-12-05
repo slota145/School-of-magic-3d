@@ -118,7 +118,9 @@ def rug() -> None:
 		d.polygon([(cx, cy - 22), (cx + 24, cy), (cx, cy + 22), (cx - 24, cy)], fill=(200, 140, 60))
 		for s in (-1, 1):
 			d.ellipse((cx + s * 80 - 8, cy - 8, cx + s * 80 + 8, cy + 8), fill=(200, 140, 60))
-	save("rug_runner.png", brushed(im, 0.07))
+	painted = os.path.join(OUT, "rug_runner_ornament.png")  # chodnik malowany (AI) ma pierwszeństwo
+	gen = brushed(im, 0.07)  # liczone zawsze – losowość kolejnych tekstur bez zmian
+	save("rug_runner.png", Image.open(painted).convert("RGB") if os.path.exists(painted) else gen)
 
 
 def clock_face() -> None:

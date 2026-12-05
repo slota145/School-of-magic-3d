@@ -18,7 +18,7 @@ mechaniki/designu i nie da się go wykonać bez niego.
 - `docs/` – dokumentacja
 - `assets/animations/` – biblioteki animacji (Mixamo → `tools/blender/pack_mixamo.py`, retarget przez BoneMap)
 - `tools/blender/` – skrypty Blendera (`blender -b -P skrypt.py -- args`); `tools/godot/` – skrypty `godot --headless -s`
-- `tools/images/` – obróbka obrazków AI (python3 + opencv): `remove_fake_bg.py` (tło → alfa), `make_tileable.py` (tekstura seamless)
+- `tools/images/` – obróbka obrazków AI (python3 + opencv): `remove_fake_bg.py` (tło → alfa), `make_tileable.py` (tekstura seamless), `make_normal_map.py` (wypukłość → `<tekstura>_normal.png`)
 - Testy: `godot --headless -s tools/godot/test_*.gd` (np. `test_stroke_recognizer.gd`) – uruchamiaj po zmianach w logice
 - Efekty zaklęć: `SpellData.effect_scene` (sceny w `scenes/spells/`, metoda `setup(spell, caster, aim, origin, target)`), tworzy je `SpellEffectSpawner` gracza; błyski światła: `SpellFlash.spawn()`
 

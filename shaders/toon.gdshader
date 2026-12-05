@@ -3,6 +3,8 @@ shader_type spatial;
 
 uniform sampler2D albedo_texture : source_color, hint_default_white, filter_linear_mipmap, repeat_enable;
 uniform vec4 albedo_color : source_color = vec4(1.0);
+uniform sampler2D normal_texture : hint_normal, filter_linear_mipmap, repeat_enable;  // płaska, gdy brak mapy
+uniform float normal_strength : hint_range(0.0, 3.0) = 1.0;
 uniform float shade_threshold : hint_range(-1.0, 1.0) = 0.05;
 uniform float shade_softness : hint_range(0.0, 0.5) = 0.04;
 uniform float lit_strength : hint_range(0.0, 2.0) = 1.0;
@@ -50,6 +52,8 @@ void fragment() {
 		col *= 1.0 - (1.0 - smoothstep(0.0, grime_height, v_world_pos.y)) * grime_strength * vertical;
 	}
 	ALBEDO = col;
+	NORMAL_MAP = texture(normal_texture, UV).rgb;
+	NORMAL_MAP_DEPTH = normal_strength;
 }
 
 void light() {

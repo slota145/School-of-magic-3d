@@ -30,6 +30,7 @@ func _init() -> void:
 	toon.set("macro_noise", load("res://assets/textures/castle/macro_noise.png"))
 	toon.set("macro_strength", 0.6)
 	toon.set("grime_height", 1.6)
+	toon.set("normal_strength", 0.5)  # wypukłość cegieł/kamieni z map *_normal.png
 	_add(_root, toon)
 	var packed: PackedScene = PackedScene.new()
 	var err: int = packed.pack(_root)

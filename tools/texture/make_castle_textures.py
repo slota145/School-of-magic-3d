@@ -23,7 +23,21 @@ def noise(size: int, sigma: float) -> np.ndarray:
 	return (n - n.mean()) / (n.std() + 1e-6)
 
 
+# Tekstury malowane (AI, obrobione tools/images/) zastępują generowane, jeśli plik istnieje.
+# Generator i tak liczy swoją wersję, żeby losowość kolejnych tekstur się nie zmieniła.
+OVERRIDES = {
+	"wood_planks.png": "wood_planks_painted.png",
+	"stone_wall.png": "sandstone_bricks_muted.png",
+	"flagstone.png": "flagstone_runes.png",
+}
+
+
 def save(name: str, rgb: np.ndarray) -> None:
+	src = os.path.join(OUT, OVERRIDES.get(name, ""))
+	if name in OVERRIDES and os.path.exists(src):
+		Image.open(src).convert("RGB").save(os.path.join(OUT, name))
+		print("saved", name, "<-", OVERRIDES[name])
+		return
 	img = Image.fromarray((np.clip(rgb, 0, 1) * 255).astype(np.uint8))
 	img.save(os.path.join(OUT, name))
 	print("saved", name)
@@ -103,10 +117,6 @@ def wood_planks() -> None:
 		for sx in (seam, (seam + s // 2 + int(rng.integers(-100, 100))) % s):
 			img[r * pw:(r + 1) * pw, sx:sx + 3] *= 0.5
 	img *= (1 + 0.13 * g)[..., None]
-	krea = os.path.join(OUT, "wood_planks_painted.png")  # deski z Krea mają pierwszeństwo (rng zużyty jak wcześniej)
-	if os.path.exists(krea):
-		Image.open(krea).convert("RGB").save(os.path.join(OUT, "wood_planks.png"))
-		return
 	save("wood_planks.png", img)
 
 

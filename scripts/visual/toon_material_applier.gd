@@ -8,6 +8,8 @@ extends Node
 @export var outline_shader: Shader = preload("res://shaders/outline.gdshader")
 @export var outline_color: Color = Color(0.07, 0.05, 0.1)
 @export_range(0.0, 0.05, 0.0005) var outline_width: float = 0.004
+## Mapa normalnych: z materiału albo plik `<tekstura>_normal.png` obok tekstury.
+@export_range(0.0, 3.0) var normal_strength: float = 1.0
 ## Materiały świecące (np. szyby) zostają bez zmian.
 @export var keep_emissive: bool = true
 @export_group("World variation")
@@ -42,6 +44,10 @@ func _apply(mesh_instance: MeshInstance3D) -> void:
 		toon.shader = toon_shader
 		toon.set_shader_parameter("albedo_texture", src.albedo_texture)
 		toon.set_shader_parameter("albedo_color", src.albedo_color)
+		var normal: Texture2D = _find_normal(src)
+		if normal:
+			toon.set_shader_parameter("normal_texture", normal)
+			toon.set_shader_parameter("normal_strength", normal_strength)
 		if macro_noise:
 			toon.set_shader_parameter("macro_noise", macro_noise)
 			toon.set_shader_parameter("macro_strength", macro_strength)
@@ -56,3 +62,12 @@ func _apply(mesh_instance: MeshInstance3D) -> void:
 		mesh_instance.set_surface_override_material(i, toon)
 	if all_emissive and keep_emissive:
 		mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # szyby przepuszczają słońce
+
+
+func _find_normal(src: BaseMaterial3D) -> Texture2D:
+	if src.normal_enabled and src.normal_texture:
+		return src.normal_texture
+	if src.albedo_texture == null or src.albedo_texture.resource_path.is_empty():
+		return null
+	var path: String = src.albedo_texture.resource_path.get_basename() + "_normal.png"
+	return load(path) as Texture2D if ResourceLoader.exists(path) else null

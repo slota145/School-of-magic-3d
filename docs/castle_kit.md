@@ -54,6 +54,10 @@ i `PlayerSpawn` – do dopinania korytarzy i kolejnych pomieszczeń.
 
 ## Wygląd
 - AO wypalane w Blenderze do kolorów wierzchołków (`kit_ao.py`, Cycles) – shader toon je mnoży.
+- Tekstury malowane (AI) zastępują generowane: `OVERRIDES` w `make_castle_textures.py` (ściany = `sandstone_bricks_muted`,
+  posadzka = `flagstone_runes`, deski = `wood_planks_painted`), chodnik = `rug_runner_ornament` w `make_decor_textures.py`.
+- Wypukłość: mapy `<tekstura>_normal.png` (np. `stone_wall_normal.png`) robi `tools/images/make_normal_map.py`;
+  `ToonMaterialApplier` znajduje je sam po nazwie, siła `normal_strength` (sala: 0.5). Import: `compress/normal_map=1`.
 - `ToonMaterialApplier`: `macro_noise` + `macro_strength` (plamy w skali świata), `grime_height` (ciemniejszy dół ścian).
 - Obrazy na ścianach: `_build_pictures()` w `build_spell_classroom.gd` – płaskie obrazy z `assets/textures/decor/`
   (rama namalowana, deska z tyłu), światło z sond lightmapy. Lista: plik, ściana, pozycja, dół, wysokość.
