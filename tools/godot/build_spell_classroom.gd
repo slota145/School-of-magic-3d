@@ -30,6 +30,7 @@ func _init() -> void:
 	toon.set("macro_noise", load("res://assets/textures/castle/macro_noise.png"))
 	toon.set("macro_strength", 0.6)
 	toon.set("grime_height", 1.6)
+	toon.set("fill_light", 0.07)  # jaśniejsze cienie
 	toon.set("normal_strength", 0.5)  # wypukłość cegieł/kamieni z map *_normal.png
 	_add(_root, toon)
 	var packed: PackedScene = PackedScene.new()
@@ -210,6 +211,13 @@ func _build_lighting(g: Node3D) -> void:
 	if ResourceLoader.exists(baked):
 		lm.light_data = load(baked)  # zachowaj ostatnie wypalenie
 	_add(_root, lm)  # LightmapGI wypala tylko siatki pod swoim rodzicem -> musi być w korzeniu
+	# Mgła tylko we wnętrzu: globalna mgła na zewnątrz łapie słońce i przecieka przez mury jasnymi smugami.
+	var fog: FogVolume = FogVolume.new()
+	fog.name = "InteriorFog"
+	fog.size = Vector3(W * 2.0, 12.0, L * 2.0)
+	fog.material = load("res://assets/materials/classroom_fog.tres")
+	_add(g, fog)
+	fog.position = Vector3(0, 6.0, 0)
 	for z in [6.0, 2.0, -2.0, -10.0]:  # kurz w smugach słońca z okien
 		_place(g, "res://scenes/castle/kit/dust_motes.tscn", Vector3(-5.0, 2.6 if z > -8.0 else 3.2, z - 0.8))
 	var env: WorldEnvironment = WorldEnvironment.new()

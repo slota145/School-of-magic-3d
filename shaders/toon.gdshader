@@ -19,6 +19,7 @@ uniform float macro_strength : hint_range(0.0, 1.0) = 0.0;
 uniform float grime_height = 0.0;               // wys. ciemnienia ścian przy podłodze (m)
 uniform float grime_strength : hint_range(0.0, 1.0) = 0.35;
 uniform float vertex_ao_strength : hint_range(0.0, 1.0) = 1.0;  // AO wypalone w kolorach wierzchołków
+uniform float fill_light : hint_range(0.0, 0.5) = 0.0;  // światło wypełniające: rozjaśnia cienie
 
 varying vec3 v_world_pos;
 varying vec3 v_world_normal;
@@ -52,6 +53,7 @@ void fragment() {
 		col *= 1.0 - (1.0 - smoothstep(0.0, grime_height, v_world_pos.y)) * grime_strength * vertical;
 	}
 	ALBEDO = col;
+	EMISSION = col * fill_light;
 	NORMAL_MAP = texture(normal_texture, UV).rgb;
 	NORMAL_MAP_DEPTH = normal_strength;
 }

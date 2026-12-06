@@ -84,6 +84,7 @@
 [ext_resource type="Script" path="res://scripts/visual/toon_material_applier.gd" id="82_3yj55"]
 [ext_resource type="Texture2D" path="res://assets/textures/castle/macro_noise.png" id="83_6aaxa"]
 
+[ext_resource type="FogMaterial" path="res://assets/materials/classroom_fog.tres" id="90_fog"]
 [sub_resource type="StandardMaterial3D" id="mat"]
 cull_mode = 2
 shading_mode = 0
@@ -1467,6 +1468,11 @@ draw_pass_1 = SubResource("QuadMesh_1wcoj")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting" unique_id=1582503571]
 environment = ExtResource("76_wtvtb")
 
+[node name="InteriorFog" type="FogVolume" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+size = Vector3(16, 12, 24)
+material = ExtResource("90_fog")
+
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=646119212]
 directional = true
 light_data = ExtResource("77_qdtgo")
@@ -1510,3 +1516,4 @@ normal_strength = 0.5
 macro_noise = ExtResource("83_6aaxa")
 macro_strength = 0.6
 grime_height = 1.6
+fill_light = 0.07

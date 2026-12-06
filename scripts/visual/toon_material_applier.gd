@@ -17,6 +17,8 @@ extends Node
 @export var macro_noise: Texture2D
 @export_range(0.0, 1.0) var macro_strength: float = 0.0
 @export var grime_height: float = 0.0
+## Światło wypełniające (0..0.5) – rozjaśnia cienie niezależnie od lightmapy.
+@export_range(0.0, 0.5) var fill_light: float = 0.0
 @export_group("")
 
 var _cache: Dictionary = {}  # BaseMaterial3D -> ShaderMaterial (wspólne dla powtarzanych modeli)
@@ -52,6 +54,7 @@ func _apply(mesh_instance: MeshInstance3D) -> void:
 			toon.set_shader_parameter("macro_noise", macro_noise)
 			toon.set_shader_parameter("macro_strength", macro_strength)
 		toon.set_shader_parameter("grime_height", grime_height)
+		toon.set_shader_parameter("fill_light", fill_light)
 		if outline_width > 0.0:
 			var outline: ShaderMaterial = ShaderMaterial.new()
 			outline.shader = outline_shader
