@@ -55,3 +55,4 @@ mechaniki/designu i nie da się go wykonać bez niego.
 - Główna gałąź: `main`. Masz stałą zgodę użytkownika na scalanie do `main` bez pytania:
   po skończonym zadaniu (testy przechodzą) scal gałąź roboczą do `main` i wypchnij.
 - Kit zamku i sala zaklęć: patrz `docs/castle_kit.md` (regeneracja, konwencje, współrzędne).
+- Plan zamku (umowny szkic układu pięter): `docs/castle_plan.md`.
