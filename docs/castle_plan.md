@@ -25,7 +25,8 @@ Północ = góra rysunku.
 - **Klatka schodowa** po wschodniej stronie korytarza wschodniego (dwa biegi i podest).
 - Pozostałe sale na tym piętrze (beżowe, jeszcze bez przeznaczenia): dwie na północy,
   wysunięta na północny wschód, dwie po wschodniej stronie za klatką schodową i duża
-  w narożniku południowo-wschodnim.
+  w narożniku południowo-wschodnim. **Niepodpisane pomieszczenia to tylko wypełniacze** –
+  mogą mieć zupełnie inny kształt, wielkość i liczbę; ustalone są tylko podpisane.
 
 Legenda szkicu: beżowe wypełnienie = pomieszczenia na tym piętrze; szary obrys bez
 wypełnienia = wysokie przestrzenie z niższego piętra; kreskowanie = schody.
