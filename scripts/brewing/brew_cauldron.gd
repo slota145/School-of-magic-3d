@@ -18,8 +18,21 @@ signal ingredient_added(portion: IngredientPortion)
 @export var steam: CPUParticles3D
 @export var bubble_temp: float = 0.4
 @export var steam_temp: float = 0.7
+@export_group("Tafla")
+@export var liquid_shader: Shader = preload("res://shaders/cauldron_liquid.gdshader")
+## Kopnięcie wiru (rad/s) przy udanym mieszaniu i jego wygasanie (1/s).
+@export var swirl_kick: float = 3.0
+@export var swirl_damping: float = 0.8
+## Wolny dryf wiru (rad/s), zawsze obecny; skręcenie środka na 1 rad/s wiru i limit prędkości.
+@export var swirl_drift: float = 0.15
+@export var twist_per_speed: float = 0.4
+@export var max_swirl_speed: float = 8.0
+@export_group("")
 
 var _liquid_mat: StandardMaterial3D
+var _surface_mat: ShaderMaterial
+var _spin: float = 0.0
+var _swirl_speed: float = 0.0
 var _model_scale: Vector3
 var _color_tween: Tween
 var _splash_tween: Tween
@@ -34,8 +47,12 @@ func _ready() -> void:
 	_liquid_mat.emission = base_color
 	_liquid_mat.emission_energy_multiplier = 0.4
 	_liquid_mat.roughness = 0.2
+	_surface_mat = ShaderMaterial.new()
+	_surface_mat.shader = liquid_shader
+	_set_color(base_color)
+	_set_glow(0.4)
 	if liquid:
-		liquid.material_override = _liquid_mat
+		liquid.material_override = _surface_mat
 	if model:
 		_model_scale = model.scale
 		_apply_brew_material.call_deferred()  # po ToonMaterialApplier
@@ -50,8 +67,16 @@ func _apply_brew_material() -> void:
 				mi.set_surface_override_material(i, _liquid_mat)
 
 
+func _process(delta: float) -> void:
+	_swirl_speed = move_toward(_swirl_speed, 0.0, _swirl_speed * swirl_damping * delta + 0.001)
+	_spin = fmod(_spin + (_swirl_speed + swirl_drift) * delta, TAU)
+	_surface_mat.set_shader_parameter(&"spin", _spin)
+	_surface_mat.set_shader_parameter(&"twist", _swirl_speed * twist_per_speed)
+
+
 ## Wygląd wrzenia wg temperatury 0..1.
 func set_temperature(t: float) -> void:
+	_surface_mat.set_shader_parameter(&"heat", t)
 	if bubbles:
 		bubbles.emitting = t > bubble_temp
 		bubbles.speed_scale = clampf(remap(t, bubble_temp, 1.0, 0.5, 1.6), 0.5, 1.6)
@@ -61,15 +86,26 @@ func set_temperature(t: float) -> void:
 
 ## Krótki rozbłysk wywaru (np. udany ruch mieszania).
 func pulse() -> void:
-	create_tween().tween_property(_liquid_mat, "emission_energy_multiplier", 0.4, 0.4).from(1.6)
+	_swirl_speed = minf(_swirl_speed + swirl_kick, max_swirl_speed)
+	create_tween().tween_method(_set_glow, 1.6, 0.4, 0.4)
 
 
 func set_liquid_color(color: Color) -> void:
 	if _color_tween:
 		_color_tween.kill()
-	_color_tween = create_tween().set_parallel()
-	_color_tween.tween_property(_liquid_mat, "albedo_color", color, color_time)
-	_color_tween.tween_property(_liquid_mat, "emission", color, color_time)
+	_color_tween = create_tween()
+	_color_tween.tween_method(_set_color, _liquid_mat.albedo_color, color, color_time)
+
+
+func _set_color(color: Color) -> void:
+	_liquid_mat.albedo_color = color
+	_liquid_mat.emission = color
+	_surface_mat.set_shader_parameter(&"color", color)
+
+
+func _set_glow(value: float) -> void:
+	_liquid_mat.emission_energy_multiplier = value
+	_surface_mat.set_shader_parameter(&"glow", value)
 
 
 ## Składnik wsypany bez animacji spadania (np. z moździerza).
@@ -98,4 +134,4 @@ func _splash() -> void:
 	_splash_tween = create_tween()
 	_splash_tween.tween_property(model, "scale", squash, 0.08)
 	_splash_tween.tween_property(model, "scale", _model_scale, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	_splash_tween.parallel().tween_property(_liquid_mat, "emission_energy_multiplier", 0.4, 0.5).from(2.0)
+	_splash_tween.parallel().tween_method(_set_glow, 2.0, 0.4, 0.5)

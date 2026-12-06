@@ -49,11 +49,10 @@ ambient_light_energy = 0.35
 tonemap_mode = 2
 glow_enabled = true
 
-[sub_resource type="CylinderMesh" id="liquid_mesh"]
-top_radius = 0.133
-bottom_radius = 0.133
-height = 0.004
-radial_segments = 32
+[sub_resource type="PlaneMesh" id="liquid_mesh"]
+size = Vector2(0.27, 0.27)
+subdivide_width = 48
+subdivide_depth = 48
 
 [sub_resource type="CylinderShape3D" id="zone_shape"]
 height = 0.06
