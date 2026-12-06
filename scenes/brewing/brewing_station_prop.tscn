@@ -1,0 +1,318 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/desk.gltf" id="1_m4q83"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/book_open.gltf" id="2_3vx6u"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/candle.gltf" id="3_81hoj"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/cauldron_open.gltf" id="4_u1vws"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/mortar.gltf" id="5_j5lr4"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/pestle.gltf" id="6_ys3ro"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/cutting_board.gltf" id="7_3xkw0"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/knife.gltf" id="8_7j87w"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/ladle.gltf" id="9_mqff4"]
+[ext_resource type="Script" path="res://scripts/brewing/decor_jar.gd" id="10_lw5vx"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/glowmoss.tres" id="11_wltj5"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/sunroot.tres" id="12_xah8m"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/moon_petal.tres" id="13_mn1p7"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/ember_ash.tres" id="14_ultam"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/silverstem.tres" id="15_8tw3p"]
+
+[sub_resource type="CylinderMesh" id="stand_mesh"]
+top_radius = 0.15
+bottom_radius = 0.17
+height = 0.06
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="stand_mat"]
+albedo_color = Color(0.2, 0.18, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="Gradient" id="soft_grad"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="soft_tex"]
+gradient = SubResource("soft_grad")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="flame_mat"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("soft_tex")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="flame_quad"]
+material = SubResource("flame_mat")
+size = Vector2(1, 1.4)
+
+[sub_resource type="Curve" id="flame_scale"]
+_data = [Vector2(0, 0.6), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="flame_colors"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.85, 0.35, 1, 1, 0.45, 0.1, 0.9, 0.6, 0.1, 0.05, 0)
+
+[sub_resource type="CylinderMesh" id="knob_mesh"]
+top_radius = 0.022
+bottom_radius = 0.024
+height = 0.016
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="knob_mat"]
+albedo_color = Color(0.55, 0.4, 0.15, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="knob_notch"]
+size = Vector3(0.005, 0.016, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="notch_mat"]
+albedo_color = Color(0.95, 0.85, 0.5, 1)
+emission_enabled = true
+emission = Color(1, 0.6, 0.2, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="PlaneMesh" id="liquid_mesh"]
+size = Vector2(0.27, 0.27)
+subdivide_width = 48
+subdivide_depth = 48
+
+[sub_resource type="StandardMaterial3D" id="bubble_mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="bubble_mesh"]
+material = SubResource("bubble_mat")
+height = 0.6
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Curve" id="bubble_scale"]
+_data = [Vector2(0, 0.2), 0.0, 0.0, 0, 0, Vector2(0.8, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="bubble_colors"]
+colors = PackedColorArray(0.85, 1, 1, 0.55, 0.9, 1, 1, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="steam_mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("soft_tex")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="steam_quad"]
+material = SubResource("steam_mat")
+
+[sub_resource type="Curve" id="steam_scale"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="steam_colors"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.18, 1, 1, 1, 0)
+
+[sub_resource type="SphereMesh" id="powder_mesh"]
+radius = 0.05
+height = 0.03
+radial_segments = 16
+rings = 6
+
+[node name="BrewingStationProp" type="Node3D" unique_id=1161297280]
+
+[node name="Desk" type="Node3D" parent="." unique_id=154734333 instance=ExtResource("1_m4q83")]
+
+[node name="Book" type="Node3D" parent="." unique_id=1187921766 instance=ExtResource("2_3vx6u")]
+transform = Transform3D(0.995, 0, 0.1, 0, 1, 0, -0.1, 0, 0.995, -0.06, 0.8, -0.2)
+
+[node name="Candle" type="Node3D" parent="." unique_id=1360283575 instance=ExtResource("3_81hoj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.8, -0.3)
+
+[node name="Stand" type="MeshInstance3D" parent="." unique_id=1010701053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.83, -0.05)
+mesh = SubResource("stand_mesh")
+surface_material_override/0 = SubResource("stand_mat")
+
+[node name="Fire" type="Node3D" parent="." unique_id=1899768724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.862, -0.05)
+
+[node name="Flames" type="CPUParticles3D" parent="Fire" unique_id=390685521]
+amount = 48
+lifetime = 0.45
+mesh = SubResource("flame_quad")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.0
+emission_ring_radius = 0.13
+emission_ring_inner_radius = 0.05
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 12.0
+gravity = Vector3(0, 0.3, 0)
+initial_velocity_min = 0.12
+initial_velocity_max = 0.22
+scale_amount_min = 0.045
+scale_amount_max = 0.075
+scale_amount_curve = SubResource("flame_scale")
+color_ramp = SubResource("flame_colors")
+
+[node name="Light" type="OmniLight3D" parent="Fire" unique_id=836668287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0.06)
+light_color = Color(1, 0.5, 0.2, 1)
+light_energy = 0.8
+omni_range = 1.4
+
+[node name="Knob" type="Node3D" parent="." unique_id=1928886121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.83, 0.13)
+
+[node name="Face" type="Node3D" parent="Knob" unique_id=1922134716]
+
+[node name="Dial" type="Node3D" parent="Knob" unique_id=1643875386]
+
+[node name="Body" type="MeshInstance3D" parent="Knob/Dial" unique_id=538260988]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("knob_mesh")
+surface_material_override/0 = SubResource("knob_mat")
+
+[node name="Notch" type="MeshInstance3D" parent="Knob/Dial" unique_id=2031577779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0.007)
+mesh = SubResource("knob_notch")
+surface_material_override/0 = SubResource("notch_mat")
+
+[node name="Cauldron" type="Node3D" parent="." unique_id=738046994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.86, -0.05)
+
+[node name="Model" type="Node3D" parent="Cauldron" unique_id=1944578670 instance=ExtResource("4_u1vws")]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
+
+[node name="Liquid" type="MeshInstance3D" parent="Cauldron" unique_id=806193533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.203, 0)
+cast_shadow = 0
+mesh = SubResource("liquid_mesh")
+
+[node name="Bubbles" type="CPUParticles3D" parent="Cauldron" unique_id=512304640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.205, 0)
+amount = 24
+lifetime = 0.7
+mesh = SubResource("bubble_mesh")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.0
+emission_ring_radius = 0.11
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 5.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.005
+initial_velocity_max = 0.015
+scale_amount_min = 0.008
+scale_amount_max = 0.018
+scale_amount_curve = SubResource("bubble_scale")
+color_ramp = SubResource("bubble_colors")
+
+[node name="Steam" type="CPUParticles3D" parent="Cauldron" unique_id=1282174358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+amount = 16
+lifetime = 2.0
+mesh = SubResource("steam_quad")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.0
+emission_ring_radius = 0.08
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 15.0
+gravity = Vector3(0, 0.02, 0)
+initial_velocity_min = 0.05
+initial_velocity_max = 0.1
+scale_amount_min = 0.06
+scale_amount_max = 0.12
+scale_amount_curve = SubResource("steam_scale")
+color_ramp = SubResource("steam_colors")
+
+[node name="Mortar" type="Node3D" parent="." unique_id=244897050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.8, 0.2)
+
+[node name="Model" type="Node3D" parent="Mortar" unique_id=994721456 instance=ExtResource("5_j5lr4")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+
+[node name="Powder" type="MeshInstance3D" parent="Mortar" unique_id=2034418183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("powder_mesh")
+
+[node name="Contents" type="Node3D" parent="Mortar" unique_id=1880344841]
+
+[node name="Pestle" type="Node3D" parent="." unique_id=1415438731]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.25, 0.83, 0)
+
+[node name="Model" type="Node3D" parent="Pestle" unique_id=1873402197 instance=ExtResource("6_ys3ro")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+
+[node name="Board" type="Node3D" parent="." unique_id=191137726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.8, 0.2)
+
+[node name="Model" type="Node3D" parent="Board" unique_id=1881520221 instance=ExtResource("7_3xkw0")]
+
+[node name="Contents" type="Node3D" parent="Board" unique_id=454565483]
+
+[node name="Knife" type="Node3D" parent="." unique_id=95392079]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.08, 0.81, 0.33)
+
+[node name="Model" type="Node3D" parent="Knife" unique_id=378411599 instance=ExtResource("8_7j87w")]
+
+[node name="Ladle" type="Node3D" parent="." unique_id=2145860795]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.62, 0.825, 0.2)
+
+[node name="Model" type="Node3D" parent="Ladle" unique_id=1630825772 instance=ExtResource("9_mqff4")]
+
+[node name="Glowmoss" type="Node3D" parent="." unique_id=913982016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.8, -0.16)
+script = ExtResource("10_lw5vx")
+ingredient = ExtResource("11_wltj5")
+radius = 0.06
+height = 0.14
+
+[node name="Sunroot" type="Node3D" parent="." unique_id=1730269556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.8, -0.16)
+script = ExtResource("10_lw5vx")
+ingredient = ExtResource("12_xah8m")
+radius = 0.06
+height = 0.14
+
+[node name="MoonPetal" type="Node3D" parent="." unique_id=850867245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.8, 0)
+script = ExtResource("10_lw5vx")
+ingredient = ExtResource("13_mn1p7")
+radius = 0.06
+height = 0.14
+
+[node name="EmberAsh" type="Node3D" parent="." unique_id=1973035271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.8, 0.16)
+script = ExtResource("10_lw5vx")
+ingredient = ExtResource("14_ultam")
+radius = 0.06
+height = 0.14
+
+[node name="Silverstem" type="Node3D" parent="." unique_id=1182981042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.8, 0)
+script = ExtResource("10_lw5vx")
+ingredient = ExtResource("15_8tw3p")
+radius = 0.06
+height = 0.14

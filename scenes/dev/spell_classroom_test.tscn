@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" path="res://scenes/castle/rooms/spell_classroom.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/castle/corridors/courtyard_corridors.tscn" id="corridors"]
 [ext_resource type="PackedScene" path="res://scenes/castle/rooms/potion_classroom.tscn" id="potions"]
-[ext_resource type="PackedScene" path="res://scenes/brewing/brewing_spot.tscn" id="brew_spot"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/spell_hud.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4"]
@@ -67,9 +66,6 @@ volume_db = -8.0
 autoplay = true
 bus = &"SFX"
 
-[node name="BrewingSpot" parent="." instance=ExtResource("brew_spot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.8, -5.2)
-
 [connection signal="gesture_started" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_gesture_started"]
 [connection signal="gesture_point_added" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_point_added"]
 [connection signal="gesture_finished" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_gesture_ended" unbinds=1]
@@ -77,8 +73,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.8, -5.2)
 [connection signal="spell_cast" from="Player/SpellCaster" to="SpellHud/SpellFeedback" method="on_spell_cast"]
 [connection signal="spell_failed" from="Player/SpellCaster" to="SpellHud/SpellFeedback" method="on_spell_failed"]
 [connection signal="health_changed" from="Player/Health" to="SpellHud/HealthBar" method="on_health_changed"]
-[connection signal="brewing_opened" from="BrewingSpot" to="Music" method="suspend"]
-[connection signal="brewing_closed" from="BrewingSpot" to="Music" method="resume"]
+[connection signal="brewing_opened" from="PotionClassroom/Brewing/BrewingSpot" to="Music" method="suspend"]
+[connection signal="brewing_closed" from="PotionClassroom/Brewing/BrewingSpot" to="Music" method="resume"]
 [connection signal="shooting_changed" from="SpellClassroom/Training/TrainingDummy/BallLauncher" to="TrainingMusic" method="on_shooting_changed"]
 [connection signal="shooting_changed" from="SpellClassroom/Training/TrainingDummy2/BallLauncher" to="TrainingMusic" method="on_shooting_changed"]
 [connection signal="knocked_out" from="Player/Health" to="TrainingMusic" method="on_player_knocked_out"]

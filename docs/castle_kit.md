@@ -61,7 +61,10 @@ albo przenieś układ do skryptu.
 
 ## Sala eliksirów
 `VARIANT=potions godot --headless -s tools/godot/build_spell_classroom.gd` → `scenes/castle/rooms/potion_classroom.tscn`:
-lustrzane odbicie sali zaklęć (drzwi na północ, bez manekinów), stawiane w z = −29.4; między salami gabinet nauczycieli
+lustrzane odbicie sali zaklęć (drzwi na północ) przerobione na salę eliksirów: 12 stanowisk jak w minigrze
+(`scenes/brewing/brewing_station_prop.tscn` – kopia `brewing_station.tscn` bez logiki, generuje
+`tools/godot/make_brewing_station_prop.gd`; uruchom po zmianach stanowiska), półki ze słojami (`DecorJar`),
+kocioł nauczyciela, warzenie [E] przy przednim stanowisku (`Brewing/BrewingSpot`). Stawiana w z = −29.4; między salami gabinet nauczycieli
 (z −16.7..−12.7, na razie zamknięty). Słońce sali to `BakeOnlyLight` (tylko do wypalania).
 
 ## Korytarze wokół dziedzińca

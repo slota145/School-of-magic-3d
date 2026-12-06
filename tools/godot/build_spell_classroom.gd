@@ -12,6 +12,7 @@ const OUT_POTIONS: String = "res://scenes/castle/rooms/potion_classroom.tscn"
 const STAGE_H: float = 0.8
 const W: float = 8.0  # połowa szerokości
 const L: float = 12.0  # połowa długości
+const STATION_PROP: String = "res://scenes/brewing/brewing_station_prop.tscn"
 
 var _root: Node3D
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -28,7 +29,9 @@ func _init() -> void:
 	_build_props(_group("Props"))
 	_build_decor(_group("Decor"))
 	_build_lighting(_group("Lighting"))
-	if not _potions:
+	if _potions:
+		_build_brewing(_group("Brewing"))
+	else:
 		_build_training(_group("Training"))
 	_build_markers(_group("Connections"))
 	var toon: Node = load("res://scripts/visual/toon_material_applier.gd").new()
@@ -150,6 +153,14 @@ func _build_stains(g: Node3D) -> void:
 
 
 func _build_furniture(g: Node3D) -> void:
+	if _potions:
+		_build_potion_stations(g)
+	else:
+		_build_desks(g)
+	_build_teacher_area(g)
+
+
+func _build_desks(g: Node3D) -> void:
 	var items: Array = ["book_closed", "book_open", "inkwell", "book_stack", "scroll", "candle"]
 	var weights: Array = [3.0, 2.0, 2.0, 1.0, 2.0, 1.0]
 	for x in [-5.2, -3.0, 3.0, 5.2]:  # przejście środkiem sali
@@ -158,6 +169,9 @@ func _build_furniture(g: Node3D) -> void:
 			_place(g, "bench", Vector3(x, 0, z + 0.85))
 			var top: Rect2 = Rect2(x - 0.95, z - 0.25, 1.9, 0.5)
 			_place_all(g, PropScatter.scatter(_rng, top, 0.8, items, _rng.randi_range(2, 4), 0.42, [], weights, 35.0))
+
+
+func _build_teacher_area(g: Node3D) -> void:
 	var s: float = STAGE_H
 	_place(g, "teacher_desk", Vector3(-4.6, s, -7.2))
 	_place(g, "teacher_chair", Vector3(-4.6, s, -8.2))
@@ -172,13 +186,17 @@ func _build_furniture(g: Node3D) -> void:
 
 func _build_props(g: Node3D) -> void:
 	var top: float = STAGE_H + 0.86
-	_place(g, "globe", Vector3(-3.9, top, -7.35), 30)
+	_place(g, "cauldron" if _potions else "globe", Vector3(-3.9, top, -7.35), 30, 0.35 if _potions else 1.0)
 	_place(g, "book_stack", Vector3(-5.4, top, -7.1), 10)
 	_place(g, "book_open", Vector3(-4.5, top, -6.95))
 	_place(g, "potion_pink", Vector3(-5.0, top, -6.9))
 	_place(g, "potion_green", Vector3(-4.85, top, -7.15))
 	_place(g, "inkwell", Vector3(-4.05, top, -6.9))
-	_place(g, "globe", Vector3(-6.7, STAGE_H + 0.745, -10.6), -20, 1.4)
+	if _potions:
+		_place(g, "mortar", Vector3(-6.7, STAGE_H + 0.745, -10.6), -20, 1.6)
+		_place(g, "potion_green", Vector3(-6.45, STAGE_H + 0.745, -10.75))
+	else:
+		_place(g, "globe", Vector3(-6.7, STAGE_H + 0.745, -10.6), -20, 1.4)
 	_place(g, "book_stack", Vector3(-6.3, STAGE_H, -6.8), 40)
 	_place(g, "book_stack", Vector3(-6.3, STAGE_H + 0.18, -6.8), 75)
 	_place(g, "book_stack", Vector3(-2.7, STAGE_H, -11.6), -15)
@@ -247,6 +265,55 @@ func _build_training(g: Node3D) -> void:
 	_place(g, "res://scenes/castle/kit/rune_frame.tscn", Vector3(0.3, STAGE_H, -8.2))
 	_place(g, "res://scenes/training/training_dummy.tscn", Vector3(-1.2, STAGE_H, -9.4), 10)
 	_place(g, "res://scenes/training/training_dummy.tscn", Vector3(1.9, STAGE_H, -9.4), -10)
+
+
+## Sala eliksirów: stanowiska uczniów jak w minigrze warzenia (brewing_station_prop.tscn) w miejscu ławek;
+## pierwsze z lewej przy przejściu jest prawdziwe – [E] otwiera warzenie (BrewingSpot).
+func _build_potion_stations(g: Node3D) -> void:
+	for x in [-5.4, -2.9, 2.9, 5.4]:
+		for z in [1.4, 4.8, 8.2]:
+			_place(g, STATION_PROP, Vector3(x, 0, z))
+	_build_jar_shelves(g)
+
+
+## Półki ze słojami składników na prawej ścianie (między filarami).
+func _build_jar_shelves(g: Node3D) -> void:
+	var ings: Array = []
+	for n in ["sunroot", "silverstem", "moon_petal", "glowmoss", "ember_ash"]:
+		ings.append(load("res://data/potions/ingredients/%s.tres" % n))
+	var tints: Array = [Color(0.9, 1.0, 0.95), Color(0.85, 0.95, 0.8), Color(0.95, 0.9, 0.8)]
+	var wood: StandardMaterial3D = StandardMaterial3D.new()
+	wood.albedo_color = Color(0.42, 0.27, 0.16)
+	wood.roughness = 0.9
+	var board: BoxMesh = BoxMesh.new()
+	board.size = Vector3(0.34, 0.05, 2.6)
+	board.material = wood
+	var k: int = 0
+	for z in [2.0, 6.0]:
+		for y in [1.2, 1.75, 2.3]:
+			var b: MeshInstance3D = MeshInstance3D.new()
+			b.name = "JarShelf"
+			b.mesh = board
+			_add(g, b)
+			b.position = Vector3(W - 0.17, y - 0.025, z)
+			for j in 6:
+				var jar: Node3D = DecorJar.new()
+				jar.name = "DecorJar"
+				jar.set("ingredient", ings[k % ings.size()])
+				jar.set("glass_tint", tints[k % tints.size()])
+				jar.set("fill", _rng.randf_range(0.5, 1.0))
+				var h: float = _rng.randf_range(0.24, 0.34)
+				jar.set("height", h)
+				jar.set("radius", h * 0.4)
+				_add(g, jar)
+				jar.position = Vector3(W - 0.17, y, z - 1.05 + j * 0.42 + _rng.randf_range(-0.05, 0.05))
+				k += 1
+
+
+## Kocioł nauczyciela na podeście i wejście do warzenia ([E]) przy stanowisku ucznia.
+func _build_brewing(g: Node3D) -> void:
+	_place(g, "res://scenes/castle/kit/cauldron_brew.tscn", Vector3(0.3, STAGE_H, -8.2), 20, 1.7)
+	_place(g, "res://scenes/brewing/brewing_spot.tscn", Vector3(-2.9, 0, 2.2)).name = "BrewingSpot"
 
 
 func _build_markers(g: Node3D) -> void:
@@ -323,16 +390,20 @@ func _build_pictures(g: Node3D) -> void:
 	## Obrazy z assets/textures/decor: [plik, ściana, pozycja wzdłuż, dół obrazu (y), wysokość, przezroczysty]
 	var s: float = STAGE_H
 	var pics: Array = [
+		["poster_potion_ingredients", "right", 10.0, 1.5, 1.5, false],
+	] if _potions else [
 		["portrait_headmaster", "right", 2.0, 1.5, 1.9, false],
 		["portrait_professor_witch", "right", 6.0, 1.5, 1.9, false],
 		["map_kingdom", "right", 10.0, 1.6, 1.3, false],
+	]
+	pics += [
 		["painting_dragon", "right", -6.0, s + 1.0, 1.7, false],
 		["star_chart_constellations", "left", 10.0, 1.9, 1.8, false],
 		["portrait_headmaster_staff", "back", -4.0, 1.6, 1.9, false],
 		["notice_board", "back", 3.6, 1.4, 1.2, false],
 		["tapestry_wizards", "back", 3.6, 3.0, 2.4, false],
 		["crest_academy", "back", 0.0, 4.3, 1.3, true],
-		["poster_wand_gestures", "front", -7.1, s + 1.2, 1.5, false],
+		["poster_potion_ingredients" if _potions else "poster_wand_gestures", "front", -7.1, s + 1.2, 1.5, false],
 		["painting_castle_cliff", "front", -1.6, s + 3.1, 1.8, false],
 	]
 	for p in pics:
