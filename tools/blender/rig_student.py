@@ -1,12 +1,19 @@
 # Rig humanoidalny (nazwy kości wg SkeletonProfileHumanoid Godota) + automatyczne wagi.
-# Użycie: blender -b -P rig_student.py -- <in.glb> <out.glb> [test_pose_out.glb]
+# Użycie: blender -b -P rig_student.py -- <in.glb> <out.glb> [test_pose_out.glb] [--joints stawy.json]
+# --joints: JSON nadpisujący stałe modułu (SPINE, SIDE, ROBE_*, FINGERS, ...) – inna postać/wzrost/poza
+#   (np. assets/models/professor/professor_joints.json, T-pose 1.8 m).
 # Wejście (model po prep_model.py): `git show f543b93:assets/models/student/student.glb > in.glb`
+import json
 import sys
 from math import atan2, cos, degrees, pi, radians, sin
 import bpy
 from mathutils import Matrix, Vector
 
 args: list = sys.argv[sys.argv.index("--") + 1:]
+_joints: str = ""
+if "--joints" in args:
+	_joints = args.pop(args.index("--joints") + 1)
+	args.remove("--joints")
 
 # Pozycje stawów we współrzędnych glTF (x: lewa postaci +, y: góra, z: przód). A-pose, wzrost 1.7 m.
 SPINE: list = [
@@ -42,6 +49,10 @@ ROBE_SEGMENTS: int = 3
 ROBE_RADIUS: float = 0.17
 LEG_CORE: float = 0.055  # bliżej osi nogi = noga
 LEG_BLEND: float = 0.09  # strefa przejścia noga -> szata
+
+
+if _joints:
+	globals().update(json.load(open(_joints)))
 
 
 def to_blender(p: tuple) -> Vector:

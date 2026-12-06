@@ -13,6 +13,8 @@ from mathutils import Vector
 args: list = sys.argv[sys.argv.index("--") + 1:]
 HEAD_Z: float = 0.68  # w układzie modelu (środek bboxu w 0, wysokość ~1.9): powyżej szyi
 SMOOTH_ITER: int = 6
+FEET_GAP: float = 0.018
+FEET_H: float = 0.1
 FACE_TOP: float = 0.86
 FACE_HALF_W: float = 0.1
 FACE_Y: float = -0.06
@@ -21,6 +23,17 @@ FACE_ITER: int = 25
 HEAD_C: tuple = (0.0, -0.067, 0.82)
 HEAD_R: tuple = (0.1, 0.105, 0.13)
 HEAD_BLEND: float = 0.05
+
+
+## Generator zlewa buty w jedną bryłę: wycina błonę przy osi (|x| < FEET_GAP) na wysokości stóp i łata
+## powstałe dziury osobno w każdym bucie (inaczej przy kroku błona się rozciąga).
+def _split_feet(bm: bmesh.types.BMesh) -> None:
+	z0 = min(v.co.z for v in bm.verts)
+	web = [f for f in bm.faces if abs(f.calc_center_median().x) < FEET_GAP and f.calc_center_median().z < z0 + FEET_H]
+	bmesh.ops.delete(bm, geom=web, context="FACES")
+	edges = [e for e in bm.edges if e.is_boundary and all(v.co.z < z0 + FEET_H + 0.02 for v in e.verts)]
+	bmesh.ops.holes_fill(bm, edges=edges, sides=0)
+	print("FEET_SPLIT faces=%d" % len(web))
 
 
 def _prep(src: str, out: str, ratio: float, tex: int) -> None:
@@ -33,6 +46,7 @@ def _prep(src: str, out: str, ratio: float, tex: int) -> None:
 	bm = bmesh.new()
 	bm.from_mesh(o.data)
 	bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
+	_split_feet(bm)
 	head = [v for v in bm.verts if v.co.z > HEAD_Z]
 	for _ in range(SMOOTH_ITER):
 		bmesh.ops.smooth_vert(bm, verts=head, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)

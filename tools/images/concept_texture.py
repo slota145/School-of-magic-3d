@@ -45,9 +45,16 @@ def main() -> None:
 	np.minimum.at(ymin, zb[sel], pos[..., 1][sel])
 	np.maximum.at(ymax, zb[sel], pos[..., 1][sel])
 	ymid = ((ymin + ymax) * 0.5)[zb]
-	w = smoothstep(0.05, 0.45, nrm[..., 1]) * smoothstep(-0.01, 0.03, pos[..., 1] - ymid)  # +Y = tył
+	# za środkiem przekroju zawsze kolor tyłu (też wewnętrzne warstwy szaty z odwróconymi normalnymi)
+	w = np.maximum(smoothstep(0.0, 0.04, pos[..., 1] - ymid), smoothstep(0.05, 0.45, nrm[..., 1]) * smoothstep(-0.03, 0.0, pos[..., 1] - ymid))
 	w = w[..., None]
 	out = col * (1 - w) + back * w
+	# podeszwy: ściany w dół przy ziemi (rzut z przodu trafia tam w cień pod butami)
+	# oraz jasne miejsca przy stopach (cień między butami na obrazku)
+	lum = out.mean(-1)
+	sole = np.maximum(smoothstep(-0.3, -0.6, nrm[..., 2]), smoothstep(70.0, 110.0, lum)) * (z < pr["sole_z"])
+	sole = sole[..., None]
+	out = out * (1 - sole) + np.array(pr["sole"], np.float32) * sole
 	# poza wyspami UV: najbliższy kolor
 	_, lab = cv2.distanceTransformWithLabels(1 - mask, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
 	lut = np.zeros((lab.max() + 1, 2), int)
