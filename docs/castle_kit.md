@@ -59,9 +59,15 @@ albo przenieś układ do skryptu.
 - `scenes/castle/kit/rune_frame.tscn` – rama runiczna, rozjaśnia się, gdy gracz w niej stoi.
 - Cele zaklęć: grupa `spell_target` + metoda `receive_spell(spell)`; wybiera je `SpellTargeting` gracza (oś kamery).
 
+## Sala eliksirów
+`VARIANT=potions godot --headless -s tools/godot/build_spell_classroom.gd` → `scenes/castle/rooms/potion_classroom.tscn`:
+lustrzane odbicie sali zaklęć (drzwi na północ, bez manekinów), stawiane w z = −29.4; między salami gabinet nauczycieli
+(z −16.7..−12.7, na razie zamknięty). Słońce sali to `BakeOnlyLight` (tylko do wypalania).
+
 ## Korytarze wokół dziedzińca
 `godot --headless -s tools/godot/build_courtyard_corridors.gd` → `scenes/castle/corridors/courtyard_corridors.tscn`
-(układ wg `docs/castle_plan.md`: korytarz północny, południowy i wschodni za salą; zachodni to antresola Wielkiej sali – zamknięta).
+(układ wg `docs/castle_plan.md`: kwadratowy pierścień – północny za salą eliksirów, południowy, wschodni za salami;
+zachodni to antresola Wielkiej sali – zamknięta). Tekstury malowanych scen (dziedziniec) muszą mieć mipmapy, inaczej migoczą.
 Scena ma własny `LightmapGI` – wypal go w edytorze; po zmianie tylnej ściany sali wypal też jej lightmapę.
 
 ## Połączenia z resztą zamku

@@ -206,40 +206,60 @@ CORRIDOR_SPRING: float = 5.4
 CORRIDOR_R: float = 2.4
 
 
+CORRIDOR_INSET: float = 0.25  # odsunięcie sklepienia od lica ścian (gzyms impostowy) – bez z-fightingu z murem
+
+
+def _corridor_inner() -> list:
+	return arch_curve(G - 2 * CORRIDOR_INSET, CORRIDOR_SPRING, CORRIDOR_R - CORRIDOR_INSET, n=16)
+
+
+def _corridor_rib(y0: float, y1: float) -> object:
+	inner = _corridor_inner()
+	rib_in = arch_curve(G - 2 * CORRIDOR_INSET - 0.5, CORRIDOR_SPRING, CORRIDOR_R - CORRIDOR_INSET - 0.25, n=16)
+	return prism(inner + list(reversed(rib_in)), y0, y1, M.wood())
+
+
 def corridor_vault(out: str) -> None:
 	"""Przęsło sklepienia korytarza: ostrołuk na rozpiętość 4 m (x -2..2), długość 4 m (y 0..4),
-	wezgłowie 5.4 m, klucz ~7.8 m; drewniane żebro poprzeczne przy y=0, żebro kalenicowe i zwornik."""
+	wezgłowie 5.4 m na gzymsach impostowych (sklepienie 0.25 m od lica ścian), drewniane żebro
+	poprzeczne przy y=0, żebro kalenicowe i zwornik."""
 	half = G / 2
-	inner = arch_curve(G, CORRIDOR_SPRING, CORRIDOR_R, n=16)
+	inner = _corridor_inner()
 	outer = arch_curve(G + 0.8, CORRIDOR_SPRING, CORRIDOR_R + 0.4, n=16)
-	poly = [(half, CORRIDOR_SPRING - 0.4)] + inner + [(-half, CORRIDOR_SPRING - 0.4), (-half - 0.4, CORRIDOR_SPRING - 0.4)] \
-		+ list(reversed(outer)) + [(half + 0.4, CORRIDOR_SPRING - 0.4)]
-	parts: list = [prism(poly, 0.0, G, M.vault())]
-	rib_in = arch_curve(G - 0.5, CORRIDOR_SPRING, CORRIDOR_R - 0.25, n=16)
-	rib = [(half, CORRIDOR_SPRING - 0.6)] + inner + [(-half, CORRIDOR_SPRING - 0.6), (-half + 0.25, CORRIDOR_SPRING - 0.6)] \
-		+ list(reversed(rib_in)) + [(half - 0.25, CORRIDOR_SPRING - 0.6)]
-	parts.append(prism(rib, -0.16, 0.16, M.wood()))
+	parts: list = [prism(inner + list(reversed(outer)), 0.0, G, M.vault())]
+	parts.append(_corridor_rib(-0.16, 0.16))
+	for sx in (-1, 1):  # gzymsy impostowe wzdłuż obu ścian
+		a, b = sorted((sx * half, sx * (half - CORRIDOR_INSET - 0.05)))
+		parts.append(box((a, 0.0, CORRIDOR_SPRING - 0.3), (b, G, CORRIDOR_SPRING), M.stone_trim()))
+		c, d = sorted((sx * half, sx * (half - CORRIDOR_INSET - 0.12)))
+		parts.append(box((c, -0.2, CORRIDOR_SPRING - 0.65), (d, 0.2, CORRIDOR_SPRING - 0.3), M.stone_trim()))  # wspornik
 	apex = max(z for _, z in inner)
 	parts.append(box((-0.09, 0.16, apex - 0.16), (0.09, G - 0.16, apex + 0.02), M.wood()))  # kalenica
 	parts.append(cyl((0, 0, apex - 0.2), 0.2, 0.18, M.wood_dark(), seg=12))  # zwornik nad żebrem
 	parts.append(sphere((0, 0, apex - 0.33), 0.08, M.gold(), seg=10))
-	for x in (-half, half):  # wsporniki pod żebrem
-		parts.append(box((x - 0.18 if x < 0 else x - 0.12, -0.2, CORRIDOR_SPRING - 0.9),
-			(x + 0.12 if x < 0 else x + 0.18, 0.2, CORRIDOR_SPRING - 0.55), M.stone_trim()))
 	export("corridor_vault", parts, [], out, ao="none")
 
 
 def corridor_vault_end(out: str) -> None:
-	"""Tympanon zamykający sklepienie korytarza (pole łuku nad wezgłowiem); lico na y=0, mur w y 0..0.4.
-	Na końcach korytarza i tam, gdzie korytarz wchodzi w poprzeczny."""
-	inner = arch_curve(G, CORRIDOR_SPRING, CORRIDOR_R, n=16)
-	parts: list = [prism([(G / 2 + 0.2, CORRIDOR_SPRING - 0.2)] + inner + [(-G / 2 - 0.2, CORRIDOR_SPRING - 0.2)], 0.0, 0.4, M.stone())]
-	rib_in = arch_curve(G - 0.5, CORRIDOR_SPRING, CORRIDOR_R - 0.25, n=16)
-	rib = [(G / 2, CORRIDOR_SPRING - 0.6)] + inner + [(-G / 2, CORRIDOR_SPRING - 0.6), (-G / 2 + 0.25, CORRIDOR_SPRING - 0.6)] \
-		+ list(reversed(rib_in)) + [(G / 2 - 0.25, CORRIDOR_SPRING - 0.6)]
-	parts.append(prism(rib, -0.16, 0.05, M.wood()))
-	parts.append(box((-G / 2, -0.18, CORRIDOR_SPRING - 0.36), (G / 2, 0.02, CORRIDOR_SPRING - 0.2), M.stone_trim()))  # gzyms
+	"""Tympanony korytarza; lico na y=0, mur w y 0..0.4.
+	corridor_vault_end – całe pole łuku nad wezgłowiem (nad przejściem w korytarz poprzeczny);
+	corridor_vault_cap – tylko nad koroną ściany (7 m), na końcu korytarza zamkniętym ścianą."""
+	half = G / 2
+	inner = _corridor_inner()
+	full = [(half - CORRIDOR_INSET + 0.05, CORRIDOR_SPRING - 0.3)] + inner + [(-half + CORRIDOR_INSET - 0.05, CORRIDOR_SPRING - 0.3)]
+	parts: list = [prism(full, 0.0, 0.4, M.stone()), _corridor_rib(-0.16, 0.05),
+		box((-half, -0.3, CORRIDOR_SPRING - 0.3), (half, 0.02, CORRIDOR_SPRING), M.stone_trim())]  # gzyms
 	export("corridor_vault_end", parts, [], out, ao="none")
+	top: list = []
+	for a, b in zip(inner, inner[1:]):
+		if a[1] >= H:
+			top.append(a)
+		if (a[1] - H) * (b[1] - H) < 0:
+			t = (H - a[1]) / (b[1] - a[1])
+			top.append((a[0] + (b[0] - a[0]) * t, H))
+	if inner[-1][1] >= H:
+		top.append(inner[-1])
+	export("corridor_vault_cap", [prism(top, 0.0, 0.4, M.stone()), _corridor_rib(-0.16, 0.05)], [], out, ao="none")
 
 
 def sphere_stud(x: float, y: float, z: float) -> object:

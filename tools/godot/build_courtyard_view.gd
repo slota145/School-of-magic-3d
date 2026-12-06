@@ -12,11 +12,11 @@ const TEX: String = "res://assets/textures/castle/"
 const GROUND: float = -7.0
 const EAVE: float = 7.0
 const X_EAST: float = -8.7  # ściana sali
-const X_WEST: float = -30.6  # lico skrzydła zachodniego (korytarz zachodni)
-const Z_NORTH: float = -12.0  # lico korytarza północnego
+const X_WEST: float = -62.6  # lico skrzydła zachodniego (korytarz zachodni)
+const Z_NORTH: float = -41.4  # lico korytarza północnego (za salą eliksirów)
 const Z_SOUTH: float = 12.0  # lico korytarza południowego
 const WING: float = 8.0  # głębokość skrzydła
-const SHADOW_X: float = -26.0  # granica cienia skrzydła zachodniego na bruku
+const SHADOW_X: float = -57.6  # granica cienia skrzydła zachodniego na bruku
 const SHADE: Color = Color(0.66, 0.68, 0.8)  # fasady w cieniu
 const LIT: Color = Color(1.0, 0.92, 0.8)  # fasady w słońcu
 
@@ -84,7 +84,7 @@ func _build_wings() -> void:
 
 
 func _build_towers() -> void:
-	for t in [[Vector3(-42.0, 0, -22.0), "TowerNW"], [Vector3(-42.0, 0, 22.0), "TowerSW"]]:
+	for t in [[Vector3(X_WEST - 14.0, 0, Z_NORTH - 10.0), "TowerNW"], [Vector3(X_WEST - 14.0, 0, Z_SOUTH + 10.0), "TowerSW"]]:
 		var body: CylinderMesh = CylinderMesh.new()
 		body.top_radius = 4.0
 		body.bottom_radius = 4.0
@@ -102,30 +102,36 @@ func _build_towers() -> void:
 
 
 func _build_props() -> void:
-	var trunk: CylinderMesh = CylinderMesh.new()
-	trunk.top_radius = 0.3
-	trunk.bottom_radius = 0.5
-	trunk.height = 4.5
-	_mesh("TreeTrunk", trunk, _mat("", Color(0.32, 0.22, 0.16))).position = Vector3(-24.0, GROUND + 2.25, -6.0)
-	var leaves: Array = [[Vector3(0, 5.0, 0), 3.2, 1.0], [Vector3(1.8, 4.0, 1.2), 2.4, 0.85], [Vector3(-1.6, 4.3, -0.8), 2.6, 0.9],
-		[Vector3(0.4, 6.6, 0.3), 2.2, 1.15]]
-	for i in leaves.size():
-		var l: Array = leaves[i]
-		var s: SphereMesh = SphereMesh.new()
-		s.radius = l[1]
-		s.height = l[1] * 1.8
-		var m: MeshInstance3D = _mesh("Foliage%d" % i, s, _mat("courtyard_foliage.png", Color.WHITE * l[2], Vector3(2, 2, 1)))
-		m.position = Vector3(-24.0, GROUND, -6.0) + l[0]
+	_tree("A", Vector3(-44.0, GROUND, -24.0), 1.15)
+	_tree("B", Vector3(-24.0, GROUND, -6.0), 0.9)
 	var well: CylinderMesh = CylinderMesh.new()
 	well.top_radius = 1.3
 	well.bottom_radius = 1.4
 	well.height = 1.1
-	_mesh("Well", well, _mat("stone_wall.png", LIT, Vector3(3, 0.5, 1))).position = Vector3(-14.0, GROUND + 0.55, 6.0)
+	var wp: Vector3 = Vector3(-33.0, GROUND, -12.0)
+	_mesh("Well", well, _mat("stone_wall.png", LIT, Vector3(3, 0.5, 1))).position = wp + Vector3(0, 0.55, 0)
 	var hole: CylinderMesh = CylinderMesh.new()
 	hole.top_radius = 1.0
 	hole.bottom_radius = 1.0
 	hole.height = 0.02
-	_mesh("WellHole", hole, _mat("", Color(0.08, 0.07, 0.09))).position = Vector3(-14.0, GROUND + 1.11, 6.0)
+	_mesh("WellHole", hole, _mat("", Color(0.08, 0.07, 0.09))).position = wp + Vector3(0, 1.11, 0)
+
+
+func _tree(id: String, base: Vector3, sc: float) -> void:
+	var trunk: CylinderMesh = CylinderMesh.new()
+	trunk.top_radius = 0.3 * sc
+	trunk.bottom_radius = 0.5 * sc
+	trunk.height = 4.5 * sc
+	_mesh("TreeTrunk" + id, trunk, _mat("", Color(0.32, 0.22, 0.16))).position = base + Vector3(0, 2.25 * sc, 0)
+	var leaves: Array = [[Vector3(0, 5.0, 0), 3.2, 1.0], [Vector3(1.8, 4.0, 1.2), 2.4, 0.85], [Vector3(-1.6, 4.3, -0.8), 2.6, 0.9],
+		[Vector3(0.4, 6.6, 0.3), 2.2, 1.15]]
+	for i in leaves.size():
+		var l: Array = leaves[i]
+		var sp: SphereMesh = SphereMesh.new()
+		sp.radius = l[1] * sc
+		sp.height = l[1] * 1.8 * sc
+		var m: MeshInstance3D = _mesh("Foliage%s%d" % [id, i], sp, _mat("courtyard_foliage.png", Color.WHITE * l[2], Vector3(2, 2, 1)))
+		m.position = base + l[0] * sc
 
 
 func _ground(n: String, x0: float, x1: float, z0: float, z1: float, tex: String, col: Color) -> void:

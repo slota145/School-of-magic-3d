@@ -1,28 +1,35 @@
 extends SceneTree
 ## Składa salę zaklęć z kitu zamku i zapisuje scenę.
 ## Użycie: godot --headless -s tools/godot/build_spell_classroom.gd
+## Wariant VARIANT=potions: lustrzane odbicie sali (z -> -z, drzwi na północ) bez manekinów → potion_classroom.tscn;
+## stawiana na północ od sali zaklęć (za gabinetem). Bez dziedzińca/krajobrazu/WorldEnvironment (są w sali zaklęć),
+## słońce tylko do wypalania (BakeOnlyLight) – w grze świeci słońce sali zaklęć.
 ## Układ (Godot): wnętrze x -8..8, z -12..12; podest (scena) z -12..-4, wejście w z=+12.
 
 const KIT: String = "res://assets/models/castle_kit/"
-const OUT: String = "res://scenes/castle/rooms/spell_classroom.tscn"
+const OUT_SPELLS: String = "res://scenes/castle/rooms/spell_classroom.tscn"
+const OUT_POTIONS: String = "res://scenes/castle/rooms/potion_classroom.tscn"
 const STAGE_H: float = 0.8
 const W: float = 8.0  # połowa szerokości
 const L: float = 12.0  # połowa długości
 
 var _root: Node3D
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _potions: bool = OS.get_environment("VARIANT") == "potions"
+var _out: String = OUT_POTIONS if _potions else OUT_SPELLS
 
 
 func _init() -> void:
 	_rng.seed = 2024
 	_root = Node3D.new()
-	_root.name = "SpellClassroom"
+	_root.name = "PotionClassroom" if _potions else "SpellClassroom"
 	_build_shell(_group("Architecture"))
 	_build_furniture(_group("Furniture"))
 	_build_props(_group("Props"))
 	_build_decor(_group("Decor"))
 	_build_lighting(_group("Lighting"))
-	_build_training(_group("Training"))
+	if not _potions:
+		_build_training(_group("Training"))
 	_build_markers(_group("Connections"))
 	var toon: Node = load("res://scripts/visual/toon_material_applier.gd").new()
 	toon.name = "ToonMaterials"
@@ -33,11 +40,13 @@ func _init() -> void:
 	toon.set("fill_light", 0.07)  # jaśniejsze cienie
 	toon.set("normal_strength", 0.5)  # wypukłość cegieł/kamieni z map *_normal.png
 	_add(_root, toon)
+	if _potions:
+		_mirror_all()
 	var packed: PackedScene = PackedScene.new()
 	var err: int = packed.pack(_root)
 	if err == OK:
-		err = ResourceSaver.save(packed, OUT)
-	print("BUILD ", OUT, " err=", err)
+		err = ResourceSaver.save(packed, _out)
+	print("BUILD ", _out, " err=", err)
 	_root.free()
 	quit(err)
 
@@ -90,8 +99,9 @@ func _build_shell(g: Node3D) -> void:
 			_place(g, "wainscot", Vector3(-W, 0, z), 90)
 		if -z >= -4.0:
 			_place(g, "wainscot", Vector3(W, 0, -z), -90)
-	_place(g, "res://scenes/castle/kit/courtyard_view.tscn", Vector3.ZERO)  # dziedziniec za oknami
-	_place(g, "res://scenes/castle/kit/window_backdrop.tscn", Vector3(-130.0, 40.0, -10.0), 90, 3.0)  # krajobraz nad dachami
+	if not _potions:
+		_place(g, "res://scenes/castle/kit/courtyard_view.tscn", Vector3.ZERO)  # dziedziniec za oknami
+		_place(g, "res://scenes/castle/kit/window_backdrop.tscn", Vector3(-130.0, 40.0, -10.0), 90, 3.0)  # krajobraz nad dachami
 	for c in [Vector3(-W - 0.7, 0, -L), Vector3(W, 0, -L), Vector3(-W - 0.7, 0, L + 0.7), Vector3(W, 0, L + 0.7)]:
 		_place(g, "wall_corner", c)
 	for z in [-8.0, -4.0, 0.0, 4.0, 8.0]:
@@ -200,6 +210,8 @@ func _build_lighting(g: Node3D) -> void:
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 45.0
 	sun.light_volumetric_fog_energy = 2.5
+	if _potions:
+		sun.set_script(load("res://scripts/visual/bake_only_light.gd"))
 	_add(g, sun)
 	sun.basis = Basis.looking_at(Vector3(1.0, -0.75, 0.12).normalized(), Vector3.UP)
 	sun.position = Vector3(0, 10, 0)
@@ -209,7 +221,7 @@ func _build_lighting(g: Node3D) -> void:
 	lm.quality = LightmapGI.BAKE_QUALITY_MEDIUM
 	lm.bounces = 3
 	lm.directional = true
-	var baked: String = OUT.get_basename() + ".lmbake"
+	var baked: String = _out.get_basename() + ".lmbake"
 	if ResourceLoader.exists(baked):
 		lm.light_data = load(baked)  # zachowaj ostatnie wypalenie
 	_add(_root, lm)  # LightmapGI wypala tylko siatki pod swoim rodzicem -> musi być w korzeniu
@@ -225,7 +237,10 @@ func _build_lighting(g: Node3D) -> void:
 	var env: WorldEnvironment = WorldEnvironment.new()
 	env.name = "WorldEnvironment"
 	env.environment = load("res://assets/materials/classroom_environment.tres")
-	_add(g, env)
+	if _potions:
+		env.free()
+	else:
+		_add(g, env)
 
 
 func _build_training(g: Node3D) -> void:
@@ -373,3 +388,44 @@ func _picture(file: String, height: float, transparent: bool) -> Node3D:
 		back.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 		root.add_child(back)
 	return root
+
+
+## Odbicie lustrzane z -> -z bez odbijania samych elementów: T' = Mz * T * Rx(c), gdzie Rx(c) odbija element
+## względem jego osi symetrii x = c (środek AABB siatek) – wynik to zwykły obrót, więc kolizje i normalne zostają poprawne.
+func _mirror_all() -> void:
+	for g in _root.get_children():
+		if not g is Node3D:
+			continue
+		if g.get_child_count() > 0 and g.get_script() == null and g.get_class() == "Node3D":
+			for c in g.get_children():
+				if c is Node3D:
+					_mirror(c)
+		else:
+			_mirror(g)
+
+
+func _mirror(n: Node3D) -> void:
+	var c: float = _center_x(n)
+	var rx: Transform3D = Transform3D(Basis(Vector3(-1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1)), Vector3(2.0 * c, 0, 0))
+	var mz: Transform3D = Transform3D(Basis(Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, -1)), Vector3.ZERO)
+	n.transform = mz * n.transform * rx
+
+
+func _center_x(n: Node3D) -> float:
+	var box: AABB = AABB()
+	var first: bool = true
+	var meshes: Array = n.find_children("*", "MeshInstance3D", true, false)
+	if n is MeshInstance3D:
+		meshes.append(n)
+	for mi in meshes:
+		if (mi as MeshInstance3D).mesh == null:
+			continue
+		var t: Transform3D = Transform3D.IDENTITY
+		var p: Node = mi
+		while p != n:
+			t = (p as Node3D).transform * t
+			p = p.get_parent()
+		var b: AABB = t * (mi as MeshInstance3D).get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	return 0.0 if first else box.get_center().x
