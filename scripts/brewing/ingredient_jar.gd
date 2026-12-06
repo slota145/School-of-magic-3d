@@ -8,6 +8,14 @@ signal count_changed(count: int)
 @export var count: int = 5
 @export var jar_radius: float = 0.06
 @export var jar_height: float = 0.14
+@export_group("Wygląd")
+@export var glass_mesh: Mesh = preload("res://assets/models/brewing/jar_glass.res")
+@export var cork_mesh: Mesh = preload("res://assets/models/brewing/jar_cork.res")
+@export var label_mesh: Mesh = preload("res://assets/models/brewing/jar_label.res")
+@export var glass_texture: Texture2D = preload("res://assets/textures/brewing/jar_glass_dirt.png")
+@export var label_texture: Texture2D = preload("res://assets/textures/brewing/jar_label.png")
+@export var glass_tint: Color = Color(0.9, 1.0, 0.95, 1.0)
+@export_group("")
 
 var _label: Label3D
 var _contents: JarContents
@@ -23,11 +31,11 @@ func _ready() -> void:
 	shape.shape = cyl
 	shape.position.y = jar_height / 2.0
 	add_child(shape)
-	_add_mesh(jar_radius, jar_height, Color(0.75, 0.85, 0.9, 0.2), true)
+	_build_model()
 	if ingredient:
 		_contents = JarContents.new()
 		add_child(_contents)
-		_contents.setup(ingredient, count, jar_radius)
+		_contents.setup(ingredient, count, jar_radius, jar_height)
 	_label = Label3D.new()
 	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_label.font_size = 28
@@ -71,19 +79,30 @@ func _update_label() -> void:
 		_contents.show_count(count)
 
 
-func _add_mesh(r: float, h: float, color: Color, glass: bool) -> void:
-	var m: CylinderMesh = CylinderMesh.new()
-	m.top_radius = r
-	m.bottom_radius = r
-	m.height = h
+func _build_model() -> void:
+	var sc: Vector3 = Vector3(jar_radius / 0.06, jar_height / 0.14, jar_radius / 0.06)  # modele: r 0.06, h 0.14
+	var glass: StandardMaterial3D = StandardMaterial3D.new()
+	glass.albedo_texture = glass_texture
+	glass.albedo_color = glass_tint
+	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.cull_mode = BaseMaterial3D.CULL_DISABLED
+	glass.roughness = 0.15
+	glass.metallic_specular = 0.8
+	var cork: StandardMaterial3D = StandardMaterial3D.new()
+	cork.vertex_color_use_as_albedo = true
+	cork.roughness = 0.9
+	var label: StandardMaterial3D = StandardMaterial3D.new()
+	label.albedo_texture = label_texture
+	label.roughness = 0.9
+	_add_part(cork_mesh, cork, sc)
+	_add_part(label_mesh, label, sc)
+	_add_part(glass_mesh, glass, sc).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _add_part(mesh: Mesh, mat: Material, sc: Vector3) -> MeshInstance3D:
 	var mi: MeshInstance3D = MeshInstance3D.new()
-	mi.mesh = m
-	mi.position.y = h / 2.0 + (0.0 if glass else 0.005)
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = color
-	if glass:
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.roughness = 0.1
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.mesh = mesh
 	mi.material_override = mat
+	mi.scale = sc
 	add_child(mi)
+	return mi
