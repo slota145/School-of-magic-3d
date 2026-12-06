@@ -15,3 +15,4 @@ color = Color(0.55, 0.85, 1, 1)
 effect_scene = ExtResource("2")
 duration = 2.0
 cast_sound = ExtResource("snd_cast")
+cast_volume_db = -9.0

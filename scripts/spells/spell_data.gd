@@ -15,6 +15,8 @@ extends Resource
 @export var duration: float = 0.0
 ## Opcjonalne dźwięki; puste = domyślne z SpellSfx.
 @export var cast_sound: AudioStream
+## Głośność dźwięku rzucenia (dB) – strojenie per zaklęcie.
+@export var cast_volume_db: float = 0.0
 @export var hit_sound: AudioStream
 
 

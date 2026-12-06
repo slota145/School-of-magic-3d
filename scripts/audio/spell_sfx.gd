@@ -10,7 +10,7 @@ extends AudioStreamPlayer3D
 
 
 func on_spell_cast(spell: SpellData) -> void:
-	_play(spell.cast_sound if spell.cast_sound else default_cast_sound)
+	_play(spell.cast_sound if spell.cast_sound else default_cast_sound, spell.cast_volume_db)
 
 
 func on_spell_failed(_directions: PackedStringArray) -> void:
@@ -26,9 +26,10 @@ func on_spell_hit(spell: SpellData) -> void:
 	_play(spell.hit_sound if spell.hit_sound else default_hit_sound)
 
 
-func _play(sound: AudioStream) -> void:
+func _play(sound: AudioStream, gain_db: float = 0.0) -> void:
 	if sound == null:
 		return
 	stream = sound
+	volume_db = gain_db
 	pitch_scale = 1.0 + randf_range(-pitch_variation, pitch_variation)
 	play()
