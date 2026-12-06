@@ -1,0 +1,2 @@
+# Godot zapisuje pliki z końcami linii LF – tak samo w repo i na Windowsie
+* text=auto eol=lf
