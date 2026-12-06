@@ -25,6 +25,17 @@ var _shown_temp: int = -1
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	cauldron.ingredient_added.connect(_on_ingredient_added)
+	_start_session()
+
+
+## Nowe warzenie tego samego przepisu bez wychodzenia ze stanowiska.
+func restart_brew() -> void:
+	cauldron.set_liquid_color(cauldron.base_color)
+	_start_session()
+
+
+func _start_session() -> void:
 	session = BrewingSession.new(recipe)
 	session.step_started.connect(func(_i: int, _s: BrewStep) -> void:
 		_update_board_guides()
@@ -33,7 +44,6 @@ func _ready() -> void:
 	session.quality_changed.connect(func(_q: float) -> void: _refresh())
 	session.finished.connect(_on_finished)
 	session.ruined.connect(_on_ruined)
-	cauldron.ingredient_added.connect(_on_ingredient_added)
 	session.start()
 	hint_text_changed.emit(DEFAULT_HINT)
 
@@ -85,7 +95,7 @@ func _update_board_guides() -> void:
 
 func _on_finished(quality: float) -> void:
 	_refresh()
-	hint_text_changed.emit("Mikstura gotowa: %s! Esc – zabierz ją i wyjdź" % PotionGrade.describe(quality))
+	hint_text_changed.emit("Mikstura gotowa: %s! „Warz kolejną” lub Esc – wyjście" % PotionGrade.describe(quality))
 	brew_finished.emit(recipe, quality)
 
 
@@ -93,7 +103,7 @@ func _on_ruined(reason: String) -> void:
 	brew_ruined.emit(reason)
 	cauldron.set_liquid_color(ruined_color)
 	_refresh()
-	hint_text_changed.emit("Mikstura zepsuta: %s. Esc – wyjście" % reason)
+	hint_text_changed.emit("Mikstura zepsuta: %s. „Warz od nowa” lub Esc – wyjście" % reason)
 
 
 func _refresh() -> void:
@@ -101,10 +111,10 @@ func _refresh() -> void:
 	var status: String = "Jakość: %d%%" % roundi(session.quality * 100.0)
 	if session.is_ruined:
 		head += " · zepsuta!"
-		status = "Składniki przepadły.\nEsc – wyjście"
+		status = "Składniki przepadły.\nKliknij „Warz od nowa”"
 	elif session.is_finished:
 		head += " · gotowe: " + PotionGrade.describe(session.quality)
-		status = "Ocena: %s\n\nEsc – zabierz miksturę" % PotionGrade.describe(session.quality)
+		status = "Ocena: %s\n\nKliknij „Warz kolejną”" % PotionGrade.describe(session.quality)
 	else:
 		var step: BrewStep = session.current_step()
 		var done: String = "%d/%d" % [session.step_done(), step.needed()]

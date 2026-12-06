@@ -1,4 +1,4 @@
-[gd_scene load_steps=75 format=3]
+[gd_scene load_steps=76 format=3]
 
 [ext_resource type="Script" path="res://scripts/brewing/brewing_station.gd" id="1"]
 [ext_resource type="Resource" path="res://data/potions/refreshing_draught.tres" id="2"]
@@ -38,6 +38,7 @@
 [ext_resource type="Script" path="res://scripts/audio/audio_playlist.gd" id="aud_playlist"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/potion_class_theme_take1.mp3" id="aud_m1"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/potion_class_theme_take2.mp3" id="aud_m2"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_next_button.gd" id="next_btn"]
 [sub_resource type="Environment" id="env"]
 background_mode = 1
 background_color = Color(0.08, 0.06, 0.08, 1)
@@ -568,6 +569,22 @@ offset_bottom = -12.0
 grow_vertical = 0
 label_settings = SubResource("hud_small")
 
+[node name="NextBrewButton" type="Button" parent="Hud"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -110.0
+offset_right = -24.0
+offset_bottom = -56.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Warz kolejną"
+script = ExtResource("next_btn")
+
 [node name="BrewingSfx" type="AudioStreamPlayer" parent="."]
 bus = &"SFX"
 script = ExtResource("aud_brew")
@@ -593,6 +610,9 @@ tracks = Array[AudioStream]([ExtResource("aud_m1"), ExtResource("aud_m2")])
 [connection signal="stirred" from="Props/Ladle" to="BrewingSfx" method="on_stirred"]
 [connection signal="brew_finished" from="." to="BrewingSfx" method="on_brew_finished"]
 [connection signal="brew_ruined" from="." to="BrewingSfx" method="on_brew_ruined"]
+[connection signal="brew_finished" from="." to="Hud/NextBrewButton" method="on_brew_finished"]
+[connection signal="brew_ruined" from="." to="Hud/NextBrewButton" method="on_brew_ruined"]
+[connection signal="next_requested" from="Hud/NextBrewButton" to="." method="restart_brew"]
 [connection signal="temperature_changed" from="Props/Fire" to="CauldronBubble" method="on_temperature_changed"]
 [connection signal="step_text_changed" from="." to="Hud/StepLabel" method="set_text"]
 [connection signal="hint_text_changed" from="." to="Hud/HelpLabel" method="set_text"]
