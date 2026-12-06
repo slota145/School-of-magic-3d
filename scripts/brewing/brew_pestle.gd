@@ -5,6 +5,8 @@ extends StationItem
 ## Przesuwanie dociśniętego tłuczka na boki rozciera składniki (słabiej niż uderzenia).
 
 signal pounded(strength: float)
+## Kawałek drogi rozcierania po dnie (do dźwięku).
+signal rubbed
 
 @export var mortar: BrewMortar
 ## Wysokość dna misy nad początkiem moździerza (tam ląduje koniec tłuczka).
@@ -85,6 +87,8 @@ func tool_motion(relative: Vector2) -> void:
 
 
 func _rub(distance: float) -> void:
+	if distance > 0.0:
+		rubbed.emit()
 	_rubbed += distance
 	if _rubbed >= rub_distance:
 		_rubbed -= rub_distance

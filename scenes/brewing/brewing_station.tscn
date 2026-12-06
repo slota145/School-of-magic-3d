@@ -612,6 +612,7 @@ tracks = Array[AudioStream]([ExtResource("aud_m1"), ExtResource("aud_m2")])
 [connection signal="ingredient_added" from="Props/Cauldron" to="BrewingSfx" method="on_ingredient_added"]
 [connection signal="cut_made" from="Props/Knife" to="BrewingSfx" method="on_cut_made"]
 [connection signal="pounded" from="Props/Pestle" to="BrewingSfx" method="on_pounded"]
+[connection signal="rubbed" from="Props/Pestle" to="BrewingSfx" method="on_rubbed"]
 [connection signal="stirred" from="Props/Ladle" to="BrewingSfx" method="on_stirred"]
 [connection signal="brew_finished" from="." to="BrewingSfx" method="on_brew_finished"]
 [connection signal="brew_ruined" from="." to="BrewingSfx" method="on_brew_ruined"]

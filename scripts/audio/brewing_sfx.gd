@@ -6,12 +6,21 @@ extends AudioStreamPlayer
 @export var drop_sound: AudioStream = preload("res://assets/audio/sfx/ingredient_drop.wav")
 @export var chop_sound: AudioStream = preload("res://assets/audio/sfx/chop_board.wav")
 @export var pound_sound: AudioStream = preload("res://assets/audio/sfx/mortar_pestle.wav")
+@export var grind_sounds: Array[AudioStream] = [
+	preload("res://assets/audio/sfx/mortar_grind_a.wav"),
+	preload("res://assets/audio/sfx/mortar_grind_b.wav"),
+]
+## Odstęp (s) między dźwiękami rozcierania i ich głośność (dB).
+@export var grind_interval: float = 0.35
+@export var grind_db: float = -6.0
 @export var stir_sound: AudioStream = preload("res://assets/audio/sfx/ladle_stir.wav")
 @export var success_sound: AudioStream = preload("res://assets/audio/sfx/potion_success.wav")
 @export var fail_sound: AudioStream = preload("res://assets/audio/sfx/potion_fail.wav")
 @export_range(0.0, 0.5) var pitch_variation: float = 0.08
 ## Najcichsze uderzenie tłuczkiem (dB względem pełnego).
 @export var pound_min_db: float = -10.0
+
+var _last_grind: float = -10.0
 
 
 func on_jar_taken(_count: int) -> void:
@@ -28,6 +37,14 @@ func on_cut_made(_success: bool) -> void:
 
 func on_pounded(strength: float) -> void:
 	_play(pound_sound, lerpf(pound_min_db, 0.0, strength))
+
+
+func on_rubbed() -> void:
+	var now: float = Time.get_ticks_msec() / 1000.0
+	if now - _last_grind < grind_interval:
+		return
+	_last_grind = now
+	_play(grind_sounds.pick_random(), grind_db)
 
 
 func on_stirred(_move: String) -> void:
