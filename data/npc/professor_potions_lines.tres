@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="NpcLines" format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_lines.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Array[String](["Najpierw odmierz w menzurce, dopiero potem wlewaj.", "Kropla za dużo i wywar do wylania.", "Pilnuj ognia pod kociołkiem.", "Mieszaj w kierunku podanym w przepisie.", "Składniki trzymamy na stojaku, nie na podłodze!"])

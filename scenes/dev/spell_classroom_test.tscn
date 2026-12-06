@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" path="res://scenes/castle/rooms/spell_classroom.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/castle/corridors/courtyard_corridors.tscn" id="corridors"]
 [ext_resource type="PackedScene" path="res://scenes/castle/rooms/potion_classroom.tscn" id="potions"]
+[ext_resource type="PackedScene" path="res://scenes/npc/placements/spell_classroom_npcs.tscn" id="npc_spells"]
+[ext_resource type="PackedScene" path="res://scenes/npc/placements/potion_classroom_npcs.tscn" id="npc_potions"]
+[ext_resource type="PackedScene" path="res://scenes/npc/placements/corridor_npcs.tscn" id="npc_corridor"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/spell_hud.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4"]
@@ -24,6 +27,13 @@
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -29.4)
 
 [node name="CourtyardCorridors" parent="." instance=ExtResource("corridors")]
+
+[node name="SpellClassroomNpcs" parent="." instance=ExtResource("npc_spells")]
+
+[node name="PotionClassroomNpcs" parent="." instance=ExtResource("npc_potions")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -29.4)
+
+[node name="CorridorNpcs" parent="." instance=ExtResource("npc_corridor")]
 
 [node name="Player" parent="." instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 10.5)

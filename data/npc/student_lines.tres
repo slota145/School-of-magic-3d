@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="NpcLines" format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_lines.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Array[String](["Słyszałeś, że w bibliotece jest dział z zakazanymi zwojami?", "Znowu zapomniałem pióra...", "Ćwiczyłeś już nowe zaklęcie?", "Kto wygrał wczorajszy pojedynek?", "Po zajęciach idziemy na dziedziniec, idziesz?", "Moja różdżka znowu sama iskrzy.", "Podobno w zachodniej wieży coś straszy.", "Ciszej, bo profesor patrzy!", "Ten eliksir pachnie jak stare skarpety.", "Ile kresek miało to zaklęcie? Trzy czy cztery?", "Nie mogę się doczekać obiadu.", "Słyszałeś dzwon? Chyba się spóźnimy."])

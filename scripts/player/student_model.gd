@@ -2,6 +2,8 @@ class_name StudentModel
 extends Node3D
 ## Wizualna warstwa ucznia: odtwarza animacje z płynnym przejściem.
 
+signal animation_finished(anim_name: StringName)
+
 @export var default_animation: StringName = &"basic/idle"
 @export_range(0.0, 1.0, 0.01) var blend_time: float = 0.2
 
@@ -9,6 +11,7 @@ extends Node3D
 
 
 func _ready() -> void:
+	_anim.animation_finished.connect(animation_finished.emit)
 	play(default_animation)
 
 
