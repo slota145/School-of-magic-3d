@@ -15,6 +15,9 @@ extends AudioStreamPlayer
 @export var grind_db: float = -6.0
 @export var stir_sound: AudioStream = preload("res://assets/audio/sfx/ladle_stir.wav")
 @export var success_sound: AudioStream = preload("res://assets/audio/sfx/potion_success.wav")
+## Nalewanie gotowej mikstury do fiolki (chwilę po fanfarze).
+@export var pour_sound: AudioStream = preload("res://assets/audio/sfx/potion_pour.wav")
+@export var pour_delay: float = 0.9
 @export var fail_sound: AudioStream = preload("res://assets/audio/sfx/potion_fail.wav")
 @export_range(0.0, 0.5) var pitch_variation: float = 0.08
 ## Najcichsze uderzenie tłuczkiem (dB względem pełnego).
@@ -53,6 +56,7 @@ func on_stirred(_move: String) -> void:
 
 func on_brew_finished(_recipe: PotionRecipe, _quality: float) -> void:
 	_play(success_sound)
+	get_tree().create_timer(pour_delay).timeout.connect(_play.bind(pour_sound))
 
 
 func on_brew_ruined(_reason: String) -> void:

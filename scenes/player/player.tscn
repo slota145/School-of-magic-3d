@@ -153,6 +153,8 @@ skeleton = NodePath("../StudentModel/Model/Skeleton/GeneralSkeleton")
 [connection signal="wand_drawn_changed" from="WandToggle" to="GestureInput" method="set_enabled"]
 [connection signal="wand_drawn_changed" from="WandToggle" to="CameraRig" method="set_aiming"]
 [connection signal="wand_drawn_changed" from="WandToggle" to="." method="set_aiming"]
+[connection signal="wand_drawn_changed" from="WandToggle" to="PlayerSfx" method="on_wand_drawn_changed"]
+[connection signal="knocked_out" from="Health" to="PlayerSfx" method="on_knocked_out"]
 [connection signal="gesture_started" from="GestureInput" to="StudentModel/WandHolder" method="start_tip_glow"]
 [connection signal="gesture_finished" from="GestureInput" to="StudentModel/WandHolder" method="stop_tip_glow" unbinds=1]
 [connection signal="gesture_cancelled" from="GestureInput" to="StudentModel/WandHolder" method="stop_tip_glow"]

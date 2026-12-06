@@ -12,6 +12,10 @@ extends AudioStreamPlayer3D
 @export var jump_sound: AudioStream = preload("res://assets/audio/sfx/jump.wav")
 @export var land_sound: AudioStream = preload("res://assets/audio/sfx/land.wav")
 @export var hurt_sound: AudioStream = preload("res://assets/audio/sfx/player_hurt.wav")
+## Szelest szaty przy wyjmowaniu/chowaniu różdżki i dźwięk powalenia.
+@export var robe_sound: AudioStream = preload("res://assets/audio/sfx/robe_rustle.wav")
+@export var robe_volume_db: float = -6.0
+@export var knocked_out_sound: AudioStream = preload("res://assets/audio/sfx/duel_lose.wav")
 @export_group("Kroki")
 ## Wysokość kości stopy nad ciałem (m), poniżej której stopa „stoi” – wtedy krok.
 @export var contact_height: float = 0.145
@@ -72,6 +76,14 @@ func _update_feet() -> void:
 
 func on_jumped() -> void:
 	_play(jump_sound)
+
+
+func on_wand_drawn_changed(_drawn: bool) -> void:
+	_play(robe_sound, robe_volume_db)
+
+
+func on_knocked_out() -> void:
+	_play(knocked_out_sound)
 
 
 func on_damaged(_amount: float, _direction: Vector3) -> void:

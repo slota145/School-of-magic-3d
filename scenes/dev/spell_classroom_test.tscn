@@ -10,6 +10,11 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/castle_theme_take1.mp3" id="aud_m1"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/castle_theme_take2.mp3" id="aud_m2"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/castle_ambience.wav" id="aud_amb"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/duel_theme_take1.mp3" id="aud_d1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/duel_theme_take2.mp3" id="aud_d2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/students_chatter.wav" id="aud_chat"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/school_bell.wav" id="aud_bell"]
+[ext_resource type="Script" path="res://scripts/audio/training_music.gd" id="aud_training"]
 [node name="SpellClassroomTest" type="Node3D"]
 
 [node name="SpellClassroom" parent="." instance=ExtResource("1")]
@@ -33,7 +38,27 @@ process_mode = 3
 volume_db = -14.0
 bus = &"SFX"
 script = ExtResource("aud_playlist")
-tracks = Array[AudioStream]([ExtResource("aud_amb")])
+tracks = Array[AudioStream]([ExtResource("aud_amb"), ExtResource("aud_chat")])
+
+[node name="DuelMusic" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+volume_db = -10.0
+bus = &"Music"
+script = ExtResource("aud_playlist")
+tracks = Array[AudioStream]([ExtResource("aud_d1"), ExtResource("aud_d2")])
+play_on_ready = false
+
+[node name="TrainingMusic" type="AudioStreamPlayer" parent="." node_paths=PackedStringArray("calm_music", "combat_music")]
+bus = &"SFX"
+script = ExtResource("aud_training")
+calm_music = NodePath("../Music")
+combat_music = NodePath("../DuelMusic")
+
+[node name="SchoolBell" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("aud_bell")
+volume_db = -8.0
+autoplay = true
+bus = &"SFX"
 
 [node name="BrewingSpot" parent="." instance=ExtResource("brew_spot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.8, -5.2)
@@ -47,3 +72,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.8, -5.2)
 [connection signal="health_changed" from="Player/Health" to="SpellHud/HealthBar" method="on_health_changed"]
 [connection signal="brewing_opened" from="BrewingSpot" to="Music" method="suspend"]
 [connection signal="brewing_closed" from="BrewingSpot" to="Music" method="resume"]
+[connection signal="shooting_changed" from="SpellClassroom/Training/TrainingDummy/BallLauncher" to="TrainingMusic" method="on_shooting_changed"]
+[connection signal="shooting_changed" from="SpellClassroom/Training/TrainingDummy2/BallLauncher" to="TrainingMusic" method="on_shooting_changed"]
+[connection signal="knocked_out" from="Player/Health" to="TrainingMusic" method="on_player_knocked_out"]
