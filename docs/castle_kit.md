@@ -9,11 +9,18 @@ python3 tools/texture/make_decor_textures.py                        # portrety, 
 python3 tools/texture/make_window_textures.py                       # szyby, witraż, widok za oknem, księga
 python3 tools/texture/make_courtyard_textures.py                    # fasada, dachówka, bruk, liście dziedzińca
 blender -b -P tools/blender/make_castle_kit.py -- assets/textures/castle assets/models/castle_kit [funkcja ...]
+python3 tools/gltf/fix_degenerate_uv.py assets/models/castle_kit/*.gltf   # ściany z zerowym polem UV -> rzut pudełkowy
 godot --headless --import --path .
 godot --headless -s tools/godot/build_courtyard_view.gd             # → scenes/castle/kit/courtyard_view.tscn
 godot --headless -s tools/godot/build_spell_classroom.gd            # → scenes/castle/rooms/spell_classroom.tscn
 godot --headless -s tools/godot/test_spell_classroom.gd             # test sali
 ```
+Zdegenerowane UV (ściany boczne przy rzutach planarnych) dają tangent ∥ normalnej; wbudowane `NORMAL_MAP`
+robi wtedy NaN (Forward+), a glow rozlewa go w białe, przepalone paski. `toon.gdshader` liczy mapę normalnych
+z bezpieczną bazą TBN, a `fix_degenerate_uv.py` poprawia UV tam, gdzie nie dzieli wierzchołków. Godot nie
+reimportuje glTF po zmianie samego `.bin` – usuń `.godot/imported/<model>.gltf-*.scn`. Jeśli zmieni się UV2
+(np. `wall_window*`, dlatego ich nie poprawiono), trzeba ponownie wypalić lightmapę.
+
 Uwaga: `build_spell_classroom.gd` nadpisuje scenę sali – ręczne zmiany w edytorze rób w scenie testowej
 albo przenieś układ do skryptu.
 

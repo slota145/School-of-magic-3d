@@ -23,10 +23,31 @@ uniform float fill_light : hint_range(0.0, 0.5) = 0.0;  // światło wypełniaj�
 
 varying vec3 v_world_pos;
 varying vec3 v_world_normal;
+varying vec3 v_tangent;   // baza TBN w przestrzeni widoku, nieznormalizowana
+varying vec3 v_binormal;
 
 void vertex() {
 	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	v_tangent = (MODELVIEW_MATRIX * vec4(TANGENT, 0.0)).xyz;
+	// binormal liczony od nowa: wbudowany BINORMAL bywa NaN (znormalizowane zero); NaN -> znak +1
+	float sgn = dot(BINORMAL, cross(NORMAL, TANGENT)) < 0.0 ? -1.0 : 1.0;
+	v_binormal = (MODELVIEW_MATRIX * vec4(cross(NORMAL, TANGENT) * sgn, 0.0)).xyz;
+}
+
+// Mapa normalnych z bezpieczną bazą TBN. Wbudowane NORMAL_MAP normalizuje binormal,
+// który przy zdegenerowanych UV (tangent ∥ normalna) jest zerem -> NaN -> czarne piksele,
+// które glow rozlewa w przepalone paski (Forward+). Tu taka ściana zostaje bez mapy.
+vec3 apply_normal_map(vec3 n, vec2 uv) {
+	vec3 t = v_tangent - n * dot(n, v_tangent);
+	vec3 b = v_binormal - n * dot(n, v_binormal);
+	if (normal_strength <= 0.0 || dot(t, t) < 1e-6 || dot(b, b) < 1e-6) {
+		return n;
+	}
+	vec2 xy = texture(normal_texture, uv).rg * 2.0 - 1.0;
+	float z = sqrt(max(0.0, 1.0 - dot(xy, xy)));
+	vec3 mapped = normalize(t) * xy.x + normalize(b) * xy.y + n * z;
+	return normalize(mix(n, mapped, normal_strength));
 }
 
 vec3 triplanar_noise(vec3 p, vec3 n) {
@@ -54,8 +75,7 @@ void fragment() {
 	}
 	ALBEDO = col;
 	EMISSION = col * fill_light;
-	NORMAL_MAP = texture(normal_texture, UV).rgb;
-	NORMAL_MAP_DEPTH = normal_strength;
+	NORMAL = apply_normal_map(NORMAL, UV);
 }
 
 void light() {
