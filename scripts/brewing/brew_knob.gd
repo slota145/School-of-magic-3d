@@ -5,8 +5,10 @@ extends StationItem
 signal level_changed(level: float)
 
 @export var dial: Node3D
-## Kąt obrotu przy pełnym ogniu.
-@export var max_angle_deg: float = 270.0
+## Położenie wskaźnika przy zgaszonym ogniu (0 = góra, ujemne = w lewo).
+@export var start_angle_deg: float = -90.0
+## Kąt obrotu (zgodnie z zegarem) od zgaszonego do pełnego ognia.
+@export var max_angle_deg: float = 180.0
 ## Zmiana poziomu na piksel ruchu myszy.
 @export var sensitivity: float = 0.004
 
@@ -48,4 +50,4 @@ func set_level(value: float) -> void:
 
 func _apply() -> void:
 	if dial:
-		dial.rotation.z = -deg_to_rad(max_angle_deg) * level
+		dial.rotation.z = -deg_to_rad(start_angle_deg + max_angle_deg * level)

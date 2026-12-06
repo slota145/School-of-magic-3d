@@ -1,4 +1,4 @@
-[gd_scene load_steps=76 format=3]
+[gd_scene load_steps=77 format=3]
 
 [ext_resource type="Script" path="res://scripts/brewing/brewing_station.gd" id="1"]
 [ext_resource type="Resource" path="res://data/potions/refreshing_draught.tres" id="2"]
@@ -39,6 +39,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/potion_class_theme_take1.mp3" id="aud_m1"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/potion_class_theme_take2.mp3" id="aud_m2"]
 [ext_resource type="Script" path="res://scripts/brewing/brew_next_button.gd" id="next_btn"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_knob_face.gd" id="knob_face"]
 [sub_resource type="Environment" id="env"]
 background_mode = 1
 background_color = Color(0.08, 0.06, 0.08, 1)
@@ -323,6 +324,10 @@ dial = NodePath("Dial")
 
 [node name="Shape" type="CollisionShape3D" parent="Props/Knob"]
 shape = SubResource("knob_pick")
+
+[node name="Face" type="Node3D" parent="Props/Knob" node_paths=PackedStringArray("knob")]
+script = ExtResource("knob_face")
+knob = NodePath("..")
 
 [node name="Dial" type="Node3D" parent="Props/Knob"]
 
