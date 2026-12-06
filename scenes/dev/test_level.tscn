@@ -1,8 +1,9 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/spell_hud.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/audio/audio_playlist.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="7"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/castle_theme_take1.mp3" id="4"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/castle_theme_take2.mp3" id="5"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/castle_ambience.wav" id="6"]
@@ -106,14 +107,20 @@ surface_material_override/0 = SubResource("pillar_mat")
 [node name="SpellHud" parent="." instance=ExtResource("2")]
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
+process_mode = 3
 volume_db = -10.0
+bus = &"Music"
 script = ExtResource("3")
 tracks = Array[AudioStream]([ExtResource("4"), ExtResource("5")])
 
 [node name="Ambience" type="AudioStreamPlayer" parent="."]
+process_mode = 3
 volume_db = -14.0
+bus = &"SFX"
 script = ExtResource("3")
 tracks = Array[AudioStream]([ExtResource("6")])
+
+[node name="PauseMenu" parent="." instance=ExtResource("7")]
 
 [connection signal="gesture_started" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_gesture_started"]
 [connection signal="gesture_point_added" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_point_added"]

@@ -33,5 +33,11 @@ func find(sequence: PackedStringArray) -> SpellData:
 	return _by_sequence.get(",".join(sequence))
 
 
+func all() -> Array[SpellData]:
+	var out: Array[SpellData] = []
+	out.assign(_by_sequence.values())
+	return out
+
+
 func size() -> int:
 	return _by_sequence.size()
