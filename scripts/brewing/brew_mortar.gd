@@ -38,9 +38,18 @@ func fineness() -> float:
 ## Uderzenie tłuczkiem o sile 0..1.
 func pound(strength: float) -> void:
 	_squash(0.05 * strength)
+	_grind(grind_per_hit * strength)
+
+
+## Rozcieranie tłuczkiem po dnie: `amount` = ułamek siły pełnego uderzenia.
+func rub(amount: float) -> void:
+	_grind(grind_per_hit * amount)
+
+
+func _grind(base_gain: float) -> void:
 	if contents.is_empty():
 		return
-	var gain: float = grind_per_hit * strength / sqrt(float(contents.size()))
+	var gain: float = base_gain / sqrt(float(contents.size()))
 	for item in contents:
 		item.set_fineness(item.fineness + gain)
 	_update_powder()
