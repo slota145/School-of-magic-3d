@@ -19,7 +19,7 @@ extends AudioStreamPlayer3D
 @export var lift_height: float = 0.17
 ## Minimalna prędkość pozioma (m/s), od której są kroki.
 @export var min_speed: float = 0.3
-@export var footstep_volume_db: float = -12.0
+@export var footstep_volume_db: float = -5.0
 @export var run_volume_boost_db: float = 3.0
 @export var run_speed: float = 2.6
 @export_group("")
