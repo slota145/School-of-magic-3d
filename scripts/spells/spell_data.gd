@@ -18,6 +18,8 @@ extends Resource
 ## Głośność dźwięku rzucenia (dB) – strojenie per zaklęcie.
 @export var cast_volume_db: float = 0.0
 @export var hit_sound: AudioStream
+## Znane od początku gry (reszta odblokowywana na lekcjach – KnownSpells).
+@export var known_at_start: bool = false
 
 
 func sequence_key() -> String:

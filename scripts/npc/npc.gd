@@ -36,14 +36,25 @@ func set_base_animation(anim: StringName) -> void:
 		model.play(anim)
 
 
+## Obraca się w stronę punktu (model patrzy w +Z).
+func face(point: Vector3, time: float = 0.4) -> void:
+	var d: Vector3 = point - global_position
+	var yaw: float = atan2(d.x, d.z)
+	create_tween().tween_property(self, "global_rotation:y", global_rotation.y + angle_difference(global_rotation.y, yaw), time)
+
+
+## Jednorazowa animacja (np. pokaz zaklęcia), potem powrót do bazowej.
+func perform(anim: StringName) -> void:
+	_gesturing = true
+	model.play(anim)
+
+
 func _talk() -> void:
 	speech.say(lines.pick() if lines else "")
 	if turn_to_player:
 		var player: Node3D = get_tree().get_first_node_in_group(&"player") as Node3D
 		if player:
-			var d: Vector3 = player.global_position - global_position
-			var yaw: float = atan2(d.x, d.z)
-			create_tween().tween_property(self, "global_rotation:y", global_rotation.y + angle_difference(global_rotation.y, yaw), 0.4)
+			face(player.global_position)
 	talked.emit()
 
 

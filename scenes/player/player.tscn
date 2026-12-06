@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://scripts/ui/damage_overlay.gd" id="14"]
 [ext_resource type="Script" path="res://scripts/player/wand_toggle.gd" id="15"]
 [ext_resource type="Script" path="res://scripts/player/wand_aimer.gd" id="16"]
+[ext_resource type="Script" path="res://scripts/player/player_seating.gd" id="17"]
 
 [ext_resource type="Script" path="res://scripts/audio/spell_sfx.gd" id="sfx_spell"]
 [ext_resource type="Script" path="res://scripts/audio/gesture_sfx.gd" id="sfx_gesture"]
@@ -102,6 +103,17 @@ script = ExtResource("14")
 
 [node name="WandToggle" type="Node" parent="."]
 script = ExtResource("15")
+
+[node name="PlayerSeating" type="Node" parent="." node_paths=PackedStringArray("body", "visual", "model", "animator", "camera_rig", "wand_toggle", "wand_holder", "caster")]
+script = ExtResource("17")
+body = NodePath("..")
+visual = NodePath("../StudentModel")
+model = NodePath("../StudentModel")
+animator = NodePath("../PlayerAnimator")
+camera_rig = NodePath("../CameraRig")
+wand_toggle = NodePath("../WandToggle")
+wand_holder = NodePath("../StudentModel/WandHolder")
+caster = NodePath("../SpellCaster")
 
 [node name="WandAimer" type="Node" parent="." node_paths=PackedStringArray("holder", "targeting", "aim", "caster_body")]
 script = ExtResource("16")

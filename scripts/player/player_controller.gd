@@ -18,6 +18,8 @@ var is_running: bool = false
 ## Ogłuszenie: brak sterowania (ustawia PlayerHurt).
 var stunned: bool = false
 var is_aiming: bool = false
+## Siedzi (PlayerSeating): brak ruchu i fizyki.
+var seated: bool = false
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -27,6 +29,9 @@ func set_aiming(value: bool) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if seated:
+		velocity = Vector3.ZERO
+		return
 	var input: Vector2 = Vector2.ZERO if stunned else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var basis_ref: Basis = camera_rig.global_basis if camera_rig else global_basis
 	var dir: Vector3 = basis_ref * Vector3(input.x, 0.0, input.y)

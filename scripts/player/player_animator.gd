@@ -14,6 +14,9 @@ extends Node
 @export var jump_air_time: float = 1.38  # klatka lotu trzymana do lądowania
 @export var jump_end_time: float = 2.2
 
+## Animacją steruje kto inny (np. siedzenie w ławce).
+var suspended: bool = false
+
 var _jumping: bool = false
 
 
@@ -23,7 +26,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if body == null or model == null:
+	if body == null or model == null or suspended:
 		return
 	var speed: float = Vector2(body.velocity.x, body.velocity.z).length()
 	if _jumping and _update_jump(speed):

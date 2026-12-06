@@ -16,3 +16,4 @@ color = Color(0.45, 0.75, 1, 1)
 effect_scene = ExtResource("2")
 cast_sound = ExtResource("snd_cast")
 hit_sound = ExtResource("snd_hit")
+known_at_start = true

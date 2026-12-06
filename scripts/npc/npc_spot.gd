@@ -17,9 +17,12 @@ extends Marker3D
 @export var walk_forward: bool = true
 @export var walk_lane: float = 0.6
 
+## Utworzona postać (po _ready).
+var npc: Npc
+
 
 func _ready() -> void:
-	var npc: Npc = npc_scene.instantiate() as Npc
+	npc = npc_scene.instantiate() as Npc
 	npc.base_animation = &"basic/walk" if walk_path else base_animation
 	npc.lines = lines
 	npc.outfit = outfit if outfit else (outfit_pool.pick_random() if not outfit_pool.is_empty() else null)

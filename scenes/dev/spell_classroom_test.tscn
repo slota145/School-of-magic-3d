@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/npc/placements/corridor_npcs.tscn" id="npc_corridor"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/spell_hud.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/lessons/flame_lesson.tscn" id="lesson_flame"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4"]
 
 [ext_resource type="Script" path="res://scripts/audio/audio_playlist.gd" id="aud_playlist"]
@@ -34,6 +35,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -29.4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -29.4)
 
 [node name="CorridorNpcs" parent="." instance=ExtResource("npc_corridor")]
+
+[node name="FlameLesson" parent="." instance=ExtResource("lesson_flame")]
+
+[node name="Demo" parent="FlameLesson" index="2" node_paths=PackedStringArray("teacher_spot", "target")]
+teacher_spot = NodePath("../../SpellClassroomNpcs/Professor")
+target = NodePath("../../SpellClassroom/Lighting/CandleLit")
 
 [node name="Player" parent="." instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 10.5)

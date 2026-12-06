@@ -35,13 +35,13 @@ func _init() -> void:
 	targeting.aim = cam
 	var dummy: TrainingDummy = scene.get_node("SpellClassroom/Training/TrainingDummy")
 	var fire: Lightable = scene.get_node("SpellClassroom/Furniture/FireplaceLit")
-	var plomien: SpellData = load("res://data/spells/plomien.tres")
+	var piorun: SpellData = load("res://data/spells/piorun.tres")  # trafienie natychmiastowe (bez effect_scene)
 	var wind: SpellData = load("res://data/spells/odepchniecie.tres")
 
 	_aim(cam, Vector3(0, 2.5, -2), dummy.get_aim_point())
 	await physics_frame
 	_check(targeting.find_target() == dummy, "celowanie w kukłę")
-	targeting.on_spell_cast(plomien)
+	targeting.on_spell_cast(piorun)
 	_check(dummy.hits == 1, "kukła liczy trafienie")
 
 	_aim(cam, Vector3(1, 2.2, -6.5), fire.get_aim_point())
@@ -49,8 +49,8 @@ func _init() -> void:
 	_check(targeting.find_target() == fire, "celowanie w kominek")
 	targeting.on_spell_cast(wind)
 	_check(not fire.lit, "odepchnięcie gasi kominek")
-	targeting.on_spell_cast(plomien)
-	_check(fire.lit, "płomień zapala kominek")
+	targeting.on_spell_cast(piorun)
+	_check(fire.lit, "piorun zapala kominek")
 
 	dummy.launcher.interval = 0.1
 	dummy.zone.interacted.emit()

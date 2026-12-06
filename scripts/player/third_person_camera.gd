@@ -16,11 +16,13 @@ extends Node3D
 @onready var _cam: Camera3D = $SpringArm3D/Camera3D
 @onready var _base_offset: Vector3 = _arm.position
 @onready var _base_length: float = _arm.spring_length
+@onready var _base_fov: float = _cam.fov
 
 var _shake: float = 0.0
 var _shake_time: float = 0.0
 var _shake_left: float = 0.0
 var _aim_tween: Tween
+var _look_locked: bool = false  # stała kamera (np. lekcja); niezależne od freeze_look
 
 
 func _ready() -> void:
@@ -62,8 +64,19 @@ func unfreeze_look() -> void:
 	look_enabled = true
 
 
+## Ustawia stały kierunek patrzenia (yaw globalny, pitch ramienia) i blokuje mysz; false = odblokuj.
+## fov > 0 przybliża kamerę (np. lekcja), odblokowanie przywraca bazowe.
+func lock_look(locked: bool, yaw: float = 0.0, pitch: float = 0.0, fov: float = 0.0) -> void:
+	_look_locked = locked
+	if locked:
+		global_rotation.y = yaw
+		_arm.rotation.x = pitch
+	var target_fov: float = fov if locked and fov > 0.0 else _base_fov
+	create_tween().tween_property(_cam, "fov", target_fov, aim_blend_time * 2.0).set_trans(Tween.TRANS_SINE)
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and look_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and look_enabled and not _look_locked and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion: Vector2 = (event as InputEventMouseMotion).relative * mouse_sensitivity
 		rotation.y -= motion.x
 		_arm.rotation.x = clampf(_arm.rotation.x - motion.y, deg_to_rad(min_pitch_deg), deg_to_rad(max_pitch_deg))

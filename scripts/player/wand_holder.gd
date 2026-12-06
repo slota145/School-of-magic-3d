@@ -50,6 +50,15 @@ func _ready() -> void:
 	_pose.axes = axes
 
 
+## Kierunki kości ręki z różdżką (WandArmPose.directions), np. uniesiona ręka na siedząco.
+func get_arm_directions() -> PackedVector3Array:
+	return _pose.directions
+
+
+func set_arm_directions(dirs: PackedVector3Array) -> void:
+	_pose.directions = dirs
+
+
 func set_drawn(value: bool) -> void:
 	drawn = value
 	if _wand == null:

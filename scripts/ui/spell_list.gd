@@ -1,6 +1,6 @@
 class_name SpellList
 extends VBoxContainer
-## Lista wszystkich zaklęć z sekwencją kresek pokazaną strzałkami.
+## Lista znanych zaklęć (KnownSpells) z sekwencją kresek pokazaną strzałkami.
 
 @export_dir var spells_dir: String = "res://data/spells"
 @export var arrow_size: float = 36.0
@@ -8,7 +8,19 @@ extends VBoxContainer
 
 
 func _ready() -> void:
-	var spells: Array[SpellData] = SpellBook.from_dir(spells_dir).all()
+	var known: Node = get_node_or_null(^"/root/KnownSpells")
+	if known:
+		known.learned.connect(func(_id: StringName) -> void: _rebuild())
+	_rebuild()
+
+
+func _rebuild() -> void:
+	for child in get_children():
+		child.queue_free()
+	var known: Node = get_node_or_null(^"/root/KnownSpells")
+	var spells: Array[SpellData] = []
+	spells.assign(SpellBook.from_dir(spells_dir).all().filter(
+		func(s: SpellData) -> bool: return known == null or known.knows(s.id)))
 	spells.sort_custom(func(a: SpellData, b: SpellData) -> bool:
 		if a.sequence.size() != b.sequence.size():
 			return a.sequence.size() < b.sequence.size()

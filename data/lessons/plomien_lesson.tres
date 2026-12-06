@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LessonData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/lessons/lesson_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/spells/plomien.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+spell = ExtResource("2")
+repetitions = 3
+intro_lines = Array[String](["Witaj na lekcji. Dziś nauczysz się Płomienia.", "To mały podmuch ognia, nie pożar. Wystarczy, by zapalić świecę.", "Gest ma trzy kreski. Spójrz na tablicę."])
+demo_line = "Patrz na świecę na moim biurku."
+practice_line = "Teraz ty. Wyciągnij różdżkę i narysuj gest trzy razy."
+praise_lines = Array[String](["Dobrze! Jeszcze raz.", "Ładnie. Czuję ciepło aż tutaj.", "Tak jest! Następny."])
+hint_lines = Array[String](["Prawie. Kreska nr {n} ma iść {dir}.", "Nie tak. Popatrz na tablicę: kreska nr {n} – {dir}.", "Spokojnie. Gest ma {count} kreski, kreska nr {n} idzie {dir}."])
+done_line = "Doskonale! Płomień jest twój. Używaj go ostrożnie."
+known_line = "Płomień już znasz. Ćwicz go dalej, a nabierze mocy."

@@ -49,6 +49,12 @@ Starcia 1v1 z uczniami/nauczycielami (trening, turnieje).
 
 ## 5. Zajęcia
 Lekcje uczą nowych zaklęć i receptur w formie minigier (np. narysuj sekwencję N razy).
+- Lekcja zaklęcia: [E] przy miejscu w ławce → postać siada, kamera stała (przybliżona) na nauczyciela
+  i tablicę, Esc = wstań (przerywa lekcję). Nauczyciel mówi wstęp (dymek + napis na dole), rysuje gest
+  na tablicy, pokazuje zaklęcie (Płomień zapala świecę), potem gracz powtarza gest N razy (licznik 2/3,
+  pochwała lub podpowiedź z numerem błędnej kreski). Na koniec zaklęcie jest odblokowane.
+- Zaklęcia odblokowuje się na lekcjach; docelowo uczeń przychodzi bez żadnego zaklęcia
+  (tymczasowo na start: magiczny pocisk i zasłona). Postęp zapisywany na dysk.
 - [?] Lista przedmiotów (zaklęcia, eliksiry, pojedynki, …)
 - [?] Oceny/punkty i ich wpływ na grę
 - [?] Czy zajęcia można opuścić

@@ -16,3 +16,4 @@ effect_scene = ExtResource("2")
 duration = 2.0
 cast_sound = ExtResource("snd_cast")
 cast_volume_db = -19.5
+known_at_start = true
