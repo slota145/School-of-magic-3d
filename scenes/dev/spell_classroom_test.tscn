@@ -45,3 +45,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.8, -5.2)
 [connection signal="spell_cast" from="Player/SpellCaster" to="SpellHud/SpellFeedback" method="on_spell_cast"]
 [connection signal="spell_failed" from="Player/SpellCaster" to="SpellHud/SpellFeedback" method="on_spell_failed"]
 [connection signal="health_changed" from="Player/Health" to="SpellHud/HealthBar" method="on_health_changed"]
+[connection signal="brewing_opened" from="BrewingSpot" to="Music" method="suspend"]
+[connection signal="brewing_closed" from="BrewingSpot" to="Music" method="resume"]

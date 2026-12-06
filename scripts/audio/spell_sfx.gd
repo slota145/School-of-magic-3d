@@ -17,7 +17,11 @@ func on_spell_failed(_directions: PackedStringArray) -> void:
 	_play(fail_sound)
 
 
-## Do wywołania przez system trafień (pojedynki), gdy powstanie.
+## Trafienie zaklęciem bez własnego efektu (SpellTargeting.target_hit).
+func on_target_hit(_target: Node3D, spell: SpellData) -> void:
+	on_spell_hit(spell)
+
+
 func on_spell_hit(spell: SpellData) -> void:
 	_play(spell.hit_sound if spell.hit_sound else default_hit_sound)
 

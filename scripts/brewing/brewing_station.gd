@@ -4,6 +4,7 @@ extends Node3D
 
 signal exited
 signal brew_finished(recipe: PotionRecipe, quality: float)
+signal brew_ruined(reason: String)
 signal step_text_changed(text: String)
 signal hint_text_changed(text: String)
 
@@ -89,6 +90,7 @@ func _on_finished(quality: float) -> void:
 
 
 func _on_ruined(reason: String) -> void:
+	brew_ruined.emit(reason)
 	cauldron.set_liquid_color(ruined_color)
 	_refresh()
 	hint_text_changed.emit("Mikstura zepsuta: %s. Esc – wyjście" % reason)

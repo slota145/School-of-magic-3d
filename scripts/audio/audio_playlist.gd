@@ -27,3 +27,16 @@ func play_next() -> void:
 		_index = (_index + 1) % tracks.size()
 	stream = tracks[_index]
 	play()
+
+
+## Wstrzymanie/wznowienie (np. gdy inna scena ma własną muzykę).
+func set_suspended(value: bool) -> void:
+	stream_paused = value
+
+
+func suspend() -> void:
+	set_suspended(true)
+
+
+func resume() -> void:
+	set_suspended(false)

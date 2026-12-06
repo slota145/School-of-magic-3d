@@ -1,7 +1,9 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/spells/effects/magic_missile.gd" id="1"]
 
+[ext_resource type="Script" path="res://scripts/audio/positional_sfx.gd" id="aud_pos"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/spell_hit.wav" id="aud_snd"]
 [sub_resource type="SphereShape3D" id="shape"]
 radius = 0.15
 
@@ -142,3 +144,10 @@ local_coords = false
 visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
 process_material = SubResource("burst_proc")
 draw_pass_1 = SubResource("burst_mesh")
+
+[node name="ImpactSfx" type="AudioStreamPlayer3D" parent="."]
+bus = &"SFX"
+script = ExtResource("aud_pos")
+sound = ExtResource("aud_snd")
+
+[connection signal="impacted" from="." to="ImpactSfx" method="play_at"]

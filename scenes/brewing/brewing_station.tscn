@@ -1,4 +1,4 @@
-[gd_scene load_steps=70 format=3]
+[gd_scene load_steps=75 format=3]
 
 [ext_resource type="Script" path="res://scripts/brewing/brewing_station.gd" id="1"]
 [ext_resource type="Resource" path="res://data/potions/refreshing_draught.tres" id="2"]
@@ -33,6 +33,11 @@
 [ext_resource type="Script" path="res://scripts/brewing/brew_recipe_book.gd" id="31"]
 [ext_resource type="Script" path="res://scripts/brewing/brew_camera_zoom.gd" id="32"]
 
+[ext_resource type="Script" path="res://scripts/audio/brewing_sfx.gd" id="aud_brew"]
+[ext_resource type="Script" path="res://scripts/audio/cauldron_bubble_sfx.gd" id="aud_bubble"]
+[ext_resource type="Script" path="res://scripts/audio/audio_playlist.gd" id="aud_playlist"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/potion_class_theme_take1.mp3" id="aud_m1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/potion_class_theme_take2.mp3" id="aud_m2"]
 [sub_resource type="Environment" id="env"]
 background_mode = 1
 background_color = Color(0.08, 0.06, 0.08, 1)
@@ -563,6 +568,32 @@ offset_bottom = -12.0
 grow_vertical = 0
 label_settings = SubResource("hud_small")
 
+[node name="BrewingSfx" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+script = ExtResource("aud_brew")
+
+[node name="CauldronBubble" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+script = ExtResource("aud_bubble")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -12.0
+bus = &"Music"
+script = ExtResource("aud_playlist")
+tracks = Array[AudioStream]([ExtResource("aud_m1"), ExtResource("aud_m2")])
+
+[connection signal="count_changed" from="Jars/Glowmoss" to="BrewingSfx" method="on_jar_taken"]
+[connection signal="count_changed" from="Jars/Sunroot" to="BrewingSfx" method="on_jar_taken"]
+[connection signal="count_changed" from="Jars/MoonPetal" to="BrewingSfx" method="on_jar_taken"]
+[connection signal="count_changed" from="Jars/EmberAsh" to="BrewingSfx" method="on_jar_taken"]
+[connection signal="count_changed" from="Jars/Silverstem" to="BrewingSfx" method="on_jar_taken"]
+[connection signal="ingredient_added" from="Props/Cauldron" to="BrewingSfx" method="on_ingredient_added"]
+[connection signal="cut_made" from="Props/Knife" to="BrewingSfx" method="on_cut_made"]
+[connection signal="pounded" from="Props/Pestle" to="BrewingSfx" method="on_pounded"]
+[connection signal="stirred" from="Props/Ladle" to="BrewingSfx" method="on_stirred"]
+[connection signal="brew_finished" from="." to="BrewingSfx" method="on_brew_finished"]
+[connection signal="brew_ruined" from="." to="BrewingSfx" method="on_brew_ruined"]
+[connection signal="temperature_changed" from="Props/Fire" to="CauldronBubble" method="on_temperature_changed"]
 [connection signal="step_text_changed" from="." to="Hud/StepLabel" method="set_text"]
 [connection signal="hint_text_changed" from="." to="Hud/HelpLabel" method="set_text"]
 [connection signal="hover_changed" from="DragController" to="." method="on_hover_changed"]

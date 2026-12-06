@@ -6,6 +6,7 @@ extends AudioStreamPlayer3D
 @export var footstep_sounds: Array[AudioStream] = [preload("res://assets/audio/sfx/footstep_stone.wav")]
 @export var jump_sound: AudioStream = preload("res://assets/audio/sfx/jump.wav")
 @export var land_sound: AudioStream = preload("res://assets/audio/sfx/land.wav")
+@export var hurt_sound: AudioStream = preload("res://assets/audio/sfx/player_hurt.wav")
 ## Metry poziomego ruchu między krokami.
 @export var step_distance: float = 0.75
 ## Minimalna prędkość opadania (m/s), od której słychać lądowanie.
@@ -37,6 +38,10 @@ func _physics_process(delta: float) -> void:
 
 func on_jumped() -> void:
 	_play(jump_sound)
+
+
+func on_damaged(_amount: float, _direction: Vector3) -> void:
+	_play(hurt_sound)
 
 
 func _play(sound: AudioStream) -> void:

@@ -1,0 +1,62 @@
+class_name BrewingSfx
+extends AudioStreamPlayer
+## Dźwięki stanowiska warzenia: słoje, krojenie, tłuczek, mieszanie, kociołek, wynik mikstury.
+
+@export var jar_sound: AudioStream = preload("res://assets/audio/sfx/jar_take.wav")
+@export var drop_sound: AudioStream = preload("res://assets/audio/sfx/ingredient_drop.wav")
+@export var chop_sound: AudioStream = preload("res://assets/audio/sfx/chop_board.wav")
+@export var pound_sound: AudioStream = preload("res://assets/audio/sfx/mortar_pestle.wav")
+@export var stir_sound: AudioStream = preload("res://assets/audio/sfx/ladle_stir.wav")
+@export var success_sound: AudioStream = preload("res://assets/audio/sfx/potion_success.wav")
+@export var fail_sound: AudioStream = preload("res://assets/audio/sfx/potion_fail.wav")
+@export_range(0.0, 0.5) var pitch_variation: float = 0.08
+## Najcichsze uderzenie tłuczkiem (dB względem pełnego).
+@export var pound_min_db: float = -10.0
+
+
+func on_jar_taken(_count: int) -> void:
+	_play(jar_sound)
+
+
+func on_ingredient_added(_portion: IngredientPortion) -> void:
+	_play(drop_sound)
+
+
+func on_cut_made(_success: bool) -> void:
+	_play(chop_sound)
+
+
+func on_pounded(strength: float) -> void:
+	_play(pound_sound, lerpf(pound_min_db, 0.0, strength))
+
+
+func on_stirred(_move: String) -> void:
+	_play(stir_sound)
+
+
+func on_brew_finished(_recipe: PotionRecipe, _quality: float) -> void:
+	_play(success_sound)
+
+
+func on_brew_ruined(_reason: String) -> void:
+	_play(fail_sound)
+
+
+func _play(sound: AudioStream, gain_db: float = 0.0) -> void:
+	if sound == null:
+		return
+	# osobny "głos" na dźwięk – nakładające się czynności nie ucinają się nawzajem
+	var playback: AudioStreamPlaybackPolyphonic = _polyphonic()
+	if playback:
+		playback.play_stream(sound, 0.0, gain_db, 1.0 + randf_range(-pitch_variation, pitch_variation), \
+				AudioServer.PLAYBACK_TYPE_DEFAULT, bus)
+
+
+func _polyphonic() -> AudioStreamPlaybackPolyphonic:
+	if not stream is AudioStreamPolyphonic:
+		var poly: AudioStreamPolyphonic = AudioStreamPolyphonic.new()
+		poly.polyphony = 8
+		stream = poly
+	if not playing:
+		play()
+	return get_stream_playback() as AudioStreamPlaybackPolyphonic
