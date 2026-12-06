@@ -4,12 +4,17 @@ extends AudioStreamPlayer3D
 
 @export var default_cast_sound: AudioStream = preload("res://assets/audio/sfx/spell_cast.wav")
 @export var default_hit_sound: AudioStream = preload("res://assets/audio/sfx/spell_hit.wav")
+@export var fail_sound: AudioStream = preload("res://assets/audio/sfx/spell_fizzle.wav")
 ## Losowe odchylenie wysokości tonu, żeby powtórki nie brzmiały identycznie.
 @export_range(0.0, 0.5) var pitch_variation: float = 0.08
 
 
 func on_spell_cast(spell: SpellData) -> void:
 	_play(spell.cast_sound if spell.cast_sound else default_cast_sound)
+
+
+func on_spell_failed(_directions: PackedStringArray) -> void:
+	_play(fail_sound)
 
 
 ## Do wywołania przez system trafień (pojedynki), gdy powstanie.

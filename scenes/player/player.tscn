@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/student_model.tscn" id="2"]
@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://scripts/spells/gesture_input.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/spells/spell_caster.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/audio/spell_sfx.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/audio/gesture_sfx.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/audio/player_sfx.gd" id="9"]
 
 [sub_resource type="CapsuleShape3D" id="capsule"]
 radius = 0.3
@@ -49,10 +51,26 @@ script = ExtResource("6")
 
 [node name="SpellSfx" type="AudioStreamPlayer3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+max_polyphony = 3
 script = ExtResource("7")
+
+[node name="GestureSfx" type="AudioStreamPlayer" parent="."]
+volume_db = -6.0
+max_polyphony = 3
+script = ExtResource("8")
+
+[node name="PlayerSfx" type="AudioStreamPlayer3D" parent="." node_paths=PackedStringArray("body")]
+volume_db = -4.0
+max_polyphony = 3
+script = ExtResource("9")
+body = NodePath("..")
 
 [connection signal="gesture_finished" from="GestureInput" to="SpellCaster" method="on_gesture_finished"]
 [connection signal="spell_cast" from="SpellCaster" to="SpellSfx" method="on_spell_cast"]
+[connection signal="spell_failed" from="SpellCaster" to="SpellSfx" method="on_spell_failed"]
+[connection signal="gesture_started" from="GestureInput" to="GestureSfx" method="on_gesture_started"]
+[connection signal="gesture_split" from="GestureInput" to="GestureSfx" method="on_gesture_split"]
+[connection signal="jumped" from="." to="PlayerSfx" method="on_jumped"]
 [connection signal="lock_changed" from="SpellCaster" to="GestureInput" method="set_blocked"]
 [connection signal="gesture_started" from="GestureInput" to="CameraRig" method="freeze_look"]
 [connection signal="gesture_finished" from="GestureInput" to="CameraRig" method="unfreeze_look" unbinds=1]
