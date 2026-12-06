@@ -178,7 +178,8 @@ def wall_doorway(out: str) -> None:
 		box((0, T - 0.01, H - 0.4), (G, T + 0.18, H), M.stone_trim()),
 		box((G / 2 - 1.0, -0.25, -0.08), (G / 2 + 1.0, T + 0.25, 0.02), M.stone_trim())]  # próg
 	h = G / 2 - DOOR_W / 2
-	cols = [((0, 0, 0), (h, T, H)), ((G - h, 0, 0), (G, T, H)), ((h, 0, apex), (G - h, T, H))]
+	cols = [((0, 0, 0), (h, T, H)), ((G - h, 0, 0), (G, T, H)), ((h, 0, apex), (G - h, T, H)),
+		((G / 2 - 1.0, -0.25, -0.4), (G / 2 + 1.0, T + 0.25, 0.02))]  # próg – podłoga przejścia
 	export("wall_doorway", parts, cols, out)
 
 
