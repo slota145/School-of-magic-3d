@@ -5,6 +5,8 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/brewing/vial_cork.res" id="cork"]
 [ext_resource type="Texture2D" path="res://assets/textures/brewing/jar_glass_dirt.png" id="tex"]
 [ext_resource type="Script" path="res://scripts/brewing/pour_stream.gd" id="stream"]
+[ext_resource type="ArrayMesh" path="res://assets/models/brewing/vial_label.res" id="lbl_mesh"]
+[ext_resource type="Texture2D" path="res://assets/textures/brewing/jar_label.png" id="lbl_tex"]
 
 [sub_resource type="StandardMaterial3D" id="glass_mat"]
 transparency = 1
@@ -28,6 +30,11 @@ rings = 1
 [sub_resource type="CylinderShape3D" id="shape"]
 radius = 0.025
 height = 0.13
+
+[sub_resource type="StandardMaterial3D" id="label_mat"]
+cull_mode = 2
+albedo_texture = ExtResource("lbl_tex")
+roughness = 0.9
 
 [node name="Vial" type="Area3D" node_paths=PackedStringArray("liquid", "label", "cork", "model", "spout", "stream")]
 script = ExtResource("1")
@@ -74,3 +81,7 @@ modulate = Color(1, 0.95, 0.8, 1)
 outline_modulate = Color(0.05, 0.03, 0.08, 1)
 font_size = 40
 outline_size = 10
+
+[node name="Paper" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("lbl_mesh")
+surface_material_override/0 = SubResource("label_mat")

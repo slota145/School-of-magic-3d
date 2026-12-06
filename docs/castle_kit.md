@@ -68,7 +68,7 @@ kocioł nauczyciela, warzenie [E] przy przednim stanowisku (`Brewing/BrewingSpot
 (z −16.7..−12.7, na razie zamknięty). Słońce sali to `BakeOnlyLight` (tylko do wypalania).
 
 Stanowisko warzenia (`brewing_station.tscn`): księga na pulpicie, schodkowy stojak (fiolki z przodu, słoje,
-butelki z tyłu) – meble z `tools/godot/make_station_furniture.gd`, modele naczyń z `make_liquid_meshes.gd`.
+małe kwadratowe butelki z tyłu, naczynia z etykietami) – meble z `tools/godot/make_station_furniture.gd`, modele naczyń z `make_liquid_meshes.gd`.
 Płyny (`LiquidVessel`): LPM przenosi, przytrzymany PPM przechyla i leje strumieniem w dół na odbiorcę
 (`receive_liquid`/`end_pour`, warstwy 1<<5 kociołek, 1<<6 menzurka). Butelki (ml) odmierza się w menzurce
 i wlewa całość do kociołka; fiolki kapią kroplami prosto do kociołka. Krok `BrewStep.POUR` ocenia ilość z
