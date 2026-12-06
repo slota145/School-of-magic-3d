@@ -66,8 +66,8 @@ def _shrink(poly: list, k: float = 0.94) -> list:
 	return [(cx + (x - cx) * k, cz + (z - cz) * k) for x, z in poly]
 
 
-def _surround(parts: list, cx: float, w: float, sill: float, zs: float, r: float, seed: int) -> None:
-	"""Obramienie otworu z osobnych bloków (węgary + kliny łuku), jak w murze."""
+def _surround(parts: list, cx: float, w: float, sill: float, zs: float, r: float, seed: int, y0: float = -0.1, y1: float = 0.05) -> None:
+	"""Obramienie otworu z osobnych bloków (węgary + kliny łuku), jak w murze (y0..y1 = głębokość bloków)."""
 	rng = random.Random(seed)
 	n = 5
 	inner = arch_curve(w, zs, r, n=n)
@@ -76,7 +76,7 @@ def _surround(parts: list, cx: float, w: float, sill: float, zs: float, r: float
 		d = depths[k]
 		outer = arch_curve(w + 2 * d, zs, r + d, n=n)
 		poly = _shift([inner[k], inner[k + 1], outer[k + 1], outer[k]], cx)
-		parts.append(jitter(prism(_shrink(poly), -0.1, 0.05, M.stone_trim()), 0.008, rng.randrange(9999)))
+		parts.append(jitter(prism(_shrink(poly), y0, y1, M.stone_trim()), 0.008, rng.randrange(9999)))
 	z = sill
 	k = 0
 	while z < zs - 0.05:
@@ -86,7 +86,7 @@ def _surround(parts: list, cx: float, w: float, sill: float, zs: float, r: float
 			x0 = cx + side * w / 2
 			x1 = x0 + side * d
 			poly = [(min(x0, x1), z), (max(x0, x1), z), (max(x0, x1), z + h), (min(x0, x1), z + h)]
-			parts.append(jitter(prism(_shrink(poly, 0.95), -0.1, 0.05, M.stone_trim()), 0.008, rng.randrange(9999)))
+			parts.append(jitter(prism(_shrink(poly, 0.95), y0, y1, M.stone_trim()), 0.008, rng.randrange(9999)))
 		z += h
 		k += 1
 
@@ -149,6 +149,88 @@ def _wall_door(name: str, sill: float, out: str) -> None:
 	parts.append(cyl((G / 2 + 0.55, 0.18, sill + 1.1), 0.09, 0.03, M.iron(), axis="Y", seg=10))
 	parts.append(box((G / 2 - 1.0, -0.25, sill - 0.08), (G / 2 + 1.0, 0.25, sill + 0.02), M.stone_trim()))
 	export(name, parts, [((0, 0, 0), (G, T, H))], out)
+
+
+DOOR_W: float = 1.8
+DOOR_SPRING: float = 2.2
+DOOR_R: float = 1.2
+
+
+def wall_doorway(out: str) -> None:
+	"""Przejście na wylot (ostry łuk), obramienie i gzymsy z obu stron muru; skrzydło osobno (door_leaf)."""
+	parts: list = []
+	w = _wall_base(parts, 41, ((G / 2 - 1.5, -0.2, G / 2 + 1.5, DOOR_SPRING + DOOR_R + 0.4),))
+	inner = _shift(arch_pts(DOOR_W, 0.0, DOOR_SPRING, DOOR_R), G / 2)
+	apex = max(z for _, z in inner)
+	cut(w, prism(inner, -1, T + 1, None))
+	_surround(parts, G / 2, DOOR_W, 0.0, DOOR_SPRING, DOOR_R, 21)
+	_surround(parts, G / 2, DOOR_W, 0.0, DOOR_SPRING, DOOR_R, 22, T - 0.05, T + 0.1)
+	parts += [w,
+		box((0, T - 0.01, 0), (G, T + 0.12, 0.45), M.stone_trim()),  # cokół i gzyms od drugiej strony
+		box((0, T - 0.01, H - 0.4), (G, T + 0.18, H), M.stone_trim()),
+		box((G / 2 - 1.0, -0.25, -0.08), (G / 2 + 1.0, T + 0.25, 0.02), M.stone_trim())]  # próg
+	h = G / 2 - DOOR_W / 2
+	cols = [((0, 0, 0), (h, T, H)), ((G - h, 0, 0), (G, T, H)), ((h, 0, apex), (G - h, T, H))]
+	export("wall_doorway", parts, cols, out)
+
+
+def door_leaf(out: str) -> None:
+	"""Skrzydło drzwi do wall_doorway: zawias w x=0, szerokość w +X, grubość y -0.04..0.04, dół z=0."""
+	w = DOOR_W - 0.04
+	shape = _shift(arch_pts(w, 0.01, DOOR_SPRING, DOOR_R - 0.02), w / 2)
+	parts: list = [prism(shape, -0.04, 0.04, M.wood_dark())]
+	top = max(z for _, z in shape)
+	for side in (-1, 1):
+		y0, y1 = (0.035, 0.05) if side > 0 else (-0.05, -0.035)
+		for k in range(1, 4):  # fugi desek
+			x = w * k / 4
+			parts.append(box((x - 0.012, y0, 0.05), (x + 0.012, y1, top - 0.35 - abs(x - w / 2) * 0.4), M.wood()))
+		for z in (0.45, 1.85):  # okucia
+			parts.append(box((0.02, y0 - 0.01 * side, z), (w - 0.15, y1 + 0.01 * side, z + 0.1), M.iron()))
+			for x in (0.12, 0.5, 0.9, 1.3):
+				parts.append(sphere_stud(x, y1 + 0.005 if side > 0 else y0 - 0.005, z + 0.05))
+		parts.append(cyl((w - 0.28, y1 + 0.03 if side > 0 else y0 - 0.03, 1.1), 0.09, 0.03, M.iron(), axis="Y", seg=10))
+	export("door_leaf", parts, [], out)
+
+
+CORRIDOR_SPRING: float = 5.4
+CORRIDOR_R: float = 2.4
+
+
+def corridor_vault(out: str) -> None:
+	"""Przęsło sklepienia korytarza: ostrołuk na rozpiętość 4 m (x -2..2), długość 4 m (y 0..4),
+	wezgłowie 5.4 m, klucz ~7.8 m; drewniane żebro poprzeczne przy y=0, żebro kalenicowe i zwornik."""
+	half = G / 2
+	inner = arch_curve(G, CORRIDOR_SPRING, CORRIDOR_R, n=16)
+	outer = arch_curve(G + 0.8, CORRIDOR_SPRING, CORRIDOR_R + 0.4, n=16)
+	poly = [(half, CORRIDOR_SPRING - 0.4)] + inner + [(-half, CORRIDOR_SPRING - 0.4), (-half - 0.4, CORRIDOR_SPRING - 0.4)] \
+		+ list(reversed(outer)) + [(half + 0.4, CORRIDOR_SPRING - 0.4)]
+	parts: list = [prism(poly, 0.0, G, M.vault())]
+	rib_in = arch_curve(G - 0.5, CORRIDOR_SPRING, CORRIDOR_R - 0.25, n=16)
+	rib = [(half, CORRIDOR_SPRING - 0.6)] + inner + [(-half, CORRIDOR_SPRING - 0.6), (-half + 0.25, CORRIDOR_SPRING - 0.6)] \
+		+ list(reversed(rib_in)) + [(half - 0.25, CORRIDOR_SPRING - 0.6)]
+	parts.append(prism(rib, -0.16, 0.16, M.wood()))
+	apex = max(z for _, z in inner)
+	parts.append(box((-0.09, 0.16, apex - 0.16), (0.09, G - 0.16, apex + 0.02), M.wood()))  # kalenica
+	parts.append(cyl((0, 0, apex - 0.2), 0.2, 0.18, M.wood_dark(), seg=12))  # zwornik nad żebrem
+	parts.append(sphere((0, 0, apex - 0.33), 0.08, M.gold(), seg=10))
+	for x in (-half, half):  # wsporniki pod żebrem
+		parts.append(box((x - 0.18 if x < 0 else x - 0.12, -0.2, CORRIDOR_SPRING - 0.9),
+			(x + 0.12 if x < 0 else x + 0.18, 0.2, CORRIDOR_SPRING - 0.55), M.stone_trim()))
+	export("corridor_vault", parts, [], out, ao="none")
+
+
+def corridor_vault_end(out: str) -> None:
+	"""Tympanon zamykający sklepienie korytarza (pole łuku nad wezgłowiem); lico na y=0, mur w y 0..0.4.
+	Na końcach korytarza i tam, gdzie korytarz wchodzi w poprzeczny."""
+	inner = arch_curve(G, CORRIDOR_SPRING, CORRIDOR_R, n=16)
+	parts: list = [prism([(G / 2 + 0.2, CORRIDOR_SPRING - 0.2)] + inner + [(-G / 2 - 0.2, CORRIDOR_SPRING - 0.2)], 0.0, 0.4, M.stone())]
+	rib_in = arch_curve(G - 0.5, CORRIDOR_SPRING, CORRIDOR_R - 0.25, n=16)
+	rib = [(G / 2, CORRIDOR_SPRING - 0.6)] + inner + [(-G / 2, CORRIDOR_SPRING - 0.6), (-G / 2 + 0.25, CORRIDOR_SPRING - 0.6)] \
+		+ list(reversed(rib_in)) + [(G / 2 - 0.25, CORRIDOR_SPRING - 0.6)]
+	parts.append(prism(rib, -0.16, 0.05, M.wood()))
+	parts.append(box((-G / 2, -0.18, CORRIDOR_SPRING - 0.36), (G / 2, 0.02, CORRIDOR_SPRING - 0.2), M.stone_trim()))  # gzyms
+	export("corridor_vault_end", parts, [], out, ao="none")
 
 
 def sphere_stud(x: float, y: float, z: float) -> object:
@@ -338,6 +420,10 @@ def build_all(out: str) -> None:
 	wall_window_stained(out)
 	wall_door(out)
 	wall_door_raised(out)
+	wall_doorway(out)
+	door_leaf(out)
+	corridor_vault(out)
+	corridor_vault_end(out)
 	pillar(out)
 	floors(out)
 	stage(out)

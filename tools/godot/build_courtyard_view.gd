@@ -1,6 +1,8 @@
 extends SceneTree
-## Buduje scenes/castle/kit/courtyard_view.tscn – dziedziniec widziany z okien sali zaklęć
+## Buduje scenes/castle/kit/courtyard_view.tscn – dziedziniec widziany z okien sali zaklęć i korytarzy
 ## (współrzędne sali: zachodnia ściana zewn. x = -8.7, podłoga piętra y = 0, dziedziniec y = -7).
+## Od północy i południa piętro tworzą prawdziwe korytarze (build_courtyard_corridors.gd) – tu tylko
+## parter pod nimi; zachodnie skrzydło (antresola Wielkiej sali) wciąż malowane na całą wysokość.
 ## Materiały unshaded z malowanym światłem (słońce z zachodu, jak Sun w sali), bez mgły i GI.
 ## Tekstury: python3 tools/texture/make_courtyard_textures.py
 ## Użycie: godot --headless -s tools/godot/build_courtyard_view.gd
@@ -10,11 +12,11 @@ const TEX: String = "res://assets/textures/castle/"
 const GROUND: float = -7.0
 const EAVE: float = 7.0
 const X_EAST: float = -8.7  # ściana sali
-const X_WEST: float = -50.0  # lico skrzydła zachodniego
-const Z_NORTH: float = -34.0
-const Z_SOUTH: float = 12.7
+const X_WEST: float = -30.6  # lico skrzydła zachodniego (korytarz zachodni)
+const Z_NORTH: float = -12.0  # lico korytarza północnego
+const Z_SOUTH: float = 12.0  # lico korytarza południowego
 const WING: float = 8.0  # głębokość skrzydła
-const SHADOW_X: float = -27.0  # granica cienia skrzydła zachodniego na bruku
+const SHADOW_X: float = -26.0  # granica cienia skrzydła zachodniego na bruku
 const SHADE: Color = Color(0.66, 0.68, 0.8)  # fasady w cieniu
 const LIT: Color = Color(1.0, 0.92, 0.8)  # fasady w słońcu
 
@@ -51,12 +53,13 @@ func _build_wings() -> void:
 	# fasady od dziedzińca (u = przęsła po 4 m)
 	_quad("WestFacade", [Vector3(X_WEST, EAVE, Z_SOUTH), Vector3(X_WEST, EAVE, Z_NORTH),
 		Vector3(X_WEST, lo, Z_NORTH), Vector3(X_WEST, lo, Z_SOUTH)], (Z_SOUTH - Z_NORTH) / 4.0, 1.0, fac, SHADE)
-	_quad("NorthFacade", [Vector3(X_WEST, EAVE, Z_NORTH), Vector3(X_EAST, EAVE, Z_NORTH),
-		Vector3(X_EAST, lo, Z_NORTH), Vector3(X_WEST, lo, Z_NORTH)], (X_EAST - X_WEST) / 4.0, 1.0, fac, SHADE * 0.95)
-	_quad("SouthFacade", [Vector3(X_EAST, EAVE, Z_SOUTH), Vector3(X_WEST, EAVE, Z_SOUTH),
-		Vector3(X_WEST, lo, Z_SOUTH), Vector3(X_EAST, lo, Z_SOUTH)], (X_EAST - X_WEST) / 4.0, 1.0, fac, LIT)
-	_quad("EastFacadeNorth", [Vector3(X_EAST, EAVE, Z_NORTH), Vector3(X_EAST, EAVE, -12.7),
-		Vector3(X_EAST, lo, -12.7), Vector3(X_EAST, lo, Z_NORTH)], (Z_NORTH + 12.7) / -4.0, 1.0, fac, LIT)
+	# parter pod korytarzami i salą (dolna połowa tekstury fasady)
+	_lower("NorthFacade", [Vector3(X_WEST, 0, Z_NORTH), Vector3(X_EAST, 0, Z_NORTH),
+		Vector3(X_EAST, lo, Z_NORTH), Vector3(X_WEST, lo, Z_NORTH)], (X_EAST - X_WEST) / 4.0, fac, SHADE * 0.95)
+	_lower("SouthFacade", [Vector3(X_EAST, 0, Z_SOUTH), Vector3(X_WEST, 0, Z_SOUTH),
+		Vector3(X_WEST, lo, Z_SOUTH), Vector3(X_EAST, lo, Z_SOUTH)], (X_EAST - X_WEST) / 4.0, fac, LIT)
+	_lower("EastFacade", [Vector3(X_EAST, 0, Z_NORTH), Vector3(X_EAST, 0, Z_SOUTH),
+		Vector3(X_EAST, lo, Z_SOUTH), Vector3(X_EAST, lo, Z_NORTH)], (Z_SOUTH - Z_NORTH) / 4.0, fac, LIT)
 	# wewnętrzne połacie dachów (kalenica WING/2 za licem, nachylenie 45°)
 	var r: float = WING / 2.0
 	var top: float = EAVE + r
@@ -67,6 +70,9 @@ func _build_wings() -> void:
 		Vector3(X_EAST + r, EAVE, Z_NORTH), Vector3(X_WEST - r, EAVE, Z_NORTH)], roof_col * 0.75)
 	_roof("SouthRoof", [Vector3(X_EAST + r, top, Z_SOUTH + r), Vector3(X_WEST - r, top, Z_SOUTH + r),
 		Vector3(X_WEST - r, EAVE, Z_SOUTH), Vector3(X_EAST + r, EAVE, Z_SOUTH)], roof_col)
+	# dach nad salą zaklęć (kalenica nad osią sali)
+	_roof("EastRoof", [Vector3(X_EAST, EAVE, Z_NORTH - r), Vector3(X_EAST, EAVE, Z_SOUTH + r),
+		Vector3(0.0, EAVE + 8.7, Z_SOUTH + r), Vector3(0.0, EAVE + 8.7, Z_NORTH - r)], roof_col * 0.9)
 	# Wielka sala za skrzydłem zachodnim: wyższy, stromy dach
 	var hx: float = X_WEST - WING
 	_roof("GreatHallRoof", [Vector3(hx - 9.0, EAVE + 11.0, Z_SOUTH), Vector3(hx - 9.0, EAVE + 11.0, Z_NORTH + 6.0),
@@ -74,7 +80,7 @@ func _build_wings() -> void:
 
 
 func _build_towers() -> void:
-	for t in [[Vector3(X_WEST - 3.0, 0, Z_NORTH - 3.0), "TowerNW"], [Vector3(X_WEST - 3.0, 0, Z_SOUTH + 3.0), "TowerSW"]]:
+	for t in [[Vector3(-42.0, 0, -22.0), "TowerNW"], [Vector3(-42.0, 0, 22.0), "TowerSW"]]:
 		var body: CylinderMesh = CylinderMesh.new()
 		body.top_radius = 4.0
 		body.bottom_radius = 4.0
@@ -110,18 +116,23 @@ func _build_props() -> void:
 	well.top_radius = 1.3
 	well.bottom_radius = 1.4
 	well.height = 1.1
-	_mesh("Well", well, _mat("stone_wall.png", LIT, Vector3(3, 0.5, 1))).position = Vector3(-34.0, GROUND + 0.55, -18.0)
+	_mesh("Well", well, _mat("stone_wall.png", LIT, Vector3(3, 0.5, 1))).position = Vector3(-14.0, GROUND + 0.55, 6.0)
 	var hole: CylinderMesh = CylinderMesh.new()
 	hole.top_radius = 1.0
 	hole.bottom_radius = 1.0
 	hole.height = 0.02
-	_mesh("WellHole", hole, _mat("", Color(0.08, 0.07, 0.09))).position = Vector3(-34.0, GROUND + 1.11, -18.0)
+	_mesh("WellHole", hole, _mat("", Color(0.08, 0.07, 0.09))).position = Vector3(-14.0, GROUND + 1.11, 6.0)
 
 
 func _ground(n: String, x0: float, x1: float, z0: float, z1: float, tex: String, col: Color) -> void:
 	var pts: Array = [Vector3(x0, GROUND, z0), Vector3(x1, GROUND, z0), Vector3(x1, GROUND, z1), Vector3(x0, GROUND, z1)]
 	var uvs: Array = pts.map(func(p: Vector3) -> Vector2: return Vector2(p.x, p.z) / 4.0)
 	_add_quad(n, pts, uvs, _mat(tex, col))
+
+
+## Dolna połowa fasady (parter): v tekstury 0.5..1.
+func _lower(n: String, pts: Array, u: float, tex: String, col: Color) -> void:
+	_add_quad(n, pts, [Vector2(0, 0.5), Vector2(u, 0.5), Vector2(u, 1.0), Vector2(0, 1.0)], _mat(tex, col))
 
 
 func _roof(n: String, pts: Array, col: Color) -> void:

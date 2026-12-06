@@ -72,10 +72,12 @@ func _build_shell(g: Node3D) -> void:
 		var x: float = -W + i * 4.0
 		_place(g, "wall_door_raised" if i == 3 else _wall(), Vector3(x, 0, -L))  # przód (scena)
 	# tył: drzwi wejściowe na środku (w osi przejścia), po bokach połówki ścian
-	for e in [["wall_half", 8.0], ["", 6.0], ["wall_door", 2.0], ["", -2.0], ["wall_half", -6.0]]:
+	for e in [["wall_half", 8.0], ["", 6.0], ["wall_doorway", 2.0], ["", -2.0], ["wall_half", -6.0]]:
 		var piece: String = e[0] if e[0] != "" else _wall()
 		_place(g, piece, Vector3(e[1], 0, L), 180)
-		if piece != "wall_door":
+		if piece == "wall_doorway":  # działające drzwi na korytarz południowy
+			_place(g, "res://scenes/castle/kit/castle_door.tscn", Vector3(e[1], 0, L), 180).name = "EntranceDoorLeaf"
+		else:
 			_place(g, "wainscot_half" if piece == "wall_half" else "wainscot", Vector3(e[1], 0, L), 180)
 	for i in 6:
 		var z: float = L - i * 4.0

@@ -7,7 +7,8 @@
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_half.gltf" id="5_p4h2i"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/wainscot_half.gltf" id="6_elgly"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/wainscot.gltf" id="7_nqmes"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_door.gltf" id="8_msigj"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_doorway.gltf" id="8_msigj"]
+[ext_resource type="PackedScene" path="res://scenes/castle/kit/castle_door.tscn" id="door_scene"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_window_stained.gltf" id="9_6vxjg"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_crown.gltf" id="10_apjts"]
 [ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_window.gltf" id="11_ueqrm"]
@@ -319,6 +320,9 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, 12)
 
 [node name="wall_door2" type="Node3D" parent="Architecture" unique_id=630134973 instance=ExtResource("8_msigj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, 12)
+
+[node name="EntranceDoorLeaf" parent="Architecture" instance=ExtResource("door_scene")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, 12)
 
 [node name="wall_b4" type="Node3D" parent="Architecture" unique_id=779707595 instance=ExtResource("3_w50ye")]

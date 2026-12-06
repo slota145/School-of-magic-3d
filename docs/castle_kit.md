@@ -38,6 +38,10 @@ albo przenieś układ do skryptu.
 - `lectern`: pulpit z otwartą księgą (`book_pages.png` = rozkładówka 1024×640).
 - Ściana (`wall`, `wall_window`, `wall_door`, `wall_door_raised`): początek w lewym-dolnym rogu lica,
   biegnie w +X, wnętrze po stronie +Z (mur w z −0.7..0). Obrót Y: 90° = ściana lewa, −90° = prawa, 180° = tylna.
+- `wall_doorway`: przelotowy portal (szer. 1.8, łuk do ~3.4 m, obramienie z obu stron); skrzydło `door_leaf`
+  (zawias w x=0) w scenie `scenes/castle/kit/castle_door.tscn` (`CastleDoor`: E otwiera/zamyka, `locked` = zamknięte na klucz).
+  Ustaw scenę drzwi z tym samym transformem co portal.
+- `corridor_vault` (przęsło 4×4 m, kolebka z żebrem poprzecznym) i `corridor_vault_end` (tympanon na końcu korytarza).
 - `wall_corner` wypełnia zewnętrzny narożnik 0.7×0.7.
 - `wall_crown`: pas muru na koronie ściany bocznej (7.0–7.4 m) – zasłania szczelinę pod murem lunety `vault_16`.
   Osobny element (import `light_baking=3`, światło z sond), żeby nie zmieniać siatki sklepienia i nie wypalać lightmapy od nowa.
@@ -54,6 +58,11 @@ albo przenieś układ do skryptu.
   (`take_hit` → `Health`, reakcje w `PlayerHurt`; test: `tools/godot/test_player_damage.gd`).
 - `scenes/castle/kit/rune_frame.tscn` – rama runiczna, rozjaśnia się, gdy gracz w niej stoi.
 - Cele zaklęć: grupa `spell_target` + metoda `receive_spell(spell)`; wybiera je `SpellTargeting` gracza (oś kamery).
+
+## Korytarze wokół dziedzińca
+`godot --headless -s tools/godot/build_courtyard_corridors.gd` → `scenes/castle/corridors/courtyard_corridors.tscn`
+(układ wg `docs/castle_plan.md`: korytarz północny, południowy i wschodni za salą; zachodni to antresola Wielkiej sali – zamknięta).
+Scena ma własny `LightmapGI` – wypal go w edytorze; po zmianie tylnej ściany sali wypal też jej lightmapę.
 
 ## Połączenia z resztą zamku
 Sala ma węzły `Connections/EntranceDoor` (tył, na środku w osi przejścia między ławkami), `Connections/OfficeDoor` (gabinet nad schodami)

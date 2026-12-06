@@ -16,13 +16,13 @@ texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_om7jk"]
 _surfaces = [{
-"aabb": AABB(-50, -7, -34, 23, 1e-05, 46.7),
-"attribute_data": PackedByteArray("AABIwQAACMEAANjAAAAIwQAA2MAzM0tAAABIwQAACMEAANjAMzNLQAAASMEzM0tA"),
+"aabb": AABB(-30.6, -7, -12, 4.6000004, 1e-05, 24),
+"attribute_data": PackedByteArray("zcz0wAAAQMAAANDAAABAwAAA0MAAAEBAzcz0wAAAQMAAANDAAABAQM3M9MAAAEBA"),
 "format": 34359738385,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("AABIwgAA4MAAAAjCAADYwQAA4MAAAAjCAADYwQAA4MAzM0tBAABIwgAA4MAAAAjCAADYwQAA4MAzM0tBAABIwgAA4MAzM0tB")
+"vertex_data": PackedByteArray("zcz0wQAA4MAAAEDBAADQwQAA4MAAAEDBAADQwQAA4MAAAEBBzcz0wQAA4MAAAEDBAADQwQAA4MAAAEBBzcz0wQAA4MAAAEBB")
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yc0o5"]
@@ -35,13 +35,13 @@ texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_tgxs8"]
 _surfaces = [{
-"aabb": AABB(-27, -7, -34, 18.3, 1e-05, 3),
-"attribute_data": PackedByteArray("AADYwAAACMEzMwvAAAAIwTMzC8AAAPjAAADYwAAACMEzMwvAAAD4wAAA2MAAAPjA"),
+"aabb": AABB(-26, -7, -12, 17.3, 1e-05, 3),
+"attribute_data": PackedByteArray("AADQwAAAQMAzMwvAAABAwDMzC8AAABDAAADQwAAAQMAzMwvAAAAQwAAA0MAAABDA"),
 "format": 34359738385,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("AADYwQAA4MAAAAjCMzMLwQAA4MAAAAjCMzMLwQAA4MAAAPjBAADYwQAA4MAAAAjCMzMLwQAA4MAAAPjBAADYwQAA4MAAAPjB")
+"vertex_data": PackedByteArray("AADQwQAA4MAAAEDBMzMLwQAA4MAAAEDBMzMLwQAA4MAAABDBAADQwQAA4MAAAEDBMzMLwQAA4MAAABDBAADQwQAA4MAAABDB")
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w4vu8"]
@@ -54,13 +54,13 @@ texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_vvqsj"]
 _surfaces = [{
-"aabb": AABB(-27, -7, -31, 18.3, 1e-05, 43.7),
-"attribute_data": PackedByteArray("AADYwAAA+MAzMwvAAAD4wDMzC8AzM0tAAADYwAAA+MAzMwvAMzNLQAAA2MAzM0tA"),
+"aabb": AABB(-26, -7, -9, 17.3, 1e-05, 21),
+"attribute_data": PackedByteArray("AADQwAAAEMAzMwvAAAAQwDMzC8AAAEBAAADQwAAAEMAzMwvAAABAQAAA0MAAAEBA"),
 "format": 34359738385,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("AADYwQAA4MAAAPjBMzMLwQAA4MAAAPjBMzMLwQAA4MAzM0tBAADYwQAA4MAAAPjBMzMLwQAA4MAzM0tBAADYwQAA4MAzM0tB")
+"vertex_data": PackedByteArray("AADQwQAA4MAAABDBMzMLwQAA4MAAABDBMzMLwQAA4MAAAEBBAADQwQAA4MAAABDBMzMLwQAA4MAAAEBBAADQwQAA4MAAAEBB")
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3f8vv"]
@@ -73,13 +73,13 @@ texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_drm8r"]
 _surfaces = [{
-"aabb": AABB(-50, -7, -34, 1e-05, 14, 46.7),
-"attribute_data": PackedByteArray("AAAAAAAAAADNzDpBAAAAAM3MOkEAAIA/AAAAAAAAAADNzDpBAACAPwAAAAAAAIA/"),
+"aabb": AABB(-30.6, -7, -12, 1e-05, 14, 24),
+"attribute_data": PackedByteArray("AAAAAAAAAAAAAMBAAAAAAAAAwEAAAIA/AAAAAAAAAAAAAMBAAACAPwAAAAAAAIA/"),
 "format": 34359738385,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("AABIwgAA4EAzM0tBAABIwgAA4EAAAAjCAABIwgAA4MAAAAjCAABIwgAA4EAzM0tBAABIwgAA4MAAAAjCAABIwgAA4MAzM0tB")
+"vertex_data": PackedByteArray("zcz0wQAA4EAAAEBBzcz0wQAA4EAAAEDBzcz0wQAA4MAAAEDBzcz0wQAA4EAAAEBBzcz0wQAA4MAAAEDBzcz0wQAA4MAAAEBB")
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ghybg"]
@@ -92,13 +92,13 @@ texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_d6y04"]
 _surfaces = [{
-"aabb": AABB(-50, -7, -34, 41.3, 14, 1e-05),
-"attribute_data": PackedByteArray("AAAAAAAAAAAzMyVBAAAAADMzJUEAAIA/AAAAAAAAAAAzMyVBAACAPwAAAAAAAIA/"),
+"aabb": AABB(-30.6, -7, -12, 21.900002, 7, 1e-05),
+"attribute_data": PackedByteArray("AAAAAAAAAD8zM69AAAAAPzMzr0AAAIA/AAAAAAAAAD8zM69AAACAPwAAAAAAAIA/"),
 "format": 34359738385,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("AABIwgAA4EAAAAjCMzMLwQAA4EAAAAjCMzMLwQAA4MAAAAjCAABIwgAA4EAAAAjCMzMLwQAA4MAAAAjCAABIwgAA4MAAAAjC")
+"vertex_data": PackedByteArray("zcz0wQAAAAAAAEDBMzMLwQAAAAAAAEDBMzMLwQAA4MAAAEDBzcz0wQAAAAAAAEDBMzMLwQAA4MAAAEDBzcz0wQAA4MAAAEDB")
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xtydd"]
@@ -111,13 +111,13 @@ texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_4hhiy"]
 _surfaces = [{
-"aabb": AABB(-50, -7, 12.7, 41.3, 14, 1e-05),
-"attribute_data": PackedByteArray("AAAAAAAAAAAzMyVBAAAAADMzJUEAAIA/AAAAAAAAAAAzMyVBAACAPwAAAAAAAIA/"),
+"aabb": AABB(-30.6, -7, 12, 21.900002, 7, 1e-05),
+"attribute_data": PackedByteArray("AAAAAAAAAD8zM69AAAAAPzMzr0AAAIA/AAAAAAAAAD8zM69AAACAPwAAAAAAAIA/"),
 "format": 34359738385,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("MzMLwQAA4EAzM0tBAABIwgAA4EAzM0tBAABIwgAA4MAzM0tBMzMLwQAA4EAzM0tBAABIwgAA4MAzM0tBMzMLwQAA4MAzM0tB")
+"vertex_data": PackedByteArray("MzMLwQAAAAAAAEBBzcz0wQAAAAAAAEBBzcz0wQAA4MAAAEBBMzMLwQAAAAAAAEBBzcz0wQAA4MAAAEBBMzMLwQAA4MAAAEBB")
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_buvns"]
@@ -130,13 +130,13 @@ texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_di31s"]
 _surfaces = [{
-"aabb": AABB(-8.7, -7, -34, 1e-05, 14, 21.3),
-"attribute_data": PackedByteArray("AAAAAAAAAABmZqpAAAAAAGZmqkAAAIA/AAAAAAAAAABmZqpAAACAPwAAAAAAAIA/"),
+"aabb": AABB(-8.7, -7, -12, 1e-05, 7, 24),
+"attribute_data": PackedByteArray("AAAAAAAAAD8AAMBAAAAAPwAAwEAAAIA/AAAAAAAAAD8AAMBAAACAPwAAAAAAAIA/"),
 "format": 34359738385,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("MzMLwQAA4EAAAAjCMzMLwQAA4EAzM0vBMzMLwQAA4MAzM0vBMzMLwQAA4EAAAAjCMzMLwQAA4MAzM0vBMzMLwQAA4MAAAAjC")
+"vertex_data": PackedByteArray("MzMLwQAAAAAAAEDBMzMLwQAAAAAAAEBBMzMLwQAA4MAAAEBBMzMLwQAAAAAAAEDBMzMLwQAA4MAAAEBBMzMLwQAA4MAAAEDB")
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8da4q"]
@@ -149,13 +149,13 @@ texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_x2uyp"]
 _surfaces = [{
-"aabb": AABB(-54, 7, -38, 4, 4, 54.7),
-"attribute_data": PackedByteArray("AAAAAAAAAADNzNpBAAAAAM3M2kHzBDVAAAAAAAAAAADNzNpB8wQ1QAAAAADzBDVA"),
+"aabb": AABB(-34.6, 7, -16, 3.999998, 4, 32),
+"attribute_data": PackedByteArray("AAAAAAAAAAAAAIBBAAAAAAAAgEHwBDVAAAAAAAAAAAAAAIBB8AQ1QAAAAADwBDVA"),
 "format": 34359738385,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("AABYwgAAMEGamYVBAABYwgAAMEEAABjCAABIwgAA4EAAABjCAABYwgAAMEGamYVBAABIwgAA4EAAABjCAABIwgAA4ECamYVB")
+"vertex_data": PackedByteArray("ZmYKwgAAMEEAAIBBZmYKwgAAMEEAAIDBzcz0wQAA4EAAAIDBZmYKwgAAMEEAAIBBzcz0wQAA4EAAAIDBzcz0wQAA4EAAAIBB")
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aoi6c"]
@@ -168,13 +168,13 @@ texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_rpmv6"]
 _surfaces = [{
-"aabb": AABB(-54, 7, -38, 49.3, 4, 4),
-"attribute_data": PackedByteArray("AAAAAAAAAAAzM8VBAAAAADMzxUHzBDVAAAAAAAAAAAAzM8VB8wQ1QAAAAADzBDVA"),
+"aabb": AABB(-34.6, 7, -16, 29.899998, 4, 4),
+"attribute_data": PackedByteArray("AAAAAAAAAAAyM29BAAAAADIzb0HzBDVAAAAAAAAAAAAyM29B8wQ1QAAAAADzBDVA"),
 "format": 34359738385,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("AABYwgAAMEEAABjCZmaWwAAAMEEAABjCZmaWwAAA4EAAAAjCAABYwgAAMEEAABjCZmaWwAAA4EAAAAjCAABYwgAA4EAAAAjC")
+"vertex_data": PackedByteArray("ZmYKwgAAMEEAAIDBZmaWwAAAMEEAAIDBZmaWwAAA4EAAAEDBZmYKwgAAMEEAAIDBZmaWwAAA4EAAAEDBZmYKwgAA4EAAAEDB")
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nmmnc"]
@@ -187,16 +187,35 @@ texture_filter = 5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_6sdr8"]
 _surfaces = [{
-"aabb": AABB(-54, 7, 12.7, 49.3, 4, 4.000001),
-"attribute_data": PackedByteArray("AAAAAAAAAAAzM8VBAAAAADMzxUH1BDVAAAAAAAAAAAAzM8VB9QQ1QAAAAAD1BDVA"),
+"aabb": AABB(-34.6, 7, 12, 29.899998, 4, 4),
+"attribute_data": PackedByteArray("AAAAAAAAAAAyM29BAAAAADIzb0HzBDVAAAAAAAAAAAAyM29B8wQ1QAAAAADzBDVA"),
 "format": 34359738385,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("ZmaWwAAAMEGamYVBAABYwgAAMEGamYVBAABYwgAA4EAzM0tBZmaWwAAAMEGamYVBAABYwgAA4EAzM0tBZmaWwAAA4EAzM0tB")
+"vertex_data": PackedByteArray("ZmaWwAAAMEEAAIBBZmYKwgAAMEEAAIBBZmYKwgAA4EAAAEBBZmaWwAAAMEEAAIBBZmYKwgAA4EAAAEBBZmaWwAAA4EAAAEBB")
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_88tro"]
+cull_mode = 2
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(0.765, 0.765, 0.85499996, 0.9)
+albedo_texture = ExtResource("3_3vnph")
+texture_filter = 5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xvgey"]
+_surfaces = [{
+"aabb": AABB(-8.7, 7, -16, 8.7, 8.7, 32),
+"attribute_data": PackedByteArray("AAAAAAAAAAAAAIBBAAAAAAAAgEHI28RAAAAAAAAAAAAAAIBByNvEQAAAAADI28RA"),
+"format": 34359738385,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("MzMLwQAA4EAAAIDBMzMLwQAA4EAAAIBBAAAAADMze0EAAIBBMzMLwQAA4EAAAIDBAAAAADMze0EAAIBBAAAAADMze0EAAIDB")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iyc07"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
@@ -204,18 +223,18 @@ albedo_color = Color(0.7225, 0.7225, 0.8075, 0.85)
 albedo_texture = ExtResource("3_3vnph")
 texture_filter = 5
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_xvgey"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_4qy7h"]
 _surfaces = [{
-"aabb": AABB(-67, 7, -28, 9, 11, 40.7),
-"attribute_data": PackedByteArray("AAAAAAAAAADNzKJBAAAAAM3MokEZZ+NAAAAAAAAAAADNzKJBGWfjQAAAAAAZZ+NA"),
+"aabb": AABB(-47.6, 7, -6, 9, 11, 18),
+"attribute_data": PackedByteArray("AAAAAAAAAAAAABBBAAAAAAAAEEEZZ+NAAAAAAAAAAAAAABBBGWfjQAAAAAAZZ+NA"),
 "format": 34359738385,
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
-"vertex_data": PackedByteArray("AACGwgAAkEEzM0tBAACGwgAAkEEAAODBAABowgAA4EAAAODBAACGwgAAkEEzM0tBAABowgAA4EAAAODBAABowgAA4EAzM0tB")
+"vertex_data": PackedByteArray("ZmY+wgAAkEEAAEBBZmY+wgAAkEEAAMDAZmYawgAA4EAAAMDAZmY+wgAAkEEAAEBBZmYawgAA4EAAAMDAZmYawgAA4EAAAEBB")
 }]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iyc07"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1paao"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
@@ -224,43 +243,43 @@ albedo_texture = ExtResource("4_g6efv")
 uv1_scale = Vector3(6, 7, 1)
 texture_filter = 5
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_4qy7h"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_6llpd"]
 top_radius = 4.0
 bottom_radius = 4.0
 height = 30.0
-radial_segments = 20
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1paao"]
-cull_mode = 2
-shading_mode = 0
-disable_fog = true
-albedo_color = Color(0.8, 0.8, 0.92, 1)
-albedo_texture = ExtResource("3_3vnph")
-uv1_scale = Vector3(8, 3, 1)
-texture_filter = 5
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_6llpd"]
-top_radius = 0.05
-bottom_radius = 5.0
-height = 9.0
 radial_segments = 20
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kq6c5"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
+albedo_color = Color(0.8, 0.8, 0.92, 1)
+albedo_texture = ExtResource("3_3vnph")
+uv1_scale = Vector3(8, 3, 1)
+texture_filter = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rfp7t"]
+top_radius = 0.05
+bottom_radius = 5.0
+height = 9.0
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wlxxr"]
+cull_mode = 2
+shading_mode = 0
+disable_fog = true
 albedo_color = Color(0.66, 0.68, 0.8, 1)
 albedo_texture = ExtResource("4_g6efv")
 uv1_scale = Vector3(6, 7, 1)
 texture_filter = 5
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_rfp7t"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_s5fn7"]
 top_radius = 4.0
 bottom_radius = 4.0
 height = 30.0
 radial_segments = 20
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wlxxr"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x6kky"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
@@ -269,24 +288,24 @@ albedo_texture = ExtResource("3_3vnph")
 uv1_scale = Vector3(8, 3, 1)
 texture_filter = 5
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_s5fn7"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_f306x"]
 top_radius = 0.05
 bottom_radius = 5.0
 height = 9.0
 radial_segments = 20
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x6kky"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8priu"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
 albedo_color = Color(0.32, 0.22, 0.16, 1)
 texture_filter = 5
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_f306x"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_4do8r"]
 top_radius = 0.3
 height = 4.5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8priu"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_im2gg"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
@@ -294,11 +313,11 @@ albedo_texture = ExtResource("5_t6pa1")
 uv1_scale = Vector3(2, 2, 1)
 texture_filter = 5
 
-[sub_resource type="SphereMesh" id="SphereMesh_4do8r"]
+[sub_resource type="SphereMesh" id="SphereMesh_nsnx5"]
 radius = 3.2
 height = 5.76
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_im2gg"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s53mv"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
@@ -307,11 +326,11 @@ albedo_texture = ExtResource("5_t6pa1")
 uv1_scale = Vector3(2, 2, 1)
 texture_filter = 5
 
-[sub_resource type="SphereMesh" id="SphereMesh_nsnx5"]
+[sub_resource type="SphereMesh" id="SphereMesh_dijp1"]
 radius = 2.4
 height = 4.32
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s53mv"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2fku7"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
@@ -320,11 +339,11 @@ albedo_texture = ExtResource("5_t6pa1")
 uv1_scale = Vector3(2, 2, 1)
 texture_filter = 5
 
-[sub_resource type="SphereMesh" id="SphereMesh_dijp1"]
+[sub_resource type="SphereMesh" id="SphereMesh_5equ6"]
 radius = 2.6
 height = 4.68
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2fku7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3arb0"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
@@ -333,11 +352,11 @@ albedo_texture = ExtResource("5_t6pa1")
 uv1_scale = Vector3(2, 2, 1)
 texture_filter = 5
 
-[sub_resource type="SphereMesh" id="SphereMesh_5equ6"]
+[sub_resource type="SphereMesh" id="SphereMesh_u3o2f"]
 radius = 2.2
 height = 3.96
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3arb0"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7elq0"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
@@ -346,164 +365,170 @@ albedo_texture = ExtResource("4_g6efv")
 uv1_scale = Vector3(3, 0.5, 1)
 texture_filter = 5
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_u3o2f"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_nnqq1"]
 top_radius = 1.3
 bottom_radius = 1.4
 height = 1.1
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7elq0"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wwsay"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
 albedo_color = Color(0.08, 0.07, 0.09, 1)
 texture_filter = 5
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_nnqq1"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_b78ts"]
 top_radius = 1.0
 bottom_radius = 1.0
 height = 0.02
 
-[node name="CourtyardView" type="Node3D" unique_id=1933750698]
+[node name="CourtyardView" type="Node3D" unique_id=826737740]
 
-[node name="GroundShadow" type="MeshInstance3D" parent="." unique_id=64556913]
+[node name="GroundShadow" type="MeshInstance3D" parent="." unique_id=1651764509]
 material_override = SubResource("StandardMaterial3D_13hyn")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_om7jk")
 
-[node name="GroundShadowNorth" type="MeshInstance3D" parent="." unique_id=597279893]
+[node name="GroundShadowNorth" type="MeshInstance3D" parent="." unique_id=683672246]
 material_override = SubResource("StandardMaterial3D_yc0o5")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_tgxs8")
 
-[node name="GroundLit" type="MeshInstance3D" parent="." unique_id=114818841]
+[node name="GroundLit" type="MeshInstance3D" parent="." unique_id=691314183]
 material_override = SubResource("StandardMaterial3D_w4vu8")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_vvqsj")
 
-[node name="WestFacade" type="MeshInstance3D" parent="." unique_id=2145138823]
+[node name="WestFacade" type="MeshInstance3D" parent="." unique_id=1496461650]
 material_override = SubResource("StandardMaterial3D_3f8vv")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_drm8r")
 
-[node name="NorthFacade" type="MeshInstance3D" parent="." unique_id=2067420793]
+[node name="NorthFacade" type="MeshInstance3D" parent="." unique_id=60019684]
 material_override = SubResource("StandardMaterial3D_ghybg")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_d6y04")
 
-[node name="SouthFacade" type="MeshInstance3D" parent="." unique_id=604823872]
+[node name="SouthFacade" type="MeshInstance3D" parent="." unique_id=1868071941]
 material_override = SubResource("StandardMaterial3D_xtydd")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_4hhiy")
 
-[node name="EastFacadeNorth" type="MeshInstance3D" parent="." unique_id=246711695]
+[node name="EastFacade" type="MeshInstance3D" parent="." unique_id=127535039]
 material_override = SubResource("StandardMaterial3D_buvns")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_di31s")
 
-[node name="WestRoof" type="MeshInstance3D" parent="." unique_id=2095314930]
+[node name="WestRoof" type="MeshInstance3D" parent="." unique_id=974871]
 material_override = SubResource("StandardMaterial3D_8da4q")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_x2uyp")
 
-[node name="NorthRoof" type="MeshInstance3D" parent="." unique_id=1883140397]
+[node name="NorthRoof" type="MeshInstance3D" parent="." unique_id=872846947]
 material_override = SubResource("StandardMaterial3D_aoi6c")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_rpmv6")
 
-[node name="SouthRoof" type="MeshInstance3D" parent="." unique_id=1761181744]
+[node name="SouthRoof" type="MeshInstance3D" parent="." unique_id=1578535733]
 material_override = SubResource("StandardMaterial3D_nmmnc")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_6sdr8")
 
-[node name="GreatHallRoof" type="MeshInstance3D" parent="." unique_id=804034408]
+[node name="EastRoof" type="MeshInstance3D" parent="." unique_id=487746465]
 material_override = SubResource("StandardMaterial3D_88tro")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_xvgey")
 
-[node name="TowerNW" type="MeshInstance3D" parent="." unique_id=1386537908]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, 8, -37)
+[node name="GreatHallRoof" type="MeshInstance3D" parent="." unique_id=1900505333]
 material_override = SubResource("StandardMaterial3D_iyc07")
 cast_shadow = 0
 gi_mode = 0
-mesh = SubResource("CylinderMesh_4qy7h")
+mesh = SubResource("ArrayMesh_4qy7h")
 
-[node name="TowerNWRoof" type="MeshInstance3D" parent="." unique_id=2117905532]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, 27.5, -37)
+[node name="TowerNW" type="MeshInstance3D" parent="." unique_id=713019020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 8, -22)
 material_override = SubResource("StandardMaterial3D_1paao")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("CylinderMesh_6llpd")
 
-[node name="TowerSW" type="MeshInstance3D" parent="." unique_id=186541539]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, 8, 15.7)
+[node name="TowerNWRoof" type="MeshInstance3D" parent="." unique_id=1655896633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 27.5, -22)
 material_override = SubResource("StandardMaterial3D_kq6c5")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("CylinderMesh_rfp7t")
 
-[node name="TowerSWRoof" type="MeshInstance3D" parent="." unique_id=1548284859]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, 27.5, 15.7)
+[node name="TowerSW" type="MeshInstance3D" parent="." unique_id=1481792821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 8, 22)
 material_override = SubResource("StandardMaterial3D_wlxxr")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("CylinderMesh_s5fn7")
 
-[node name="TreeTrunk" type="MeshInstance3D" parent="." unique_id=2002908110]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -4.75, -6)
+[node name="TowerSWRoof" type="MeshInstance3D" parent="." unique_id=1917865270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 27.5, 22)
 material_override = SubResource("StandardMaterial3D_x6kky")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("CylinderMesh_f306x")
 
-[node name="Foliage0" type="MeshInstance3D" parent="." unique_id=789541463]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -2, -6)
+[node name="TreeTrunk" type="MeshInstance3D" parent="." unique_id=1916016096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -4.75, -6)
 material_override = SubResource("StandardMaterial3D_8priu")
 cast_shadow = 0
 gi_mode = 0
-mesh = SubResource("SphereMesh_4do8r")
+mesh = SubResource("CylinderMesh_4do8r")
 
-[node name="Foliage1" type="MeshInstance3D" parent="." unique_id=1603989606]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.2, -3, -4.8)
+[node name="Foliage0" type="MeshInstance3D" parent="." unique_id=819453864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -2, -6)
 material_override = SubResource("StandardMaterial3D_im2gg")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("SphereMesh_nsnx5")
 
-[node name="Foliage2" type="MeshInstance3D" parent="." unique_id=1007175175]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.6, -2.6999998, -6.8)
+[node name="Foliage1" type="MeshInstance3D" parent="." unique_id=1731046163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.2, -3, -4.8)
 material_override = SubResource("StandardMaterial3D_s53mv")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("SphereMesh_dijp1")
 
-[node name="Foliage3" type="MeshInstance3D" parent="." unique_id=797111451]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.6, -0.4000001, -5.7)
+[node name="Foliage2" type="MeshInstance3D" parent="." unique_id=1677043249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.6, -2.6999998, -6.8)
 material_override = SubResource("StandardMaterial3D_2fku7")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("SphereMesh_5equ6")
 
-[node name="Well" type="MeshInstance3D" parent="." unique_id=300557049]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, -6.45, -18)
+[node name="Foliage3" type="MeshInstance3D" parent="." unique_id=63889059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.6, -0.4000001, -5.7)
 material_override = SubResource("StandardMaterial3D_3arb0")
 cast_shadow = 0
 gi_mode = 0
-mesh = SubResource("CylinderMesh_u3o2f")
+mesh = SubResource("SphereMesh_u3o2f")
 
-[node name="WellHole" type="MeshInstance3D" parent="." unique_id=199765755]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, -5.89, -18)
+[node name="Well" type="MeshInstance3D" parent="." unique_id=143998696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, -6.45, 6)
 material_override = SubResource("StandardMaterial3D_7elq0")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("CylinderMesh_nnqq1")
+
+[node name="WellHole" type="MeshInstance3D" parent="." unique_id=1742361935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, -5.89, 6)
+material_override = SubResource("StandardMaterial3D_wwsay")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("CylinderMesh_b78ts")

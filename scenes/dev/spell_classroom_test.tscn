@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/castle/rooms/spell_classroom.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/castle/corridors/courtyard_corridors.tscn" id="corridors"]
 [ext_resource type="PackedScene" path="res://scenes/brewing/brewing_spot.tscn" id="brew_spot"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/spell_hud.tscn" id="3"]
@@ -18,6 +19,8 @@
 [node name="SpellClassroomTest" type="Node3D"]
 
 [node name="SpellClassroom" parent="." instance=ExtResource("1")]
+
+[node name="CourtyardCorridors" parent="." instance=ExtResource("corridors")]
 
 [node name="Player" parent="." instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 10.5)
