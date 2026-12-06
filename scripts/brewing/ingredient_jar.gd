@@ -10,6 +10,7 @@ signal count_changed(count: int)
 @export var jar_height: float = 0.14
 
 var _label: Label3D
+var _contents: JarContents
 
 
 func _ready() -> void:
@@ -22,8 +23,11 @@ func _ready() -> void:
 	shape.shape = cyl
 	shape.position.y = jar_height / 2.0
 	add_child(shape)
-	_add_mesh(jar_radius, jar_height, Color(0.75, 0.85, 0.9, 0.35), true)
-	_add_mesh(jar_radius * 0.85, jar_height * 0.6, ingredient.color if ingredient else Color.GRAY, false)
+	_add_mesh(jar_radius, jar_height, Color(0.75, 0.85, 0.9, 0.2), true)
+	if ingredient:
+		_contents = JarContents.new()
+		add_child(_contents)
+		_contents.setup(ingredient, count, jar_radius)
 	_label = Label3D.new()
 	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_label.font_size = 28
@@ -63,6 +67,8 @@ func _update_label() -> void:
 	if _label and ingredient:
 		_label.text = "×%d" % count
 		_label.modulate = Color.WHITE if count > 0 else Color(1, 1, 1, 0.4)
+	if _contents:
+		_contents.show_count(count)
 
 
 func _add_mesh(r: float, h: float, color: Color, glass: bool) -> void:

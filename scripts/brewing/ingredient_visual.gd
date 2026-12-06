@@ -19,6 +19,7 @@ func setup(ingredient: IngredientData) -> void:
 	_mat = StandardMaterial3D.new()
 	_mat.albedo_color = ingredient.color
 	_mat.roughness = 0.8
+	_mat.vertex_color_use_as_albedo = true
 	_aabb = ingredient.mesh.get_aabb()
 	_axis = _aabb.get_longest_axis_index()
 	position.y = _aabb.size[_aabb.get_shortest_axis_index()] * 0.5 * ingredient.mesh_scale
