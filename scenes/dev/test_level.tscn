@@ -2,12 +2,12 @@
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/spell_hud.tscn" id="2"]
-[ext_resource type="Script" path="res://scripts/audio/audio_playlist.gd" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="7"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/castle_theme_take1.mp3" id="4"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/castle_theme_take2.mp3" id="5"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/castle_ambience.wav" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="3"]
 
+[ext_resource type="Script" path="res://scripts/audio/audio_playlist.gd" id="aud_playlist"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/castle_theme_take1.mp3" id="aud_m1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/castle_theme_take2.mp3" id="aud_m2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/castle_ambience.wav" id="aud_amb"]
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.32, 0.36, 0.6, 1)
 sky_horizon_color = Color(0.7, 0.66, 0.8, 1)
@@ -106,21 +106,21 @@ surface_material_override/0 = SubResource("pillar_mat")
 
 [node name="SpellHud" parent="." instance=ExtResource("2")]
 
+[node name="PauseMenu" parent="." instance=ExtResource("3")]
+
 [node name="Music" type="AudioStreamPlayer" parent="."]
 process_mode = 3
 volume_db = -10.0
 bus = &"Music"
-script = ExtResource("3")
-tracks = Array[AudioStream]([ExtResource("4"), ExtResource("5")])
+script = ExtResource("aud_playlist")
+tracks = Array[AudioStream]([ExtResource("aud_m1"), ExtResource("aud_m2")])
 
 [node name="Ambience" type="AudioStreamPlayer" parent="."]
 process_mode = 3
 volume_db = -14.0
 bus = &"SFX"
-script = ExtResource("3")
-tracks = Array[AudioStream]([ExtResource("6")])
-
-[node name="PauseMenu" parent="." instance=ExtResource("7")]
+script = ExtResource("aud_playlist")
+tracks = Array[AudioStream]([ExtResource("aud_amb")])
 
 [connection signal="gesture_started" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_gesture_started"]
 [connection signal="gesture_point_added" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_point_added"]
@@ -128,3 +128,4 @@ tracks = Array[AudioStream]([ExtResource("6")])
 [connection signal="gesture_cancelled" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_gesture_ended"]
 [connection signal="spell_cast" from="Player/SpellCaster" to="SpellHud/SpellFeedback" method="on_spell_cast"]
 [connection signal="spell_failed" from="Player/SpellCaster" to="SpellHud/SpellFeedback" method="on_spell_failed"]
+[connection signal="health_changed" from="Player/Health" to="SpellHud/HealthBar" method="on_health_changed"]

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/spells/spell_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/spells/magic_missile.tscn" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/spell_cast.wav" id="snd_cast"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/spell_hit.wav" id="snd_hit"]
+[resource]
+script = ExtResource("1")
+id = &"magiczny_pocisk"
+display_name = "Magiczny pocisk"
+description = "Błękitny pocisk energii, lekko naprowadzany na cel."
+sequence = PackedStringArray("SW", "E")
+base_power = 8.0
+cooldown = 0.4
+color = Color(0.45, 0.75, 1, 1)
+effect_scene = ExtResource("2")
+cast_sound = ExtResource("snd_cast")
+hit_sound = ExtResource("snd_hit")

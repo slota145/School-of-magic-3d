@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/student_model.tscn" id="2"]
@@ -6,15 +6,28 @@
 [ext_resource type="Script" path="res://scripts/player/player_animator.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/spells/gesture_input.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/spells/spell_caster.gd" id="6"]
-[ext_resource type="Script" path="res://scripts/audio/spell_sfx.gd" id="7"]
-[ext_resource type="Script" path="res://scripts/audio/gesture_sfx.gd" id="8"]
-[ext_resource type="Script" path="res://scripts/audio/player_sfx.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/spells/spell_targeting.gd" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/visual/post_cel.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/visual/vignette.tscn" id="9"]
+[ext_resource type="Script" path="res://scripts/spells/spell_effect_spawner.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/player/player_hurt.gd" id="12"]
+[ext_resource type="Shader" path="res://shaders/damage_overlay.gdshader" id="13"]
+[ext_resource type="Script" path="res://scripts/ui/damage_overlay.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/player/wand_toggle.gd" id="15"]
+[ext_resource type="Script" path="res://scripts/player/wand_aimer.gd" id="16"]
+
+[ext_resource type="Script" path="res://scripts/audio/spell_sfx.gd" id="sfx_spell"]
+[ext_resource type="Script" path="res://scripts/audio/gesture_sfx.gd" id="sfx_gesture"]
+[ext_resource type="Script" path="res://scripts/audio/player_sfx.gd" id="sfx_player"]
+[sub_resource type="ShaderMaterial" id="damage_mat"]
+shader = ExtResource("13")
 
 [sub_resource type="CapsuleShape3D" id="capsule"]
 radius = 0.3
 height = 1.7
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("camera_rig", "visual")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("camera_rig", "visual") groups=["player"]]
 script = ExtResource("1")
 camera_rig = NodePath("CameraRig")
 visual = NodePath("StudentModel")
@@ -38,6 +51,11 @@ margin = 0.2
 [node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D"]
 fov = 65.0
 
+
+[node name="PostCel" parent="CameraRig/SpringArm3D/Camera3D" instance=ExtResource("8")]
+
+[node name="Vignette" parent="." instance=ExtResource("9")]
+
 [node name="PlayerAnimator" type="Node" parent="." node_paths=PackedStringArray("body", "model")]
 script = ExtResource("4")
 body = NodePath("..")
@@ -49,32 +67,93 @@ script = ExtResource("5")
 [node name="SpellCaster" type="Node" parent="."]
 script = ExtResource("6")
 
-[node name="SpellSfx" type="AudioStreamPlayer3D" parent="."]
-bus = &"SFX"
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-max_polyphony = 3
+[node name="SpellTargeting" type="Node" parent="." node_paths=PackedStringArray("aim", "caster_body")]
 script = ExtResource("7")
+aim = NodePath("../CameraRig/SpringArm3D/Camera3D")
+caster_body = NodePath("..")
+
+[node name="SpellEffectSpawner" type="Node" parent="." node_paths=PackedStringArray("targeting", "caster_body", "aim")]
+script = ExtResource("10")
+targeting = NodePath("../SpellTargeting")
+caster_body = NodePath("..")
+aim = NodePath("../CameraRig/SpringArm3D/Camera3D")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("11")
+
+[node name="PlayerHurt" type="Node" parent="." node_paths=PackedStringArray("body", "health", "model", "camera_rig")]
+script = ExtResource("12")
+body = NodePath("..")
+health = NodePath("../Health")
+model = NodePath("../StudentModel")
+camera_rig = NodePath("../CameraRig")
+
+[node name="DamageOverlay" type="CanvasLayer" parent="."]
+
+[node name="Rect" type="ColorRect" parent="DamageOverlay"]
+material = SubResource("damage_mat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("14")
+
+[node name="WandToggle" type="Node" parent="."]
+script = ExtResource("15")
+
+[node name="WandAimer" type="Node" parent="." node_paths=PackedStringArray("holder", "targeting", "aim", "caster_body")]
+script = ExtResource("16")
+holder = NodePath("../StudentModel/WandHolder")
+targeting = NodePath("../SpellTargeting")
+aim = NodePath("../CameraRig/SpringArm3D/Camera3D")
+caster_body = NodePath("..")
+
+[node name="SpellSfx" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+bus = &"SFX"
+max_polyphony = 3
+script = ExtResource("sfx_spell")
 
 [node name="GestureSfx" type="AudioStreamPlayer" parent="."]
-bus = &"SFX"
 volume_db = -6.0
+bus = &"SFX"
 max_polyphony = 3
-script = ExtResource("8")
+script = ExtResource("sfx_gesture")
 
 [node name="PlayerSfx" type="AudioStreamPlayer3D" parent="." node_paths=PackedStringArray("body")]
-bus = &"SFX"
 volume_db = -4.0
+bus = &"SFX"
 max_polyphony = 3
-script = ExtResource("9")
+script = ExtResource("sfx_player")
 body = NodePath("..")
 
-[connection signal="gesture_finished" from="GestureInput" to="SpellCaster" method="on_gesture_finished"]
 [connection signal="spell_cast" from="SpellCaster" to="SpellSfx" method="on_spell_cast"]
 [connection signal="spell_failed" from="SpellCaster" to="SpellSfx" method="on_spell_failed"]
 [connection signal="gesture_started" from="GestureInput" to="GestureSfx" method="on_gesture_started"]
 [connection signal="gesture_split" from="GestureInput" to="GestureSfx" method="on_gesture_split"]
 [connection signal="jumped" from="." to="PlayerSfx" method="on_jumped"]
+[connection signal="gesture_finished" from="GestureInput" to="SpellCaster" method="on_gesture_finished"]
+[connection signal="spell_cast" from="SpellCaster" to="SpellTargeting" method="on_spell_cast"]
 [connection signal="lock_changed" from="SpellCaster" to="GestureInput" method="set_blocked"]
 [connection signal="gesture_started" from="GestureInput" to="CameraRig" method="freeze_look"]
 [connection signal="gesture_finished" from="GestureInput" to="CameraRig" method="unfreeze_look" unbinds=1]
 [connection signal="gesture_cancelled" from="GestureInput" to="CameraRig" method="unfreeze_look"]
+[connection signal="spell_cast" from="SpellCaster" to="SpellEffectSpawner" method="on_spell_cast"]
+[connection signal="health_changed" from="Health" to="DamageOverlay/Rect" method="on_health_changed"]
+[connection signal="damaged" from="Health" to="DamageOverlay/Rect" method="on_damaged"]
+[connection signal="stun_changed" from="PlayerHurt" to="DamageOverlay/Rect" method="on_stun_changed"]
+[connection signal="stun_changed" from="PlayerHurt" to="GestureInput" method="set_blocked"]
+
+[connection signal="wand_drawn_changed" from="WandToggle" to="StudentModel/WandHolder" method="set_drawn"]
+[connection signal="wand_drawn_changed" from="WandToggle" to="GestureInput" method="set_enabled"]
+[connection signal="wand_drawn_changed" from="WandToggle" to="CameraRig" method="set_aiming"]
+[connection signal="wand_drawn_changed" from="WandToggle" to="." method="set_aiming"]
+[connection signal="gesture_started" from="GestureInput" to="StudentModel/WandHolder" method="start_tip_glow"]
+[connection signal="gesture_finished" from="GestureInput" to="StudentModel/WandHolder" method="stop_tip_glow" unbinds=1]
+[connection signal="gesture_cancelled" from="GestureInput" to="StudentModel/WandHolder" method="stop_tip_glow"]
+[connection signal="gesture_started" from="GestureInput" to="WandAimer" method="on_gesture_started"]
+[connection signal="gesture_point_added" from="GestureInput" to="WandAimer" method="on_point_added"]
+[connection signal="gesture_finished" from="GestureInput" to="WandAimer" method="on_gesture_ended" unbinds=1]
+[connection signal="gesture_cancelled" from="GestureInput" to="WandAimer" method="on_gesture_ended"]

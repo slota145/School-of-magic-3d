@@ -1,0 +1,68 @@
+# Kit zamku (modułowe elementy)
+
+Elementy generowane skryptem Blendera; sala zaklęć jest z nich składana skryptem Godota.
+
+## Regeneracja
+```
+python3 tools/texture/make_castle_textures.py                       # tekstury → assets/textures/castle
+python3 tools/texture/make_decor_textures.py                        # portrety, mapy, chodnik, zegar
+python3 tools/texture/make_window_textures.py                       # szyby, witraż, widok za oknem, księga
+python3 tools/texture/make_courtyard_textures.py                    # fasada, dachówka, bruk, liście dziedzińca
+blender -b -P tools/blender/make_castle_kit.py -- assets/textures/castle assets/models/castle_kit [funkcja ...]
+godot --headless --import --path .
+godot --headless -s tools/godot/build_courtyard_view.gd             # → scenes/castle/kit/courtyard_view.tscn
+godot --headless -s tools/godot/build_spell_classroom.gd            # → scenes/castle/rooms/spell_classroom.tscn
+godot --headless -s tools/godot/test_spell_classroom.gd             # test sali
+```
+Uwaga: `build_spell_classroom.gd` nadpisuje scenę sali – ręczne zmiany w edytorze rób w scenie testowej
+albo przenieś układ do skryptu.
+
+## Konwencje (współrzędne Godota)
+- Siatka **4 m**, ściany wys. **7 m**, grubość **0.7 m**; sklepienie krzyżowo-żebrowe (`vault_16` = jedno
+  przęsło 16×4 m z żebrami przekątnymi, lunetami i zwornikiem; `vault_rib_16` = żebro poprzeczne nad filarami).
+- Ściany pełne mają 3 warianty (`wall`, `wall_b`, `wall_c`) – losuj, żeby się nie powtarzały; `wall_half` = 2 m. `wainscot`/`wainscot_half` = boazeria.
+- `wall_window`: parapet 1.15 m, szczyt łuku ~6.2 m, szyby w romby (`glass_lattice`, półprzezroczyste).
+  `wall_window_stained`: to samo okno z witrażem (`stained_glass.png` rozciągnięty na cały otwór).
+- Widok za oknami (zachód): dziedziniec 3D `scenes/castle/kit/courtyard_view.tscn` (bruk, krużganki,
+  dachy, wieże, drzewo, studnia; unshaded z malowanym światłem, bez GI/mgły) – generuje
+  `tools/godot/build_courtyard_view.gd`, tekstury `tools/texture/make_courtyard_textures.py`.
+  Dalej krajobraz `window_backdrop.tscn` (płaski obraz 2:1, `backdrop_view.png`) nad dachami.
+  Układ zamku wg szkicu: sala zaklęć we wschodnim skrzydle, okna na dziedziniec, prawa ściana od korytarza.
+- `lectern`: pulpit z otwartą księgą (`book_pages.png` = rozkładówka 1024×640).
+- Ściana (`wall`, `wall_window`, `wall_door`, `wall_door_raised`): początek w lewym-dolnym rogu lica,
+  biegnie w +X, wnętrze po stronie +Z (mur w z −0.7..0). Obrót Y: 90° = ściana lewa, −90° = prawa, 180° = tylna.
+- `wall_corner` wypełnia zewnętrzny narożnik 0.7×0.7.
+- `wall_crown`: pas muru na koronie ściany bocznej (7.0–7.4 m) – zasłania szczelinę pod murem lunety `vault_16`.
+  Osobny element (import `light_baking=3`, światło z sond), żeby nie zmieniać siatki sklepienia i nie wypalać lightmapy od nowa.
+- `pillar`, `torch`, `banner_*`, `chalkboard`, `bookshelf`, `fireplace`: tył na licu ściany, wystają w +Z.
+- Podłogi `floor_*`, `stage_floor`: 4×4, x 0..4, z −4..0. Podest 0.8 m (`stage_edge`, `stage_stairs`, `tower_stairs` – kręcone, ze spiralną poręczą i kolizją pochwytu).
+- Kolizje są w modelach (obiekty `-colonly`); schody mają niewidoczne rampy.
+- Nazwy materiałów stałe (`Stone`, `Planks`, `Wood`, `Glass`…). Szyby (emisyjne), materiały z alfą i unshaded
+  nie są zamieniane na toon; szyby nie rzucają cienia (`ToonMaterialApplier`).
+
+## Elementy interaktywne
+- `scenes/castle/kit/*_lit.tscn` – `Lightable`: zapala „Płomień”/„Piorun”, gasi „Odepchnięcie”.
+- `scenes/training/training_dummy.tscn` – kukła (cel zaklęć); **E** obok niej włącza strzelanie piłkami
+  (`practice_ball`, grupa `projectile`) – odbija je zaklęcie Zasłona (SW,NE); nieodbita rani gracza
+  (`take_hit` → `Health`, reakcje w `PlayerHurt`; test: `tools/godot/test_player_damage.gd`).
+- `scenes/castle/kit/rune_frame.tscn` – rama runiczna, rozjaśnia się, gdy gracz w niej stoi.
+- Cele zaklęć: grupa `spell_target` + metoda `receive_spell(spell)`; wybiera je `SpellTargeting` gracza (oś kamery).
+
+## Połączenia z resztą zamku
+Sala ma węzły `Connections/EntranceDoor` (tył, na środku w osi przejścia między ławkami), `Connections/OfficeDoor` (gabinet nad schodami)
+i `PlayerSpawn` – do dopinania korytarzy i kolejnych pomieszczeń.
+
+## Wygląd
+- AO wypalane w Blenderze do kolorów wierzchołków (`kit_ao.py`, Cycles) – shader toon je mnoży.
+- Tekstury malowane (AI) zastępują generowane: `OVERRIDES` w `make_castle_textures.py` (ściany = `sandstone_bricks_muted`,
+  posadzka = `flagstone_runes`, deski = `wood_planks_painted`), chodnik = `rug_runner_ornament` w `make_decor_textures.py`.
+- Wypukłość: mapy `<tekstura>_normal.png` (np. `stone_wall_normal.png`) robi `tools/images/make_normal_map.py`;
+  `ToonMaterialApplier` znajduje je sam po nazwie, siła `normal_strength` (sala: 0.5). Import: `compress/normal_map=1`.
+- `ToonMaterialApplier`: `macro_noise` + `macro_strength` (plamy w skali świata), `grime_height` (ciemniejszy dół ścian).
+- Obrazy na ścianach: `_build_pictures()` w `build_spell_classroom.gd` – płaskie obrazy z `assets/textures/decor/`
+  (rama namalowana, deska z tyłu), światło z sond lightmapy. Lista: plik, ściana, pozycja, dół, wysokość.
+- Rekwizyty dekoracyjne: `kit_decor.py`; drobiazgi rozrzuca `tools/godot/prop_scatter.gd` (`PropScatter`).
+- Post-process gracza: kontury z głębi (`scenes/visual/post_cel.tscn`) i winieta (`vignette.tscn`).
+- **Wypalone światło**: sala ma węzeł `LightmapGI` w korzeniu sceny (wypala tylko siatki pod swoim rodzicem). W edytorze (Forward+) zaznacz go i kliknij
+  **Bake Lightmaps** – architektura i duże meble mają UV2 (import `light_baking=2`), drobiazgi biorą światło z sond.
+  Po ponownym `build_spell_classroom.gd` trzeba wypalić jeszcze raz.

@@ -1,0 +1,571 @@
+[gd_scene load_steps=70 format=3]
+
+[ext_resource type="Script" path="res://scripts/brewing/brewing_station.gd" id="1"]
+[ext_resource type="Resource" path="res://data/potions/refreshing_draught.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_cauldron.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/brewing/drop_zone.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/brewing/ingredient_jar.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_drag_controller.gd" id="6"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/desk.gltf" id="7"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/cauldron_open.gltf" id="8"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/book_open.gltf" id="9"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/floor_stone.gltf" id="10"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall.gltf" id="11"]
+[ext_resource type="Script" path="res://scripts/visual/toon_material_applier.gd" id="12"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/glowmoss.tres" id="13"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/sunroot.tres" id="14"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/moon_petal.tres" id="15"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/ember_ash.tres" id="16"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/candle.gltf" id="17"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_mortar.gd" id="18"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_pestle.gd" id="19"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/mortar.gltf" id="20"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/pestle.gltf" id="21"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_board.gd" id="22"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_knife.gd" id="23"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/cutting_board.gltf" id="24"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/knife.gltf" id="25"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/silverstem.tres" id="26"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_fire.gd" id="27"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_knob.gd" id="28"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_ladle.gd" id="29"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/ladle.gltf" id="30"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_recipe_book.gd" id="31"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_camera_zoom.gd" id="32"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.08, 0.06, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.45, 0.5, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="CylinderMesh" id="liquid_mesh"]
+top_radius = 0.133
+bottom_radius = 0.133
+height = 0.004
+radial_segments = 32
+
+[sub_resource type="CylinderShape3D" id="zone_shape"]
+height = 0.06
+radius = 0.11
+
+[sub_resource type="TorusMesh" id="marker_ring"]
+inner_radius = 0.028
+outer_radius = 0.036
+rings = 24
+ring_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="marker_mat"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.95, 0.75, 0.85)
+no_depth_test = false
+
+[sub_resource type="CylinderMesh" id="marker_dot"]
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.002
+
+[sub_resource type="CylinderMesh" id="stand_mesh"]
+top_radius = 0.15
+bottom_radius = 0.17
+height = 0.06
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="stand_mat"]
+albedo_color = Color(0.2, 0.18, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderShape3D" id="mortar_pick"]
+height = 0.1
+radius = 0.1
+
+[sub_resource type="CylinderShape3D" id="mortar_zone"]
+height = 0.05
+radius = 0.07
+
+[sub_resource type="SphereMesh" id="powder_mesh"]
+radius = 0.05
+height = 0.03
+radial_segments = 16
+rings = 6
+
+[sub_resource type="CapsuleShape3D" id="pestle_pick"]
+radius = 0.03
+height = 0.19
+
+[sub_resource type="BoxShape3D" id="board_pick"]
+size = Vector3(0.3, 0.03, 0.17)
+
+[sub_resource type="BoxShape3D" id="board_zone"]
+size = Vector3(0.28, 0.05, 0.17)
+
+[sub_resource type="BoxShape3D" id="knife_pick"]
+size = Vector3(0.24, 0.035, 0.04)
+
+[sub_resource type="Gradient" id="soft_grad"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="soft_tex"]
+gradient = SubResource("soft_grad")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="flame_mat"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("soft_tex")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="flame_quad"]
+material = SubResource("flame_mat")
+size = Vector2(1, 1.4)
+
+[sub_resource type="Curve" id="flame_scale"]
+_data = [Vector2(0, 0.6), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="flame_colors"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.85, 0.35, 1, 1, 0.45, 0.1, 0.9, 0.6, 0.1, 0.05, 0)
+
+[sub_resource type="StandardMaterial3D" id="bubble_mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="bubble_mesh"]
+material = SubResource("bubble_mat")
+radius = 0.5
+height = 0.6
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Curve" id="bubble_scale"]
+_data = [Vector2(0, 0.2), 0.0, 0.0, 0, 0, Vector2(0.8, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="bubble_colors"]
+colors = PackedColorArray(0.85, 1, 1, 0.55, 0.9, 1, 1, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="steam_mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("soft_tex")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="steam_quad"]
+material = SubResource("steam_mat")
+
+[sub_resource type="Curve" id="steam_scale"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="steam_colors"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.18, 1, 1, 1, 0)
+
+[sub_resource type="CylinderMesh" id="knob_mesh"]
+top_radius = 0.022
+bottom_radius = 0.024
+height = 0.016
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="knob_mat"]
+albedo_color = Color(0.55, 0.4, 0.15, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="knob_notch"]
+size = Vector3(0.005, 0.016, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="notch_mat"]
+albedo_color = Color(0.95, 0.85, 0.5, 1)
+emission_enabled = true
+emission = Color(1, 0.6, 0.2, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="SphereShape3D" id="knob_pick"]
+radius = 0.035
+
+[sub_resource type="CapsuleShape3D" id="ladle_pick"]
+radius = 0.03
+height = 0.33
+
+[sub_resource type="LabelSettings" id="hud_small"]
+font_size = 18
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="hud_font"]
+font_size = 22
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="BrewingStation" type="Node3D" node_paths=PackedStringArray("cauldron", "board", "fire", "book")]
+script = ExtResource("1")
+recipe = ExtResource("2")
+cauldron = NodePath("Props/Cauldron")
+board = NodePath("Props/Board")
+fire = NodePath("Props/Fire")
+book = NodePath("Props/Book/RecipeBook")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 3, 0)
+light_color = Color(1, 0.92, 0.82, 1)
+light_energy = 0.45
+shadow_enabled = true
+directional_shadow_max_distance = 4.0
+
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 1.15, -0.25)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 0.7
+omni_range = 2.0
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_normal_bias = 0.3
+
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.759, 0.651, 0, -0.651, 0.759, 0, 1.7, 1.0)
+current = true
+fov = 50.0
+script = ExtResource("32")
+target = NodePath("../Props/Book")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Floor" parent="Props" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="Wall" parent="Props" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -0.6)
+
+[node name="Desk" parent="Props" instance=ExtResource("7")]
+
+[node name="Book" parent="Props" instance=ExtResource("9")]
+transform = Transform3D(0.995, 0, 0.1, 0, 1, 0, -0.1, 0, 0.995, -0.06, 0.8, -0.2)
+
+[node name="RecipeBook" type="Area3D" parent="Props/Book"]
+script = ExtResource("31")
+
+[node name="Candle" parent="Props" instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.8, -0.3)
+
+[node name="Stand" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.83, -0.05)
+mesh = SubResource("stand_mesh")
+surface_material_override/0 = SubResource("stand_mat")
+
+[node name="Fire" type="Node3D" parent="Props" node_paths=PackedStringArray("flames", "light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.862, -0.05)
+script = ExtResource("27")
+flames = NodePath("Flames")
+light = NodePath("Light")
+
+[node name="Flames" type="CPUParticles3D" parent="Props/Fire"]
+amount = 48
+lifetime = 0.45
+mesh = SubResource("flame_quad")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.0
+emission_ring_radius = 0.13
+emission_ring_inner_radius = 0.05
+direction = Vector3(0, 1, 0)
+spread = 12.0
+gravity = Vector3(0, 0.3, 0)
+initial_velocity_min = 0.12
+initial_velocity_max = 0.22
+scale_amount_min = 0.045
+scale_amount_max = 0.075
+scale_amount_curve = SubResource("flame_scale")
+color_ramp = SubResource("flame_colors")
+
+[node name="Light" type="OmniLight3D" parent="Props/Fire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0.06)
+light_color = Color(1, 0.5, 0.2, 1)
+light_energy = 0.0
+omni_range = 0.9
+
+[node name="Knob" type="Area3D" parent="Props" node_paths=PackedStringArray("dial")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.83, 0.13)
+script = ExtResource("28")
+dial = NodePath("Dial")
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Knob"]
+shape = SubResource("knob_pick")
+
+[node name="Dial" type="Node3D" parent="Props/Knob"]
+
+[node name="Body" type="MeshInstance3D" parent="Props/Knob/Dial"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("knob_mesh")
+surface_material_override/0 = SubResource("knob_mat")
+
+[node name="Notch" type="MeshInstance3D" parent="Props/Knob/Dial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0.007)
+mesh = SubResource("knob_notch")
+surface_material_override/0 = SubResource("notch_mat")
+
+[node name="Cauldron" type="Node3D" parent="Props" node_paths=PackedStringArray("zone", "model", "liquid", "bubbles", "steam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.86, -0.05)
+script = ExtResource("3")
+zone = NodePath("Zone")
+model = NodePath("Model")
+liquid = NodePath("Liquid")
+bubbles = NodePath("Bubbles")
+steam = NodePath("Steam")
+
+[node name="Model" parent="Props/Cauldron" instance=ExtResource("8")]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
+
+[node name="Liquid" type="MeshInstance3D" parent="Props/Cauldron"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.203, 0)
+mesh = SubResource("liquid_mesh")
+cast_shadow = 0
+
+[node name="Bubbles" type="CPUParticles3D" parent="Props/Cauldron"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.205, 0)
+emitting = false
+amount = 24
+lifetime = 0.7
+mesh = SubResource("bubble_mesh")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.0
+emission_ring_radius = 0.11
+emission_ring_inner_radius = 0.0
+direction = Vector3(0, 1, 0)
+spread = 5.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.005
+initial_velocity_max = 0.015
+scale_amount_min = 0.008
+scale_amount_max = 0.018
+scale_amount_curve = SubResource("bubble_scale")
+color_ramp = SubResource("bubble_colors")
+
+[node name="Steam" type="CPUParticles3D" parent="Props/Cauldron"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+emitting = false
+amount = 16
+lifetime = 2.0
+mesh = SubResource("steam_quad")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.0
+emission_ring_radius = 0.08
+emission_ring_inner_radius = 0.0
+direction = Vector3(0, 1, 0)
+spread = 15.0
+gravity = Vector3(0, 0.02, 0)
+initial_velocity_min = 0.05
+initial_velocity_max = 0.1
+scale_amount_min = 0.06
+scale_amount_max = 0.12
+scale_amount_curve = SubResource("steam_scale")
+color_ramp = SubResource("steam_colors")
+
+[node name="Zone" type="Area3D" parent="Props/Cauldron"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+script = ExtResource("4")
+surface_height = -0.067
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Cauldron/Zone"]
+shape = SubResource("zone_shape")
+
+[node name="Mortar" type="Area3D" parent="Props" node_paths=PackedStringArray("zone", "model", "powder", "contents_root")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.8, 0.2)
+script = ExtResource("18")
+zone = NodePath("Zone")
+model = NodePath("Model")
+powder = NodePath("Powder")
+contents_root = NodePath("Contents")
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Mortar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("mortar_pick")
+
+[node name="Model" parent="Props/Mortar" instance=ExtResource("20")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+
+[node name="Powder" type="MeshInstance3D" parent="Props/Mortar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("powder_mesh")
+
+[node name="Contents" type="Node3D" parent="Props/Mortar"]
+
+[node name="Zone" type="Area3D" parent="Props/Mortar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+script = ExtResource("4")
+surface_height = -0.04
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Mortar/Zone"]
+shape = SubResource("mortar_zone")
+
+[node name="Pestle" type="Area3D" parent="Props" node_paths=PackedStringArray("mortar")]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.25, 0.83, 0.0)
+script = ExtResource("19")
+mortar = NodePath("../Mortar")
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Pestle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+shape = SubResource("pestle_pick")
+
+[node name="Model" parent="Props/Pestle" instance=ExtResource("21")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+
+[node name="Board" type="Area3D" parent="Props" node_paths=PackedStringArray("zone", "model", "contents_root")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.8, 0.2)
+script = ExtResource("22")
+zone = NodePath("Zone")
+model = NodePath("Model")
+contents_root = NodePath("Contents")
+pour_angle_deg = 100.0
+capacity = 1
+surface_height = 0.016
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+shape = SubResource("board_pick")
+
+[node name="Model" parent="Props/Board" instance=ExtResource("24")]
+
+[node name="Contents" type="Node3D" parent="Props/Board"]
+
+[node name="Zone" type="Area3D" parent="Props/Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+script = ExtResource("4")
+surface_height = -0.024
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Board/Zone"]
+shape = SubResource("board_zone")
+
+[node name="Knife" type="Area3D" parent="Props" node_paths=PackedStringArray("board")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.08, 0.81, 0.33)
+script = ExtResource("23")
+board = NodePath("../Board")
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Knife"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.015, 0)
+shape = SubResource("knife_pick")
+
+[node name="Model" parent="Props/Knife" instance=ExtResource("25")]
+
+[node name="Ladle" type="Area3D" parent="Props" node_paths=PackedStringArray("cauldron")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.62, 0.825, 0.2)
+script = ExtResource("29")
+cauldron = NodePath("../Cauldron")
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Ladle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.165, 0)
+shape = SubResource("ladle_pick")
+
+[node name="Model" parent="Props/Ladle" instance=ExtResource("30")]
+
+[node name="Jars" type="Node3D" parent="."]
+
+[node name="Glowmoss" type="Area3D" parent="Jars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.8, -0.16)
+script = ExtResource("5")
+ingredient = ExtResource("13")
+count = 6
+
+[node name="Sunroot" type="Area3D" parent="Jars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.8, -0.16)
+script = ExtResource("5")
+ingredient = ExtResource("14")
+count = 4
+
+[node name="MoonPetal" type="Area3D" parent="Jars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.8, 0.0)
+script = ExtResource("5")
+ingredient = ExtResource("15")
+count = 4
+
+[node name="EmberAsh" type="Area3D" parent="Jars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.8, 0.16)
+script = ExtResource("5")
+ingredient = ExtResource("16")
+count = 3
+
+[node name="Silverstem" type="Area3D" parent="Jars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.8, 0.0)
+script = ExtResource("5")
+ingredient = ExtResource("26")
+count = 3
+
+[node name="Items" type="Node3D" parent="."]
+
+[node name="Marker" type="Node3D" parent="."]
+
+[node name="Ring" type="MeshInstance3D" parent="Marker"]
+mesh = SubResource("marker_ring")
+surface_material_override/0 = SubResource("marker_mat")
+cast_shadow = 0
+
+[node name="Dot" type="MeshInstance3D" parent="Marker"]
+mesh = SubResource("marker_dot")
+surface_material_override/0 = SubResource("marker_mat")
+cast_shadow = 0
+
+[node name="DragController" type="Node" parent="." node_paths=PackedStringArray("camera", "item_parent", "marker")]
+script = ExtResource("6")
+camera = NodePath("../Camera3D")
+item_parent = NodePath("../Items")
+marker = NodePath("../Marker")
+
+[node name="ToonMaterials" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("12")
+target = NodePath("../Props")
+outline_width = 0.003
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="StepLabel" type="Label" parent="Hud"]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 900.0
+offset_bottom = 120.0
+label_settings = SubResource("hud_font")
+
+[node name="HelpLabel" type="Label" parent="Hud"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -40.0
+offset_right = 1260.0
+offset_bottom = -12.0
+grow_vertical = 0
+label_settings = SubResource("hud_small")
+
+[connection signal="step_text_changed" from="." to="Hud/StepLabel" method="set_text"]
+[connection signal="hint_text_changed" from="." to="Hud/HelpLabel" method="set_text"]
+[connection signal="hover_changed" from="DragController" to="." method="on_hover_changed"]
+[connection signal="level_changed" from="Props/Knob" to="Props/Fire" method="set_level"]
+[connection signal="stirred" from="Props/Ladle" to="." method="on_stirred"]
+[connection signal="zoom_toggled" from="Props/Book/RecipeBook" to="Camera3D" method="toggle"]

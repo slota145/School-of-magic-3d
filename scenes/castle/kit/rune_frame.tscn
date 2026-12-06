@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/castle/rune_zone.gd" id="1"]
+[ext_resource type="Shader" path="res://shaders/rune_frame.gdshader" id="2"]
+
+[sub_resource type="ShaderMaterial" id="mat"]
+render_priority = 1
+shader = ExtResource("2")
+shader_parameter/size = Vector2(6.5, 4.4)
+shader_parameter/intensity = 0.8
+
+[sub_resource type="PlaneMesh" id="plane"]
+size = Vector2(6.5, 4.4)
+
+[sub_resource type="BoxShape3D" id="zone"]
+size = Vector3(6.5, 2, 4.4)
+
+[node name="RuneFrame" type="Area3D" node_paths=PackedStringArray("rune_mesh")]
+script = ExtResource("1")
+rune_mesh = NodePath("Runes")
+
+[node name="Runes" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+cast_shadow = 0
+mesh = SubResource("plane")
+surface_material_override/0 = SubResource("mat")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("zone")

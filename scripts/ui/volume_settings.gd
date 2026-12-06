@@ -8,7 +8,6 @@ const BUSES: Array[Array] = [["Master", "Ogólna"], ["Music", "Muzyka"], ["SFX",
 
 
 func _ready() -> void:
-	AudioSettings.load_and_apply()
 	for entry in BUSES:
 		add_child(_make_row(entry[0], entry[1]))
 

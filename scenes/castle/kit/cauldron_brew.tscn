@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/cauldron.gltf" id="1"]
+[ext_resource type="Script" path="res://scripts/castle/flickering_light.gd" id="2"]
+
+[node name="CauldronBrew" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+light_color = Color(0.45, 1, 0.45, 1)
+light_energy = 0.45
+omni_range = 2.0
+script = ExtResource("2")
+base_energy = 0.45
+flicker_amount = 0.25
+flicker_speed = 2.0

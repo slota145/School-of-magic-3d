@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="IngredientData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/brewing/ingredient_data.gd" id="1"]
+
+[sub_resource type="SphereMesh" id="mesh"]
+radius = 0.035
+height = 0.04
+radial_segments = 12
+rings = 6
+
+[resource]
+script = ExtResource("1")
+id = &"glowmoss"
+display_name = "Świetlisty mech"
+color = Color(0.35, 0.85, 0.6, 1)
+mesh = SubResource("mesh")

@@ -1,5 +1,6 @@
 # Rig humanoidalny (nazwy kości wg SkeletonProfileHumanoid Godota) + automatyczne wagi.
 # Użycie: blender -b -P rig_student.py -- <in.glb> <out.glb> [test_pose_out.glb]
+# Wejście (model po prep_model.py): `git show f543b93:assets/models/student/student.glb > in.glb`
 import sys
 from math import atan2, cos, degrees, pi, radians, sin
 import bpy
@@ -119,6 +120,85 @@ def weight_robe(mesh, arm_data) -> int:
 	return count
 
 
+# Palce: dłoń z generatora ma palce bez kości. Cztery palce = jeden łańcuch (zginają się razem),
+# kciuk = dwie kości. Pozycje w układzie dłoni (t: wzdłuż kości Hand, s: w bok ku kciukowi/przodowi,
+# n: od wnętrza ku grzbietowi dłoni), w metrach od nasady kości Hand.
+FINGERS: list = [("Fingers1", "Hand", (0.085, 0.0, -0.012), (0.11, 0.0, -0.014)),
+	("Fingers2", "Fingers1", (0.11, 0.0, -0.014), (0.13, 0.0, -0.014)),
+	("Fingers3", "Fingers2", (0.13, 0.0, -0.014), (0.155, 0.0, -0.012))]
+THUMB: list = [("Thumb1", "Hand", (0.02, 0.045, -0.03), (0.058, 0.064, -0.04)),
+	("Thumb2", "Thumb1", (0.058, 0.064, -0.04), (0.098, 0.072, -0.045))]
+KNUCKLE_T: tuple = (0.072, 0.095)  # przejście dłoń -> palce
+FINGER_JOINT_BLEND: float = 0.012
+THUMB_S: tuple = (0.042, 0.056)  # przejście dłoń -> kciuk (w bok)
+THUMB_T_MAX: float = 0.112
+# Obszar dłoni w układzie (t, s, n): poza nim (szata, rękaw) wagi palców nie są nadawane
+HAND_BOX: tuple = ((-0.03, 0.18), (-0.07, 0.09), (-0.075, 0.035))
+
+
+def hand_frame(side: str) -> tuple:
+	sx = 1 if side == "Left" else -1
+	h, t = [Vector(p) for p in [x for x in SIDE if x[0] == "Hand"][0][2:]]
+	h.x *= sx; t.x *= sx
+	ax = (t - h).normalized()
+	lat = (Vector((0, 0, 1)) - ax * ax.z).normalized()
+	nrm = ax.cross(lat) * (-sx)
+	return h, ax, lat, nrm
+
+
+def finger_bones() -> list:
+	bones: list = []
+	for side in ("Left", "Right"):
+		h, ax, lat, nrm = hand_frame(side)
+		pt = lambda c: tuple(h + ax * c[0] + lat * c[1] + nrm * c[2])  # noqa: E731
+		for name, parent, a, b in FINGERS + THUMB:
+			bones.append((side + name, side + parent, pt(a), pt(b)))
+	return bones
+
+
+def _ramp(x: float, a: float, b: float) -> float:
+	return max(0.0, min(1.0, (x - a) / (b - a)))
+
+
+def weight_fingers(mesh) -> int:
+	"""Część wagi kości Hand przechodzi na palce/kciuk wg położenia w układzie dłoni."""
+	groups = {g.name: g for g in mesh.vertex_groups}
+	count = 0
+	for side in ("Left", "Right"):
+		h, ax, lat, nrm = hand_frame(side)
+		hand = groups[side + "Hand"]
+		for n, _p, _a, _b in FINGERS + THUMB:
+			if side + n not in groups:
+				groups[side + n] = mesh.vertex_groups.new(name=side + n)
+		for v in mesh.data.vertices:
+			wh = next((g.weight for g in v.groups if g.group == hand.index), 0.0)
+			if wh <= 0.0:
+				continue
+			p = Vector((v.co.x, v.co.z, -v.co.y)) - h  # -> glTF
+			t, s, n = p.dot(ax), p.dot(lat), p.dot(nrm)
+			if not all(lo <= c <= hi for c, (lo, hi) in zip((t, s, n), HAND_BOX)):
+				continue
+			thumb = _ramp(s, *THUMB_S) * (1.0 - _ramp(t, THUMB_T_MAX, THUMB_T_MAX + 0.01)) * _ramp(t, 0.0, 0.03)
+			fing = _ramp(t, *KNUCKLE_T) * (1.0 - thumb)
+			if thumb + fing <= 0.0:
+				continue
+			shares: dict = {}
+			if thumb > 0.0:
+				tb = _ramp(t, THUMB[1][2][0] - FINGER_JOINT_BLEND, THUMB[1][2][0] + FINGER_JOINT_BLEND)
+				shares["Thumb1"] = thumb * (1.0 - tb); shares["Thumb2"] = thumb * tb
+			if fing > 0.0:
+				j1 = _ramp(t, FINGERS[1][2][0] - FINGER_JOINT_BLEND, FINGERS[1][2][0] + FINGER_JOINT_BLEND)
+				j2 = _ramp(t, FINGERS[2][2][0] - FINGER_JOINT_BLEND, FINGERS[2][2][0] + FINGER_JOINT_BLEND)
+				shares["Fingers1"] = fing * (1.0 - j1); shares["Fingers2"] = fing * (j1 - j2); shares["Fingers3"] = fing * j2
+			moved = 0.0
+			for n, w in shares.items():
+				if w > 0.0:
+					groups[side + n].add([v.index], wh * w, "ADD"); moved += w
+			hand.add([v.index], wh * (1.0 - moved), "REPLACE")
+			count += 1
+	return count
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=args[0])
 mesh = [o for o in bpy.context.scene.objects if o.type == "MESH"][0]
@@ -171,12 +251,14 @@ for v in mesh.data.vertices:
 	groups[best].add([v.index], 1.0, "REPLACE"); fixed += 1
 add_bones(robe_bones())
 robe_count: int = weight_robe(mesh, arm_data)
+add_bones(finger_bones())  # na końcu: indeksy dotychczasowych kości bez zmian
+finger_count: int = weight_fingers(mesh)
 bpy.ops.object.select_all(action="DESELECT")
 mesh.select_set(True)
 bpy.context.view_layer.objects.active = mesh
 bpy.ops.object.vertex_group_limit_total(limit=4)
 bpy.ops.object.vertex_group_normalize_all(lock_active=False)
-print("RIG_OK bones=%d unweighted_fixed=%d robe_verts=%d" % (len(arm_data.bones), fixed, robe_count))
+print("RIG_OK bones=%d unweighted_fixed=%d robe_verts=%d finger_verts=%d" % (len(arm_data.bones), fixed, robe_count, finger_count))
 
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.export_scene.gltf(filepath=args[1], export_format="GLB", export_image_format="AUTO", export_animations=False)

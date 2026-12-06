@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/castle/rooms/spell_classroom.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/brewing_spot.tscn" id="brew_spot"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/spell_hud.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4"]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_playlist.gd" id="aud_playlist"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/castle_theme_take1.mp3" id="aud_m1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/castle_theme_take2.mp3" id="aud_m2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/castle_ambience.wav" id="aud_amb"]
+[node name="SpellClassroomTest" type="Node3D"]
+
+[node name="SpellClassroom" parent="." instance=ExtResource("1")]
+
+[node name="Player" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 10.5)
+
+[node name="SpellHud" parent="." instance=ExtResource("3")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("4")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+volume_db = -10.0
+bus = &"Music"
+script = ExtResource("aud_playlist")
+tracks = Array[AudioStream]([ExtResource("aud_m1"), ExtResource("aud_m2")])
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+volume_db = -14.0
+bus = &"SFX"
+script = ExtResource("aud_playlist")
+tracks = Array[AudioStream]([ExtResource("aud_amb")])
+
+[node name="BrewingSpot" parent="." instance=ExtResource("brew_spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.8, -5.2)
+
+[connection signal="gesture_started" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_gesture_started"]
+[connection signal="gesture_point_added" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_point_added"]
+[connection signal="gesture_finished" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_gesture_ended" unbinds=1]
+[connection signal="gesture_cancelled" from="Player/GestureInput" to="SpellHud/GestureTrail" method="on_gesture_ended"]
+[connection signal="spell_cast" from="Player/SpellCaster" to="SpellHud/SpellFeedback" method="on_spell_cast"]
+[connection signal="spell_failed" from="Player/SpellCaster" to="SpellHud/SpellFeedback" method="on_spell_failed"]
+[connection signal="health_changed" from="Player/Health" to="SpellHud/HealthBar" method="on_health_changed"]

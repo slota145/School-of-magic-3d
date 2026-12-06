@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/castle/lightable.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/torch.gltf" id="2"]
+[ext_resource type="Material" path="res://assets/materials/flame.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/castle/flickering_light.gd" id="4"]
+
+[ext_resource type="Material" path="res://assets/materials/soot_stain.tres" id="5"]
+
+[sub_resource type="QuadMesh" id="soot"]
+size = Vector2(0.8, 1.6)
+
+[sub_resource type="QuadMesh" id="quad"]
+size = Vector2(0.3, 0.45)
+
+[node name="TorchLit" type="Node3D" node_paths=PackedStringArray("fire_nodes")]
+script = ExtResource("1")
+fire_nodes = [NodePath("Flame"), NodePath("Light")]
+aim_offset = Vector3(0, 0.6, 0.3)
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0.3)
+cast_shadow = 0
+mesh = SubResource("quad")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.5)
+light_color = Color(1, 0.66, 0.36, 1)
+light_energy = 1.6
+omni_range = 7.5
+omni_attenuation = 1.2
+script = ExtResource("4")
+base_energy = 1.6
+
+[node name="Soot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0.015)
+cast_shadow = 0
+mesh = SubResource("soot")
+surface_material_override/0 = ExtResource("5")

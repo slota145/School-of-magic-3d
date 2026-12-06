@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="IngredientData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/brewing/ingredient_data.gd" id="1"]
+
+[sub_resource type="SphereMesh" id="mesh"]
+radius = 0.02
+height = 0.04
+radial_segments = 8
+rings = 4
+
+[resource]
+script = ExtResource("1")
+id = &"ember_ash"
+display_name = "Popiół ognika"
+color = Color(0.75, 0.25, 0.2, 1)
+mesh = SubResource("mesh")

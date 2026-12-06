@@ -18,6 +18,7 @@ signal gesture_cancelled
 var _recognizer: StrokeRecognizer = StrokeRecognizer.new()
 var _active: bool = false
 var _blocked: bool = false
+var _enabled: bool = true  # false = różdżka schowana
 var _cursor: Vector2 = Vector2.ZERO
 var _elapsed: float = 0.0
 var _still_time: float = 0.0
@@ -30,12 +31,18 @@ func set_blocked(value: bool) -> void:
 		_cancel()
 
 
+func set_enabled(value: bool) -> void:
+	_enabled = value
+	if not value and _active:
+		_cancel()
+
+
 func is_active() -> bool:
 	return _active
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(action) and not _blocked and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event.is_action_pressed(action) and _enabled and not _blocked and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_begin()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_released(action) and _active:
@@ -48,6 +55,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		_cursor += rel
 		_recognizer.add_point(_cursor)
 		gesture_point_added.emit(_cursor)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED and _active:
+		_cancel()  # puszczenie LPM w menu pauzy by przepadło
 
 
 func _process(delta: float) -> void:
