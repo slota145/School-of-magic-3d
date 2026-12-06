@@ -70,9 +70,13 @@ func _build_wings() -> void:
 		Vector3(X_EAST + r, EAVE, Z_NORTH), Vector3(X_WEST - r, EAVE, Z_NORTH)], roof_col * 0.75)
 	_roof("SouthRoof", [Vector3(X_EAST + r, top, Z_SOUTH + r), Vector3(X_WEST - r, top, Z_SOUTH + r),
 		Vector3(X_WEST - r, EAVE, Z_SOUTH), Vector3(X_EAST + r, EAVE, Z_SOUTH)], roof_col)
-	# dach nad salą zaklęć (kalenica nad osią sali)
-	_roof("EastRoof", [Vector3(X_EAST, EAVE, Z_NORTH - r), Vector3(X_EAST, EAVE, Z_SOUTH + r),
-		Vector3(0.0, EAVE + 8.7, Z_SOUTH + r), Vector3(0.0, EAVE + 8.7, Z_NORTH - r)], roof_col * 0.9)
+	# dach nad salą zaklęć: okap nad attyką i lunetami (sklepienie sali sięga ~13 m), nachylenie 50°, kalenica nad osią sali
+	var eave_e: float = EAVE + 5.0  # ponad lunety sklepienia
+	_quad("EastAttic", [Vector3(X_EAST, eave_e, Z_NORTH - r), Vector3(X_EAST, eave_e, Z_SOUTH + r),
+		Vector3(X_EAST, EAVE, Z_SOUTH + r), Vector3(X_EAST, EAVE, Z_NORTH - r)], (Z_SOUTH - Z_NORTH + 2.0 * r) / 4.0, 1.25,
+		"stone_wall.png", SHADE * 0.7)
+	_roof("EastRoof", [Vector3(X_EAST, eave_e, Z_NORTH - r), Vector3(X_EAST, eave_e, Z_SOUTH + r),
+		Vector3(0.0, eave_e + 10.4, Z_SOUTH + r), Vector3(0.0, eave_e + 10.4, Z_NORTH - r)], roof_col * 0.9)
 	# Wielka sala za skrzydłem zachodnim: wyższy, stromy dach
 	var hx: float = X_WEST - WING
 	_roof("GreatHallRoof", [Vector3(hx - 9.0, EAVE + 11.0, Z_SOUTH), Vector3(hx - 9.0, EAVE + 11.0, Z_NORTH + 6.0),

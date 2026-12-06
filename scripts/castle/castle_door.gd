@@ -6,6 +6,8 @@ extends Node3D
 signal opened_changed(open: bool)
 
 @export var pivot: Node3D
+## Kolizja skrzydła – osobno od pivot (AnimatableBody3D nie śledzi ruchu rodzica), obracana razem z nim.
+@export var body: Node3D
 @export var zone: InteractionZone
 @export var sound: AudioStreamPlayer3D
 @export var open_angle_deg: float = 100.0
@@ -45,6 +47,8 @@ func set_open(value: bool) -> void:
 		_tween.kill()
 	_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT if value else Tween.EASE_IN)
 	_tween.tween_property(pivot, "rotation:y", target, open_time if value else close_time)
+	if body:
+		_tween.parallel().tween_property(body, "rotation:y", target, open_time if value else close_time)
 	if sound:
 		sound.pitch_scale = randf_range(0.95, 1.05)
 		sound.play()
@@ -67,6 +71,8 @@ func _rattle() -> void:
 	_tween = create_tween()
 	for a in [0.03, -0.02, 0.0]:
 		_tween.tween_property(pivot, "rotation:y", a, 0.07)
+		if body:
+			_tween.parallel().tween_property(body, "rotation:y", a, 0.07)
 	if sound:
 		sound.pitch_scale = 1.3
 		sound.play()

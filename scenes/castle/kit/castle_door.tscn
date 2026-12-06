@@ -11,9 +11,10 @@ size = Vector3(1.76, 3.3, 0.12)
 [sub_resource type="BoxShape3D" id="zone_shape"]
 size = Vector3(3.2, 2.6, 4.6)
 
-[node name="CastleDoor" type="Node3D" node_paths=PackedStringArray("pivot", "zone", "sound")]
+[node name="CastleDoor" type="Node3D" node_paths=PackedStringArray("pivot", "body", "zone", "sound")]
 script = ExtResource("1")
 pivot = NodePath("Pivot")
+body = NodePath("Body")
 zone = NodePath("InteractionZone")
 sound = NodePath("Creak")
 
@@ -22,9 +23,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0, -0.35)
 
 [node name="Leaf" parent="Pivot" instance=ExtResource("2")]
 
-[node name="Body" type="AnimatableBody3D" parent="Pivot"]
+[node name="Body" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0, -0.35)
 
-[node name="Shape" type="CollisionShape3D" parent="Pivot/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 1.65, 0)
 shape = SubResource("leaf_shape")
 

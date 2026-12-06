@@ -35,9 +35,16 @@ def _stones(parts: list, seed: int, avoid: tuple = (), n: int = 8) -> None:
 		parts.append(jitter(box((x, -d, z), (x + w, 0.02, z + h), M.stone_block(rng.randrange(3))), 0.012, rng.randrange(9999)))
 
 
-def _wall_base(parts: list, seed: int = 0, avoid: tuple = ()) -> object:
+def _plinth(parts: list, y0: float, y1: float, gap: tuple = ()) -> None:
+	"""Cokół 0.45 m na całej długości ściany; gap = (x0, x1) – przerwa na przejście."""
+	spans = [(0, gap[0]), (gap[1], G)] if gap else [(0, G)]
+	for a, b in spans:
+		parts.append(box((a, y0, 0), (b, y1, 0.45), M.stone_trim()))
+
+
+def _wall_base(parts: list, seed: int = 0, avoid: tuple = (), gap: tuple = ()) -> object:
 	w = box((0, 0, 0), (G, T, H), M.stone())
-	parts.append(box((0, -0.12, 0), (G, 0.01, 0.45), M.stone_trim()))
+	_plinth(parts, -0.12, 0.01, gap)
 	parts.append(box((0, -0.18, H - 0.4), (G, 0.01, H), M.stone_trim()))
 	_stones(parts, seed, avoid)
 	return w
@@ -159,14 +166,15 @@ DOOR_R: float = 1.2
 def wall_doorway(out: str) -> None:
 	"""Przejście na wylot (ostry łuk), obramienie i gzymsy z obu stron muru; skrzydło osobno (door_leaf)."""
 	parts: list = []
-	w = _wall_base(parts, 41, ((G / 2 - 1.5, -0.2, G / 2 + 1.5, DOOR_SPRING + DOOR_R + 0.4),))
+	gap = (G / 2 - DOOR_W / 2 - 0.1, G / 2 + DOOR_W / 2 + 0.1)
+	w = _wall_base(parts, 41, ((G / 2 - 1.5, -0.2, G / 2 + 1.5, DOOR_SPRING + DOOR_R + 0.4),), gap)
 	inner = _shift(arch_pts(DOOR_W, 0.0, DOOR_SPRING, DOOR_R), G / 2)
 	apex = max(z for _, z in inner)
 	cut(w, prism(inner, -1, T + 1, None))
 	_surround(parts, G / 2, DOOR_W, 0.0, DOOR_SPRING, DOOR_R, 21)
 	_surround(parts, G / 2, DOOR_W, 0.0, DOOR_SPRING, DOOR_R, 22, T - 0.05, T + 0.1)
+	_plinth(parts, T - 0.01, T + 0.12, gap)  # cokół i gzyms od drugiej strony
 	parts += [w,
-		box((0, T - 0.01, 0), (G, T + 0.12, 0.45), M.stone_trim()),  # cokół i gzyms od drugiej strony
 		box((0, T - 0.01, H - 0.4), (G, T + 0.18, H), M.stone_trim()),
 		box((G / 2 - 1.0, -0.25, -0.08), (G / 2 + 1.0, T + 0.25, 0.02), M.stone_trim())]  # próg
 	h = G / 2 - DOOR_W / 2
