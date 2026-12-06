@@ -5,7 +5,10 @@ extends AudioStreamPlayer3D
 @export var body: CharacterBody3D
 @export var skeleton: Skeleton3D
 @export var foot_bones: PackedStringArray = ["LeftFoot", "RightFoot"]
-@export var footstep_sounds: Array[AudioStream] = [preload("res://assets/audio/sfx/footstep_stone.wav")]
+@export var footstep_sounds: Array[AudioStream] = [
+	preload("res://assets/audio/sfx/footstep_stone_a.wav"),
+	preload("res://assets/audio/sfx/footstep_stone_b.wav"),
+]
 @export var jump_sound: AudioStream = preload("res://assets/audio/sfx/jump.wav")
 @export var land_sound: AudioStream = preload("res://assets/audio/sfx/land.wav")
 @export var hurt_sound: AudioStream = preload("res://assets/audio/sfx/player_hurt.wav")
