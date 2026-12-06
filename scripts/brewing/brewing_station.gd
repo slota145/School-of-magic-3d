@@ -8,9 +8,12 @@ signal brew_ruined(reason: String)
 signal step_text_changed(text: String)
 signal hint_text_changed(text: String)
 
-const DEFAULT_HINT: String = "Księga: kliknij · LPM: przenoś (naczynia nad kociołkiem wsypują) · narzędzia: LPM + ruch myszy · Esc: wyjście"
+const DEFAULT_HINT: String = "Księga: kliknij · LPM: przenoś (naczynia nad kociołkiem wsypują) · płyny: LPM + przytrzymaj PPM · Esc: wyjście"
 
 @export var recipe: PotionRecipe
+## Przepisy do wyboru (lista w `recipe_picker`); zmiana zaczyna warzenie od nowa.
+@export var recipes: Array[PotionRecipe] = []
+@export var recipe_picker: OptionButton
 @export var cauldron: BrewCauldron
 ## Deska: dostaje linie pomocnicze z najbliższego kroku krojenia.
 @export var board: BrewBoard
@@ -26,7 +29,20 @@ var _shown_temp: int = -1
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	cauldron.ingredient_added.connect(_on_ingredient_added)
+	if recipe_picker:
+		for r in recipes:
+			recipe_picker.add_item(r.display_name)
+		recipe_picker.selected = maxi(recipes.find(recipe), 0)
+		recipe_picker.item_selected.connect(select_recipe)
+		recipe_picker.visible = recipes.size() > 1
 	_start_session()
+
+
+func select_recipe(index: int) -> void:
+	if index < 0 or index >= recipes.size():
+		return
+	recipe = recipes[index]
+	restart_brew()
 
 
 ## Nowe warzenie tego samego przepisu bez wychodzenia ze stanowiska.

@@ -18,6 +18,8 @@ var form_penalty: float = 0.2
 ## Powyżej tej temperatury wywar się przypala i traci jakość (na sekundę).
 var burn_temp: float = 0.92
 var burn_rate: float = 0.04
+## Kara za źle odmierzony płyn (skalowana błędem ilości).
+var pour_penalty: float = 0.3
 ## Kara za ruch mieszania niezgodny z przepisem (w kroku mieszania).
 var stir_penalty: float = 0.05
 var recipe: PotionRecipe
@@ -78,6 +80,15 @@ func add_portion(portion: IngredientPortion) -> AddResult:
 	if is_finished or is_ruined or ingredient == null:
 		return AddResult.IGNORED
 	var step: BrewStep = current_step()
+	if step and step.kind == BrewStep.Kind.POUR and step.ingredient and step.ingredient.id == ingredient.id:
+		var q_err: float = step.quantity_error(portion.quantity)
+		if q_err > 0.0:
+			quality = maxf(quality - pour_penalty * q_err, 0.0)
+			quality_changed.emit(quality)
+		_done = step.amount
+		step_progressed.emit(step_index, _done, step.amount)
+		_advance()
+		return AddResult.ACCEPTED if q_err == 0.0 else AddResult.PENALIZED
 	if step and step.kind == BrewStep.Kind.ADD and step.ingredient and step.ingredient.id == ingredient.id:
 		var err: float = step.form_error(portion)
 		if err > 0.0:

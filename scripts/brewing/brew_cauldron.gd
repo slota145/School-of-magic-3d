@@ -36,6 +36,8 @@ var _swirl_speed: float = 0.0
 var _model_scale: Vector3
 var _color_tween: Tween
 var _splash_tween: Tween
+## Płyn wlewany w trwającym nalewaniu: IngredientData -> ilość (zaliczany po `end_pour`).
+var _pending: Dictionary = {}
 
 
 func _ready() -> void:
@@ -112,6 +114,23 @@ func _set_glow(value: float) -> void:
 func add_portion(portion: IngredientPortion) -> void:
 	_splash()
 	ingredient_added.emit(portion)
+
+
+## Odbiornik płynu (LiquidVessel): ilości z jednego nalewania sumują się do `end_pour`.
+func receive_liquid(ingredient: IngredientData, qty: float) -> void:
+	if _pending.is_empty():
+		_splash()
+	_pending[ingredient] = _pending.get(ingredient, 0.0) + qty
+
+
+## Koniec nalewania: każdy płyn trafia do przepisu jako jedna porcja z sumaryczną ilością.
+func end_pour() -> void:
+	var poured: Dictionary = _pending
+	_pending = {}
+	for ing in poured:
+		var p: IngredientPortion = IngredientPortion.new(ing)
+		p.quantity = poured[ing]
+		add_portion(p)
 
 
 func _on_item_received(item: StationItem) -> void:

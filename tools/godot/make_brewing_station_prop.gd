@@ -1,6 +1,6 @@
 extends SceneTree
 ## Buduje scenes/brewing/brewing_station_prop.tscn – nieinteraktywną kopię stanowiska z minigry warzenia
-## (brewing_station.tscn: biurko, kociołek nad ogniem, przybory, słoje) do ustawiania w sali eliksirów.
+## (brewing_station.tscn: biurko, kociołek nad ogniem, przybory, słoje, fiolki i butelki) do ustawiania w sali eliksirów.
 ## Bez skryptów, kolizji, kamery i świateł sceny; słoje jako DecorJar. Ogień i bąbelki włączone.
 ## Uruchom ponownie po zmianach stanowiska: godot --headless -s tools/godot/make_brewing_station_prop.gd
 
@@ -25,6 +25,15 @@ func _init() -> void:
 		d.radius = jar.get("jar_radius")
 		d.height = jar.get("jar_height")
 		_add(_root, d)
+	for v in station.get_node("Liquids").get_children():  # fiolki, butelki, menzurka – bez interakcji
+		var l: Area3D = (load(v.scene_file_path) as PackedScene).instantiate()
+		l.name = v.name
+		l.transform = v.transform
+		if v.get("ingredient") != null:
+			l.set("ingredient", v.get("ingredient"))
+		l.collision_layer = 0
+		l.process_mode = Node.PROCESS_MODE_DISABLED
+		_add(_root, l)
 	_tune()
 	var packed: PackedScene = PackedScene.new()
 	var err: int = packed.pack(_root)

@@ -122,12 +122,60 @@ func _init() -> void:
 	_check("ekwipunek dodaje miksturę", inv.potions.size() == 1 and inv.describe()[0] == "Test – Wyborna (98%)")
 	inv.free()
 
+	_test_pour()
+	_test_measuring_glass()
+
 	var real: PotionRecipe = load("res://data/potions/refreshing_draught.tres")
 	_check("przepis z data/ ma kroki", real != null and real.steps.size() > 0)
 	for st in real.steps if real else []:
 		_check("krok poprawny", st.kind != BrewStep.Kind.ADD or (st.ingredient != null and st.amount > 0))
+	var tonic: PotionRecipe = load("res://data/potions/keen_eye_tonic.tres")
+	_check("przepis z płynami wczytany", tonic != null and tonic.steps.size() == 7)
+	for st in tonic.steps if tonic else []:
+		_check("krok nalewania ma płyn", st.kind != BrewStep.Kind.POUR or (st.ingredient != null and st.ingredient.liquid))
 	print("BREWING_TESTS ", "OK" if _fails == 0 else "FAILED %d" % _fails, " FAILS: ", _fails)
 	quit(1 if _fails else 0)
+
+
+## Krok POUR: ilość w tolerancji bez kary, poza nią kara proporcjonalna; zawsze jeden wlew na krok.
+func _test_pour() -> void:
+	var water: IngredientData = _ing(&"water")
+	water.liquid = true
+	var pour: BrewStep = BrewStep.new()
+	pour.kind = BrewStep.Kind.POUR
+	pour.ingredient = water
+	pour.amount = 40
+	pour.tolerance = 0.1
+	var r: PotionRecipe = PotionRecipe.new()
+	r.steps = [pour]
+	var s: BrewingSession = BrewingSession.new(r)
+	s.start()
+	var p: IngredientPortion = IngredientPortion.new(water)
+	p.quantity = 43.0
+	_check("wlew w tolerancji przyjęty", s.add_portion(p) == BrewingSession.AddResult.ACCEPTED)
+	_check("wlew kończy krok bez kary", s.is_finished and is_equal_approx(s.quality, 1.0))
+	var s2: BrewingSession = BrewingSession.new(r)
+	s2.start()
+	p.quantity = 60.0  # +50% = 0.4 ponad tolerancję -> błąd 0.8
+	_check("za dużo płynu = kara", s2.add_portion(p) == BrewingSession.AddResult.PENALIZED)
+	_check("kara skalowana błędem", is_equal_approx(s2.quality, 1.0 - s2.pour_penalty * 0.8))
+	_check("opis kroku w ml", pour.describe().contains("40 ml"))
+
+
+## Menzurka: zbiera płyn do pojemności, wylewa proporcjonalnie.
+func _test_measuring_glass() -> void:
+	var a: IngredientData = _ing(&"a")
+	var b: IngredientData = _ing(&"b")
+	var m: MeasuringGlass = MeasuringGlass.new()
+	m.capacity_ml = 50.0
+	m.receive_liquid(a, 30.0)
+	m.receive_liquid(b, 30.0)
+	_check("menzurka nie przelewa ponad pojemność", is_equal_approx(m.total_ml(), 50.0))
+	m.pour_rate = 10.0
+	var out: Dictionary = m._draw_out(1.0)
+	_check("wylew proporcjonalny", is_equal_approx(out[a], 6.0) and is_equal_approx(out[b], 4.0))
+	_check("ubyło z menzurki", is_equal_approx(m.total_ml(), 40.0))
+	m.free()
 
 
 func _ing(id: StringName) -> IngredientData:

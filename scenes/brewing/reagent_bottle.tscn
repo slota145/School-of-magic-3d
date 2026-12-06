@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/brewing/liquid_source.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/brewing/bottle_glass.res" id="glass"]
+[ext_resource type="ArrayMesh" path="res://assets/models/brewing/bottle_cork.res" id="cork"]
+[ext_resource type="Texture2D" path="res://assets/textures/brewing/jar_glass_dirt.png" id="tex"]
+[ext_resource type="Script" path="res://scripts/brewing/pour_stream.gd" id="stream"]
+
+[sub_resource type="StandardMaterial3D" id="glass_mat"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.9, 1, 0.95, 1)
+albedo_texture = ExtResource("tex")
+roughness = 0.15
+metallic_specular = 0.8
+
+[sub_resource type="StandardMaterial3D" id="cork_mat"]
+vertex_color_use_as_albedo = true
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="liquid_mesh"]
+top_radius = 0.0385
+bottom_radius = 0.0385
+height = 0.11
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="shape"]
+radius = 0.045
+height = 0.22
+
+[node name="ReagentBottle" type="Area3D" node_paths=PackedStringArray("liquid", "label", "cork", "model", "spout", "stream")]
+script = ExtResource("1")
+rate = 8.0
+liquid = NodePath("Model/Liquid")
+label = NodePath("Label")
+cork = NodePath("Model/Cork")
+model = NodePath("Model")
+spout = NodePath("Model/Spout")
+stream = NodePath("Stream")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+shape = SubResource("shape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Liquid" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0)
+cast_shadow = 0
+mesh = SubResource("liquid_mesh")
+
+[node name="Glass" type="MeshInstance3D" parent="Model"]
+cast_shadow = 0
+mesh = ExtResource("glass")
+surface_material_override/0 = SubResource("glass_mat")
+
+[node name="Cork" type="MeshInstance3D" parent="Model"]
+mesh = ExtResource("cork")
+surface_material_override/0 = SubResource("cork_mat")
+
+[node name="Spout" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0.198, 0)
+
+[node name="Stream" type="Node3D" parent="."]
+script = ExtResource("stream")
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+pixel_size = 0.0007
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.95, 0.8, 1)
+outline_modulate = Color(0.05, 0.03, 0.08, 1)
+font_size = 40
+outline_size = 10

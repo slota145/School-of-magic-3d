@@ -3,8 +3,8 @@ extends Camera3D
 ## Kamera stanowiska: `toggle` przybliża do celu (np. księgi) i wraca do widoku ogólnego.
 
 @export var target: Node3D
-## Położenie kamery względem celu przy przybliżeniu.
-@export var zoom_offset: Vector3 = Vector3(0.0, 0.42, 0.2)
+## Położenie kamery względem celu przy przybliżeniu (w układzie celu – księga na pulpicie jest pochylona).
+@export var zoom_offset: Vector3 = Vector3(0.0, 0.44, 0.1)
 @export var zoom_fov: float = 45.0
 @export var time: float = 0.45
 
@@ -26,7 +26,7 @@ func toggle() -> void:
 	var dest_fov: float = _home_fov
 	if zoomed:
 		var at: Vector3 = target.global_position
-		dest = Transform3D(Basis(), at + zoom_offset).looking_at(at, Vector3.UP)
+		dest = Transform3D(Basis(), at + target.global_basis * zoom_offset).looking_at(at, Vector3.UP)
 		dest_fov = zoom_fov
 	if _tween:
 		_tween.kill()

@@ -34,6 +34,12 @@ func on_ingredient_added(_portion: IngredientPortion) -> void:
 	_play(drop_sound)
 
 
+## Początek nalewania z fiolki / butelki / menzurki.
+func on_pouring_changed(pouring: bool) -> void:
+	if pouring:
+		_play(pour_sound, -4.0)
+
+
 func on_cut_made(_success: bool) -> void:
 	_play(chop_sound)
 

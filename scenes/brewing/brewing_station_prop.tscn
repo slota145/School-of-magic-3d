@@ -1,20 +1,33 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/desk.gltf" id="1_m4q83"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/book_open.gltf" id="2_3vx6u"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/candle.gltf" id="3_81hoj"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/cauldron_open.gltf" id="4_u1vws"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/mortar.gltf" id="5_j5lr4"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/pestle.gltf" id="6_ys3ro"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/cutting_board.gltf" id="7_3xkw0"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/knife.gltf" id="8_7j87w"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/ladle.gltf" id="9_mqff4"]
-[ext_resource type="Script" path="res://scripts/brewing/decor_jar.gd" id="10_lw5vx"]
-[ext_resource type="Resource" path="res://data/potions/ingredients/glowmoss.tres" id="11_wltj5"]
-[ext_resource type="Resource" path="res://data/potions/ingredients/sunroot.tres" id="12_xah8m"]
-[ext_resource type="Resource" path="res://data/potions/ingredients/moon_petal.tres" id="13_mn1p7"]
-[ext_resource type="Resource" path="res://data/potions/ingredients/ember_ash.tres" id="14_ultam"]
-[ext_resource type="Resource" path="res://data/potions/ingredients/silverstem.tres" id="15_8tw3p"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/desk.gltf" id="1_ultam"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/book_stand.tscn" id="2_8tw3p"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/ingredient_rack.tscn" id="3_1ote8"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/book_open.gltf" id="4_imlsh"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/candle.gltf" id="5_1xxhv"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/cauldron_open.gltf" id="6_y4bii"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/mortar.gltf" id="7_6ar7t"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/pestle.gltf" id="8_boorv"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/cutting_board.gltf" id="9_2s50c"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/knife.gltf" id="10_dpya1"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/ladle.gltf" id="11_1x2ft"]
+[ext_resource type="Script" path="res://scripts/brewing/decor_jar.gd" id="12_hniog"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/glowmoss.tres" id="13_2q1d5"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/sunroot.tres" id="14_5tn4g"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/moon_petal.tres" id="15_xrn88"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/ember_ash.tres" id="16_ldfrc"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/silverstem.tres" id="17_8bo3t"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/vial.tscn" id="18_st1s7"]
+[ext_resource type="Script" path="res://scripts/brewing/liquid_source.gd" id="19_tpj32"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/dawn_dew.tres" id="20_8pms3"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/frost_essence.tres" id="21_vojp5"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/blackbark_sap.tres" id="22_g35m5"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/reagent_bottle.tscn" id="23_ovm58"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/whisper_spring_water.tres" id="24_t1gg3"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/starberry_vinegar.tres" id="25_4swnu"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/ember_seed_oil.tres" id="26_twr8n"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/measuring_glass.tscn" id="27_hxnrm"]
+[ext_resource type="Script" path="res://scripts/brewing/measuring_glass.gd" id="28_1s84r"]
 
 [sub_resource type="CylinderMesh" id="stand_mesh"]
 top_radius = 0.15
@@ -133,25 +146,31 @@ height = 0.03
 radial_segments = 16
 rings = 6
 
-[node name="BrewingStationProp" type="Node3D" unique_id=1161297280]
+[node name="BrewingStationProp" type="Node3D" unique_id=1442963573]
 
-[node name="Desk" type="Node3D" parent="." unique_id=154734333 instance=ExtResource("1_m4q83")]
+[node name="Desk" type="Node3D" parent="." unique_id=154734333 instance=ExtResource("1_ultam")]
 
-[node name="Book" type="Node3D" parent="." unique_id=1187921766 instance=ExtResource("2_3vx6u")]
-transform = Transform3D(0.995, 0, 0.1, 0, 1, 0, -0.1, 0, 0.995, -0.06, 0.8, -0.2)
+[node name="BookStand" type="Node3D" parent="." unique_id=1261862640 instance=ExtResource("2_8tw3p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.8, -0.2)
 
-[node name="Candle" type="Node3D" parent="." unique_id=1360283575 instance=ExtResource("3_81hoj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.8, -0.3)
+[node name="IngredientRack" type="Node3D" parent="." unique_id=1738012962 instance=ExtResource("3_1ote8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73, 0.8, -0.15)
 
-[node name="Stand" type="MeshInstance3D" parent="." unique_id=1010701053]
+[node name="Book" type="Node3D" parent="." unique_id=1187921766 instance=ExtResource("4_imlsh")]
+transform = Transform3D(1, 0, 0, 0, 0.8829, -0.4695, 0, 0.4695, 0.8829, -0.06, 0.9, -0.2)
+
+[node name="Candle" type="Node3D" parent="." unique_id=1360283575 instance=ExtResource("5_1xxhv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.8, -0.33)
+
+[node name="Stand" type="MeshInstance3D" parent="." unique_id=1611734751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.83, -0.05)
 mesh = SubResource("stand_mesh")
 surface_material_override/0 = SubResource("stand_mat")
 
-[node name="Fire" type="Node3D" parent="." unique_id=1899768724]
+[node name="Fire" type="Node3D" parent="." unique_id=127303330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.862, -0.05)
 
-[node name="Flames" type="CPUParticles3D" parent="Fire" unique_id=390685521]
+[node name="Flames" type="CPUParticles3D" parent="Fire" unique_id=1673701208]
 amount = 48
 lifetime = 0.45
 mesh = SubResource("flame_quad")
@@ -171,41 +190,41 @@ scale_amount_max = 0.075
 scale_amount_curve = SubResource("flame_scale")
 color_ramp = SubResource("flame_colors")
 
-[node name="Light" type="OmniLight3D" parent="Fire" unique_id=836668287]
+[node name="Light" type="OmniLight3D" parent="Fire" unique_id=2015288056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0.06)
 light_color = Color(1, 0.5, 0.2, 1)
 light_energy = 0.8
 omni_range = 1.4
 
-[node name="Knob" type="Node3D" parent="." unique_id=1928886121]
+[node name="Knob" type="Node3D" parent="." unique_id=324893886]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.83, 0.13)
 
-[node name="Face" type="Node3D" parent="Knob" unique_id=1922134716]
+[node name="Face" type="Node3D" parent="Knob" unique_id=2037986808]
 
-[node name="Dial" type="Node3D" parent="Knob" unique_id=1643875386]
+[node name="Dial" type="Node3D" parent="Knob" unique_id=201495234]
 
-[node name="Body" type="MeshInstance3D" parent="Knob/Dial" unique_id=538260988]
+[node name="Body" type="MeshInstance3D" parent="Knob/Dial" unique_id=57327481]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
 mesh = SubResource("knob_mesh")
 surface_material_override/0 = SubResource("knob_mat")
 
-[node name="Notch" type="MeshInstance3D" parent="Knob/Dial" unique_id=2031577779]
+[node name="Notch" type="MeshInstance3D" parent="Knob/Dial" unique_id=1593584318]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0.007)
 mesh = SubResource("knob_notch")
 surface_material_override/0 = SubResource("notch_mat")
 
-[node name="Cauldron" type="Node3D" parent="." unique_id=738046994]
+[node name="Cauldron" type="Node3D" parent="." unique_id=315766479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.86, -0.05)
 
-[node name="Model" type="Node3D" parent="Cauldron" unique_id=1944578670 instance=ExtResource("4_u1vws")]
+[node name="Model" type="Node3D" parent="Cauldron" unique_id=1944578670 instance=ExtResource("6_y4bii")]
 transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
 
-[node name="Liquid" type="MeshInstance3D" parent="Cauldron" unique_id=806193533]
+[node name="Liquid" type="MeshInstance3D" parent="Cauldron" unique_id=658576575]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.203, 0)
 cast_shadow = 0
 mesh = SubResource("liquid_mesh")
 
-[node name="Bubbles" type="CPUParticles3D" parent="Cauldron" unique_id=512304640]
+[node name="Bubbles" type="CPUParticles3D" parent="Cauldron" unique_id=1368603556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.205, 0)
 amount = 24
 lifetime = 0.7
@@ -226,7 +245,7 @@ scale_amount_max = 0.018
 scale_amount_curve = SubResource("bubble_scale")
 color_ramp = SubResource("bubble_colors")
 
-[node name="Steam" type="CPUParticles3D" parent="Cauldron" unique_id=1282174358]
+[node name="Steam" type="CPUParticles3D" parent="Cauldron" unique_id=921089987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
 amount = 16
 lifetime = 2.0
@@ -247,72 +266,164 @@ scale_amount_max = 0.12
 scale_amount_curve = SubResource("steam_scale")
 color_ramp = SubResource("steam_colors")
 
-[node name="Mortar" type="Node3D" parent="." unique_id=244897050]
+[node name="Mortar" type="Node3D" parent="." unique_id=1089139892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.8, 0.2)
 
-[node name="Model" type="Node3D" parent="Mortar" unique_id=994721456 instance=ExtResource("5_j5lr4")]
+[node name="Model" type="Node3D" parent="Mortar" unique_id=994721456 instance=ExtResource("7_6ar7t")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
 
-[node name="Powder" type="MeshInstance3D" parent="Mortar" unique_id=2034418183]
+[node name="Powder" type="MeshInstance3D" parent="Mortar" unique_id=553691585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 mesh = SubResource("powder_mesh")
 
-[node name="Contents" type="Node3D" parent="Mortar" unique_id=1880344841]
+[node name="Contents" type="Node3D" parent="Mortar" unique_id=1209643139]
 
-[node name="Pestle" type="Node3D" parent="." unique_id=1415438731]
+[node name="Pestle" type="Node3D" parent="." unique_id=1851923442]
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.25, 0.83, 0)
 
-[node name="Model" type="Node3D" parent="Pestle" unique_id=1873402197 instance=ExtResource("6_ys3ro")]
+[node name="Model" type="Node3D" parent="Pestle" unique_id=1873402197 instance=ExtResource("8_boorv")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
 
-[node name="Board" type="Node3D" parent="." unique_id=191137726]
+[node name="Board" type="Node3D" parent="." unique_id=1568203637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.8, 0.2)
 
-[node name="Model" type="Node3D" parent="Board" unique_id=1881520221 instance=ExtResource("7_3xkw0")]
+[node name="Model" type="Node3D" parent="Board" unique_id=1881520221 instance=ExtResource("9_2s50c")]
 
-[node name="Contents" type="Node3D" parent="Board" unique_id=454565483]
+[node name="Contents" type="Node3D" parent="Board" unique_id=749381005]
 
-[node name="Knife" type="Node3D" parent="." unique_id=95392079]
+[node name="Knife" type="Node3D" parent="." unique_id=604139686]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.08, 0.81, 0.33)
 
-[node name="Model" type="Node3D" parent="Knife" unique_id=378411599 instance=ExtResource("8_7j87w")]
+[node name="Model" type="Node3D" parent="Knife" unique_id=378411599 instance=ExtResource("10_dpya1")]
 
-[node name="Ladle" type="Node3D" parent="." unique_id=2145860795]
+[node name="Ladle" type="Node3D" parent="." unique_id=785120249]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.62, 0.825, 0.2)
 
-[node name="Model" type="Node3D" parent="Ladle" unique_id=1630825772 instance=ExtResource("9_mqff4")]
+[node name="Model" type="Node3D" parent="Ladle" unique_id=1630825772 instance=ExtResource("11_1x2ft")]
 
-[node name="Glowmoss" type="Node3D" parent="." unique_id=913982016]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.8, -0.16)
-script = ExtResource("10_lw5vx")
-ingredient = ExtResource("11_wltj5")
+[node name="Glowmoss" type="Node3D" parent="." unique_id=2062476758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.01, 0.925, -0.125)
+script = ExtResource("12_hniog")
+ingredient = ExtResource("13_2q1d5")
 radius = 0.06
 height = 0.14
 
-[node name="Sunroot" type="Node3D" parent="." unique_id=1730269556]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.8, -0.16)
-script = ExtResource("10_lw5vx")
-ingredient = ExtResource("12_xah8m")
+[node name="Sunroot" type="Node3D" parent="." unique_id=207241319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87, 0.925, -0.125)
+script = ExtResource("12_hniog")
+ingredient = ExtResource("14_5tn4g")
 radius = 0.06
 height = 0.14
 
-[node name="MoonPetal" type="Node3D" parent="." unique_id=850867245]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.8, 0)
-script = ExtResource("10_lw5vx")
-ingredient = ExtResource("13_mn1p7")
+[node name="MoonPetal" type="Node3D" parent="." unique_id=707514815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73, 0.925, -0.125)
+script = ExtResource("12_hniog")
+ingredient = ExtResource("15_xrn88")
 radius = 0.06
 height = 0.14
 
-[node name="EmberAsh" type="Node3D" parent="." unique_id=1973035271]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.8, 0.16)
-script = ExtResource("10_lw5vx")
-ingredient = ExtResource("14_ultam")
+[node name="EmberAsh" type="Node3D" parent="." unique_id=2033668171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59, 0.925, -0.125)
+script = ExtResource("12_hniog")
+ingredient = ExtResource("16_ldfrc")
 radius = 0.06
 height = 0.14
 
-[node name="Silverstem" type="Node3D" parent="." unique_id=1182981042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.8, 0)
-script = ExtResource("10_lw5vx")
-ingredient = ExtResource("15_8tw3p")
+[node name="Silverstem" type="Node3D" parent="." unique_id=1401227161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.925, -0.125)
+script = ExtResource("12_hniog")
+ingredient = ExtResource("17_8bo3t")
 radius = 0.06
 height = 0.14
+
+[node name="DawnDew" type="Area3D" parent="." unique_id=487264086 node_paths=PackedStringArray("liquid", "label", "cork", "model", "spout", "stream") instance=ExtResource("18_st1s7")]
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.812, 0.01)
+collision_layer = 0
+script = ExtResource("19_tpj32")
+ingredient = ExtResource("20_8pms3")
+rate = 2.5
+liquid = NodePath("Model/Liquid")
+label = NodePath("Label")
+cork = NodePath("Model/Cork")
+model = NodePath("Model")
+spout = NodePath("Model/Spout")
+stream = NodePath("Stream")
+
+[node name="FrostEssence" type="Area3D" parent="." unique_id=765837094 node_paths=PackedStringArray("liquid", "label", "cork", "model", "spout", "stream") instance=ExtResource("18_st1s7")]
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.812, 0.01)
+collision_layer = 0
+script = ExtResource("19_tpj32")
+ingredient = ExtResource("21_vojp5")
+rate = 2.5
+liquid = NodePath("Model/Liquid")
+label = NodePath("Label")
+cork = NodePath("Model/Cork")
+model = NodePath("Model")
+spout = NodePath("Model/Spout")
+stream = NodePath("Stream")
+
+[node name="BlackbarkSap" type="Area3D" parent="." unique_id=397758386 node_paths=PackedStringArray("liquid", "label", "cork", "model", "spout", "stream") instance=ExtResource("18_st1s7")]
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.812, 0.01)
+collision_layer = 0
+script = ExtResource("19_tpj32")
+ingredient = ExtResource("22_g35m5")
+rate = 2.5
+liquid = NodePath("Model/Liquid")
+label = NodePath("Label")
+cork = NodePath("Model/Cork")
+model = NodePath("Model")
+spout = NodePath("Model/Spout")
+stream = NodePath("Stream")
+
+[node name="SpringWater" type="Area3D" parent="." unique_id=1903779747 node_paths=PackedStringArray("liquid", "label", "cork", "model", "spout", "stream") instance=ExtResource("23_ovm58")]
+process_mode = 4
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, -0.95, 1.075, -0.29)
+collision_layer = 0
+script = ExtResource("19_tpj32")
+ingredient = ExtResource("24_t1gg3")
+liquid = NodePath("Model/Liquid")
+label = NodePath("Label")
+cork = NodePath("Model/Cork")
+model = NodePath("Model")
+spout = NodePath("Model/Spout")
+stream = NodePath("Stream")
+
+[node name="StarberryVinegar" type="Area3D" parent="." unique_id=575057254 node_paths=PackedStringArray("liquid", "label", "cork", "model", "spout", "stream") instance=ExtResource("23_ovm58")]
+process_mode = 4
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, -0.73, 1.075, -0.29)
+collision_layer = 0
+script = ExtResource("19_tpj32")
+ingredient = ExtResource("25_4swnu")
+liquid = NodePath("Model/Liquid")
+label = NodePath("Label")
+cork = NodePath("Model/Cork")
+model = NodePath("Model")
+spout = NodePath("Model/Spout")
+stream = NodePath("Stream")
+
+[node name="EmberSeedOil" type="Area3D" parent="." unique_id=19097016 node_paths=PackedStringArray("liquid", "label", "cork", "model", "spout", "stream") instance=ExtResource("23_ovm58")]
+process_mode = 4
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, -0.51, 1.075, -0.29)
+collision_layer = 0
+script = ExtResource("19_tpj32")
+ingredient = ExtResource("26_twr8n")
+liquid = NodePath("Model/Liquid")
+label = NodePath("Label")
+cork = NodePath("Model/Cork")
+model = NodePath("Model")
+spout = NodePath("Model/Spout")
+stream = NodePath("Stream")
+
+[node name="MeasuringGlass" type="Area3D" parent="." unique_id=903233826 node_paths=PackedStringArray("liquid", "readout", "model", "spout", "stream") instance=ExtResource("27_hxnrm")]
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0.8, -0.18)
+collision_layer = 0
+script = ExtResource("28_1s84r")
+liquid = NodePath("Model/Liquid")
+readout = NodePath("Readout")
+model = NodePath("Model")
+spout = NodePath("Model/Spout")
+stream = NodePath("Stream")

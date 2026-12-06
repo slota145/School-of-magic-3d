@@ -3,8 +3,8 @@ extends Resource
 ## Jeden krok przepisu: dodanie składnika (całego, utłuczonego, pokrojonego) albo gotowanie w temperaturze.
 
 ## ADD = wrzucić składnik, HEAT = trzymać temperaturę w zakresie przez `duration` s,
-## STIR = zamieszać chochlą wg `stir_pattern`.
-enum Kind { ADD, HEAT, STIR }
+## STIR = zamieszać chochlą wg `stir_pattern`, POUR = wlać `amount` jednostek płynu (ml, krople) za jednym razem.
+enum Kind { ADD, HEAT, STIR, POUR }
 ## WHOLE = wrzucić w całości, GROUND = utłuc w moździerzu, CHOPPED = pokroić na `pieces` kawałków.
 enum Form { WHOLE, GROUND, CHOPPED }
 
@@ -22,6 +22,8 @@ enum Form { WHOLE, GROUND, CHOPPED }
 @export var duration: float = 4.0
 ## Ruchy mieszania po kolei: "CW"/"CCW" (obrót) lub kierunek pociągnięcia ("E", "W"…) (dla STIR).
 @export var stir_pattern: PackedStringArray = []
+## Dopuszczalne odchylenie ilości płynu (ułamek `amount`) bez kary (dla POUR).
+@export_range(0.0, 1.0) var tolerance: float = 0.1
 ## Krótki opis kroku (księga); pusty = generowany.
 @export var hint: String
 
@@ -34,6 +36,11 @@ func describe() -> String:
 	if kind == Kind.HEAT:
 		return "Gotuj na ogniu: %s przez %d s" % [temp_name((temp_min + temp_max) * 0.5), roundi(duration)]
 	var ing_name: String = ingredient.display_name if ingredient else "?"
+	if kind == Kind.POUR:
+		var unit: String = ingredient.unit if ingredient else "ml"
+		if unit == "ml":
+			return "Odmierz w menzurce %d ml i wlej do kociołka: %s" % [amount, ing_name]
+		return "Wkropl do kociołka (za jednym razem): %s – %d %s" % [ing_name, amount, unit]
 	if form == Form.GROUND:
 		return "Utłucz w moździerzu i wsyp: %s ×%d" % [ing_name, amount]
 	if form == Form.CHOPPED:
@@ -61,6 +68,12 @@ static func temp_name(t: float) -> String:
 	if t < 0.8:
 		return "gorący"
 	return "wrzący"
+
+
+## Błąd ilości płynu 0 (w tolerancji) .. 1 (o połowę i więcej poza nią).
+func quantity_error(quantity: float) -> float:
+	var rel: float = absf(quantity - amount) / maxf(amount, 0.01)
+	return clampf((rel - tolerance) / 0.5, 0.0, 1.0)
 
 
 ## Ile „sztuk” ma krok (składniki albo ruchy mieszania).

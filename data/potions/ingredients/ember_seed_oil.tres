@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="IngredientData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/brewing/ingredient_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ember_seed_oil"
+display_name = "Olej z nasion żarnika"
+color = Color(0.95, 0.45, 0.15, 1)
+liquid = true
+unit = "ml"
+ml_per_unit = 1.0

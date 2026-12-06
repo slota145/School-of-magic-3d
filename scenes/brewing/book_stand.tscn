@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/castle/wood.png" id="1_obfrb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jgri3"]
+albedo_color = Color(0.5, 0.33, 0.2, 1)
+albedo_texture = ExtResource("1_obfrb")
+roughness = 0.85
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_aixvg"]
+material = SubResource("StandardMaterial3D_jgri3")
+size = Vector3(0.34, 0.012, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vre34"]
+albedo_color = Color(0.78, 0.55, 0.36, 1)
+albedo_texture = ExtResource("1_obfrb")
+roughness = 0.85
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_tt611"]
+material = SubResource("StandardMaterial3D_vre34")
+size = Vector3(0.48, 0.012, 0.31)
+
+[sub_resource type="BoxMesh" id="BoxMesh_csbux"]
+material = SubResource("StandardMaterial3D_jgri3")
+size = Vector3(0.48, 0.035, 0.015)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3m7c4"]
+material = SubResource("StandardMaterial3D_jgri3")
+size = Vector3(0.3, 0.15572602, 0.015999995)
+
+[node name="BookStand" type="Node3D" unique_id=1261862640]
+
+[node name="Base" type="MeshInstance3D" parent="." unique_id=2127889149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("BoxMesh_aixvg")
+
+[node name="Board" type="MeshInstance3D" parent="." unique_id=943513343]
+transform = Transform3D(1, 0, 0, 0, 0.88294756, -0.46947157, 0, 0.46947157, 0.88294756, 0, 0.094, 0)
+mesh = SubResource("BoxMesh_tt611")
+
+[node name="Lip" type="MeshInstance3D" parent="." unique_id=669052685]
+transform = Transform3D(1, 0, 0, 0, 0.88294756, -0.46947157, 0, 0.46947157, 0.88294756, 0, 0.027231907, 0.13685688)
+mesh = SubResource("BoxMesh_csbux")
+
+[node name="Strut" type="MeshInstance3D" parent="." unique_id=1333219487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07786301, -0.12361266)
+mesh = SubResource("BoxMesh_3m7c4")

@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="PotionRecipe" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/brewing/potion_recipe.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/brewing/brew_step.gd" id="2"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/whisper_spring_water.tres" id="3"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/dawn_dew.tres" id="4"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/starberry_vinegar.tres" id="5"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/frost_essence.tres" id="6"]
+[ext_resource type="Resource" path="res://data/potions/ingredients/glowmoss.tres" id="7"]
+
+[sub_resource type="Resource" id="s_water"]
+script = ExtResource("2")
+kind = 3
+ingredient = ExtResource("3")
+amount = 40
+
+[sub_resource type="Resource" id="s_heat"]
+script = ExtResource("2")
+kind = 1
+temp_min = 0.5
+temp_max = 0.8
+duration = 4.0
+
+[sub_resource type="Resource" id="s_moss"]
+script = ExtResource("2")
+ingredient = ExtResource("7")
+amount = 1
+form = 1
+
+[sub_resource type="Resource" id="s_dew"]
+script = ExtResource("2")
+kind = 3
+ingredient = ExtResource("4")
+amount = 3
+tolerance = 0.0
+
+[sub_resource type="Resource" id="s_vinegar"]
+script = ExtResource("2")
+kind = 3
+ingredient = ExtResource("5")
+amount = 15
+tolerance = 0.15
+
+[sub_resource type="Resource" id="s_stir"]
+script = ExtResource("2")
+kind = 2
+stir_pattern = PackedStringArray("CW", "CW", "CCW")
+
+[sub_resource type="Resource" id="s_frost"]
+script = ExtResource("2")
+kind = 3
+ingredient = ExtResource("6")
+amount = 2
+tolerance = 0.0
+
+[resource]
+script = ExtResource("1")
+id = &"keen_eye_tonic"
+display_name = "Napój bystrego oka"
+description = "Wyostrza wzrok i uwagę na kilka godzin. Płyny odmierzaj starannie."
+color = Color(0.3, 0.85, 0.75, 1)
+steps = Array[ExtResource("2")]([SubResource("s_water"), SubResource("s_heat"), SubResource("s_moss"), SubResource("s_dew"), SubResource("s_vinegar"), SubResource("s_stir"), SubResource("s_frost")])

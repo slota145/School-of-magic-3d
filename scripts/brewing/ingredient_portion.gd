@@ -9,6 +9,8 @@ var fineness: float = 0.0
 var pieces: int = 1
 ## Równość kawałków 0..1 (1 = idealnie równe).
 var evenness: float = 1.0
+## Ilość płynu w jednostkach składnika (ml, krople); dla stałych 1.
+var quantity: float = 1.0
 
 
 func _init(p_ingredient: IngredientData = null, p_fineness: float = 0.0, p_pieces: int = 1, p_evenness: float = 1.0) -> void:
