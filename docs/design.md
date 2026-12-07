@@ -10,10 +10,69 @@ Rdzeń: zręcznościowe rzucanie zaklęć gestami myszy + rozwój przez praktyk�
 - Kamera: TPP (trzecia osoba)
 
 ## 2. Główna pętla gry
-Dzień w szkole: eksploracja zamku → zajęcia (nauka zaklęć/receptur) →
-praktyka (pojedynki, mikstury, zadania) → wzrost mocy → nowe zajęcia/obszary.
-- [?] Czy jest kalendarz/plan lekcji i upływ czasu
-- [?] Czy jest fabuła główna, czy pętla sandboxowa
+Spokojne „życie w szkole” bez presji czasu: na zamek rzucono zaklęcia, przez które czas płynie
+tu inaczej – uczniowie mają tyle czasu na naukę, ile potrzebują.
+
+### Dzień
+1. **Pobudka w dormitorium** przy własnym łóżku (start dnia).
+2. **Rano – czas wolny**: ekran postaci (plan zajęć), biblioteka, ćwiczenia, warzenie.
+3. **Lekcja 1** → ocena.
+4. **Popołudnie – czas wolny.**
+5. **Lekcja 2** → ocena.
+6. **Wieczór – czas wolny**: aktywności poboczne, pojedynki, znajomi.
+7. **Łóżko**: podsumowanie dnia (oceny, punkty domu, umiejętności, popularność) + zapis gry.
+
+### Upływ czasu
+- Pory dnia (rano, lekcja 1, popołudnie, lekcja 2, wieczór, noc) zmieniają się **tylko przez
+  zdarzenia**: rozpoczęcie/ukończenie lekcji, pójście spać. Chodzenie i aktywności nie zużywają czasu.
+- Lekcje są **obowiązkowe**: nie da się iść spać przed lekcjami z planu; lekcja czeka na gracza
+  (zaczyna się, gdy usiądzie w ławce). Pora dnia zmienia światło (rano / popołudnie / wieczór).
+- Tydzień ma plan zajęć (dane w `data/`), semestr kończy się egzaminami i rankingiem domów.
+
+### Postęp
+Oceny + punkty domu, umiejętności rosnące z praktyki (i z książek), popularność,
+odblokowane zaklęcia/receptury → nowe obszary zamku i aktywności.
+- [?] Fabuła główna (wątki rozłożone na semestry) czy czysty sandbox – na razie sandbox z wydarzeniami
+
+## 2a. Domy
+Na początku gry gracz wybiera dom. Oceny, osiągnięcia i zachowanie dają/odbierają punkty domu;
+na koniec semestru ranking. Motyw: niebo i księżyc.
+| Dom | Kolor szat | Cecha (wstępnie) |
+|---|---|---|
+| Zmierzch | fiolet | spokój, refleksja, teoria |
+| Pełnia | srebro | odwaga, pojedynki |
+| Nów | granat (nocne niebo) | tajemnice, odkrywanie |
+| Jutrzenka | róż koralowy (świt) | nowe początki, eliksiry, pomaganie |
+- Stroje uczniów: `recolor_hue.py` (złoto i miedź do zastąpienia granatem i różem koralowym).
+
+## 2b. Ekran postaci
+Zakładki: **Plan zajęć** (dziś/tydzień), **Umiejętności** (poziomy zaklęć, warzenia, przedmiotów),
+**Oceny**, **Popularność** (jedna liczba z opisem poziomu, np. „Nieznany” → „Gwiazda szkoły”),
+dom i jego punkty.
+
+## 2c. Oceny
+Skala słowna (nazwy własne, do ustalenia), np. Wybitny / Dobry / Zadowalający / Słaby.
+Na ocenę z lekcji zaklęć wpływają: pomyłki, przygotowanie (zaklęcie znane wcześniej z książki /
+przeczytany rozdział), płynność gestu (premia, bez presji czasu), odpowiedzi na pytania nauczyciela.
+Rodzaje lekcji: **nauka** (nowe zaklęcie), **praktyka** (znane umiejętności), **sprawdzian**,
+**teoria** (pytania z lore) – jako kroki lekcji w danych (`data/lessons/`).
+
+## 2d. Popularność
+Jedna liczba; rośnie/maleje od czynów (pomoc uczniom, wygrane pojedynki, psoty, oceny).
+Musi mieć widoczne skutki: reakcje NPC, zaproszenia (kluby, turnieje), dostęp do aktywności.
+
+## 2e. Książki i lore
+Biblioteka i książki rozrzucone po zamku: rozdziały z lore (zaklęcia, eliksiry, historia szkoły)
+i ukryte księgi uczące zaklęć/receptur przed lekcją → wyższa ocena. Lore pisane razem z treścią
+(lekcja Płomienia → lore Płomienia), w danych, żeby nauczyciel i książki z niego korzystały.
+
+## 2f. Pierwszy kawałek: jeden pełny dzień
+1. **Stan gry** (autoload): dzień, pora dnia, plan zajęć, oceny, punkty domu, popularność; zapis.
+2. **Dormitorium** z łóżkiem gracza (kit zamku) – start/koniec dnia, podsumowanie przy łóżku.
+3. **Plan zajęć** w danych (na razie 2 lekcje: Płomień + druga, np. praktyka Zasłony).
+4. **Ocena lekcji** – pomyłki, przygotowanie, płynność; pora dnia przesuwa się po lekcji.
+5. **Ekran postaci** – plan, oceny, umiejętności, popularność, dom.
+6. Wybór domu na start (proste menu) i nowe kolory szat.
 
 ## 3. System zaklęć
 ### Kreski
@@ -56,8 +115,7 @@ Lekcje uczą nowych zaklęć i receptur w formie minigier (np. narysuj sekwencj�
 - Zaklęcia odblokowuje się na lekcjach; docelowo uczeń przychodzi bez żadnego zaklęcia
   (tymczasowo na start: magiczny pocisk i zasłona). Postęp zapisywany na dysk.
 - [?] Lista przedmiotów (zaklęcia, eliksiry, pojedynki, …)
-- [?] Oceny/punkty i ich wpływ na grę
-- [?] Czy zajęcia można opuścić
+- Oceny: patrz 2c. Zajęcia są obowiązkowe (patrz 2).
 
 ## 6. Mikstury
 Zbieranie składników w zamku/okolicy → warzenie w kociołku → efekty (leczenie, buffy).
