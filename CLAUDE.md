@@ -54,7 +54,8 @@ mechaniki/designu i nie da się go wykonać bez niego.
   (trafienie obszarowe; odpycha `RigidBody3D` i węzły z `push_back(dir, siła)` – kukła, NPC). Test: `test_spell_fx.gd`
 
 - Dziedziniec: `godot --headless -s tools/godot/build_courtyard.gd` → `scenes/castle/courtyard/courtyard.tscn` (parter y=−7,
-  krużganki, fontanna, schody kręcone w wieży do korytarza N). Opis w `docs/castle_kit.md`. Test: `test_courtyard.gd`
+  krużganki, fontanna, schody kręcone w wieży do korytarza N, pofałdowany trawnik, drzewa, trawa i kwiaty – `FoliageScatter`,
+  `shaders/foliage_toon.gdshader`). Opis w `docs/castle_kit.md`. Test: `test_courtyard.gd`
 
 ## Konwencje kodu
 - Pliki i foldery: `snake_case` (`spell_caster.gd`, `main_menu.tscn`)

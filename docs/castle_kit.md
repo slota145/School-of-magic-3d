@@ -86,8 +86,16 @@ Parter y = −7, otwarta część x −62.6..−8.7, z −41.4..12.0, środek (f
 - Krużganki pod korytarzami piętra (N, S) i pod salami (E): mur z ostrołukowymi arkadami (`courtyard_meshes.gd` `arcade`),
   sklepienie `corridor_vault` spłaszczone do 0.81, tylne ściany z kitu z zamkniętymi drzwiami, pochodnie, ławki.
   Zachód: fasada Wielkiej sali (dwa rzędy `wall_window`, ciemne wnętrze za szybami).
-- Trawnik, pas bruku przy arkadach, ścieżki na krzyż (`stone_floor_rounded`), plac z fontanną, krawężniki;
-  4 drzewa (jedno jesienne), ławki, latarnie, bluszcz (`assets/textures/castle/ivy/`), dachy i dwie wieże w tle.
+- Pas bruku przy arkadach, ścieżki na krzyż (`stone_floor_rounded`), plac z fontanną, krawężniki; ławki, latarnie,
+  bluszcz (`assets/textures/castle/ivy/`), dachy i dwie wieże w tle.
+- Trawnik pofałdowany (`courtyard_terrain.gd`: wzgórki `HILLS` wygaszane przy bruku, ścieżkach, placu i wieży; kolizja trimesh;
+  materiał toon bez rim lightu). `terrain.height(x, z)` stawia drzewa i rośliny.
+- Drzewa (`courtyard_trees.gd`, lista `TREES`): pień i konary jako rury z korzeniami (`plants/bark.png`), korona z kart liści
+  (`plants/leaf_cluster.png` z `tools/texture/make_foliage_textures.py`, barwa w materiale) wokół ciemnych brył.
+  Style `layered` (piętra „poduszek”) i `oak` (okrągłe kępy), jedno drzewo jesienne.
+- Trawa i kwiaty (`courtyard_plants.gd`): skrzyżowane karty, skupiska; `FoliageScatter` (`scripts/castle/`) buduje MultiMesh
+  przy starcie (headless nie zapisuje bufora MultiMesh). Wycinki AI: `plants/grass_tuft`, `flowers_{yellow,peach,violet}`.
+  Shader `shaders/foliage_toon.gdshader`: alpha scissor, cel shading, kołysanie (alfa koloru wierzchołka = siła).
 - Fontanna (`courtyard_fountain.gd`): ośmiopłatkowa niecka z pasem świecących run (`assets/textures/fx/fountain_runes.png`,
   `tools/texture/make_fountain_runes.py`), dwie czasze, kryształ, woda `shaders/water_toon.gdshader`, plusk (cząsteczki).
 - Wieża schodowa (−13.3, −7, −39.0): schody kręcone (niewidoczna rampa śrubowa jako kolizja) do przejścia

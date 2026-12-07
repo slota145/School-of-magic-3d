@@ -9,6 +9,9 @@ const Builder: GDScript = preload("res://tools/godot/dorm_builder.gd")
 const Meshes: GDScript = preload("res://tools/godot/courtyard_meshes.gd")
 const Props: GDScript = preload("res://tools/godot/courtyard_props.gd")
 const Fountain: GDScript = preload("res://tools/godot/courtyard_fountain.gd")
+const Terrain: GDScript = preload("res://tools/godot/courtyard_terrain.gd")
+const Trees: GDScript = preload("res://tools/godot/courtyard_trees.gd")
+const Plants: GDScript = preload("res://tools/godot/courtyard_plants.gd")
 const OUT: String = "res://scenes/castle/courtyard/courtyard.tscn"
 const G: float = -7.0  # poziom dziedzińca
 const X_W: float = -62.6  # lico fasady zachodniej
@@ -22,14 +25,26 @@ const CENTER: Vector3 = Vector3(-35.65, G, -14.7)
 const STAIR: Vector3 = Vector3(-13.3, G, -39.0)  # wieża schodowa; drzwi na piętrze w x −13.3 (korytarz N)
 const EAVE: float = 7.0
 const ARCH: Dictionary = {"span": 2.9, "spring": 3.3, "rise": 1.6}
+## wzgórki trawnika: [środek XZ, wysokość, promień]
+const HILLS: Array = [[Vector2(-50.5, -29.5), 0.75, 4.5], [Vector2(-21.0, 0.0), 0.6, 4.0],
+	[Vector2(-22.5, -28.0), 0.5, 4.0], [Vector2(-50.0, 1.5), 0.6, 4.0], [Vector2(-43.5, -21.5), 0.35, 3.0],
+	[Vector2(-28.5, -20.5), 0.4, 3.0], [Vector2(-43.5, -6.0), 0.4, 3.5], [Vector2(-28.0, 5.0), 0.35, 3.0]]
+## drzewa: [nazwa, miejsce XZ, skala, styl, jesienne]
+const TREES: Array = [["TreeNW", Vector2(-50.5, -29.5), 1.35, "layered", false],
+	["TreeSE", Vector2(-21.0, 0.0), 1.25, "oak", false], ["TreeNE", Vector2(-22.5, -28.0), 1.15, "oak", true],
+	["TreeSW", Vector2(-50.0, 1.5), 1.1, "layered", false]]
 
 var b: RefCounted
 var p: RefCounted
+var terrain: RefCounted  # courtyard_terrain.gd
 
 
 func _init() -> void:
 	b = Builder.new("Courtyard")
 	p = Props.new(b)
+	terrain = Terrain.new({"g": G, "rect": Rect2(X_W, Z_N, X_E - X_W, Z_S - Z_N), "strip": 2.4,
+		"center": Vector2(CENTER.x, CENTER.z), "plaza_r": 8.5, "path_w": 1.5,
+		"keep_out": [[Vector2(STAIR.x, STAIR.z), 4.5]], "hills": HILLS})
 	_build_ground(b.group("Ground"))
 	_build_cloisters(b.group("Cloisters"))
 	_build_west(b.group("WestFacade"))
@@ -56,7 +71,8 @@ func _init() -> void:
 # --- grunt i ścieżki -------------------------------------------------------------------------
 
 func _build_ground(g: Node3D) -> void:
-	_flat(g, "Grass", _rect(X_W, X_E, Z_N, Z_S), G, "grass_cartoon.png")
+	var lawn: MeshInstance3D = p.mesh_node(g, "Grass", terrain.mesh(), _lawn_mat(), Vector3.ZERO, true)
+	lawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var box: BoxShape3D = BoxShape3D.new()
 	box.size = Vector3(BACK_E - X_W + 1.4, 1.0, BACK_S - BACK_N + 1.4)
 	p.body(g, box, Vector3((X_W + BACK_E) * 0.5, G - 0.5, (BACK_N + BACK_S) * 0.5))
@@ -88,6 +104,22 @@ func _build_ground(g: Node3D) -> void:
 	for x in [X_W + w, X_E - w]:
 		_curb(g, Vector3(x, 0, Z_N + w), Vector3(x, 0, c.z - 1.5))
 		_curb(g, Vector3(x, 0, c.z + 1.5), Vector3(x, 0, Z_S - w))
+
+
+## Trawnik: toon bez rim lightu (na pagórkach pod kątem prześwietlał trawę na biało) i bez obrysu.
+func _lawn_mat() -> ShaderMaterial:
+	var m: ShaderMaterial = ShaderMaterial.new()
+	m.shader = load("res://shaders/toon.gdshader")
+	var t: String = "res://assets/textures/castle/grass_cartoon"
+	var params: Dictionary = {"albedo_texture": load(t + ".png"), "albedo_color": Color.WHITE,
+		"normal_texture": load(t + "_normal.png") if ResourceLoader.exists(t + "_normal.png") else null,
+		"normal_strength": 0.5, "shade_threshold": 0.05, "shade_softness": 0.04, "lit_strength": 1.0,
+		"rim_color": Color.WHITE, "rim_amount": 0.72, "rim_strength": 0.0, "point_light_bands": 3.0,
+		"macro_noise": load("res://assets/textures/castle/macro_noise.png"), "macro_scale": 0.11,
+		"macro_strength": 0.5, "grime_height": 0.0, "grime_strength": 0.0, "vertex_ao_strength": 1.0, "fill_light": 0.12}
+	for k: String in params:
+		m.set_shader_parameter(k, params[k])
+	return m
 
 
 func _rect(x0: float, x1: float, z0: float, z1: float) -> PackedVector2Array:
@@ -251,10 +283,13 @@ func _panel(g: Node3D, n: String, pts: Array, nrm: Vector3, u: float, v: float, 
 
 func _build_garden(g: Node3D) -> void:
 	var c: Vector3 = CENTER
-	p.tree(g, "TreeNW", Vector3(-50.5, G, -29.5), 1.15, false)
-	p.tree(g, "TreeSE", Vector3(-21.0, G, 0.0), 1.0, false)
-	p.tree(g, "TreeNE", Vector3(-22.5, G, -28.0), 0.95, true)
-	p.tree(g, "TreeSW", Vector3(-50.0, G, 1.5), 0.8, false)
+	var trees: RefCounted = Trees.new(p)
+	var avoid: Array = [[Vector2(STAIR.x, STAIR.z), 4.5]]
+	for t: Array in TREES:
+		var q: Vector2 = t[1]
+		trees.tree(g, t[0], Vector3(q.x, terrain.height(q.x, q.y) - 0.05, q.y), t[2], t[3], t[4])
+		avoid.append([q, 0.9 * t[2]])
+	Plants.new(p, terrain, avoid).scatter(b.group("Plants", g), 260, 46)
 	for k in 4:
 		p.bench_on_circle(g, c, 7.3, PI * 0.25 + k * PI * 0.5)
 	for k in 4:

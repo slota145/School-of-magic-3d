@@ -1,0 +1,119 @@
+extends RefCounted
+## Trawa i kwiaty na trawniku: skrzyżowane karty (MultiMesh) z foliage_toon, kołyszące się na wietrze.
+## Trawa i kwiaty rosną skupiskami (kwiaty – łaty jednego gatunku).
+
+const FOLIAGE: Shader = preload("res://shaders/foliage_toon.gdshader")
+const DIR: String = "res://assets/textures/castle/plants/"
+## nazwa tekstury -> [wysokość min, max]
+const KINDS: Dictionary = {
+	"grass_tuft": [0.4, 0.75],
+	"flowers_yellow": [0.45, 0.7],
+	"flowers_peach": [0.4, 0.65],
+	"flowers_violet": [0.45, 0.75],
+}
+
+var p: RefCounted  # courtyard_props.gd
+var terrain: RefCounted  # courtyard_terrain.gd
+var rng: RandomNumberGenerator
+var avoid: Array = []  # [Vector2, promień] – pnie drzew, fontanna, wieża
+
+
+func _init(props: RefCounted, ground: RefCounted, avoid_spots: Array) -> void:
+	p = props
+	terrain = ground
+	rng = props.rng
+	avoid = avoid_spots
+
+
+func scatter(g: Node3D, grass: int, patches: int) -> void:
+	var spots: Dictionary = {}
+	for kind: String in KINDS:
+		spots[kind] = []
+	for i in grass:  # kępy trawy w skupiskach po kilka
+		var c: Vector2 = _random_spot(0.3)
+		for k in rng.randi_range(3, 8) if c.x != INF else 0:
+			var q: Vector2 = c + Vector2(rng.randfn(0, 0.45), rng.randfn(0, 0.45))
+			if _ok(q, 0.15):
+				spots["grass_tuft"].append(q)
+	var flowers: Array = KINDS.keys().slice(1)
+	for i in patches:
+		var c: Vector2 = _random_spot(1.0)
+		if c.x == INF:
+			continue
+		var kind: String = flowers[i % flowers.size()]
+		for k in rng.randi_range(6, 12):
+			var q: Vector2 = c + Vector2(rng.randfn(0, 0.9), rng.randfn(0, 0.9))
+			if _ok(q, 0.2):
+				spots[kind].append(q)
+	for kind: String in spots:
+		_multimesh(g, kind, spots[kind])
+
+
+func _random_spot(margin: float) -> Vector2:
+	var r: Rect2 = terrain.rect
+	for attempt in 30:
+		var q: Vector2 = Vector2(rng.randf_range(r.position.x, r.end.x), rng.randf_range(r.position.y, r.end.y))
+		if _ok(q, margin):
+			return q
+	return Vector2(INF, INF)
+
+
+func _ok(q: Vector2, margin: float) -> bool:
+	if terrain.flat_distance(q.x, q.y) < margin:
+		return false
+	for a: Array in avoid:
+		if q.distance_to(a[0]) < a[1]:
+			return false
+	return true
+
+
+func _multimesh(g: Node3D, kind: String, spots: Array) -> void:
+	if spots.is_empty():
+		return
+	var tex: Texture2D = load(DIR + kind + ".png")
+	var hr: Array = KINDS[kind]
+	var data: PackedFloat32Array = PackedFloat32Array()
+	for q: Vector2 in spots:
+		data.append_array([q.x, terrain.height(q.x, q.y) - 0.03, q.y, rng.randf_range(0, TAU), rng.randf_range(hr[0], hr[1])])
+	var mi: FoliageScatter = FoliageScatter.new()
+	mi.name = kind.to_pascal_case()
+	mi.plant_mesh = _cross_mesh(float(tex.get_width()) / tex.get_height(), kind)
+	mi.spots = data
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	p.b.add(g, mi)
+
+
+## Materiał foliage_toon z kompletem parametrów (headless zapisałby brakujące jako null).
+static func foliage_mat(tex: String, params: Dictionary) -> ShaderMaterial:
+	var all: Dictionary = {"albedo_color": Color.WHITE, "alpha_cut": 0.5, "wind_strength": 0.08, "wind_speed": 1.6,
+		"wind_dir": Vector2(1.0, 0.4), "shade_threshold": 0.0, "shade_softness": 0.08, "shadow_brightness": 0.0,
+		"fill_light": 0.12, "rim_color": Color(1.0, 0.98, 0.85), "rim_strength": 0.15}
+	all.merge(params, true)
+	var m: ShaderMaterial = ShaderMaterial.new()
+	m.shader = FOLIAGE
+	m.set_shader_parameter("albedo_texture", load(tex))
+	for k: String in all:
+		m.set_shader_parameter(k, all[k])
+	return m
+
+
+## Dwie skrzyżowane karty o wysokości 1 (skalowane instancją); normalne w górę – równe światło.
+func _cross_mesh(aspect: float, kind: String) -> ArrayMesh:
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var w: float = aspect * 0.5
+	for k in 2:
+		var u: Vector3 = Vector3(cos(k * PI * 0.5), 0, sin(k * PI * 0.5)) * w
+		var vs: Array = [[-u, Vector2(0, 1), 0.0], [u, Vector2(1, 1), 0.0], [u + Vector3.UP, Vector2(1, 0), 1.0],
+			[-u + Vector3.UP, Vector2(0, 0), 1.0]]
+		for tri: Array in [[0, 1, 2], [0, 2, 3]]:
+			for i: int in tri:
+				st.set_color(Color(1, 1, 1, vs[i][2]))
+				st.set_normal(Vector3.UP)
+				st.set_uv(vs[i][1])
+				st.add_vertex(vs[i][0])
+	var mesh: ArrayMesh = st.commit()
+	var m: ShaderMaterial = foliage_mat(DIR + kind + ".png", {"alpha_cut": 0.4, "wind_strength": 0.1,
+		"shadow_brightness": 0.5, "rim_strength": 0.0})
+	mesh.surface_set_material(0, m)
+	return mesh

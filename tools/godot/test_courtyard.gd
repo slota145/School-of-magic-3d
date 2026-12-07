@@ -19,8 +19,15 @@ func _init() -> void:
 	_check(court.has_node("Props/Fountain/Basin"), "fontanna")
 	_check(court.has_node("Props/StairTower/StairRamp"), "rampa schodów")
 	var space: PhysicsDirectSpaceState3D = world.get_world_3d().direct_space_state
-	var ground: Dictionary = _ray(space, Vector3(-48, 0, -20), Vector3(-48, -10, -20))
-	_check(not ground.is_empty() and absf(ground.position.y + 7.0) < 0.05, "trawnik na y = -7")
+	var ground: Dictionary = _ray(space, Vector3(-48, 0, -14.7), Vector3(-48, -10, -14.7))
+	_check(not ground.is_empty() and absf(ground.position.y + 7.0) < 0.05, "ścieżka na y = -7")
+	var hill: Dictionary = _ray(space, Vector3(-43.5, 0, -6), Vector3(-43.5, -10, -6))
+	_check(not hill.is_empty() and hill.position.y > -6.8, "pagórek trawnika (kolizja terenu)")
+	var plants: int = 0
+	for n: Node in court.find_children("*", "FoliageScatter", true, false):
+		plants += (n as FoliageScatter).multimesh.instance_count
+	_check(plants > 500, "trawa i kwiaty (%d)" % plants)
+	_check(court.has_node("Props/TreeNW/Leaves"), "korona drzewa")
 	var through: Dictionary = _ray(space, Vector3(-37.3, -5.5, 8.0), Vector3(-37.3, -5.5, 20.0))
 	_check(not through.is_empty() and through.position.z > 16.0, "otwarta arkada południowa (trafia w tylną ścianę krużganka)")
 	var rim: Dictionary = _ray(space, CENTER + Vector3(-7, 0.4, 0), CENTER + Vector3(0, 0.4, 0))
