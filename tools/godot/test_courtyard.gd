@@ -1,5 +1,5 @@
 extends SceneTree
-## Test dziedzińca: grunt, arkady, fontanna, schody kręcone z dziedzińca do korytarza północnego.
+## Test dziedzińca: grunt, arkady z ozdobami, fontanna, schody kręcone do korytarza północnego, uczniowie.
 ## Użycie: godot --headless -s tools/godot/test_courtyard.gd
 
 const TOWER: Vector3 = Vector3(-13.3, -7.0, -39.0)
@@ -32,7 +32,22 @@ func _init() -> void:
 	_check(not through.is_empty() and through.position.z > 16.0, "otwarta arkada południowa (trafia w tylną ścianę krużganka)")
 	var rim: Dictionary = _ray(space, CENTER + Vector3(-7, 0.4, 0), CENTER + Vector3(0, 0.4, 0))
 	_check(not rim.is_empty() and rim.position.x < CENTER.x - 4.0, "kolizja niecki fontanny")
+	_check(court.has_node("Cloisters/ArcadeNTracery") and court.get_node("Cloisters/ArcadeNColumns").get_child_count() > 20,
+		"maswerk i kolumienki arkad")
+	var decor: Node = court.get_node("Cloisters/CloisterDecor")
+	var lanterns: int = decor.find_children("HangingLantern*", "", false, false).size()
+	var banners: int = decor.find_children("Banner*", "", false, false).size()
+	_check(lanterns >= 18 and banners == 9, "latarnie (%d) i sztandary (%d) w krużgankach" % [lanterns, banners])
 	await _walk_stairs(world)
+	var npcs: Node3D = load("res://scenes/npc/placements/courtyard_npcs.tscn").instantiate()
+	world.add_child(npcs)
+	for i in 3:
+		await physics_frame
+	var people: Array = npcs.find_children("*", "Npc", true, false)
+	var sitting: int = 0
+	for n: Npc in people:
+		sitting += 1 if n.base_animation == &"basic/sitting_1" else 0
+	_check(people.size() >= 15 and sitting >= 6, "uczniowie na dziedzińcu (%d, siedzi %d)" % [people.size(), sitting])
 	print("test_courtyard: ", "OK" if _fails == 0 else "%d błędów" % _fails)
 	quit(1 if _fails > 0 else 0)
 

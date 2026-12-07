@@ -85,6 +85,11 @@ Scena ma własny `LightmapGI` – wypal go w edytorze; po zmianie tylnej ściany
 Parter y = −7, otwarta część x −62.6..−8.7, z −41.4..12.0, środek (fontanna) (−35.65, −7, −14.7).
 - Krużganki pod korytarzami piętra (N, S) i pod salami (E): mur z ostrołukowymi arkadami (`courtyard_meshes.gd` `arcade`),
   sklepienie `corridor_vault` spłaszczone do 0.81, tylne ściany z kitu z zamkniętymi drzwiami, pochodnie, ławki.
+- Ozdoby krużganków (`courtyard_ornament.gd`): maswerk w łukach (belka, dwa ostrołuki, koło z czwórliściem),
+  kolumienki z głowicami w liście przy filarach (z kolizją), latarnie na łańcuchach w co drugim przęśle
+  (`VAULT_CROWN`, migoczące światło), sztandary domów `banner_house_*.png` nad ławkami tylnych ścian.
+- Uczniowie: `scenes/npc/placements/courtyard_npcs.tscn` z `build_npc_spots.gd` (spacer po krużgankach, siedzący na
+  ławkach przy fontannie i w krużgankach, grupki); instancja w scenie dev.
   Zachód: fasada Wielkiej sali (dwa rzędy `wall_window`, ciemne wnętrze za szybami).
 - Pas bruku przy arkadach, ścieżki na krzyż (`stone_floor_rounded`), plac z fontanną, krawężniki; ławki, latarnie,
   bluszcz (`assets/textures/castle/ivy/`), dachy i dwie wieże w tle.

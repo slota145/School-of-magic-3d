@@ -12,6 +12,7 @@ const Fountain: GDScript = preload("res://tools/godot/courtyard_fountain.gd")
 const Terrain: GDScript = preload("res://tools/godot/courtyard_terrain.gd")
 const Trees: GDScript = preload("res://tools/godot/courtyard_trees.gd")
 const Plants: GDScript = preload("res://tools/godot/courtyard_plants.gd")
+const Ornament: GDScript = preload("res://tools/godot/courtyard_ornament.gd")
 const OUT: String = "res://scenes/castle/courtyard/courtyard.tscn"
 const G: float = -7.0  # poziom dziedzińca
 const X_W: float = -62.6  # lico fasady zachodniej
@@ -25,6 +26,8 @@ const CENTER: Vector3 = Vector3(-35.65, G, -14.7)
 const STAIR: Vector3 = Vector3(-13.3, G, -39.0)  # wieża schodowa; drzwi na piętrze w x −13.3 (korytarz N)
 const EAVE: float = 7.0
 const ARCH: Dictionary = {"span": 2.9, "spring": 3.3, "rise": 1.6}
+const VAULT_CROWN: float = 6.55  # szczyt sklepienia krużganka nad posadzką (corridor_vault × 0.81)
+const HOUSES: Array = ["zmierzch", "pelnia", "now", "jutrzenka"]
 ## wzgórki trawnika: [środek XZ, wysokość, promień]
 const HILLS: Array = [[Vector2(-50.5, -29.5), 0.75, 4.5], [Vector2(-21.0, 0.0), 0.6, 4.0],
 	[Vector2(-22.5, -28.0), 0.5, 4.0], [Vector2(-50.0, 1.5), 0.6, 4.0], [Vector2(-43.5, -21.5), 0.35, 3.0],
@@ -142,6 +145,8 @@ func _curb(g: Node3D, a: Vector3, c: Vector3) -> void:
 
 func _build_cloisters(g: Node3D) -> void:
 	var wall_mat: StandardMaterial3D = p.mat("sandstone_bricks_muted.png")
+	var trim: StandardMaterial3D = p.mat("stone_plain.png", Color(0.92, 0.88, 0.8))
+	var orn: RefCounted = Ornament.new(p)
 	var ns_bays: Array = [3.3]
 	var ns_open: Array = [false]
 	for k in 12:
@@ -167,6 +172,8 @@ func _build_cloisters(g: Node3D) -> void:
 	for r in runs:
 		var m: ArrayMesh = Meshes.arcade(r[1], r[2], r[3], r[4], r[5], -G, 0.7, ARCH)
 		p.mesh_node(g, r[0], m, wall_mat, Vector3.ZERO, true)
+		p.mesh_node(g, r[0] + "Tracery", Ornament.tracery(r[1], r[2], r[3], r[4], r[5], 0.7, ARCH), trim)
+		orn.colonnettes(b.group(r[0] + "Columns", g), r[1], r[2], r[3], r[4], r[5], ARCH, trim)
 		var length: float = 0.0
 		for w in r[4]:
 			length += w
@@ -182,15 +189,37 @@ func _build_cloisters(g: Node3D) -> void:
 	_vaults(g, Vector3(X_W, G, (Z_N - 0.7 + BACK_N) * 0.5), Vector3.RIGHT, BACK_E - X_W)
 	_vaults(g, Vector3(X_W, G, (Z_S + 0.7 + BACK_S) * 0.5), Vector3.RIGHT, BACK_E - X_W)
 	_vaults(g, Vector3((X_E + 0.7 + BACK_E) * 0.5, G, BACK_N), Vector3.BACK, BACK_S - BACK_N)
-	var runs_back: Array = [  # start, obrót, długość, drzwi, pochodnie, ławki (numery przęseł)
+	var runs_back: Array = [  # start, obrót, długość, drzwi, pochodnie, ławki (numery przęseł; nad ławkami sztandary)
 		[Vector3(X_W, G, BACK_N), 0.0, BACK_E - X_W, [3, 9], [1, 5, 7, 11, 13], [2, 6, 10]],
 		[Vector3(BACK_E, G, BACK_S), 180.0, BACK_E - X_W, [4, 10], [1, 6, 8, 12], [2, 7, 13]],
 		[Vector3(BACK_E, G, BACK_N), -90.0, BACK_S - BACK_N, [5, 11], [1, 3, 8, 13], [2, 9, 14]],
 		[Vector3(X_W, G, Z_N - 0.7), 90.0, 4.0, [], [], []],
 		[Vector3(X_W, G, BACK_S), 90.0, 4.0, [], [], []],
 	]
+	var deco: Node3D = b.group("CloisterDecor", g)
+	var banner: int = 0
 	for r in runs_back:
 		_wall_run(g, r[0], r[1], r[2], r[3], r[4], r[5])
+		var dir: Vector3 = Vector3.RIGHT.rotated(Vector3.UP, deg_to_rad(r[1]))
+		var inward: Vector3 = Vector3.BACK.rotated(Vector3.UP, deg_to_rad(r[1]))
+		for k: int in r[5]:
+			var tex: Texture2D = load("res://assets/textures/castle/banner_house_%s.png" % HOUSES[banner % HOUSES.size()])
+			orn.banner(deco, r[0] + dir * (4.0 * k + 2.0) + inward * 0.21 + Vector3(0, 2.5, 0), inward, tex, 2.5)
+			banner += 1
+	_lanterns(deco, orn)
+
+
+## Latarnie w co drugim przęśle sklepień (łańcuch do szczytu sklepienia).
+func _lanterns(g: Node3D, orn: RefCounted) -> void:
+	var top: float = G + VAULT_CROWN
+	var bay: float = (BACK_E - X_W) / ceilf((BACK_E - X_W) / 4.0 - 0.01)
+	for k in range(1, 14, 2):
+		var x: float = X_W + bay * (k + 0.5)
+		orn.lantern(g, Vector3(x, G + 3.75, (Z_N - 0.7 + BACK_N) * 0.5), top)
+		orn.lantern(g, Vector3(x, G + 3.75, (Z_S + 0.7 + BACK_S) * 0.5), top)
+	var e_bay: float = (BACK_S - BACK_N) / ceilf((BACK_S - BACK_N) / 4.0 - 0.01)
+	for k in range(2, 15, 2):
+		orn.lantern(g, Vector3((X_E + 0.7 + BACK_E) * 0.5, G + 3.75, BACK_N + e_bay * (k + 0.5)), top)
 
 
 ## Sklepienia kolebkowe krużganka (corridor_vault spłaszczony do wysokości parteru) wzdłuż osi.

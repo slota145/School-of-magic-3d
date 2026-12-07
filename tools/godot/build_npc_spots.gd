@@ -4,6 +4,7 @@ extends SceneTree
 ##   scenes/npc/placements/potion_classroom_npcs.tscn – nauczyciel przy kociołku + uczniowie przy stanowiskach
 ##     (układ sali eliksirów jest lustrem sali zaklęć: z -> -z; instancja w z = -29.4 jak PotionClassroom)
 ##   scenes/npc/placements/corridor_npcs.tscn – spacerowicze po korytarzach (Path3D w kształcie U) i grupki
+##   scenes/npc/placements/courtyard_npcs.tscn – dziedziniec: spacer po krużgankach, ławki przy fontannie, grupki
 ## Współrzędne mebli z tools/godot/build_spell_classroom.gd i build_courtyard_corridors.gd.
 ## Uruchom: godot --headless -s tools/godot/build_npc_spots.gd
 
@@ -24,6 +25,15 @@ const SOUTH_Z: float = 14.7
 const EAST_X: float = 10.7
 const WEST_END: float = -60.0
 const CORNER_R: float = 1.5
+## Dziedziniec (build_courtyard.gd): poziom, osie krużganków, fontanna i ławki na okręgu
+const COURT_G: float = -7.0
+const CLOISTER_N: float = -44.1
+const CLOISTER_S: float = 14.7
+const CLOISTER_E: float = -6.0
+const CLOISTER_W: float = -58.0
+const FOUNTAIN: Vector3 = Vector3(-35.65, -7.0, -14.7)
+const BENCH_R: float = 7.3
+const SIT_BACK: float = 0.19  # od środka ławki do miejsca modelu (biodra nad siedziskiem)
 
 var _root: Node3D
 var _outfits: Array[Texture2D] = []
@@ -37,6 +47,7 @@ func _init() -> void:
 	_save("spell_classroom_npcs", _spells())
 	_save("potion_classroom_npcs", _potions())
 	_save("corridor_npcs", _corridor())
+	_save("courtyard_npcs", _courtyard())
 	quit()
 
 
@@ -88,6 +99,59 @@ func _corridor() -> Node3D:
 	for i in groups.size():
 		_spot("Chat%d" % i, STUDENT, groups[i][0], groups[i][1], "student_lines", GESTURES)
 	return _root
+
+
+func _courtyard() -> Node3D:
+	_root = _new_root("CourtyardNpcs")
+	var path: Path3D = Path3D.new()
+	path.name = "CloisterPath"
+	path.curve = _u_curve_at(CLOISTER_W, CLOISTER_E, CLOISTER_N, CLOISTER_S, COURT_G)
+	_add(_root, path)
+	for i in 4:
+		var s: NpcSpot = _spot("Walker%d" % i, STUDENT, Vector3.ZERO, 0.0, "student_lines", [])
+		s.walk_path = path
+		s.walk_start = [0.1, 0.35, 0.6, 0.85][i]
+		s.walk_forward = i % 2 == 1
+	# ławki przy fontannie (kąt ławki: π/4 + k·π/2, przodem do fontanny); miejsca: -1 lewe, 1 prawe
+	var seats: Array = [[0, [-1, 1]], [1, [1]], [2, [-1, 1]], [3, [-1]]]
+	var n: int = 0
+	for b: Array in seats:
+		var phi: float = PI * 0.25 + b[0] * PI * 0.5
+		var radial: Vector3 = Vector3(cos(phi), 0, sin(phi))
+		var facing: Vector3 = -radial
+		for side: int in b[1]:
+			var at: Vector3 = FOUNTAIN + radial * BENCH_R + facing * SIT_BACK + facing.cross(Vector3.UP) * 0.5 * side
+			_sitter("Sitter%d" % n, at, facing)
+			n += 1
+	# ławki pod sztandarami w krużgankach (tylne ściany N i S)
+	_sitter("Sitter%d" % n, Vector3(-38.6, COURT_G, -45.65 + SIT_BACK), Vector3.BACK)
+	_sitter("Sitter%d" % (n + 1), Vector3(-34.0, COURT_G, 16.25 - SIT_BACK), Vector3.FORWARD)
+	# grupki rozmawiających na placu i przy arkadach
+	var groups: Array = [[Vector3(-27.0, 0, -12.9), -100.0], [Vector3(-27.0, 0, -11.6), -170.0], [Vector3(-28.1, 0, -12.2), 60.0],
+		[Vector3(-46.0, 0, -40.3), 90.0], [Vector3(-44.9, 0, -40.3), -90.0],
+		[Vector3(-41.5, 0, 9.6), 135.0], [Vector3(-42.4, 0, 8.7), -45.0]]
+	for i in groups.size():
+		_spot("Chat%d" % i, STUDENT, groups[i][0] + Vector3(0, COURT_G, 0), groups[i][1], "student_lines", GESTURES)
+	return _root
+
+
+func _sitter(n: String, at: Vector3, facing: Vector3) -> void:
+	var s: NpcSpot = _spot(n, STUDENT, at, rad_to_deg(atan2(facing.x, facing.z)), "student_lines", [])
+	s.base_animation = &"basic/sitting_1"
+	s.turn_to_player = false
+
+
+## Krużganki: północ (od zachodu) -> wschód -> południe (na zachód), zaokrąglone narożniki.
+func _u_curve_at(x_w: float, x_e: float, z_n: float, z_s: float, y: float) -> Curve3D:
+	var c: Curve3D = Curve3D.new()
+	var r: float = CORNER_R
+	c.add_point(Vector3(x_w, y, z_n))
+	c.add_point(Vector3(x_e - r, y, z_n), Vector3.ZERO, Vector3(r * 0.55, 0, 0))
+	c.add_point(Vector3(x_e, y, z_n + r), Vector3(0, 0, -r * 0.55))
+	c.add_point(Vector3(x_e, y, z_s - r), Vector3.ZERO, Vector3(0, 0, r * 0.55))
+	c.add_point(Vector3(x_e - r, y, z_s), Vector3(r * 0.55, 0, 0))
+	c.add_point(Vector3(x_w, y, z_s))
+	return c
 
 
 ## U: południe (od zachodu) -> wschód -> północ (na zachód), zaokrąglone narożniki.

@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/npc/placements/spell_classroom_npcs.tscn" id="npc_spells"]
 [ext_resource type="PackedScene" path="res://scenes/npc/placements/potion_classroom_npcs.tscn" id="npc_potions"]
 [ext_resource type="PackedScene" path="res://scenes/npc/placements/corridor_npcs.tscn" id="npc_corridor"]
+[ext_resource type="PackedScene" path="res://scenes/npc/placements/courtyard_npcs.tscn" id="npc_courtyard"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/spell_hud.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/lessons/flame_lesson.tscn" id="lesson_flame"]
@@ -50,6 +51,8 @@ start_here = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -29.4)
 
 [node name="CorridorNpcs" parent="." instance=ExtResource("npc_corridor")]
+
+[node name="CourtyardNpcs" parent="." instance=ExtResource("npc_courtyard")]
 
 [node name="FlameLesson" parent="." instance=ExtResource("lesson_flame")]
 
