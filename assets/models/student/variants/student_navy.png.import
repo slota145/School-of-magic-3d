@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwbwi4rfy357o"
-path="res://.godot/imported/student_gold.png-7185fc39ca2f8d56e732947d0d5c024f.ctex"
+uid="uid://bg2epjfl1k2hd"
+path="res://.godot/imported/student_navy.png-22d5416873fbe13f563ef018af1f8d01.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/models/student/variants/student_gold.png"
-dest_files=["res://.godot/imported/student_gold.png-7185fc39ca2f8d56e732947d0d5c024f.ctex"]
+source_file="res://assets/models/student/variants/student_navy.png"
+dest_files=["res://.godot/imported/student_navy.png-22d5416873fbe13f563ef018af1f8d01.ctex"]
 
 [params]
 

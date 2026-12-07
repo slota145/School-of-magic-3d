@@ -1,6 +1,8 @@
-[gd_resource type="Resource" script_class="HouseData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="HouseData" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/house_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_silver.png" id="robe"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/houses/emblem_pelnia.png" id="emblem"]
 
 [resource]
 script = ExtResource("1")
@@ -8,3 +10,6 @@ id = &"pelnia"
 display_name = "Pełnia"
 robe_color = Color(0.75, 0.78, 0.82, 1)
 description = "Dom odwagi. Słyną z pojedynków i stawiania czoła wyzwaniom."
+trait_text = "Odwaga · pojedynki"
+robe_texture = ExtResource("robe")
+emblem = ExtResource("emblem")

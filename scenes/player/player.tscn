@@ -1,7 +1,8 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/student_model.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/player/house_outfit.gd" id="house_outfit"]
 [ext_resource type="Script" path="res://scripts/player/third_person_camera.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/player/player_animator.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/spells/gesture_input.gd" id="5"]
@@ -39,6 +40,10 @@ shape = SubResource("capsule")
 
 [node name="StudentModel" parent="." instance=ExtResource("2")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="HouseOutfit" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("house_outfit")
+target = NodePath("../StudentModel")
 
 [node name="CameraRig" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)

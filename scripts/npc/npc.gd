@@ -73,12 +73,5 @@ func _on_animation_finished(_anim: StringName) -> void:
 
 
 func _apply_outfit() -> void:
-	for mi in model.find_children("*", "MeshInstance3D", true, false):
-		for i in (mi as MeshInstance3D).mesh.get_surface_count():
-			var mat: Material = (mi as MeshInstance3D).get_active_material(i)
-			if mat is ShaderMaterial:
-				var tex: Texture2D = (mat as ShaderMaterial).get_shader_parameter("albedo_texture")
-				if tex and outfit_match in tex.resource_path:
-					mat = mat.duplicate()
-					(mat as ShaderMaterial).set_shader_parameter("albedo_texture", outfit)
-					(mi as MeshInstance3D).set_surface_override_material(i, mat)
+	Outfit.apply(model, outfit, outfit_match)
+

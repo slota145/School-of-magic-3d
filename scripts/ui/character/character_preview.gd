@@ -10,8 +10,11 @@ extends SubViewportContainer
 @export var drag_speed: float = 0.012
 @export var idle_spin: float = 0.25  # rad/s
 @export var background: Color = Color(0.16, 0.12, 0.1)
+## Strój domu gracza (false = tylko `outfit.show_house()`).
+@export var follow_player_house: bool = true
 
 var model: Node3D
+var outfit: HouseOutfit
 
 var _dragging: bool = false
 
@@ -48,6 +51,10 @@ func _ready() -> void:
 	cam.look_at_from_position(camera_position, look_at_point)
 	model = model_scene.instantiate()
 	vp.add_child(model)
+	outfit = HouseOutfit.new()
+	outfit.target = model
+	outfit.follow_player = follow_player_house
+	model.add_child(outfit)
 
 
 func _process(delta: float) -> void:

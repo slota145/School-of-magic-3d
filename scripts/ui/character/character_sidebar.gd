@@ -1,12 +1,12 @@
 class_name CharacterSidebar
 extends VBoxContainer
-## Lewa kolumna ekranu postaci: podgląd 3D, dom (kolor szaty), popularność z opisem, punkty domu, dzień.
+## Lewa kolumna ekranu postaci: podgląd 3D, dom (herb), popularność z opisem, punkty domu, dzień.
 
 @export var preview_height: float = 330.0
 @export var accent: Color = Color(1.0, 0.86, 0.55)
 
 var _house: Label
-var _swatch: ColorRect
+var _emblem: TextureRect
 var _popularity: Label
 var _bar: ProgressBar
 var _points: Label
@@ -19,10 +19,12 @@ func _ready() -> void:
 	preview.custom_minimum_size = Vector2(0, preview_height)
 	add_child(preview)
 	var row: HBoxContainer = HBoxContainer.new()
-	_swatch = ColorRect.new()
-	_swatch.custom_minimum_size = Vector2(18, 18)
-	_swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(_swatch)
+	_emblem = TextureRect.new()
+	_emblem.custom_minimum_size = Vector2(40, 40)
+	_emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_emblem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(_emblem)
 	_house = _label(20, accent)
 	row.add_child(_house)
 	add_child(row)
@@ -49,7 +51,7 @@ func _ready() -> void:
 func refresh(state: Node) -> void:
 	var rules: GameRules = state.rules
 	var house: HouseData = state.house()
-	_swatch.color = house.robe_color if house else Color(0.4, 0.4, 0.4)
+	_emblem.texture = house.emblem if house else null
 	_house.text = "Dom %s" % house.display_name if house else "Dom: jeszcze nie wybrany"
 	_points.text = "Punkty domu: %d" % state.house_points.get(state.house_id, 0) if house else ""
 	_popularity.text = "Popularność: %d · %s" % [state.popularity, rules.popularity_name(state.popularity)]

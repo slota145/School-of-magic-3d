@@ -26,7 +26,7 @@ func _init() -> void:
 	var spot: NpcSpot = NpcSpot.new()
 	spot.npc_scene = load("res://scenes/npc/npc_student.tscn")
 	spot.lines = load("res://data/npc/student_lines.tres")
-	spot.outfit = load("res://assets/models/student/variants/student_gold.png")
+	spot.outfit = load("res://assets/models/student/variants/student_navy.png")
 	spot.walk_path = path
 	spot.walk_start = 0.9
 	root.add_child(spot)

@@ -7,12 +7,12 @@
 [ext_resource type="Resource" path="res://data/npc/student_lines.tres" id="5_l1dp5"]
 [ext_resource type="Texture2D" path="res://assets/models/student/variants/student_purple.png" id="6_roq5p"]
 [ext_resource type="Texture2D" path="res://assets/models/student/variants/student_silver.png" id="7_pvqp2"]
-[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_gold.png" id="8_nisro"]
-[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_copper.png" id="9_dehni"]
+[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_navy.png" id="8_nisro"]
+[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_coral.png" id="9_dehni"]
 
-[node name="PotionClassroomNpcs" type="Node3D" unique_id=1191758934]
+[node name="PotionClassroomNpcs" type="Node3D" unique_id=1888064983]
 
-[node name="Professor" type="Marker3D" parent="." unique_id=1364503085]
+[node name="Professor" type="Marker3D" parent="." unique_id=909043759]
 transform = Transform3D(-0.9063078, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, -0.9063078, 1.9, 0.8, 8.6)
 script = ExtResource("1_auhla")
 npc_scene = ExtResource("2_52o8l")
@@ -20,7 +20,7 @@ lines = ExtResource("3_80nvd")
 gestures = Array[StringName]([&"gestures/happy_hand_gesture", &"gestures/dismissing_gesture", &"gestures/lengthy_head_nod", &"gestures/thoughtful_head_shake"])
 scale_jitter = 0.0
 
-[node name="Student0" type="Marker3D" parent="." unique_id=744082127]
+[node name="Student0" type="Marker3D" parent="." unique_id=239139534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -5.55)
 script = ExtResource("1_auhla")
 npc_scene = ExtResource("4_trn3m")
@@ -28,7 +28,7 @@ lines = ExtResource("5_l1dp5")
 outfit_pool = Array[Texture2D]([ExtResource("6_roq5p"), ExtResource("7_pvqp2"), ExtResource("8_nisro"), ExtResource("9_dehni")])
 gestures = Array[StringName]([&"gestures/head_nod_yes", &"gestures/happy_hand_gesture", &"gestures/thoughtful_head_shake", &"gestures/acknowledging", &"gestures/weight_shift", &"gestures/look_away_gesture"])
 
-[node name="Student1" type="Marker3D" parent="." unique_id=668547602]
+[node name="Student1" type="Marker3D" parent="." unique_id=1214972151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -8.95)
 script = ExtResource("1_auhla")
 npc_scene = ExtResource("4_trn3m")
@@ -36,7 +36,7 @@ lines = ExtResource("5_l1dp5")
 outfit_pool = Array[Texture2D]([ExtResource("6_roq5p"), ExtResource("7_pvqp2"), ExtResource("8_nisro"), ExtResource("9_dehni")])
 gestures = Array[StringName]([&"gestures/head_nod_yes", &"gestures/happy_hand_gesture", &"gestures/thoughtful_head_shake", &"gestures/acknowledging", &"gestures/weight_shift", &"gestures/look_away_gesture"])
 
-[node name="Student2" type="Marker3D" parent="." unique_id=208847974]
+[node name="Student2" type="Marker3D" parent="." unique_id=1776014516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -8.95)
 script = ExtResource("1_auhla")
 npc_scene = ExtResource("4_trn3m")
@@ -44,7 +44,7 @@ lines = ExtResource("5_l1dp5")
 outfit_pool = Array[Texture2D]([ExtResource("6_roq5p"), ExtResource("7_pvqp2"), ExtResource("8_nisro"), ExtResource("9_dehni")])
 gestures = Array[StringName]([&"gestures/head_nod_yes", &"gestures/happy_hand_gesture", &"gestures/thoughtful_head_shake", &"gestures/acknowledging", &"gestures/weight_shift", &"gestures/look_away_gesture"])
 
-[node name="Student3" type="Marker3D" parent="." unique_id=444134372]
+[node name="Student3" type="Marker3D" parent="." unique_id=195681383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -5.55)
 script = ExtResource("1_auhla")
 npc_scene = ExtResource("4_trn3m")
@@ -52,7 +52,7 @@ lines = ExtResource("5_l1dp5")
 outfit_pool = Array[Texture2D]([ExtResource("6_roq5p"), ExtResource("7_pvqp2"), ExtResource("8_nisro"), ExtResource("9_dehni")])
 gestures = Array[StringName]([&"gestures/head_nod_yes", &"gestures/happy_hand_gesture", &"gestures/thoughtful_head_shake", &"gestures/acknowledging", &"gestures/weight_shift", &"gestures/look_away_gesture"])
 
-[node name="Student4" type="Marker3D" parent="." unique_id=1304725096]
+[node name="Student4" type="Marker3D" parent="." unique_id=1455920445]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -2.15)
 script = ExtResource("1_auhla")
 npc_scene = ExtResource("4_trn3m")

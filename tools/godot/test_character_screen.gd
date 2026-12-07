@@ -18,6 +18,7 @@ func _init() -> void:
 	inv.potions.clear()
 	var scene: Node = load("res://scenes/dev/spell_classroom_test.tscn").instantiate()
 	scene.get_node("Dormitory/Bedroom/PlayerBed").start_here = false
+	scene.get_node("HouseSelect").open_on_start = false
 	root.add_child(scene)
 	current_scene = scene
 	for i in 5:

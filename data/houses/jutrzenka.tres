@@ -1,6 +1,8 @@
-[gd_resource type="Resource" script_class="HouseData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="HouseData" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/house_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_coral.png" id="robe"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/houses/emblem_jutrzenka.png" id="emblem"]
 
 [resource]
 script = ExtResource("1")
@@ -8,3 +10,6 @@ id = &"jutrzenka"
 display_name = "Jutrzenka"
 robe_color = Color(0.95, 0.5, 0.45, 1)
 description = "Dom nowych początków. Mistrzowie eliksirów, chętnie pomagają innym."
+trait_text = "Nowe początki · eliksiry · pomaganie"
+robe_texture = ExtResource("robe")
+emblem = ExtResource("emblem")

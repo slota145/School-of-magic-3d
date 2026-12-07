@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nbkmajyastp2"
-path="res://.godot/imported/student_copper.png-6c5d9920b70b1a45a80f794246f0adc5.ctex"
+uid="uid://21alotm5rtw7"
+path="res://.godot/imported/emblem_pelnia.png-6d82a06fc6847666027ea31c216c0dbf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/models/student/variants/student_copper.png"
-dest_files=["res://.godot/imported/student_copper.png-6c5d9920b70b1a45a80f794246f0adc5.ctex"]
+source_file="res://assets/textures/ui/houses/emblem_pelnia.png"
+dest_files=["res://.godot/imported/emblem_pelnia.png-6d82a06fc6847666027ea31c216c0dbf.ctex"]
 
 [params]
 

@@ -1,6 +1,8 @@
-[gd_resource type="Resource" script_class="HouseData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="HouseData" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/house_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_purple.png" id="robe"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/houses/emblem_zmierzch.png" id="emblem"]
 
 [resource]
 script = ExtResource("1")
@@ -8,3 +10,6 @@ id = &"zmierzch"
 display_name = "Zmierzch"
 robe_color = Color(0.45, 0.25, 0.6, 1)
 description = "Dom spokoju i namysłu. Cenią wiedzę i teorię magii."
+trait_text = "Spokój · refleksja · teoria"
+robe_texture = ExtResource("robe")
+emblem = ExtResource("emblem")

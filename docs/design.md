@@ -43,7 +43,7 @@ na koniec semestru ranking. Motyw: niebo i księżyc.
 | Pełnia | srebro | odwaga, pojedynki |
 | Nów | granat (nocne niebo) | tajemnice, odkrywanie |
 | Jutrzenka | róż koralowy (świt) | nowe początki, eliksiry, pomaganie |
-- Stroje uczniów: `recolor_hue.py` (złoto i miedź do zastąpienia granatem i różem koralowym).
+- Stroje uczniów: `recolor_hue.py` – fiolet, srebro, granat, koral (obszycia; NPC losują z 4).
 
 ## 2b. Ekran postaci
 Zakładki: **Plan zajęć** (dziś/tydzień), **Umiejętności** (poziomy zaklęć, warzenia, przedmiotów),
@@ -72,7 +72,7 @@ i ukryte księgi uczące zaklęć/receptur przed lekcją → wyższa ocena. Lore
 3. **Plan zajęć** w danych – zrobione: tydzień Pon–Pt (Zaklęcia – Płomień, Eliksiry – Wywar orzeźwiający), znane zaklęcie = powtórka; HUD, panel (Tab), tablica w dormitorium.
 4. **Ocena lekcji** – zrobione: poprawność 60%, płynność (prostota kresek) 25%, przygotowanie (znane zaklęcie) 15%; eliksiry = jakość mikstury; ocena daje punkty domu i popularność.
 5. **Ekran postaci** – zrobione: karta ucznia (Tab) – podgląd 3D, dom, popularność z opisem, zakładki Plan · Oceny · Zaklęcia · Mikstury.
-6. Wybór domu na start (proste menu) i nowe kolory szat.
+6. **Wybór domu** – zrobione: ekran na start nowej gry (herby, cechy, podgląd w szacie), obszycia szat w kolorze domu (granat, koral); później ceremonia w wielkiej sali.
 
 ## 3. System zaklęć
 ### Kreski

@@ -10,7 +10,7 @@ extends SceneTree
 const OUT: String = "res://scenes/npc/placements/%s.tscn"
 const STUDENT: String = "res://scenes/npc/npc_student.tscn"
 const PROFESSOR: String = "res://scenes/npc/npc_professor.tscn"
-const OUTFITS: Array[String] = ["purple", "silver", "gold", "copper"]
+const OUTFITS: Array[String] = ["purple", "silver", "navy", "coral"]
 const GESTURES: Array[StringName] = [&"gestures/head_nod_yes", &"gestures/happy_hand_gesture", &"gestures/thoughtful_head_shake",
 	&"gestures/acknowledging", &"gestures/weight_shift", &"gestures/look_away_gesture"]
 const TEACHER_GESTURES: Array[StringName] = [&"gestures/happy_hand_gesture", &"gestures/dismissing_gesture",

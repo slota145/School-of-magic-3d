@@ -7,12 +7,12 @@
 [ext_resource type="Resource" path="res://data/npc/student_lines.tres" id="5_k3ub1"]
 [ext_resource type="Texture2D" path="res://assets/models/student/variants/student_purple.png" id="6_ofr0g"]
 [ext_resource type="Texture2D" path="res://assets/models/student/variants/student_silver.png" id="7_oaerm"]
-[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_gold.png" id="8_gmjou"]
-[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_copper.png" id="9_seb8q"]
+[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_navy.png" id="8_gmjou"]
+[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_coral.png" id="9_seb8q"]
 
-[node name="SpellClassroomNpcs" type="Node3D" unique_id=1999364916]
+[node name="SpellClassroomNpcs" type="Node3D" unique_id=889875472]
 
-[node name="Professor" type="Marker3D" parent="." unique_id=392318283]
+[node name="Professor" type="Marker3D" parent="." unique_id=1903860513]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -3.3, 0.8, -6.4)
 script = ExtResource("1_cxwtv")
 npc_scene = ExtResource("2_rxukx")
@@ -20,7 +20,7 @@ lines = ExtResource("3_vheu0")
 gestures = Array[StringName]([&"gestures/happy_hand_gesture", &"gestures/dismissing_gesture", &"gestures/lengthy_head_nod", &"gestures/thoughtful_head_shake"])
 scale_jitter = 0.0
 
-[node name="Student0" type="Marker3D" parent="." unique_id=1128434721]
+[node name="Student0" type="Marker3D" parent="." unique_id=483833231]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.5, 0, 4.263)
 script = ExtResource("1_cxwtv")
 npc_scene = ExtResource("4_oxoan")
@@ -29,7 +29,7 @@ lines = ExtResource("5_k3ub1")
 outfit_pool = Array[Texture2D]([ExtResource("6_ofr0g"), ExtResource("7_oaerm"), ExtResource("8_gmjou"), ExtResource("9_seb8q")])
 turn_to_player = false
 
-[node name="Student1" type="Marker3D" parent="." unique_id=1020574522]
+[node name="Student1" type="Marker3D" parent="." unique_id=1709093706]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.5, 0, 5.963)
 script = ExtResource("1_cxwtv")
 npc_scene = ExtResource("4_oxoan")
@@ -38,7 +38,7 @@ lines = ExtResource("5_k3ub1")
 outfit_pool = Array[Texture2D]([ExtResource("6_ofr0g"), ExtResource("7_oaerm"), ExtResource("8_gmjou"), ExtResource("9_seb8q")])
 turn_to_player = false
 
-[node name="Student2" type="Marker3D" parent="." unique_id=1345276054]
+[node name="Student2" type="Marker3D" parent="." unique_id=821868654]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.5, 0, 9.363)
 script = ExtResource("1_cxwtv")
 npc_scene = ExtResource("4_oxoan")
@@ -47,7 +47,7 @@ lines = ExtResource("5_k3ub1")
 outfit_pool = Array[Texture2D]([ExtResource("6_ofr0g"), ExtResource("7_oaerm"), ExtResource("8_gmjou"), ExtResource("9_seb8q")])
 turn_to_player = false
 
-[node name="Student3" type="Marker3D" parent="." unique_id=781444511]
+[node name="Student3" type="Marker3D" parent="." unique_id=1714688186]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.7, 0, 0.863)
 script = ExtResource("1_cxwtv")
 npc_scene = ExtResource("4_oxoan")
@@ -56,7 +56,7 @@ lines = ExtResource("5_k3ub1")
 outfit_pool = Array[Texture2D]([ExtResource("6_ofr0g"), ExtResource("7_oaerm"), ExtResource("8_gmjou"), ExtResource("9_seb8q")])
 turn_to_player = false
 
-[node name="Student4" type="Marker3D" parent="." unique_id=15365498]
+[node name="Student4" type="Marker3D" parent="." unique_id=111108043]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.7, 0, 2.563)
 script = ExtResource("1_cxwtv")
 npc_scene = ExtResource("4_oxoan")
@@ -65,7 +65,7 @@ lines = ExtResource("5_k3ub1")
 outfit_pool = Array[Texture2D]([ExtResource("6_ofr0g"), ExtResource("7_oaerm"), ExtResource("8_gmjou"), ExtResource("9_seb8q")])
 turn_to_player = false
 
-[node name="Student5" type="Marker3D" parent="." unique_id=501668153]
+[node name="Student5" type="Marker3D" parent="." unique_id=195667375]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.5, 0, 5.963)
 script = ExtResource("1_cxwtv")
 npc_scene = ExtResource("4_oxoan")

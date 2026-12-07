@@ -9,7 +9,7 @@
   (sala zaklęć: nauczyciel + 6 siedzących w ławkach, `basic/sitting_1`; sala eliksirów: nauczyciel przy
   kociołku + 5 przy stanowiskach; korytarze: 5 spacerowiczów po ścieżce U + 2 grupki). Instancje w
   `scenes/dev/spell_classroom_test.tscn` (eliksiry w z = −29.4 jak sala).
-- Stroje uczniów (domy): `assets/models/student/variants/student_{purple,silver,gold,copper}.png` –
+- Stroje uczniów (domy): `assets/models/student/variants/student_{purple,silver,navy,coral}.png` –
   `python3 -I tools/images/recolor_hue.py <student_basecolor.png> <out> 240 330 <hue> <sat> <val> 1024`
-  (srebrny 220 0.08 1.6, złoty 44 0.85 1.7, miedziany 22 0.85 1.35).
+  (srebrny 220 0.08 1.6, granatowy 224 1.0 0.9, koralowy 8 0.8 1.75).
 - Test: `godot --headless -s tools/godot/test_npc.gd`.
