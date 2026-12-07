@@ -92,8 +92,10 @@ i `PlayerSpawn` – do dopinania korytarzy i kolejnych pomieszczeń.
 - Gotowe (jeszcze nieużyte) tekstury AI w `assets/textures/castle/`: `banner_house_{zmierzch,pelnia,now,jutrzenka}.png`
   (sztandary domów z drążkiem i sznurem, alfa), `tapestry_school.png` (gobelin z herbem szkoły – nad kominek Wielkiej sali),
   `trim_gothic_arcade.png` (fryz arkadowy, powtarzalny tylko w poziomie), `wood_planks_dark.png` (stoły, ławy),
-  `stone_floor_cracked.png` (posadzka holu – widać pionowe pasy, do podmiany), `water_cartoon.png` (fontanna),
-  `grass_cartoon.png` (trawnik dziedzińca). Seamless: `make_tileable.py`; tło: `remove_fake_bg.py --mode gray`.
+  `stone_floor_cracked.png` (nieregularne płyty – hol, krużganki), `stone_floor_rounded.png` (okrągłe kamienie – ścieżki),
+  `water_cartoon.png` (fontanna), `grass_cartoon.png` (trawnik dziedzińca), `ivy/ivy_01..08.png` (pojedyncze pnącza
+  do zawieszania na murach, alfa, 1024 px wys.). Książki: `assets/textures/library/books_sheet_{a,b}.png`
+  (arkusze okładek i grzbietów, alfa, do pocięcia na atlas regałów), `books_house.png` (podręczniki w barwach domów). Seamless: `make_tileable.py`; tło: `remove_fake_bg.py --mode gray`.
 - Wypukłość: mapy `<tekstura>_normal.png` (np. `stone_wall_normal.png`) robi `tools/images/make_normal_map.py`;
   `ToonMaterialApplier` znajduje je sam po nazwie, siła `normal_strength` (sala: 0.5). Import: `compress/normal_map=1`.
 - `ToonMaterialApplier`: `macro_noise` + `macro_strength` (plamy w skali świata), `grime_height` (ciemniejszy dół ścian).

@@ -49,4 +49,6 @@ Klimat i detale, nie wymiary – układ wg planu powyżej.
   latarnie na łańcuchach, ławki pod ścianą, widok na fontannę.
 - `library.jpg` – **Biblioteka**: dwa piętra regałów, galeria z balustradą, dwoje krętych schodów, drewniany dach
   z belkami, wysokie witraże, stoły z ławami i pulpit na środku.
+- `fountain_top.jpg`, `fountain_side.jpg` – **Fontanna** dziedzińca: z góry ośmiopłatkowa niecka z runami,
+  z boku dwie czasze i iglica. Widoki się różnią – model łączy obrys z góry z sylwetką z boku.
 - `potion_classroom.png` – sala eliksirów; `student_character_sheet.png` – postać ucznia.
