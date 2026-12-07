@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/castle/lightable.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/chandelier_short.gltf" id="2"]
+[ext_resource type="Material" path="res://assets/materials/flame.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/castle/flickering_light.gd" id="4"]
+
+[sub_resource type="QuadMesh" id="quad"]
+size = Vector2(0.09, 0.15)
+
+[node name="ChandelierLit" type="Node3D" node_paths=PackedStringArray("fire_nodes")]
+script = ExtResource("1")
+fire_nodes = [NodePath("Flames"), NodePath("Light")]
+aim_offset = Vector3(0, 0.2, 0)
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="Flames" type="Node3D" parent="."]
+
+[node name="Flame0" type="MeshInstance3D" parent="Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.800, 0.28, -0.000)
+cast_shadow = 0
+mesh = SubResource("quad")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Flame1" type="MeshInstance3D" parent="Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.566, 0.28, -0.566)
+cast_shadow = 0
+mesh = SubResource("quad")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Flame2" type="MeshInstance3D" parent="Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.28, -0.800)
+cast_shadow = 0
+mesh = SubResource("quad")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Flame3" type="MeshInstance3D" parent="Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.566, 0.28, -0.566)
+cast_shadow = 0
+mesh = SubResource("quad")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Flame4" type="MeshInstance3D" parent="Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.800, 0.28, -0.000)
+cast_shadow = 0
+mesh = SubResource("quad")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Flame5" type="MeshInstance3D" parent="Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.566, 0.28, 0.566)
+cast_shadow = 0
+mesh = SubResource("quad")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Flame6" type="MeshInstance3D" parent="Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000, 0.28, 0.800)
+cast_shadow = 0
+mesh = SubResource("quad")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Flame7" type="MeshInstance3D" parent="Flames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.566, 0.28, 0.566)
+cast_shadow = 0
+mesh = SubResource("quad")
+surface_material_override/0 = ExtResource("3")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 1.8
+omni_range = 9.0
+omni_attenuation = 1.1
+script = ExtResource("4")
+base_energy = 1.8
+flicker_amount = 0.08

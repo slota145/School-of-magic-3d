@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/castle/castle_door.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_door_leaf.gltf" id="2"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_zone.gd" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/door_creak.wav" id="4"]
+
+[sub_resource type="BoxShape3D" id="leaf_shape"]
+size = Vector3(1.06, 2.27, 0.08)
+
+[sub_resource type="BoxShape3D" id="zone_shape"]
+size = Vector3(2.0, 2.4, 3.0)
+
+[node name="DormDoor" type="Node3D" node_paths=PackedStringArray("pivot", "body", "zone", "sound")]
+script = ExtResource("1")
+pivot = NodePath("Pivot")
+body = NodePath("Body")
+zone = NodePath("InteractionZone")
+sound = NodePath("Creak")
+open_angle_deg = 95.0
+open_time = 0.9
+close_time = 0.7
+
+[node name="Pivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.47, 0, -0.125)
+
+[node name="Leaf" parent="Pivot" instance=ExtResource("2")]
+
+[node name="Body" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.47, 0, -0.125)
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 1.14, 0)
+shape = SubResource("leaf_shape")
+
+[node name="InteractionZone" type="Area3D" parent="." node_paths=PackedStringArray("prompt_label")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -0.125)
+script = ExtResource("3")
+prompt_label = NodePath("Prompt")
+
+[node name="Shape" type="CollisionShape3D" parent="InteractionZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("zone_shape")
+
+[node name="Prompt" type="Label3D" parent="InteractionZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+billboard = 1
+no_depth_test = true
+pixel_size = 0.004
+text = "[E] Otwórz"
+font_size = 48
+outline_size = 12
+
+[node name="Creak" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.3, -0.125)
+stream = ExtResource("4")
+volume_db = -6.0
+bus = &"SFX"

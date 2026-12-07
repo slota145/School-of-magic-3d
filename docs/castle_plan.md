@@ -24,7 +24,8 @@ Północ = góra rysunku.
   szary obrys = przestrzeń z niższej kondygnacji).
 - **Klatka schodowa** po wschodniej stronie korytarza wschodniego (dwa biegi i podest).
 - **Dormitorium** – środkowa sala północna, za korytarzem północnym (drzwi w x -27.3..-23.3):
-  pokój wspólny, a za nim sypialnia z oknami na północ. `scenes/castle/rooms/dormitory.tscn`.
+  dwa piętra – parter: pokój wspólny ze schodami, czytelnia i pokój gier; piętro: korytarz, trzy zamknięte
+  sypialnie i sypialnia gracza (płn.-zach.), okna na północ. `scenes/castle/rooms/dormitory.tscn`.
 - Pozostałe sale na tym piętrze (beżowe, jeszcze bez przeznaczenia): dwie na północy,
   wysunięta na północny wschód, dwie po wschodniej stronie za klatką schodową i duża
   w narożniku południowo-wschodnim. **Niepodpisane pomieszczenia to tylko wypełniacze** –

@@ -60,7 +60,26 @@ func _init() -> void:
 	_check(player.global_position.distance_to(bed.wake_point.global_position) < 0.3, "pobudka przy łóżku")
 	var s2: DaySummary = DaySummary.build(state)
 	_check(s2.popularity_delta == 0 and s2.new_spells.is_empty(), "nowy dzień: zrzut stanu od nowa")
+	await _check_floors(scene, player)
 	_end()
+
+
+## Dwa piętra: schody prowadzą na strop piętra, strop trzyma gracza, drzwi sypialni gracza otwarte.
+func _check_floors(scene: Node, player: PlayerController) -> void:
+	var dorm: Node3D = scene.get_node("Dormitory")
+	var space: PhysicsDirectSpaceState3D = player.get_world_3d().direct_space_state
+	var mid: Vector3 = dorm.to_global(Vector3(7.25, 6.0, -6.9))
+	var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(mid, mid + Vector3.DOWN * 7.0))
+	var h: float = hit.position.y - dorm.global_position.y if hit else -1.0
+	_check(h > 1.2 and h < 2.6, "schody w połowie biegu (%.2f m)" % h)
+	player.global_position = dorm.to_global(Vector3(-4.0, 4.5, -10.95))
+	for i in 30:
+		await physics_frame
+	var y: float = player.global_position.y - dorm.global_position.y
+	_check(absf(y - 3.7) < 0.3, "gracz stoi na piętrze (%.2f)" % y)
+	var doors: Array = dorm.find_children("*", "CastleDoor", true, false)
+	var open: Array = doors.filter(func(d: Node) -> bool: return not d.locked)
+	_check(doors.size() == 4 and open.size() == 1 and open[0].name == "PlayerRoomDoor", "drzwi: 3 zamknięte, 1 do pokoju gracza")
 
 
 func _end() -> void:

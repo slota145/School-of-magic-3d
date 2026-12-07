@@ -107,7 +107,7 @@ def coat_rack(out: str) -> None:
 	export("coat_rack", p, [], out, ao="wall")
 
 
-def chandelier(out: str, chain: float = 6.8) -> None:
+def chandelier(out: str, chain: float = 6.8, name: str = "chandelier") -> None:
 	"""Żelazny pierścień z 8 świecami; początek w środku pierścienia. Płomienie w Godot (r=0.8, z=0.27)."""
 	p = []
 	n = 16
@@ -128,10 +128,10 @@ def chandelier(out: str, chain: float = 6.8) -> None:
 		p.append(transform(ch, (x, y, 0), rot_z=a, rot_y=-math.atan2(0.8, 0.9)))
 	p.append(sphere((0, 0, 0.9), 0.07, M.iron(), seg=8))
 	p.append(cyl((0, 0, 0.9 + (chain - 0.9) / 2), 0.015, chain - 0.9, M.iron(), seg=4))
-	export("chandelier", p, [], out, ao="none")
+	export(name, p, [], out, ao="none")
 
 
-def lantern_hanging(out: str, chain: float = 6.7) -> None:
+def lantern_hanging(out: str, chain: float = 6.7, name: str = "lantern_hanging") -> None:
 	"""Latarnia na łańcuchu; początek w środku latarni. Szybki świecą (emisja)."""
 	p = [box((-0.16, -0.16, -0.25), (0.16, 0.16, -0.21), M.iron()),
 		box((-0.18, -0.18, 0.2), (0.18, 0.18, 0.24), M.iron()),
@@ -142,7 +142,7 @@ def lantern_hanging(out: str, chain: float = 6.7) -> None:
 			p.append(box((sx * 0.15 - 0.02, sy * 0.15 - 0.02, -0.21), (sx * 0.15 + 0.02, sy * 0.15 + 0.02, 0.2), M.iron()))
 	glass = box((-0.14, -0.14, -0.21), (0.14, 0.14, 0.2), M.glow("LanternGlass", (1.0, 0.78, 0.45), 1.6))
 	p.append(cyl((0, 0, 0.4 + chain / 2), 0.012, chain, M.iron(), seg=4))
-	export("lantern_hanging", p, [], out, separate=(glass,), ao="none")
+	export(name, p, [], out, separate=(glass,), ao="none")
 
 
 def rug_runner(out: str, length: float = 13.0, w: float = 1.4) -> None:

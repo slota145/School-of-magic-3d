@@ -24,10 +24,12 @@ mechaniki/designu i nie da się go wykonać bez niego.
   `SpellCaster` odrzuca nieznane (lekcja pozwala chwilowo: `allow_temporarily`)
 - Stan gry: autoload `GameState` (dzień i pora – `DayCycle`, dom, punkty domów, popularność, oceny; zapis
   `user://save_game.cfg` po każdej zmianie). Reguły i domy: `data/game/game_rules.tres`, `data/houses/`. Test: `test_game_state.gd`
-- Dormitorium: `godot --headless -s tools/godot/build_dormitory.gd` → `scenes/castle/rooms/dormitory.tscn` (pokój wspólny
-  + sypialnia za korytarzem północnym, instancja w (-25.3, 0, -46.8)); meble `kit_dorm.py`; tkaniny barwi `HouseTint`.
-  Łóżko gracza `scenes/dormitory/player_bed.tscn` (`PlayerBed`: podsumowanie dnia, sen, start gry). F9 (debug) = następna pora dnia.
-  Test: `test_dormitory.gd`. Testy na scenie dev wyłączają `PlayerBed.start_here`
+- Dormitorium: `godot --headless -s tools/godot/build_dormitory.gd` (+ `dormitory_rooms.gd` wyposażenie, `dorm_builder.gd`)
+  → `scenes/castle/rooms/dormitory.tscn`, instancja w (-25.3, 0, -46.8). Dwa piętra (strop y=3.7): parter – pokój wspólny,
+  czytelnia, pokój gier, schody; piętro – korytarz, 3 zamknięte sypialnie, sypialnia gracza (`Bedroom/PlayerBed`).
+  Kit: `kit_dorm.py`, `kit_dorm_arch.py` (ścianki, strop, schody, drzwi `scenes/dormitory/dorm_door.tscn`), `kit_dorm_props.py`;
+  tkaniny barwi `HouseTint`. Łóżko gracza `scenes/dormitory/player_bed.tscn` (`PlayerBed`: podsumowanie dnia, sen, start gry).
+  F9 (debug) = następna pora dnia. Test: `test_dormitory.gd`. Testy na scenie dev wyłączają `PlayerBed.start_here`
 - Lekcje: `data/lessons/*.tres` (`LessonData`), scena `scenes/lessons/flame_lesson.tscn` (`SpellLesson`, `LessonSeat`,
   `LessonBoard`, `LessonDemo`); siadanie gracza: `PlayerSeating`. Test: `test_spell_lesson.gd`
 - Efekty zaklęć: `SpellData.effect_scene` (sceny w `scenes/spells/`, metoda `setup(spell, caster, aim, origin, target)`), tworzy je `SpellEffectSpawner` gracza; błyski światła: `SpellFlash.spawn()`
