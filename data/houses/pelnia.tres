@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HouseData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/house_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pelnia"
+display_name = "Pełnia"
+robe_color = Color(0.75, 0.78, 0.82, 1)
+description = "Dom odwagi. Słyną z pojedynków i stawiania czoła wyzwaniom."

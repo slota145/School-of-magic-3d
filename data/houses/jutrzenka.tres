@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HouseData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/house_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"jutrzenka"
+display_name = "Jutrzenka"
+robe_color = Color(0.95, 0.5, 0.45, 1)
+description = "Dom nowych początków. Mistrzowie eliksirów, chętnie pomagają innym."

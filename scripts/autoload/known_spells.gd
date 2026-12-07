@@ -19,12 +19,14 @@ func _ready() -> void:
 		_load()
 
 
-## Przywraca zestaw startowy (bez zapisu).
-func reset() -> void:
+## Przywraca zestaw startowy (save = nadpisz zapis, np. nowa gra).
+func reset(save: bool = false) -> void:
 	_known.clear()
 	for spell in SpellBook.from_dir(SPELLS_DIR).all():
 		if spell.known_at_start:
 			_known[spell.id] = true
+	if save:
+		_save()
 
 
 func knows(spell_id: StringName) -> bool:

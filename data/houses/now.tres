@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HouseData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/house_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"now"
+display_name = "Nów"
+robe_color = Color(0.12, 0.16, 0.38, 1)
+description = "Dom tajemnic. Odkrywcy ukrytych przejść i zapomnianych ksiąg."

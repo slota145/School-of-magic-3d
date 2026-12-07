@@ -22,6 +22,8 @@ mechaniki/designu i nie da się go wykonać bez niego.
 - Testy: `godot --headless -s tools/godot/test_*.gd` (np. `test_stroke_recognizer.gd`) – uruchamiaj po zmianach w logice
 - Znane zaklęcia: autoload `KnownSpells` (start = `SpellData.known_at_start`, zapis `user://known_spells.cfg`);
   `SpellCaster` odrzuca nieznane (lekcja pozwala chwilowo: `allow_temporarily`)
+- Stan gry: autoload `GameState` (dzień i pora – `DayCycle`, dom, punkty domów, popularność, oceny; zapis
+  `user://save_game.cfg` po każdej zmianie). Reguły i domy: `data/game/game_rules.tres`, `data/houses/`. Test: `test_game_state.gd`
 - Lekcje: `data/lessons/*.tres` (`LessonData`), scena `scenes/lessons/flame_lesson.tscn` (`SpellLesson`, `LessonSeat`,
   `LessonBoard`, `LessonDemo`); siadanie gracza: `PlayerSeating`. Test: `test_spell_lesson.gd`
 - Efekty zaklęć: `SpellData.effect_scene` (sceny w `scenes/spells/`, metoda `setup(spell, caster, aim, origin, target)`), tworzy je `SpellEffectSpawner` gracza; błyski światła: `SpellFlash.spawn()`
