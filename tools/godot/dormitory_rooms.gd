@@ -35,22 +35,24 @@ func _p(g: Node, res: String, x: float, y: float, z: float, rot: float = 0.0, sc
 func _common_room(g: Node3D) -> void:
 	_p(g, KIT_SCENES + "fireplace_low_lit.tscn", -8.0, 0, -6.0, 90)
 	_p(g, "rug_square", -4.6, 0.005, -6.0, 90)
+	# kącik przy kominku: trzy sofy w podkowę, fotele w narożnikach
 	_p(g, "sofa", -2.5, 0, -6.0, -90)
-	_p(g, "armchair", -4.8, 0, -3.5, 190)
-	_p(g, "armchair", -4.8, 0, -8.5, -10)
-	_p(g, "side_table", -2.6, 0, -3.7)
-	_p(g, CANDLE, -2.6, 0.745, -3.7)
-	_p(g, "floor_cushions", -6.0, 0.01, -8.6, 30)
-	_p(g, "log_basket", -7.1, 0, -3.9)
-	_p(g, "pouf", -3.6, 0, -4.4)
-	# stół do nauki
-	_p(g, "round_table", 2.6, 0, -6.2)
-	for a in [0.0, 90.0, 180.0, 270.0]:
-		var d: Vector3 = Vector3(0, 0, 0.85).rotated(Vector3.UP, deg_to_rad(a))
-		_p(g, "chair", 2.6 + d.x, 0, -6.2 + d.z, a + 180.0)
+	_p(g, "sofa", -4.7, 0, -3.4, 180)
+	_p(g, "sofa", -4.7, 0, -8.6)
+	_p(g, "armchair", -6.9, 0, -3.0, 160)
+	_p(g, "armchair", -6.9, 0, -9.0, 20)
+	_p(g, "side_table", -2.6, 0, -3.5)
+	_p(g, CANDLE, -2.6, 0.745, -3.5)
+	_p(g, "side_table", -2.6, 0, -8.5)
+	_p(g, CANDLE, -2.6, 0.745, -8.5)
+	_p(g, "log_basket", -7.3, 0, -4.4)
+	_p(g, "floor_cushions", -1.0, 0.01, -11.2, 30)
+	# stoły do nauki
+	for c in [Vector2(2.6, -6.2), Vector2(2.6, -9.9), Vector2(4.6, -2.6)]:
+		_table_with_chairs(g, c, 4, 0.85)
 	_p(g, "book_stack", 2.4, 0.77, -6.0, 20)
 	_p(g, "book_open", 2.9, 0.77, -6.5, -60)
-	_p(g, CANDLE, 2.6, 0.77, -6.2)
+	_p(g, "book_open", 2.3, 0.77, -9.7, 40)
 	_p(g, "bookshelf", 8.0, 0, -2.2, -90)
 	_p(g, "notice_board", 5.2, 1.2, 0.0, 180)
 	_p(g, "coat_rack", -4.5, 1.9, -0.05, 180)
@@ -63,6 +65,15 @@ func _common_room(g: Node3D) -> void:
 		_p(g, TORCH, -7.95, 2.1, z, 90)
 	_p(g, TORCH, 3.0, 2.1, -0.05, 180)
 	_p(g, CHANDELIER, 0.0, 2.55, -6.2, 22.5)
+
+
+func _table_with_chairs(g: Node3D, c: Vector2, n: int, r: float) -> void:
+	_p(g, "round_table", c.x, 0, c.y)
+	_p(g, CANDLE, c.x + 0.15, 0.77, c.y + 0.1)
+	for i in n:
+		var a: float = 360.0 * i / n
+		var d: Vector3 = Vector3(0, 0, r).rotated(Vector3.UP, deg_to_rad(a))
+		_p(g, "chair", c.x + d.x, 0, c.y + d.z, a + 180.0)
 
 
 # --- parter: czytelnia (x -8..0, z -12.7..-24.7) ------------------------------------------------
@@ -92,23 +103,27 @@ func _reading_room(g: Node3D) -> void:
 # --- parter: pokój gier (x 0..8, z -12.7..-24.7) ------------------------------------------------
 
 func _game_room(g: Node3D) -> void:
-	_p(g, "rug_square", 4.4, 0.005, -18.6)
-	_p(g, "game_table", 4.4, 0, -18.6)
-	_p(g, "chair", 4.4, 0, -17.95, 180)
-	_p(g, "chair", 4.4, 0, -19.25)
-	_p(g, "sofa", 7.4, 0, -15.6, -90)
-	_p(g, "armchair", 5.6, 0, -14.0, 150)
-	_p(g, "round_table", 5.4, 0, -22.6)
-	for a in [30.0, 150.0, 270.0]:
-		var d: Vector3 = Vector3(0, 0, 0.95).rotated(Vector3.UP, deg_to_rad(a))
-		_p(g, "pouf", 5.4 + d.x, 0, -22.6 + d.z)
-	_p(g, CANDLE, 5.4, 0.77, -22.6)
-	_p(g, "floor_cushions", 1.6, 0.01, -23.2, -20)
+	# szachy: trzy stoliki z parą krzeseł
+	_p(g, "rug_square", 3.7, 0.005, -15.2)
+	for c in [Vector2(2.4, -15.2), Vector2(5.0, -15.2), Vector2(2.4, -21.4)]:
+		_p(g, "game_table", c.x, 0, c.y)
+		_p(g, "chair", c.x, 0, c.y + 0.65, 180)
+		_p(g, "chair", c.x, 0, c.y - 0.65)
+	# kącik wypoczynkowy: dwie sofy naprzeciw siebie
+	_p(g, "rug_square", 6.0, 0.005, -19.4, 90)
+	_p(g, "sofa", 7.4, 0, -19.4, -90)
+	_p(g, "sofa", 4.6, 0, -19.4, 90)
+	_p(g, "armchair", 6.0, 0, -17.6, 180)
+	_p(g, "side_table", 6.0, 0, -19.4)
+	_p(g, CANDLE, 6.0, 0.745, -19.4)
+	_table_with_chairs(g, Vector2(5.6, -22.9), 4, 0.85)
+	_p(g, "floor_cushions", 1.2, 0.01, -23.6, -20)
 	_p(g, "dresser", 0.42, 0, -14.4, 90)
 	_p(g, "wall_shelf", 0.17, 1.6, -22.4, 90)
 	_p(g, "banner_house", 7.95, 3.15, -20.8, -90)
 	_p(g, "plant_pot", 7.3, 0, -24.0)
-	_p(g, LANTERN, 4.4, 2.5, -18.6)
+	_p(g, LANTERN, 3.7, 2.5, -15.2)
+	_p(g, LANTERN, 4.0, 2.5, -21.4)
 	_p(g, TORCH, 7.95, 2.1, -23.0, -90)
 
 
