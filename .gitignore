@@ -13,3 +13,7 @@ mono_crash.*.json
 Thumbs.db
 *.tmp
 .vscode/
+
+# Python
+__pycache__/
+*.pyc
