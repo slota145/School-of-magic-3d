@@ -25,7 +25,7 @@ mechaniki/designu i nie da się go wykonać bez niego.
 - Stan gry: autoload `GameState` (dzień i pora – `DayCycle`, dom, punkty domów, popularność, oceny; zapis
   `user://save_game.cfg` po każdej zmianie). Reguły i domy: `data/game/game_rules.tres`, `data/houses/`. Test: `test_game_state.gd`
 - Domy: `HouseData` (kolor, cecha, `robe_texture` = `assets/models/student/variants/student_{purple,silver,navy,coral}.png`,
-  `emblem` = `assets/textures/ui/houses/` z `tools/images/make_house_emblems.py`). Wybór na start nowej gry: `scenes/ui/house_select.tscn`
+  `emblem` = `assets/textures/ui/houses/`, obrazki AI z tłem usuniętym przez `remove_fake_bg.py --mode gray`). Wybór na start nowej gry: `scenes/ui/house_select.tscn`
   (`HouseSelect` + `HouseSelectLayout`, `HouseCard`; pauza; testy wyłączają `open_on_start`). Strój gracza: `HouseOutfit`
   (podmiana tekstury przez `Outfit.apply`). Test: `test_house_select.gd`
 - Dormitorium: `godot --headless -s tools/godot/build_dormitory.gd` (+ `dormitory_rooms.gd` wyposażenie, `dorm_builder.gd`)

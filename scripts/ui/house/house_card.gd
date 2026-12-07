@@ -6,7 +6,7 @@ signal picked(house: HouseData)
 signal hovered(house: HouseData)
 
 @export var bg_color: Color = Color(0.13, 0.1, 0.08, 0.95)
-@export var emblem_size: float = 96.0
+@export var emblem_size: float = 150.0
 
 var house: HouseData
 var selected: bool = false:
