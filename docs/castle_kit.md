@@ -89,6 +89,11 @@ i `PlayerSpawn` – do dopinania korytarzy i kolejnych pomieszczeń.
 - AO wypalane w Blenderze do kolorów wierzchołków (`kit_ao.py`, Cycles) – shader toon je mnoży.
 - Tekstury malowane (AI) zastępują generowane: `OVERRIDES` w `make_castle_textures.py` (ściany = `sandstone_bricks_muted`,
   posadzka = `flagstone_runes`, deski = `wood_planks_painted`), chodnik = `rug_runner_ornament` w `make_decor_textures.py`.
+- Gotowe (jeszcze nieużyte) tekstury AI w `assets/textures/castle/`: `banner_house_{zmierzch,pelnia,now,jutrzenka}.png`
+  (sztandary domów z drążkiem i sznurem, alfa), `tapestry_school.png` (gobelin z herbem szkoły – nad kominek Wielkiej sali),
+  `trim_gothic_arcade.png` (fryz arkadowy, powtarzalny tylko w poziomie), `wood_planks_dark.png` (stoły, ławy),
+  `stone_floor_cracked.png` (posadzka holu – widać pionowe pasy, do podmiany), `water_cartoon.png` (fontanna),
+  `grass_cartoon.png` (trawnik dziedzińca). Seamless: `make_tileable.py`; tło: `remove_fake_bg.py --mode gray`.
 - Wypukłość: mapy `<tekstura>_normal.png` (np. `stone_wall_normal.png`) robi `tools/images/make_normal_map.py`;
   `ToonMaterialApplier` znajduje je sam po nazwie, siła `normal_strength` (sala: 0.5). Import: `compress/normal_map=1`.
 - `ToonMaterialApplier`: `macro_noise` + `macro_strength` (plamy w skali świata), `grime_height` (ciemniejszy dół ścian).

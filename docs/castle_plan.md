@@ -47,4 +47,6 @@ Klimat i detale, nie wymiary – układ wg planu powyżej.
   w środku, drzewa (jedno jesienne), ławki, latarnie; wokół gotyckie arkady i blanki.
 - `cloister.jpg` – **Krużganki** (pierścień korytarzy od strony dziedzińca): arkady z maswerkiem,
   latarnie na łańcuchach, ławki pod ścianą, widok na fontannę.
+- `library.jpg` – **Biblioteka**: dwa piętra regałów, galeria z balustradą, dwoje krętych schodów, drewniany dach
+  z belkami, wysokie witraże, stoły z ławami i pulpit na środku.
 - `potion_classroom.png` – sala eliksirów; `student_character_sheet.png` – postać ucznia.
