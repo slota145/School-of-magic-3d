@@ -7,6 +7,9 @@ extends Resource
 @export var start_popularity: int = 0
 @export var popularity_min: int = -100
 @export var popularity_max: int = 100
+## Opisy poziomów popularności od najniższego; próg = minimalna wartość dla opisu o tym indeksie.
+@export var popularity_names: PackedStringArray = ["Wyrzutek", "Nielubiany", "Nieznany", "Znany", "Lubiany", "Gwiazda szkoły"]
+@export var popularity_thresholds: PackedInt32Array = [-100, -50, -10, 10, 40, 75]
 @export_group("Oceny")
 ## Nazwy ocen od najwyższej; próg = minimalny wynik (0..1) dla oceny o tym samym indeksie.
 @export var grade_names: PackedStringArray = ["Wybitny", "Dobry", "Zadowalający", "Słaby"]
@@ -29,6 +32,14 @@ func find_house(id: StringName) -> HouseData:
 		if h.id == id:
 			return h
 	return null
+
+
+func popularity_name(value: int) -> String:
+	var out: String = ""
+	for i in mini(popularity_names.size(), popularity_thresholds.size()):
+		if value >= popularity_thresholds[i]:
+			out = popularity_names[i]
+	return out
 
 
 func grade_index(score: float) -> int:

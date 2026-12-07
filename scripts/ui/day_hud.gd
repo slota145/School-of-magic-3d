@@ -3,7 +3,7 @@ extends Label
 ## Napis w rogu ekranu: „Dzień 1 · Rano” (GameState) i pod nim lekcja z planu (next_label).
 
 @export var next_label: Label
-@export var plan_hint: String = "  (Tab – plan)"
+@export var plan_hint: String = "  (Tab – karta ucznia)"
 
 
 func _ready() -> void:

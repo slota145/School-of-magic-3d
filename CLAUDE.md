@@ -32,13 +32,16 @@ mechaniki/designu i nie da się go wykonać bez niego.
   F9 (debug) = następna pora dnia. Test: `test_dormitory.gd`. Testy na scenie dev wyłączają `PlayerBed.start_here`
 - Plan lekcji: `data/game/timetable.tres` (`Timetable` → `TimetableDay` → `ScheduledLesson` z `data/timetable/`),
   w `GameRules.timetable`; `GameState.scheduled_lesson()`, `start_lesson(id)`. Lekcja rusza tylko o swojej porze
-  (`LessonDayLink.lesson_id`, `can_start()`). HUD: `DayHud/NextLesson`; panel `TimetablePanel` (Tab), tablica
-  w pokoju wspólnym `TimetableBoard`. Lekcja eliksirów `scenes/lessons/potion_lesson.tscn` (`PotionLesson` przy
+  (`LessonDayLink.lesson_id`, `can_start()`). HUD: `DayHud/NextLesson`; tablica
+  w pokoju wspólnym `TimetableBoard` (otwiera kartę ucznia na planie). Lekcja eliksirów `scenes/lessons/potion_lesson.tscn` (`PotionLesson` przy
   `BrewingEntry`, jakość = ocena). Test: `test_timetable.gd`
 - Lekcje: `data/lessons/*.tres` (`LessonData`), scena `scenes/lessons/flame_lesson.tscn` (`SpellLesson`, `LessonSeat`,
   `LessonBoard`, `LessonDemo`); siadanie gracza: `PlayerSeating`. Test: `test_spell_lesson.gd`.
   Ocena: `LessonGrader` (pomyłki, płynność = `StrokeRecognizer.last_straightness`, przygotowanie = znane zaklęcie;
   wagi i nagrody w `GameRules`); `LessonDayLink` zapisuje `lesson.last_score` → `GameState.record_grade` (+punkty domu, popularność)
+- Ekran postaci (karta ucznia, Tab = akcja `character_screen`, pauza): `scenes/ui/character_screen.tscn`,
+  skrypty `scripts/ui/character/` (`CharacterScreen` + `CharacterScreenLayout`, `CharacterSidebar`, podgląd 3D
+  `CharacterPreview`, treści zakładek `CharacterTexts`). Opisy popularności: `GameRules.popularity_names`. Test: `test_character_screen.gd`
 - Efekty zaklęć: `SpellData.effect_scene` (sceny w `scenes/spells/`, metoda `setup(spell, caster, aim, origin, target)`), tworzy je `SpellEffectSpawner` gracza; błyski światła: `SpellFlash.spawn()`
 
 ## Konwencje kodu

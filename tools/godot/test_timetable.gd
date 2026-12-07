@@ -53,14 +53,12 @@ func _init() -> void:
 	_check(not paused, "po wyjściu gra bez pauzy")
 	_check(next.text.begins_with("Lekcje skończone"), "HUD wieczorem")
 
-	# panel planu i tablica w dormitorium
-	var panel: TimetablePanel = scene.get_node("TimetablePanel")
+	# tablica w dormitorium otwiera kartę ucznia na planie
+	var screen: CharacterScreen = scene.get_node("CharacterScreen")
 	scene.get_node("Dormitory/CommonRoom/TimetableBoard").zone.interacted.emit()
-	_check(panel.visible, "tablica otwiera plan")
-	var text: String = panel.build_text()
-	_check("Poniedziałek" in text and "dziś" in text and "✓" in text, "panel: dni, dziś, zaliczone")
-	panel.toggle()
-	_check(not panel.visible, "Tab zamyka")
+	_check(screen.visible and screen.tabs.current_tab == CharacterScreen.Tab.PLAN and paused, "tablica otwiera plan (pauza)")
+	screen.close()
+	_check(not screen.visible and not paused, "zamknięcie wznawia grę")
 	_end()
 
 

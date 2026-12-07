@@ -71,7 +71,7 @@ i ukryte księgi uczące zaklęć/receptur przed lekcją → wyższa ocena. Lore
 2. **Dormitorium** z łóżkiem gracza (kit zamku) – start/koniec dnia, podsumowanie przy łóżku.
 3. **Plan zajęć** w danych – zrobione: tydzień Pon–Pt (Zaklęcia – Płomień, Eliksiry – Wywar orzeźwiający), znane zaklęcie = powtórka; HUD, panel (Tab), tablica w dormitorium.
 4. **Ocena lekcji** – zrobione: poprawność 60%, płynność (prostota kresek) 25%, przygotowanie (znane zaklęcie) 15%; eliksiry = jakość mikstury; ocena daje punkty domu i popularność.
-5. **Ekran postaci** – plan, oceny, umiejętności, popularność, dom.
+5. **Ekran postaci** – zrobione: karta ucznia (Tab) – podgląd 3D, dom, popularność z opisem, zakładki Plan · Oceny · Zaklęcia · Mikstury.
 6. Wybór domu na start (proste menu) i nowe kolory szat.
 
 ## 3. System zaklęć

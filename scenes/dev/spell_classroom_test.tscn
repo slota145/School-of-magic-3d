@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/spell_hud.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/lessons/flame_lesson.tscn" id="lesson_flame"]
 [ext_resource type="PackedScene" path="res://scenes/lessons/potion_lesson.tscn" id="lesson_potion"]
-[ext_resource type="PackedScene" path="res://scenes/ui/timetable_panel.tscn" id="timetable_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/character_screen.tscn" id="character_screen"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4"]
 
 [ext_resource type="Script" path="res://scripts/audio/audio_playlist.gd" id="aud_playlist"]
@@ -65,7 +65,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 10.5)
 
 [node name="DayHud" parent="." instance=ExtResource("day_hud")]
 
-[node name="TimetablePanel" parent="." instance=ExtResource("timetable_panel")]
+[node name="CharacterScreen" parent="." instance=ExtResource("character_screen")]
 
 [node name="DevTimeSkip" type="Node" parent="."]
 script = ExtResource("dev_skip")
