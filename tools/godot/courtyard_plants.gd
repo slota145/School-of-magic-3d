@@ -3,6 +3,8 @@ extends RefCounted
 ## Niska trawa (`grass_blades`, gwiazdki z 3 kart) pokrywa cały trawnik; wyższe kępy i kwiaty rosną skupiskami.
 
 const FOLIAGE: Shader = preload("res://shaders/foliage_toon.gdshader")
+const FOLIAGE_SOFT: Shader = preload("res://shaders/foliage_soft.gdshader")
+const SOFT_PRIORITY: int = 120  # > render_priority PostCel (110): rysowane po konturach
 const DIR: String = "res://assets/textures/castle/plants/"
 ## nazwa tekstury -> [wysokość min, max, zakopanie w ziemi (m)]
 const KINDS: Dictionary = {
@@ -119,13 +121,16 @@ func _multimesh(g: Node3D, kind: String, spots: Array) -> void:
 
 
 ## Materiał foliage_toon z kompletem parametrów (headless zapisałby brakujące jako null).
-static func foliage_mat(tex: String, params: Dictionary) -> ShaderMaterial:
+## soft: bez konturów post_cel (przebieg przezroczysty, foliage_soft.gdshader).
+static func foliage_mat(tex: String, params: Dictionary, soft: bool = false) -> ShaderMaterial:
 	var all: Dictionary = {"albedo_color": Color.WHITE, "alpha_cut": 0.5, "wind_strength": 0.08, "wind_speed": 1.6,
 		"wind_dir": Vector2(1.0, 0.4), "shade_threshold": 0.0, "shade_softness": 0.08, "shadow_brightness": 0.0,
 		"fill_light": 0.12, "rim_color": Color(1.0, 0.98, 0.85), "rim_strength": 0.15}
 	all.merge(params, true)
 	var m: ShaderMaterial = ShaderMaterial.new()
-	m.shader = FOLIAGE
+	m.shader = FOLIAGE_SOFT if soft else FOLIAGE
+	if soft:
+		m.render_priority = SOFT_PRIORITY
 	m.set_shader_parameter("albedo_texture", load(tex))
 	for k: String in all:
 		m.set_shader_parameter(k, all[k])
@@ -153,6 +158,6 @@ func _cross_mesh(aspect: float, kind: String) -> ArrayMesh:
 		"albedo_color": Color(0.95, 1.0, 0.85) if kind == "grass_tuft" else Color.WHITE}
 	if kind == "grass_blades":  # cień jak trawnik (toon: fill 0.22), żeby nasada zlewała się z podłożem
 		params.merge({"wind_strength": 0.05, "shadow_brightness": 0.2, "fill_light": 0.22}, true)
-	var m: ShaderMaterial = foliage_mat(DIR + kind + ".png", params)
+	var m: ShaderMaterial = foliage_mat(DIR + kind + ".png", params, true)
 	mesh.surface_set_material(0, m)
 	return mesh

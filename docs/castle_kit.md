@@ -102,7 +102,9 @@ Parter y = −7, otwarta część x −62.6..−8.7, z −41.4..12.0, środek (f
 - Trawa i kwiaty (`courtyard_plants.gd`): niska gęsta trawa `plants/grass_blades.png` (gwiazdki z 3 kart co ~0.5 m po całym
   trawniku, zakopane 8 cm; tekstura z `make_lawn_texture.py`), wyższe kępy i kwiaty – skrzyżowane karty, skupiska; `FoliageScatter` (`scripts/castle/`) buduje MultiMesh
   przy starcie (headless nie zapisuje bufora MultiMesh). Wycinki AI: `plants/grass_tuft`, `flowers_{yellow,peach,violet}`.
-  Shader `shaders/foliage_toon.gdshader`: alpha scissor, cel shading, kołysanie (alfa koloru wierzchołka = siła).
+  Shader `shaders/foliage_toon.gdshader` (liście drzew) i `foliage_soft.gdshader` (rośliny przy ziemi – przebieg przezroczysty
+  bez zapisu głębi, `render_priority` 120 > PostCel 110, więc kontury post_cel ich nie rysują); wspólne ciało
+  `foliage_common.gdshaderinc`: alpha scissor, cel shading, kołysanie (alfa koloru wierzchołka = siła).
 - Fontanna (`courtyard_fountain.gd`): ośmiopłatkowa niecka z pasem świecących run (`assets/textures/fx/fountain_runes.png`,
   `tools/texture/make_fountain_runes.py`), dwie czasze, kryształ, woda `shaders/water_toon.gdshader`, plusk (cząsteczki).
 - Wieża schodowa (−13.3, −7, −39.0): schody kręcone (niewidoczna rampa śrubowa jako kolizja) do przejścia

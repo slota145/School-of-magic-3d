@@ -3,7 +3,7 @@
 [ext_resource type="Shader" path="res://shaders/post_cel.gdshader" id="1"]
 
 [sub_resource type="ShaderMaterial" id="mat"]
-render_priority = 127
+render_priority = 110
 shader = ExtResource("1")
 
 [sub_resource type="QuadMesh" id="quad"]
