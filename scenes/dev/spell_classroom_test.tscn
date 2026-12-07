@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/castle/corridors/courtyard_corridors.tscn" id="corridors"]
 [ext_resource type="PackedScene" path="res://scenes/castle/rooms/potion_classroom.tscn" id="potions"]
 [ext_resource type="PackedScene" path="res://scenes/castle/rooms/dormitory.tscn" id="dorm"]
+[ext_resource type="PackedScene" path="res://scenes/castle/courtyard/courtyard.tscn" id="courtyard"]
 [ext_resource type="PackedScene" path="res://scenes/ui/day_hud.tscn" id="day_hud"]
 [ext_resource type="Script" path="res://scripts/dev/dev_time_skip.gd" id="dev_skip"]
 [ext_resource type="PackedScene" path="res://scenes/npc/placements/spell_classroom_npcs.tscn" id="npc_spells"]
@@ -34,6 +35,8 @@
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -29.4)
 
 [node name="CourtyardCorridors" parent="." instance=ExtResource("corridors")]
+
+[node name="Courtyard" parent="." instance=ExtResource("courtyard")]
 
 [node name="Dormitory" parent="." instance=ExtResource("dorm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.3, 0, -46.8)

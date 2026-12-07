@@ -10,7 +10,8 @@
 
 Północ = góra rysunku.
 
-- **Dziedziniec** – środek zamku, otwarty (bez dachu).
+- **Dziedziniec** – środek zamku, otwarty (bez dachu), poziom niżej (parter, y = −7). Wejście: schody kręcone
+  w wieżyczce przy korytarzu północnym (x −13.3). `scenes/castle/courtyard/courtyard.tscn`.
 - **Pierścień korytarzy** wokół dziedzińca: północny, wschodni (szeroki), południowy i zachodni.
   - **Korytarz zachodni** (po przeciwnej stronie niż sala zaklęć) jest oddzielony od reszty
     pierścienia drzwiami/przejściami na obu końcach – przechodzi w **antresolę Wielkiej sali**.

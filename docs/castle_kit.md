@@ -11,7 +11,7 @@ python3 tools/texture/make_courtyard_textures.py                    # fasada, da
 blender -b -P tools/blender/make_castle_kit.py -- assets/textures/castle assets/models/castle_kit [funkcja ...]
 python3 tools/gltf/fix_degenerate_uv.py assets/models/castle_kit/*.gltf   # ściany z zerowym polem UV -> rzut pudełkowy
 godot --headless --import --path .
-godot --headless -s tools/godot/build_courtyard_view.gd             # → scenes/castle/kit/courtyard_view.tscn
+godot --headless -s tools/godot/build_courtyard.gd                  # → scenes/castle/courtyard/courtyard.tscn
 godot --headless -s tools/godot/build_spell_classroom.gd            # → scenes/castle/rooms/spell_classroom.tscn
 godot --headless -s tools/godot/test_spell_classroom.gd             # test sali
 ```
@@ -30,10 +30,9 @@ albo przenieś układ do skryptu.
 - Ściany pełne mają 3 warianty (`wall`, `wall_b`, `wall_c`) – losuj, żeby się nie powtarzały; `wall_half` = 2 m. `wainscot`/`wainscot_half` = boazeria.
 - `wall_window`: parapet 1.15 m, szczyt łuku ~6.2 m, szyby w romby (`glass_lattice`, półprzezroczyste).
   `wall_window_stained`: to samo okno z witrażem (`stained_glass.png` rozciągnięty na cały otwór).
-- Widok za oknami (zachód): dziedziniec 3D `scenes/castle/kit/courtyard_view.tscn` (bruk, krużganki,
-  dachy, wieże, drzewo, studnia; unshaded z malowanym światłem, bez GI/mgły) – generuje
-  `tools/godot/build_courtyard_view.gd`, tekstury `tools/texture/make_courtyard_textures.py`.
-  Dalej krajobraz `window_backdrop.tscn` (płaski obraz 2:1, `backdrop_view.png`) nad dachami.
+- Za oknami sal i korytarzy (zachód/środek) jest prawdziwy dziedziniec (sekcja niżej) i niebo
+  (`ProceduralSkyMaterial` w `classroom_environment.tres`). Z okien dormitorium (północ) widać krajobraz
+  `window_backdrop.tscn` (`backdrop_view.png`, niebo w obrazie przechodzi w przezroczystość).
   Układ zamku wg szkicu: sala zaklęć we wschodnim skrzydle, okna na dziedziniec, prawa ściana od korytarza.
 - `lectern`: pulpit z otwartą księgą (`book_pages.png` = rozkładówka 1024×640).
 - Ściana (`wall`, `wall_window`, `wall_door`, `wall_door_raised`): początek w lewym-dolnym rogu lica,
@@ -80,6 +79,21 @@ Test: `tools/godot/test_brewing_pour.gd`.
 (układ wg `docs/castle_plan.md`: kwadratowy pierścień – północny za salą eliksirów, południowy, wschodni za salami;
 zachodni to antresola Wielkiej sali – zamknięta). Tekstury malowanych scen (dziedziniec) muszą mieć mipmapy, inaczej migoczą.
 Scena ma własny `LightmapGI` – wypal go w edytorze; po zmianie tylnej ściany sali wypal też jej lightmapę.
+
+## Dziedziniec
+`godot --headless -s tools/godot/build_courtyard.gd` → `scenes/castle/courtyard/courtyard.tscn` (instancja w scenie dev w (0, 0, 0)).
+Parter y = −7, otwarta część x −62.6..−8.7, z −41.4..12.0, środek (fontanna) (−35.65, −7, −14.7).
+- Krużganki pod korytarzami piętra (N, S) i pod salami (E): mur z ostrołukowymi arkadami (`courtyard_meshes.gd` `arcade`),
+  sklepienie `corridor_vault` spłaszczone do 0.81, tylne ściany z kitu z zamkniętymi drzwiami, pochodnie, ławki.
+  Zachód: fasada Wielkiej sali (dwa rzędy `wall_window`, ciemne wnętrze za szybami).
+- Trawnik, pas bruku przy arkadach, ścieżki na krzyż (`stone_floor_rounded`), plac z fontanną, krawężniki;
+  4 drzewa (jedno jesienne), ławki, latarnie, bluszcz (`assets/textures/castle/ivy/`), dachy i dwie wieże w tle.
+- Fontanna (`courtyard_fountain.gd`): ośmiopłatkowa niecka z pasem świecących run (`assets/textures/fx/fountain_runes.png`,
+  `tools/texture/make_fountain_runes.py`), dwie czasze, kryształ, woda `shaders/water_toon.gdshader`, plusk (cząsteczki).
+- Wieża schodowa (−13.3, −7, −39.0): schody kręcone (niewidoczna rampa śrubowa jako kolizja) do przejścia
+  `wall_doorway` w korytarzu północnym (przęsło x −15.3, `STAIR_X` w `build_courtyard_corridors.gd`).
+- Pomocniki: `courtyard_meshes.gd` (bryły obrotowe z płatkami, arkady, mur wieży z otworami, stopnie), `courtyard_props.gd`.
+  Materiały zamienia `ToonMaterialApplier` (bez `grime_height` – liczy się od y = 0). Test: `tools/godot/test_courtyard.gd`.
 
 ## Połączenia z resztą zamku
 Sala ma węzły `Connections/EntranceDoor` (tył, na środku w osi przejścia między ławkami), `Connections/OfficeDoor` (gabinet nad schodami)

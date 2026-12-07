@@ -147,7 +147,9 @@ def backdrop() -> None:
 	a = np.where(forest[..., None], np.array([0.17, 0.3, 0.22]) * (1 + 0.15 * noise(h, w, 3)[..., None]), a)
 	haze = np.clip(1 - np.abs(py / h - 0.66) * 6, 0, 1)[..., None] * 0.25
 	a = a * (1 - haze) + np.array([0.95, 0.88, 0.75]) * haze
-	save("backdrop_view.png", a)
+	fade = np.clip((py / h - 0.28) / 0.16, 0, 1)  # niebo przezroczyste – przechodzi w niebo sceny
+	fade = np.repeat(fade * fade * (3 - 2 * fade), w, 1)[..., None]
+	save("backdrop_view.png", np.concatenate([a, fade], -1))
 
 
 def book_pages() -> None:

@@ -22,6 +22,7 @@ const EAST_BAYS: int = 14
 const EAST_STRETCH: float = (SOUTH_Z - 2.0 - (NORTH_Z + 2.0)) / (4.0 * EAST_BAYS)
 const OFFICE_Z: float = -12.7  # północna ściana sali zaklęć; gabinet do -16.7
 const POTIONS_Z: float = -29.4  # środek sali eliksirów
+const STAIR_X: float = -15.3  # przęsło N z przejściem do wieży schodowej dziedzińca (build_courtyard.gd)
 const DORM_DOOR_X: float = -27.3  # otwarte drzwi z korytarza północnego do dormitorium (build_dormitory.gd)
 const TORCH: String = "res://scenes/castle/kit/torch_lit.tscn"
 const LANTERN: String = "res://scenes/castle/kit/lantern_lit.tscn"
@@ -112,6 +113,8 @@ func _build_ns(g: Node3D, side: float) -> void:
 		var cx: float = x1 if side < 0.0 else x0
 		if is_equal_approx(x0, X_WEST):  # drzwi do zachodniego korytarza (antresola Wielkiej sali)
 			_door(g, Vector3(cx, 0, court_z), court_rot, true, "Antresola Wielkiej sali – zamknięte")
+		elif side < 0.0 and is_equal_approx(x0, STAIR_X):  # otwarte przejście do schodów na dziedziniec
+			_place(g, "wall_doorway", Vector3(cx, 0, court_z), court_rot)
 		elif _has(court_x, x0):
 			_place(g, "wall_window", Vector3(cx, 0, court_z), court_rot)
 		elif is_equal_approx(x0, -11.3):  # styk z murem sali: 2 m + 0.6 m
@@ -243,6 +246,8 @@ func _build_decor(g: Node3D) -> void:
 		var n: bool = i % 2 == 0
 		var face: float = NORTH_Z + 2.0 if n else SOUTH_Z - 2.0
 		var into: float = -1.0 if n else 1.0  # w głąb korytarza
+		if n and is_equal_approx(court_x[i], STAIR_X):
+			continue
 		_place(g, "bench", Vector3(cx, 0, face + into * 0.65), 0)
 		_place(g, sill[i % sill.size()], Vector3(cx + _rng.randf_range(-0.6, 0.6), 1.15, face - into * 0.15), _rng.randf_range(0, 360))
 	# rośliny w narożnikach i przy drzwiach sal, skrzynie, stoliki

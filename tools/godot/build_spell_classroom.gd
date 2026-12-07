@@ -102,9 +102,6 @@ func _build_shell(g: Node3D) -> void:
 			_place(g, "wainscot", Vector3(-W, 0, z), 90)
 		if -z >= -4.0:
 			_place(g, "wainscot", Vector3(W, 0, -z), -90)
-	if not _potions:
-		_place(g, "res://scenes/castle/kit/courtyard_view.tscn", Vector3.ZERO)  # dziedziniec za oknami
-		_place(g, "res://scenes/castle/kit/window_backdrop.tscn", Vector3(-130.0, 40.0, -10.0), 90, 3.0)  # krajobraz nad dachami
 	for c in [Vector3(-W - 0.7, 0, -L), Vector3(W, 0, -L), Vector3(-W - 0.7, 0, L + 0.7), Vector3(W, 0, L + 0.7)]:
 		_place(g, "wall_corner", c)
 	for z in [-8.0, -4.0, 0.0, 4.0, 8.0]:
