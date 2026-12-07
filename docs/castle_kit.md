@@ -94,7 +94,8 @@ Parter y = −7, otwarta część x −62.6..−8.7, z −41.4..12.0, środek (f
 - Pas bruku przy arkadach, ścieżki na krzyż (`stone_floor_rounded`), plac z fontanną, krawężniki; ławki, latarnie,
   bluszcz (`assets/textures/castle/ivy/`), dachy i dwie wieże w tle.
 - Trawnik pofałdowany (`courtyard_terrain.gd`: wzgórki `HILLS` wygaszane przy bruku, ścieżkach, placu i wieży; kolizja trimesh;
-  materiał toon bez rim lightu). `terrain.height(x, z)` stawia drzewa i rośliny.
+  materiał toon bez rim lightu, tekstura z góry `grass_lawn.png` z `tools/texture/make_lawn_texture.py`).
+  `terrain.height(x, z)` stawia drzewa i rośliny; gęstsza trawa przy krawężnikach i pniach.
 - Drzewa (`courtyard_trees.gd`, lista `TREES`): pień i konary jako rury z korzeniami (`plants/bark.png`), korona z kart liści
   (`plants/leaf_cluster.png` z `tools/texture/make_foliage_textures.py`, barwa w materiale) wokół ciemnych brył.
   Style `layered` (piętra „poduszek”) i `oak` (okrągłe kępy), jedno drzewo jesienne.
@@ -120,7 +121,7 @@ i `PlayerSpawn` – do dopinania korytarzy i kolejnych pomieszczeń.
   (sztandary domów z drążkiem i sznurem, alfa), `tapestry_school.png` (gobelin z herbem szkoły – nad kominek Wielkiej sali),
   `trim_gothic_arcade.png` (fryz arkadowy, powtarzalny tylko w poziomie), `wood_planks_dark.png` (stoły, ławy),
   `stone_floor_cracked.png` (nieregularne płyty – hol, krużganki), `stone_floor_rounded.png` (okrągłe kamienie – ścieżki),
-  `water_cartoon.png` (fontanna), `grass_cartoon.png` (trawnik dziedzińca), `ivy/ivy_01..08.png` (pojedyncze pnącza
+  `water_cartoon.png` (fontanna), `grass_cartoon.png` (trawa z boku – nieużywana, na trawniku wyglądała jak naklejki), `ivy/ivy_01..08.png` (pojedyncze pnącza
   do zawieszania na murach, alfa, 1024 px wys.). Książki: `assets/textures/library/books_sheet_{a,b}.png`
   (arkusze okładek i grzbietów, alfa, do pocięcia na atlas regałów), `books_house.png` (podręczniki w barwach domów). Seamless: `make_tileable.py`; tło: `remove_fake_bg.py --mode gray`.
 - Wypukłość: mapy `<tekstura>_normal.png` (np. `stone_wall_normal.png`) robi `tools/images/make_normal_map.py`;

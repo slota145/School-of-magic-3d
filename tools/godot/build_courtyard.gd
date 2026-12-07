@@ -109,17 +109,18 @@ func _build_ground(g: Node3D) -> void:
 		_curb(g, Vector3(x, 0, c.z + 1.5), Vector3(x, 0, Z_S - w))
 
 
-## Trawnik: toon bez rim lightu (na pagórkach pod kątem prześwietlał trawę na biało) i bez obrysu.
+## Trawnik: tekstura z góry (make_lawn_texture.py), toon bez rim lightu (prześwietlał pagórki) i bez obrysu,
+## mocniejsze światło wypełniające (cienie nie czernieją).
 func _lawn_mat() -> ShaderMaterial:
 	var m: ShaderMaterial = ShaderMaterial.new()
 	m.shader = load("res://shaders/toon.gdshader")
-	var t: String = "res://assets/textures/castle/grass_cartoon"
+	var t: String = "res://assets/textures/castle/grass_lawn"
 	var params: Dictionary = {"albedo_texture": load(t + ".png"), "albedo_color": Color.WHITE,
 		"normal_texture": load(t + "_normal.png") if ResourceLoader.exists(t + "_normal.png") else null,
 		"normal_strength": 0.5, "shade_threshold": 0.05, "shade_softness": 0.04, "lit_strength": 1.0,
 		"rim_color": Color.WHITE, "rim_amount": 0.72, "rim_strength": 0.0, "point_light_bands": 3.0,
 		"macro_noise": load("res://assets/textures/castle/macro_noise.png"), "macro_scale": 0.11,
-		"macro_strength": 0.5, "grime_height": 0.0, "grime_strength": 0.0, "vertex_ao_strength": 1.0, "fill_light": 0.12}
+		"macro_strength": 0.3, "grime_height": 0.0, "grime_strength": 0.0, "vertex_ao_strength": 1.0, "fill_light": 0.22}
 	for k: String in params:
 		m.set_shader_parameter(k, params[k])
 	return m
@@ -318,7 +319,7 @@ func _build_garden(g: Node3D) -> void:
 		var q: Vector2 = t[1]
 		trees.tree(g, t[0], Vector3(q.x, terrain.height(q.x, q.y) - 0.05, q.y), t[2], t[3], t[4])
 		avoid.append([q, 0.9 * t[2]])
-	Plants.new(p, terrain, avoid).scatter(b.group("Plants", g), 260, 46)
+	Plants.new(p, terrain, avoid).scatter(b.group("Plants", g), 220, 46, 700)
 	for k in 4:
 		p.bench_on_circle(g, c, 7.3, PI * 0.25 + k * PI * 0.5)
 	for k in 4:

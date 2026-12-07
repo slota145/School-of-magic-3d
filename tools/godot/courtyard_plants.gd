@@ -25,7 +25,7 @@ func _init(props: RefCounted, ground: RefCounted, avoid_spots: Array) -> void:
 	avoid = avoid_spots
 
 
-func scatter(g: Node3D, grass: int, patches: int) -> void:
+func scatter(g: Node3D, grass: int, patches: int, edge: int = 0) -> void:
 	var spots: Dictionary = {}
 	for kind: String in KINDS:
 		spots[kind] = []
@@ -35,6 +35,7 @@ func scatter(g: Node3D, grass: int, patches: int) -> void:
 			var q: Vector2 = c + Vector2(rng.randfn(0, 0.45), rng.randfn(0, 0.45))
 			if _ok(q, 0.15):
 				spots["grass_tuft"].append(q)
+	spots["grass_tuft"].append_array(_edge_spots(edge))
 	var flowers: Array = KINDS.keys().slice(1)
 	for i in patches:
 		var c: Vector2 = _random_spot(1.0)
@@ -47,6 +48,24 @@ func scatter(g: Node3D, grass: int, patches: int) -> void:
 				spots[kind].append(q)
 	for kind: String in spots:
 		_multimesh(g, kind, spots[kind])
+
+
+## Gęstsza trawa przy krawężnikach (pas tuż za brukiem) i wokół pni – zakrywa styki.
+func _edge_spots(count: int) -> Array:
+	var out: Array = []
+	var r: Rect2 = terrain.rect
+	for attempt in count * 25:
+		if out.size() >= count:
+			break
+		var q: Vector2 = Vector2(rng.randf_range(r.position.x, r.end.x), rng.randf_range(r.position.y, r.end.y))
+		var d: float = terrain.flat_distance(q.x, q.y)
+		var near: bool = d > 0.08 and d < 0.7
+		for a: Array in avoid:
+			var t: float = q.distance_to(a[0]) - a[1]
+			near = near or (t > 0.0 and t < 0.9 and d > 0.08)
+		if near and _ok(q, 0.08):
+			out.append(q)
+	return out
 
 
 func _random_spot(margin: float) -> Vector2:
@@ -114,6 +133,7 @@ func _cross_mesh(aspect: float, kind: String) -> ArrayMesh:
 				st.add_vertex(vs[i][0])
 	var mesh: ArrayMesh = st.commit()
 	var m: ShaderMaterial = foliage_mat(DIR + kind + ".png", {"alpha_cut": 0.4, "wind_strength": 0.1,
-		"shadow_brightness": 0.5, "rim_strength": 0.0})
+		"shadow_brightness": 0.5, "rim_strength": 0.0,
+		"albedo_color": Color(0.95, 1.0, 0.85) if kind == "grass_tuft" else Color.WHITE})
 	mesh.surface_set_material(0, m)
 	return mesh
