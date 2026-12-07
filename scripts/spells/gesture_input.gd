@@ -6,6 +6,8 @@ extends Node
 signal gesture_started
 signal gesture_point_added(point: Vector2)
 signal gesture_split
+## Tuż przed gesture_finished: prostota kresek gestu 0..1 (StrokeRecognizer.last_straightness).
+signal gesture_measured(straightness: float)
 signal gesture_finished(directions: PackedStringArray)
 signal gesture_cancelled
 
@@ -89,7 +91,9 @@ func _begin() -> void:
 
 func _finish() -> void:
 	_active = false
-	gesture_finished.emit(_recognizer.finish())
+	var directions: PackedStringArray = _recognizer.finish()
+	gesture_measured.emit(_recognizer.last_straightness)
+	gesture_finished.emit(directions)
 
 
 func _cancel() -> void:

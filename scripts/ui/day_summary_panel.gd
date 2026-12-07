@@ -11,7 +11,6 @@ signal cancelled
 @export var sleep_button: Button
 @export var cancel_button: Button
 @export_dir var spells_dir: String = "res://data/spells"
-@export_dir var lessons_dir: String = "res://data/lessons"
 @export var up_color: Color = Color(0.55, 0.9, 0.55)
 @export var down_color: Color = Color(0.95, 0.5, 0.45)
 
@@ -39,7 +38,7 @@ func describe(s: DaySummary, rules: GameRules) -> String:
 	if s.grades.is_empty():
 		lines.append("  brak ocen")
 	for g in s.grades:
-		lines.append("  %s – %s" % [_lesson_name(g.lesson), rules.grade_name(g.score)])
+		lines.append("  %s: %s" % [_lesson_name(g.lesson, rules), rules.grade_name(g.score)])
 	lines.append("")
 	lines.append("[b]Punkty domu:[/b] %d %s" % [s.house_points, _delta(s.house_points_delta)])
 	lines.append("[b]Popularność:[/b] %d %s" % [s.popularity, _delta(s.popularity_delta)])
@@ -65,13 +64,9 @@ func _spell_name(id: StringName) -> String:
 	return String(id)
 
 
-func _lesson_name(id: Variant) -> String:
-	var path: String = lessons_dir.path_join(String(id) + ".tres")
-	if ResourceLoader.exists(path):
-		var data: LessonData = load(path) as LessonData
-		if data and data.spell:
-			return "Lekcja: %s" % data.spell.display_name
-	return String(id)
+func _lesson_name(id: Variant, rules: GameRules) -> String:
+	var l: ScheduledLesson = rules.timetable.find(StringName(id)) if rules.timetable else null
+	return l.label() if l else String(id)
 
 
 func _close(sleep: bool) -> void:

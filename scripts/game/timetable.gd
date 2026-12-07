@@ -19,3 +19,12 @@ func lesson_at(day: int, slot: int) -> ScheduledLesson:
 	if d == null or slot < 0 or slot >= d.lessons.size():
 		return null
 	return d.lessons[slot]
+
+
+## Pozycja planu o danym id (pierwsze wystąpienie); null = brak.
+func find(id: StringName) -> ScheduledLesson:
+	for d in days:
+		for l in d.lessons:
+			if l.id == id:
+				return l
+	return null

@@ -23,6 +23,17 @@ func _init() -> void:
 	_case("mały ogonek ignorowany", [["E", 150], ["N", 15]], "E")
 	_case_split("pauza: E, E", [["E", 120]], [["E", 120]], "E,E")
 	_case("bez ruchu", [], "")
+	# prostota kresek (płynność na lekcji)
+	var clean: float = _straightness([["E", 240], ["S", 240]])
+	var skew: float = _straightness([["E", 240, 18], ["S", 240, 18]])
+	_check_bool("prosty gest > 0.85 (%.2f)" % clean, clean > 0.85)
+	_check_bool("krzywy kąt obniża prostotę (%.2f < %.2f)" % [skew, clean], skew < clean - 0.2)
+	var r: StrokeRecognizer = StrokeRecognizer.new()
+	r.begin()
+	for i in 60:  # falująca kreska w prawo
+		r.add_point(Vector2(i * 4.0, sin(i * 0.35) * 14.0))
+	r.finish()
+	_check_bool("falowanie obniża prostotę (%.2f)" % r.last_straightness, r.last_straightness < clean - 0.15)
 	print("STROKE_TESTS ", "OK" if _fails == 0 else "FAILED %d" % _fails)
 	quit(1 if _fails else 0)
 
@@ -46,6 +57,21 @@ func _path(strokes: Array, start: Vector2) -> PackedVector2Array:
 			n += 1
 		out.append(acc / n + Vector2(_rng.randf_range(-2, 2), _rng.randf_range(-2, 2)))
 	return out
+
+
+func _straightness(strokes: Array) -> float:
+	var r: StrokeRecognizer = StrokeRecognizer.new()
+	r.begin()
+	for p in _path(strokes, Vector2.ZERO):
+		r.add_point(p)
+	r.finish()
+	return r.last_straightness
+
+
+func _check_bool(name: String, ok: bool) -> void:
+	if not ok:
+		_fails += 1
+		print("FAIL ", name)
 
 
 func _case(name: String, strokes: Array, expected: String) -> void:

@@ -149,6 +149,7 @@ skeleton = NodePath("../StudentModel/Model/Skeleton/GeneralSkeleton")
 [connection signal="jumped" from="." to="PlayerSfx" method="on_jumped"]
 [connection signal="damaged" from="Health" to="PlayerSfx" method="on_damaged"]
 [connection signal="target_hit" from="SpellTargeting" to="SpellSfx" method="on_target_hit"]
+[connection signal="gesture_measured" from="GestureInput" to="SpellCaster" method="on_gesture_measured"]
 [connection signal="gesture_finished" from="GestureInput" to="SpellCaster" method="on_gesture_finished"]
 [connection signal="spell_cast" from="SpellCaster" to="SpellTargeting" method="on_spell_cast"]
 [connection signal="lock_changed" from="SpellCaster" to="GestureInput" method="set_blocked"]

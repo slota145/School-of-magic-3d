@@ -2,7 +2,7 @@ class_name LessonDayLink
 extends Node
 ## Łączy lekcję (węzeł z sygnałami lesson_started / lesson_completed / lesson_aborted) z dniem
 ## (GameState) i planem: lekcja rusza tylko o swojej porze; ukończenie przesuwa dzień dalej,
-## przerwanie wraca do pory sprzed lekcji.
+## przerwanie wraca do pory sprzed lekcji. Po ukończeniu zapisuje ocenę (`lesson.last_score`).
 
 @export var lesson: Node
 ## Id pozycji planu (ScheduledLesson.id) tej lekcji.
@@ -45,4 +45,7 @@ func _on_ended(_data: Resource, completed: bool) -> void:
 	if not _active:
 		return
 	_active = false
-	get_node(^"/root/GameState").finish_lesson(completed)
+	var state: Node = get_node(^"/root/GameState")
+	if completed and "last_score" in lesson:
+		state.record_grade(lesson_id, lesson.last_score)
+	state.finish_lesson(completed)

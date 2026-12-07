@@ -85,6 +85,14 @@ func _test_lesson() -> void:
 	_check(known.knows(&"plomien"), "płomień nauczony")
 	_check(state.cycle.phase == DayCycle.Phase.AFTERNOON, "po lekcji 1 popołudnie (GameState)")
 	_check(lesson.hud.counter_label.text.contains("3 / 3"), "licznik 3/3")
+	var g: Array[Dictionary] = state.grades_of_day(1)
+	_check(g.size() == 1 and g[0].lesson == &"plomien_lesson", "ocena lekcji zapisana")
+	_check(is_equal_approx(lesson.last_score, 0.7), "1 pomyłka, płynnie, bez przygotowania = 0.7 (%.2f)" % lesson.last_score)
+	_check("Dobry" in lesson.hud.info_label.text and "pomyłki: 1" in lesson.hud.info_label.text, "rozbicie oceny w pasku (%s)" % lesson.hud.info_label.text)
+	_check(state.popularity == 1, "nagroda: popularność za Dobry")
+	var grader: LessonGrader = LessonGrader.new(state.rules, true)
+	grader.add_sample(0.95)
+	_check(state.rules.grade_name(grader.score(0, 3)) == "Wybitny", "powtórka bez pomyłek = Wybitny")
 	var puffs: int = 0
 	for n in scene.get_children():
 		if n is FlamePuff:

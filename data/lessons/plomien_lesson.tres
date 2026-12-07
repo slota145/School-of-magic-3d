@@ -12,5 +12,5 @@ demo_line = "Patrz na świecę na moim biurku."
 practice_line = "Teraz ty. Wyciągnij różdżkę i narysuj gest trzy razy."
 praise_lines = Array[String](["Dobrze! Jeszcze raz.", "Ładnie. Czuję ciepło aż tutaj.", "Tak jest! Następny."])
 hint_lines = Array[String](["Prawie. Kreska nr {n} ma iść {dir}.", "Nie tak. Popatrz na tablicę: kreska nr {n} – {dir}.", "Spokojnie. Gest ma {count} kreski, kreska nr {n} idzie {dir}."])
-done_line = "Doskonale! Płomień jest twój. Używaj go ostrożnie."
+done_line = "Płomień jest twój – używaj go ostrożnie. Ocena: {grade}."
 known_line = "Płomień już znasz – powtórka! Narysuj gest z tablicy, a zaklęcie nabierze mocy."

@@ -47,8 +47,8 @@ func _init() -> void:
 		_end()
 		return
 	var text: String = panel.body_label.text
-	_check("Lekcja: Płomień – Wybitny" in text, "ocena w podsumowaniu")
-	_check("Popularność:[/b] 5" in text and "(+5)" in text, "popularność z deltą")
+	_check("Zaklęcia – Płomień: Wybitny" in text, "ocena w podsumowaniu")
+	_check("Popularność:[/b] 7" in text and "(+7)" in text, "popularność z deltą")
 	_check("Punkty domu:[/b] 10" in text, "punkty domu")
 	_check("Nowe zaklęcia:[/b] Płomień" in text, "nowe zaklęcie")
 

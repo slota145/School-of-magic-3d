@@ -83,10 +83,16 @@ func add_popularity(delta: int) -> void:
 	save()
 
 
+## Zapis oceny i nagrody za nią (GameRules.grade_house_points / grade_popularity).
 func record_grade(lesson_id: StringName, score: float) -> Dictionary:
 	var record: Dictionary = {"day": cycle.day, "lesson": lesson_id, "score": clampf(score, 0.0, 1.0)}
 	grades.append(record)
 	grade_recorded.emit(record)
+	var i: int = rules.grade_index(record.score)
+	if house_id != &"" and i >= 0 and i < rules.grade_house_points.size():
+		add_house_points(house_id, rules.grade_house_points[i])
+	if i >= 0 and i < rules.grade_popularity.size() and rules.grade_popularity[i] != 0:
+		add_popularity(rules.grade_popularity[i])
 	save()
 	return record
 

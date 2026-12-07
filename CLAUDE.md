@@ -36,7 +36,9 @@ mechaniki/designu i nie da się go wykonać bez niego.
   w pokoju wspólnym `TimetableBoard`. Lekcja eliksirów `scenes/lessons/potion_lesson.tscn` (`PotionLesson` przy
   `BrewingEntry`, jakość = ocena). Test: `test_timetable.gd`
 - Lekcje: `data/lessons/*.tres` (`LessonData`), scena `scenes/lessons/flame_lesson.tscn` (`SpellLesson`, `LessonSeat`,
-  `LessonBoard`, `LessonDemo`); siadanie gracza: `PlayerSeating`. Test: `test_spell_lesson.gd`
+  `LessonBoard`, `LessonDemo`); siadanie gracza: `PlayerSeating`. Test: `test_spell_lesson.gd`.
+  Ocena: `LessonGrader` (pomyłki, płynność = `StrokeRecognizer.last_straightness`, przygotowanie = znane zaklęcie;
+  wagi i nagrody w `GameRules`); `LessonDayLink` zapisuje `lesson.last_score` → `GameState.record_grade` (+punkty domu, popularność)
 - Efekty zaklęć: `SpellData.effect_scene` (sceny w `scenes/spells/`, metoda `setup(spell, caster, aim, origin, target)`), tworzy je `SpellEffectSpawner` gracza; błyski światła: `SpellFlash.spawn()`
 
 ## Konwencje kodu

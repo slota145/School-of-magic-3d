@@ -13,7 +13,8 @@ extends Resource
 @export var praise_lines: Array[String] = []
 ## Po pomyłce; %s = poprawna sekwencja słownie.
 @export var hint_lines: Array[String] = []
-@export var done_line: String = "Doskonale! Zaklęcie jest twoje."
+## Na koniec; {grade} = nazwa oceny.
+@export var done_line: String = "Koniec ćwiczeń. Ocena: {grade}."
 ## Gdy gracz już zna zaklęcie – lekcja jest powtórką (od razu ćwiczenia).
 @export var known_line: String = "Powtórka! Pokaż, że pamiętasz gest."
 ## Czas wyświetlania dymka nauczyciela na znak (s) + stała część.

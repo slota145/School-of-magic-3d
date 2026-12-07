@@ -13,6 +13,7 @@ signal lock_changed(locked: bool)
 @export var require_known: bool = true
 
 var spell_book: SpellBook
+var last_straightness: float = 1.0
 
 var _lock_timer: Timer
 var _temporary: Dictionary = {}  # StringName -> true
@@ -25,6 +26,11 @@ func _ready() -> void:
 	_lock_timer.ignore_time_scale = true
 	_lock_timer.timeout.connect(func() -> void: lock_changed.emit(false))
 	add_child(_lock_timer)
+
+
+## Prostota kresek ostatniego gestu (GestureInput.gesture_measured) – ocena płynności na lekcji.
+func on_gesture_measured(straightness: float) -> void:
+	last_straightness = straightness
 
 
 func on_gesture_finished(directions: PackedStringArray) -> void:

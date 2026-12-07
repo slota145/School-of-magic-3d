@@ -16,6 +16,9 @@ signal lesson_aborted(recipe: PotionRecipe)
 @export var intro_line: String = "Dziś warzymy {potion}. Postępujcie według księgi."
 @export var done_line: String = "{potion} gotowy – ocena: {grade}. Możesz wyjść (Esc)."
 
+## Jakość mikstury z ukończonej lekcji (LessonDayLink zapisuje ją jako ocenę).
+var last_score: float = 0.0
+
 var _active: bool = false
 var _done: bool = false
 var _free_prompt: String
@@ -61,10 +64,10 @@ func _on_brewed(brewed: PotionRecipe, quality: float) -> void:
 	if not _active or _done or brewed != recipe:
 		return
 	_done = true
+	last_score = quality
 	var grade: String = ""
 	var state: Node = get_node_or_null(^"/root/GameState")
 	if state:
-		state.record_grade(day_link.lesson_id, quality)
 		grade = state.rules.grade_name(quality)
 	hud.say(done_line.format({"potion": recipe.display_name, "grade": grade}))
 	hud.set_info("Lekcja zaliczona • Esc – wyjdź")

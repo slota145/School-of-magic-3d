@@ -11,6 +11,17 @@ extends Resource
 ## Nazwy ocen od najwyższej; próg = minimalny wynik (0..1) dla oceny o tym samym indeksie.
 @export var grade_names: PackedStringArray = ["Wybitny", "Dobry", "Zadowalający", "Słaby"]
 @export var grade_thresholds: PackedFloat32Array = [0.9, 0.7, 0.5, 0.0]
+## Nagrody za ocenę (indeks jak grade_names): punkty domu gracza i popularność.
+@export var grade_house_points: PackedInt32Array = [10, 5, 2, 0]
+@export var grade_popularity: PackedInt32Array = [2, 1, 0, -1]
+@export_group("Ocena lekcji zaklęć")
+## Wagi składowych (suma 1): poprawność (pomyłki), płynność (prostota kresek), przygotowanie.
+@export var weight_accuracy: float = 0.6
+@export var weight_fluency: float = 0.25
+@export var weight_preparation: float = 0.15
+## Prostota kresek mapowana liniowo: poniżej min = 0, od max = pełna płynność.
+@export var fluency_min: float = 0.55
+@export var fluency_max: float = 0.9
 
 
 func find_house(id: StringName) -> HouseData:
@@ -20,8 +31,13 @@ func find_house(id: StringName) -> HouseData:
 	return null
 
 
-func grade_name(score: float) -> String:
+func grade_index(score: float) -> int:
 	for i in mini(grade_names.size(), grade_thresholds.size()):
 		if score >= grade_thresholds[i]:
-			return grade_names[i]
-	return grade_names[grade_names.size() - 1] if not grade_names.is_empty() else ""
+			return i
+	return grade_names.size() - 1
+
+
+func grade_name(score: float) -> String:
+	var i: int = grade_index(score)
+	return grade_names[i] if i >= 0 else ""

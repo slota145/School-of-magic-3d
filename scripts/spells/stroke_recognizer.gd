@@ -10,6 +10,10 @@ const DIRECTIONS: PackedStringArray = ["E", "NE", "N", "NW", "W", "SW", "S", "SE
 var min_stroke_length: float = 40.0
 var simplify_ratio: float = 0.12  # epsilon RDP jako ułamek rozmiaru gestu
 var min_simplify: float = 10.0
+## Odchylenie od prostej (ułamek długości kreski), przy którym prostota spada do 0.
+var max_wobble: float = 0.25
+## Prostota ostatniego gestu 0..1 (równość kresek i trafienie w kąt 45°) – „płynność” na lekcji.
+var last_straightness: float = 1.0
 
 var _parts: Array[PackedVector2Array] = []
 
@@ -32,18 +36,36 @@ func split() -> void:
 func finish() -> PackedStringArray:
 	var epsilon: float = maxf(min_simplify, _gesture_size() * simplify_ratio)
 	var result: PackedStringArray = []
+	var score_sum: float = 0.0
+	var length_sum: float = 0.0
 	for part in _parts:
-		var points: PackedVector2Array = simplify(part, epsilon)
+		var idx: PackedInt32Array = simplify_indices(part, epsilon)
 		var part_dirs: PackedStringArray = []
-		for i in points.size() - 1:
-			var segment: Vector2 = points[i + 1] - points[i]
+		for i in idx.size() - 1:
+			var segment: Vector2 = part[idx[i + 1]] - part[idx[i]]
 			if segment.length() < min_stroke_length:
 				continue
+			score_sum += _segment_straightness(part, idx[i], idx[i + 1]) * segment.length()
+			length_sum += segment.length()
 			var dir: String = direction_of(segment)
 			if part_dirs.is_empty() or part_dirs[-1] != dir:
 				part_dirs.append(dir)
 		result.append_array(part_dirs)
+	last_straightness = score_sum / length_sum if length_sum > 0.0 else 1.0
 	return result
+
+
+## Prostota kreski a..b: połowa za brak „falowania”, połowa za trafienie w kierunek co 45°.
+func _segment_straightness(points: PackedVector2Array, a: int, b: int) -> float:
+	var length: float = points[a].distance_to(points[b])
+	var dev: float = 0.0
+	for i in range(a + 1, b):
+		dev = maxf(dev, _dist_to_segment(points[i], points[a], points[b]))
+	var wobble: float = clampf(1.0 - dev / (length * max_wobble), 0.0, 1.0)
+	var v: Vector2 = points[b] - points[a]
+	var angle: float = atan2(-v.y, v.x)
+	var off: float = absf(angle - roundf(angle / (PI / 4.0)) * (PI / 4.0)) / (PI / 8.0)
+	return 0.5 * wobble + 0.5 * (1.0 - clampf(off, 0.0, 1.0))
 
 
 static func direction_of(v: Vector2) -> String:
@@ -53,8 +75,19 @@ static func direction_of(v: Vector2) -> String:
 
 ## Ramer-Douglas-Peucker (iteracyjnie).
 static func simplify(points: PackedVector2Array, epsilon: float) -> PackedVector2Array:
+	var out: PackedVector2Array = []
+	for i in simplify_indices(points, epsilon):
+		out.append(points[i])
+	return out
+
+
+## RDP: indeksy zachowanych punktów (rosnąco).
+static func simplify_indices(points: PackedVector2Array, epsilon: float) -> PackedInt32Array:
+	var out: PackedInt32Array = []
 	if points.size() < 3:
-		return points
+		for i in points.size():
+			out.append(i)
+		return out
 	var keep: Array[bool] = []
 	keep.resize(points.size())
 	keep.fill(false)
@@ -74,10 +107,9 @@ static func simplify(points: PackedVector2Array, epsilon: float) -> PackedVector
 			keep[best] = true
 			stack.append(Vector2i(r.x, best))
 			stack.append(Vector2i(best, r.y))
-	var out: PackedVector2Array = []
 	for i in points.size():
 		if keep[i]:
-			out.append(points[i])
+			out.append(i)
 	return out
 
 

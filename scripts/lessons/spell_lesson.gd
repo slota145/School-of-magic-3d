@@ -24,8 +24,12 @@ const DIRECTION_WORDS: Dictionary = {
 @export var demo_pause: float = 1.8
 @export var done_animation: StringName = &"gestures/happy_hand_gesture"
 
+## Wynik ostatniej ukończonej lekcji 0..1 (LessonDayLink zapisuje go jako ocenę).
+var last_score: float = 0.0
+
 var _seating: PlayerSeating
 var _session: LessonSession
+var _grader: LessonGrader
 var _run_id: int = 0  # zmiana unieważnia trwający przebieg (wstanie z ławki)
 
 
@@ -50,9 +54,12 @@ func _run(id: int) -> void:
 		_say(day_link.refusal_text())
 		return
 	var known: Node = get_node_or_null(^"/root/KnownSpells")
+	var prepared: bool = known != null and known.knows(spell.id)
+	var state: Node = get_node_or_null(^"/root/GameState")
+	_grader = LessonGrader.new(state.rules if state else null, prepared)
 	hud.open("Lekcja: %s" % spell.display_name)
 	lesson_started.emit(lesson)
-	if known and known.knows(spell.id):  # powtórka: od razu ćwiczenia
+	if prepared:  # powtórka: od razu ćwiczenia
 		board.show_spell(spell)
 		_start_practice(spell)
 		_say(lesson.known_line)
@@ -94,7 +101,8 @@ func _stop_practice() -> void:
 
 
 func _on_spell_cast(spell: SpellData) -> void:
-	_session.submit(spell.sequence)
+	if _session.submit(spell.sequence):
+		_grader.add_sample(_seating.caster.last_straightness)
 
 
 func _on_progress(count: int, needed: int) -> void:
@@ -117,12 +125,12 @@ func _on_attempt_failed(directions: PackedStringArray) -> void:
 func _on_completed() -> void:
 	_stop_practice()
 	var known: Node = get_node_or_null(^"/root/KnownSpells")
-	var review: bool = known != null and known.knows(lesson.spell.id)
 	if known:
 		known.learn(lesson.spell.id)
-	_say(lesson.done_line)
+	last_score = _grader.score(_session.mistakes, _session.needed)
+	_say(lesson.done_line.format({"grade": _grader.rules.grade_name(last_score)}))
 	_teacher().perform(done_animation)
-	hud.set_info(("Powtórka zaliczona: %s. Esc – wstań" if review else "Nauczono: %s! Esc – wstań") % lesson.spell.display_name)
+	hud.set_info(_grader.summary(_session.mistakes, _session.needed) + " • Esc – wstań")
 	lesson_completed.emit(lesson)
 
 
