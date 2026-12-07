@@ -74,8 +74,9 @@ func _build_outer(g: Node3D) -> void:
 	_b.place(g, "res://scenes/castle/kit/window_backdrop.tscn", Vector3(0, 22.0, NORTH - 150.0), 0, Vector3.ONE * 2.2)
 	for c in [Vector3(-W - 0.7, 0, NORTH), Vector3(W, 0, NORTH)]:
 		_b.place(g, "wall_corner", c)
-	for x in [8.0, 4.0, -4.0]:  # boazeria na murze korytarza (od strony pokoju)
-		_b.place(g, "wainscot", Vector3(x, 0, 0), 180)
+	# boazeria na murze korytarza (od strony pokoju; rot 180 biegnie w -x), przerwa na drzwi x -2..2
+	for e in [["wainscot", 8.0], ["wainscot_half", 4.0], ["wainscot_half", -2.0], ["wainscot", -4.0]]:
+		_b.place(g, e[0], Vector3(e[1], 0, 0), 180)
 	for ix in 4:
 		for iz in 7:
 			_b.place(g, "floor_wood", Vector3(-W + ix * 4.0, 0, -iz * 4.0), 0, Vector3(1, 1, 0.175 if iz == 6 else 1.0))
