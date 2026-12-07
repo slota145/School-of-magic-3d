@@ -10,12 +10,21 @@ const LANTERN: String = KIT_SCENES + "lantern_short_lit.tscn"
 const CHANDELIER: String = KIT_SCENES + "chandelier_short_lit.tscn"
 const FH: float = 3.7
 const UP_CEIL: float = 7.05
+## Swobodne ustawienie ruchomych mebli: [przesunięcie w m, obrót w stopniach] – żeby nie stały „od linijki”.
+const LOOSE: Dictionary = {
+	"chair": [0.16, 24.0], "pouf": [0.14, 40.0], "armchair": [0.12, 16.0], "sofa": [0.08, 7.0],
+	"round_table": [0.06, 40.0], "game_table": [0.06, 10.0], "side_table": [0.06, 25.0], "chest": [0.05, 8.0],
+	"floor_cushions": [0.08, 25.0], "log_basket": [0.05, 30.0], "book_stack": [0.02, 25.0], "book_open": [0.02, 15.0],
+	"rug_square": [0.05, 3.0], "desk": [0.03, 2.5], "globe": [0.03, 40.0], "scroll_basket": [0.04, 30.0], "dresser": [0.02, 1.5],
+}
 
 var _b: RefCounted
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _init(builder: RefCounted) -> void:
 	_b = builder
+	_rng.seed = 7
 
 
 func build() -> void:
@@ -27,6 +36,11 @@ func build() -> void:
 
 
 func _p(g: Node, res: String, x: float, y: float, z: float, rot: float = 0.0, sc: Vector3 = Vector3.ONE) -> Node3D:
+	if LOOSE.has(res):
+		var j: Array = LOOSE[res]
+		x += _rng.randf_range(-j[0], j[0])
+		z += _rng.randf_range(-j[0], j[0])
+		rot += _rng.randf_range(-j[1], j[1])
 	return _b.place(g, res, Vector3(x, y, z), rot, sc)
 
 
