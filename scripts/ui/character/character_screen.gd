@@ -1,17 +1,19 @@
 class_name CharacterScreen
 extends CanvasLayer
 ## Ekran postaci (Tab): z lewej podgląd i statystyki (CharacterSidebar), z prawej zakładki
-## Plan · Oceny · Zaklęcia · Mikstury (CharacterTexts). Gra stoi na pauzie, kursor widoczny.
+## Plan · Oceny · Zaklęcia (CharacterTexts) · Ekwipunek (InventoryGrid, też klawisz I). Gra stoi na pauzie, kursor widoczny.
 ## Otwierają go też tablice planu (grupa "character_screen", open_tab).
 
 signal opened
 signal closed
 
-enum Tab { PLAN, GRADES, SPELLS, POTIONS }
+enum Tab { PLAN, GRADES, SPELLS, INVENTORY }
 
-const TAB_NAMES: PackedStringArray = ["Plan lekcji", "Oceny", "Zaklęcia", "Mikstury"]
+const TAB_NAMES: PackedStringArray = ["Plan lekcji", "Oceny", "Zaklęcia", "Ekwipunek"]
 
 @export var toggle_action: StringName = &"character_screen"
+## Otwiera od razu ekwipunek (ponownie – zamyka).
+@export var inventory_action: StringName = &"inventory"
 @export var panel_size: Vector2 = Vector2(1000, 600)
 @export var bg_color: Color = Color(0.09, 0.07, 0.06, 0.95)
 @export var border_color: Color = Color(0.78, 0.62, 0.36)
@@ -19,6 +21,7 @@ const TAB_NAMES: PackedStringArray = ["Plan lekcji", "Oceny", "Zaklęcia", "Miks
 
 var tabs: TabContainer
 var sidebar: CharacterSidebar
+var inventory_grid: InventoryGrid
 
 var _pages: Array[RichTextLabel] = []
 var _mouse_mode: Input.MouseMode = Input.MOUSE_MODE_CAPTURED
@@ -81,7 +84,7 @@ func refresh() -> void:
 	_pages[Tab.GRADES].text = CharacterTexts.grades(state.grades, state.rules)
 	_pages[Tab.SPELLS].text = CharacterTexts.spells(SpellBook.from_dir(spells_dir),
 		func(id: StringName) -> bool: return known == null or known.knows(id))
-	_pages[Tab.POTIONS].text = CharacterTexts.potions(potions)
+	inventory_grid.refresh(potions)
 
 
 func add_page(page: RichTextLabel) -> void:
@@ -91,6 +94,12 @@ func add_page(page: RichTextLabel) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(toggle_action):
 		toggle()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(inventory_action):
+		if visible and tabs.current_tab == Tab.INVENTORY:
+			close()
+		else:
+			open_tab(Tab.INVENTORY)
 		get_viewport().set_input_as_handled()
 	elif visible and event.is_action_pressed(&"pause"):
 		close()

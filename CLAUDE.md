@@ -41,7 +41,8 @@ mechaniki/designu i nie da się go wykonać bez niego.
   wagi i nagrody w `GameRules`); `LessonDayLink` zapisuje `lesson.last_score` → `GameState.record_grade` (+punkty domu, popularność)
 - Ekran postaci (karta ucznia, Tab = akcja `character_screen`, pauza): `scenes/ui/character_screen.tscn`,
   skrypty `scripts/ui/character/` (`CharacterScreen` + `CharacterScreenLayout`, `CharacterSidebar`, podgląd 3D
-  `CharacterPreview`, treści zakładek `CharacterTexts`). Opisy popularności: `GameRules.popularity_names`. Test: `test_character_screen.gd`
+  `CharacterPreview`, treści zakładek `CharacterTexts`). Zakładka Ekwipunek (klawisz I = akcja `inventory`): siatka `InventoryGrid`
+  → `InventorySlot` (ikonka, liczba, dymek z nazwą i jakościami mikstur); ikony `PotionRecipe.icon` (`assets/textures/ui/icons/`). Opisy popularności: `GameRules.popularity_names`. Test: `test_character_screen.gd`
 - Efekty zaklęć: `SpellData.effect_scene` (sceny w `scenes/spells/`, metoda `setup(spell, caster, aim, origin, target)`), tworzy je `SpellEffectSpawner` gracza; błyski światła: `SpellFlash.spawn()`
 
 ## Konwencje kodu

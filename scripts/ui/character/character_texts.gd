@@ -65,19 +65,6 @@ static func spells(book: SpellBook, known: Callable) -> String:
 	return out
 
 
-static func potions(items: Array[Dictionary]) -> String:
-	if items.is_empty():
-		return "[color=%s]Pusto – uwarz coś w sali eliksirów.[/color]" % DIM
-	var groups: Dictionary = {}  # name -> [count, best]
-	for p in items:
-		var g: Array = groups.get(p.name, [0, 0.0])
-		groups[p.name] = [g[0] + 1, maxf(g[1], p.quality)]
-	var out: String = ""
-	for n in groups:
-		out += "[b]%s[/b] ×%d   [color=%s]najlepsza: %s[/color]\n" % [n, groups[n][0], DIM, PotionGrade.describe(groups[n][1])]
-	return out
-
-
 static func _spells_word(n: int) -> String:
 	if n == 1:
 		return "zaklęcie"

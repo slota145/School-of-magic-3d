@@ -41,7 +41,16 @@ static func build(screen: CharacterScreen) -> void:
 	screen.tabs.add_theme_stylebox_override(&"panel", _box(Color(0.13, 0.1, 0.08), screen.border_color.darkened(0.35), 1, 16))
 	screen.tabs.add_theme_font_size_override(&"font_size", 17)
 	cols.add_child(screen.tabs)
-	for n in CharacterScreen.TAB_NAMES:
+	for i in CharacterScreen.TAB_NAMES.size():
+		var n: String = CharacterScreen.TAB_NAMES[i]
+		if i == CharacterScreen.Tab.INVENTORY:
+			var box: CenterContainer = CenterContainer.new()
+			box.name = n
+			box.use_top_left = false
+			screen.inventory_grid = InventoryGrid.new()
+			box.add_child(screen.inventory_grid)
+			screen.tabs.add_child(box)
+			continue
 		var page: RichTextLabel = RichTextLabel.new()
 		page.name = n
 		page.bbcode_enabled = true
@@ -52,7 +61,7 @@ static func build(screen: CharacterScreen) -> void:
 		screen.tabs.add_child(page)
 		screen.add_page(page)
 	var hint: Label = Label.new()
-	hint.text = "Tab / Esc – zamknij   ·   przeciągnij postać, by ją obrócić"
+	hint.text = "Tab – karta · I – ekwipunek · Esc – zamknij   ·   przeciągnij postać, by ją obrócić"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_font_size_override(&"font_size", 14)
 	hint.add_theme_color_override(&"font_color", Color(0.66, 0.6, 0.52))

@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="PotionRecipe" load_steps=13 format=3]
+[gd_resource type="Resource" script_class="PotionRecipe" load_steps=14 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/potion_green.tres" id="icon"]
 [ext_resource type="Script" path="res://scripts/brewing/potion_recipe.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/brewing/brew_step.gd" id="2"]
 [ext_resource type="Resource" path="res://data/potions/ingredients/whisper_spring_water.tres" id="3"]
@@ -58,5 +59,6 @@ script = ExtResource("1")
 id = &"keen_eye_tonic"
 display_name = "Napój bystrego oka"
 description = "Wyostrza wzrok i uwagę na kilka godzin. Płyny odmierzaj starannie."
+icon = ExtResource("icon")
 color = Color(0.3, 0.85, 0.75, 1)
 steps = Array[ExtResource("2")]([SubResource("s_water"), SubResource("s_heat"), SubResource("s_moss"), SubResource("s_dew"), SubResource("s_vinegar"), SubResource("s_stir"), SubResource("s_frost")])

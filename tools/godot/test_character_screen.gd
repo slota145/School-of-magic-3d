@@ -42,7 +42,16 @@ func _init() -> void:
 	_check("Poniedziałek" in pages[0].text and "✓" in pages[0].text, "plan z dziś i ✓")
 	_check("Zaklęcia – Płomień" in pages[1].text and "Wybitny" in pages[1].text, "oceny")
 	_check("Płomień" in pages[2].text and "↗" in pages[2].text and "Do odkrycia" in pages[2].text, "zaklęcia ze strzałkami (%s)" % pages[2].text.left(80))
-	_check("×2" in pages[3].text, "mikstury zgrupowane")
+	var grid: InventoryGrid = screen.inventory_grid
+	var slot: InventorySlot = grid.slot(0)
+	_check(slot.item_name == "Wywar orzeźwiający" and slot._count.text == "2" and slot._icon.texture != null, "ekwipunek: stos z ikonką i liczbą")
+	_check("Jakości:" in slot.tooltip_text and slot.tooltip_text.find("80%") < slot.tooltip_text.find("60%"), "dymek: jakości od najlepszej")
+	_check(grid.slot(1).item_name == "" and grid.slot(1).tooltip_text == "", "puste pole bez dymka")
+	var inv_ev: InputEventAction = InputEventAction.new()
+	inv_ev.action = &"inventory"
+	inv_ev.pressed = true
+	screen._unhandled_input(inv_ev)
+	_check(screen.visible and screen.tabs.current_tab == CharacterScreen.Tab.INVENTORY, "I przełącza na ekwipunek")
 	var sb: CharacterSidebar = screen.sidebar
 	_check("Nów" in sb._house.text and "Punkty domu: 10" in sb._points.text, "dom i punkty (%s / %s)" % [sb._house.text, sb._points.text])
 	_check("Nieznany" in sb._popularity.text, "popularność z opisem (%s)" % sb._popularity.text)
@@ -52,8 +61,12 @@ func _init() -> void:
 	for i in 5:
 		await process_frame
 	_check(not is_equal_approx(rot, preview.model.rotation.y), "podgląd obraca się mimo pauzy")
+	screen._unhandled_input(inv_ev)
+	_check(not screen.visible and not paused, "I na ekwipunku zamyka, gra wznowiona")
+	screen._unhandled_input(inv_ev)
+	_check(screen.visible and screen.tabs.current_tab == CharacterScreen.Tab.INVENTORY, "I otwiera od razu ekwipunek")
 	screen._unhandled_input(ev)
-	_check(not screen.visible and not paused, "Tab zamyka, gra wznowiona")
+	_check(not screen.visible and not paused, "Tab zamyka")
 	print("CHARACTER_TESTS %s FAILS: %d" % ["OK" if _fails == 0 else "FAILED", _fails])
 	quit(1 if _fails > 0 else 0)
 
