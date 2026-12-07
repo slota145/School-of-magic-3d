@@ -8,6 +8,7 @@ var _fails: int = 0
 func _init() -> void:
 	await process_frame
 	var scene: Node = load("res://scenes/dev/spell_classroom_test.tscn").instantiate()
+	scene.get_node("Dormitory/Bedroom/PlayerBed").start_here = false  # gracz zostaje w sali
 	root.add_child(scene)
 	for i in 60:
 		await physics_frame

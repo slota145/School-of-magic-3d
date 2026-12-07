@@ -22,6 +22,7 @@ const EAST_BAYS: int = 14
 const EAST_STRETCH: float = (SOUTH_Z - 2.0 - (NORTH_Z + 2.0)) / (4.0 * EAST_BAYS)
 const OFFICE_Z: float = -12.7  # północna ściana sali zaklęć; gabinet do -16.7
 const POTIONS_Z: float = -29.4  # środek sali eliksirów
+const DORM_DOOR_X: float = -27.3  # otwarte drzwi z korytarza północnego do dormitorium (build_dormitory.gd)
 const TORCH: String = "res://scenes/castle/kit/torch_lit.tscn"
 const LANTERN: String = "res://scenes/castle/kit/lantern_lit.tscn"
 const DOOR: String = "res://scenes/castle/kit/castle_door.tscn"
@@ -100,7 +101,8 @@ func _build_ns(g: Node3D, side: float) -> void:
 		# ściana zewnętrzna (pomieszczenia za nią)
 		var ox: float = x0 if side < 0.0 else x1
 		if _has(outer_doors, x0):
-			_door(g, Vector3(ox, 0, outer_z), outer_rot, true)
+			var dorm: bool = side < 0.0 and is_equal_approx(x0, DORM_DOOR_X)
+			_door(g, Vector3(ox, 0, outer_z), outer_rot, not dorm)
 		else:
 			_place(g, _wall(), Vector3(ox, 0, outer_z), outer_rot)
 			_place(g, "wainscot", Vector3(ox, 0, outer_z), outer_rot)

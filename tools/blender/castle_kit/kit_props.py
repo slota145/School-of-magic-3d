@@ -129,8 +129,8 @@ def chalkboard(out: str) -> None:
 	export("chalkboard", p, [], out, ao="wall")
 
 
-def banner(out: str, color: str) -> None:
-	"""Sztandar: drążek w z=0, płótno w dół do -2.2 z ostrym końcem."""
+def banner(out: str, color: str, mat=None, name: str = "") -> None:
+	"""Sztandar: drążek w z=0, płótno w dół do -2.2 z ostrym końcem. mat/name – np. proporzec domu."""
 	w, h, nx, nz = 1.0, 2.2, 6, 14
 	bm = bmesh.new()
 	grid = []
@@ -148,14 +148,14 @@ def banner(out: str, color: str) -> None:
 	for j in range(nz):
 		for i in range(nx):
 			bm.faces.new((grid[j][i], grid[j + 1][i], grid[j + 1][i + 1], grid[j][i + 1]))
-	cloth = _obj(bm, M.banner(color), False)
+	cloth = _obj(bm, mat if mat else M.banner(color), False)
 	if cloth.data.polygons[0].normal.y > 0:
 		cloth.data.flip_normals()
 	fit_uv(cloth, 0, 2)
 	p = [cloth, cyl((0, -0.05, 0.02), 0.025, 1.2, M.wood_dark(), seg=8, axis="X")]
 	for x in (-0.62, 0.62):
 		p.append(sphere((x, -0.05, 0.02), 0.045, M.gold(), seg=8))
-	export(f"banner_{color}", p, [], out, ao="none")
+	export(name if name else f"banner_{color}", p, [], out, ao="none")
 
 
 def torch(out: str) -> None:

@@ -36,10 +36,14 @@ func _test_lesson() -> void:
 		return
 	known.persistent = false
 	known.reset()
+	var state: Node = root.get_node(^"GameState")
+	state.persistent = false
+	state.new_game()
 	_check(known.knows(&"magiczny_pocisk") and known.knows(&"zaslona"), "znane na start: pocisk, zasłona")
 	_check(not known.knows(&"plomien"), "płomień nieznany na start")
 
 	var scene: Node = load("res://scenes/dev/spell_classroom_test.tscn").instantiate()
+	scene.get_node("Dormitory/Bedroom/PlayerBed").start_here = false  # gracz zostaje w sali
 	root.add_child(scene)
 	current_scene = scene
 	for i in 20:
@@ -79,6 +83,7 @@ func _test_lesson() -> void:
 		await process_frame
 	_check(casts.count(&"plomien") == 3, "3 płomienie rzucone na lekcji (%d)" % casts.count(&"plomien"))
 	_check(known.knows(&"plomien"), "płomień nauczony")
+	_check(state.cycle.phase == DayCycle.Phase.AFTERNOON, "po lekcji 1 popołudnie (GameState)")
 	_check(lesson.hud.counter_label.text.contains("3 / 3"), "licznik 3/3")
 	var puffs: int = 0
 	for n in scene.get_children():

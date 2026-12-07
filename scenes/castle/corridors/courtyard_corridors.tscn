@@ -497,7 +497,7 @@ pivot = NodePath("Pivot")
 body = NodePath("Body")
 zone = NodePath("InteractionZone")
 sound = NodePath("Creak")
-locked = true
+locked = false
 
 [node name="pillar17" type="Node3D" parent="Architecture" unique_id=1803181103 instance=ExtResource("6_4tlgu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.3, 0, -46.1)

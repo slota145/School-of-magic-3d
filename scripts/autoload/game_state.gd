@@ -25,6 +25,8 @@ var house_points: Dictionary = {}  # StringName -> int
 var popularity: int = 0
 ## Oceny: {"day": int, "lesson": StringName, "score": float 0..1}.
 var grades: Array[Dictionary] = []
+## Zrzut stanu z rana (DaySummary.snapshot) – do podsumowania dnia.
+var day_start: Dictionary = {}
 
 
 func _ready() -> void:
@@ -44,6 +46,7 @@ func new_game() -> void:
 	var known: Node = get_node_or_null(^"/root/KnownSpells")
 	if known:
 		known.reset(true)
+	day_start = DaySummary.snapshot(self)
 	save()
 	day_started.emit(cycle.day)
 
@@ -113,6 +116,7 @@ func save() -> void:
 	var cfg: ConfigFile = ConfigFile.new()
 	cfg.set_value("meta", "version", SAVE_VERSION)
 	cfg.set_value("time", "cycle", cycle.to_dict())
+	cfg.set_value("time", "day_start", day_start)
 	cfg.set_value("player", "house", String(house_id))
 	cfg.set_value("player", "popularity", popularity)
 	cfg.set_value("school", "house_points", house_points)
@@ -123,13 +127,14 @@ func save() -> void:
 func _reset() -> void:
 	cycle = DayCycle.new()
 	cycle.phase_changed.connect(_on_phase_changed)
-	cycle.day_started.connect(day_started.emit)
+	cycle.day_started.connect(_on_day_started)
 	house_id = &""
 	popularity = rules.start_popularity
 	house_points.clear()
 	for h in rules.houses:
 		house_points[h.id] = 0
 	grades.clear()
+	day_start = DaySummary.snapshot(self)
 
 
 func _load() -> void:
@@ -137,6 +142,7 @@ func _load() -> void:
 	if cfg.load(save_path) != OK:
 		return
 	cycle.from_dict(cfg.get_value("time", "cycle", {}))
+	day_start = cfg.get_value("time", "day_start", day_start)
 	var h: StringName = StringName(cfg.get_value("player", "house", ""))
 	house_id = h if rules.find_house(h) else &""
 	popularity = clampi(cfg.get_value("player", "popularity", popularity), rules.popularity_min, rules.popularity_max)
@@ -145,6 +151,12 @@ func _load() -> void:
 		house_points[id] = int(points.get(id, 0))
 	for r in cfg.get_value("school", "grades", []):
 		grades.append(r)
+
+
+func _on_day_started(day: int) -> void:
+	day_start = DaySummary.snapshot(self)
+	save()
+	day_started.emit(day)
 
 
 func _on_phase_changed(phase: DayCycle.Phase) -> void:

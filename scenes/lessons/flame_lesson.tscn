@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/lessons/lesson_board.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/lessons/lesson_demo.gd" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/ui/lesson_hud.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/lessons/lesson_day_link.gd" id="8"]
 
 [sub_resource type="BoxShape3D" id="seat_zone"]
 size = Vector3(3.6, 2, 3)
@@ -104,3 +105,7 @@ sound = NodePath("Sound")
 bus = &"SFX"
 
 [node name="LessonHud" parent="." instance=ExtResource("7")]
+
+[node name="DayLink" type="Node" parent="." node_paths=PackedStringArray("lesson")]
+script = ExtResource("8")
+lesson = NodePath("..")

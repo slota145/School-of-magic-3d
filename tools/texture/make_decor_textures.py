@@ -138,6 +138,35 @@ def clock_face() -> None:
 	save("clock_face.png", brushed(im, 0.04))
 
 
+def house_fabric() -> None:
+	"""Jasna tkanina domu (szara, barwiona w Godot kolorem domu): splot + adamaszek w romby."""
+	s = 512
+	y, x = np.mgrid[0:s, 0:s] / s
+	weave = 0.03 * np.sin(x * np.pi * 2 * 128) * np.sin(y * np.pi * 2 * 128)
+	u, v = (x * 4) % 1 - 0.5, (y * 4) % 1 - 0.5
+	diamond = (np.abs(u) + np.abs(v) < 0.3) & (np.abs(u) + np.abs(v) > 0.24)
+	dot = u ** 2 + v ** 2 < 0.004
+	a = 0.82 + weave + 0.08 * diamond + 0.1 * dot + 0.03 * noise(s, s, 12)
+	im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).convert("RGB")
+	save("house_fabric.png", im.filter(ImageFilter.GaussianBlur(0.6)))
+
+
+def house_banner() -> None:
+	"""Proporzec domu (szary – barwiony w Godot): obszycie, sierp księżyca i gwiazda."""
+	w, h = 256, 512
+	im = Image.new("L", (w, h), 200)
+	d = ImageDraw.Draw(im)
+	d.rectangle((0, 0, w, 40), fill=140)
+	for e in (0, w - 22):
+		d.rectangle((e, 0, e + 22, h), fill=140)
+	d.ellipse((58, 150, 198, 290), fill=255)
+	d.ellipse((92, 132, 222, 262), fill=200)  # wycięcie = sierp
+	cx, cy, r = 150, 330, 26
+	pts = [(cx + (r if i % 2 == 0 else r * 0.42) * np.sin(i * np.pi / 5), cy - (r if i % 2 == 0 else r * 0.42) * np.cos(i * np.pi / 5)) for i in range(10)]
+	d.polygon(pts, fill=255)
+	save("house_banner.png", brushed(im.convert("RGB"), 0.05))
+
+
 os.makedirs(OUT, exist_ok=True)
 portrait("portrait_a.png", (60, 50, 70), (90, 40, 110), True, True)
 portrait("portrait_b.png", (45, 60, 55), (30, 80, 60), False, False, (230, 195, 165))
@@ -146,3 +175,5 @@ star_chart()
 world_map()
 rug()
 clock_face()
+house_fabric()
+house_banner()
