@@ -99,7 +99,8 @@ Parter y = −7, otwarta część x −62.6..−8.7, z −41.4..12.0, środek (f
 - Drzewa (`courtyard_trees.gd`, lista `TREES`): pień i konary jako rury z korzeniami (`plants/bark.png`), korona z kart liści
   (`plants/leaf_cluster.png` z `tools/texture/make_foliage_textures.py`, barwa w materiale) wokół ciemnych brył.
   Style `layered` (piętra „poduszek”) i `oak` (okrągłe kępy), jedno drzewo jesienne.
-- Trawa i kwiaty (`courtyard_plants.gd`): skrzyżowane karty, skupiska; `FoliageScatter` (`scripts/castle/`) buduje MultiMesh
+- Trawa i kwiaty (`courtyard_plants.gd`): niska gęsta trawa `plants/grass_blades.png` (gwiazdki z 3 kart co ~0.5 m po całym
+  trawniku, zakopane 8 cm; tekstura z `make_lawn_texture.py`), wyższe kępy i kwiaty – skrzyżowane karty, skupiska; `FoliageScatter` (`scripts/castle/`) buduje MultiMesh
   przy starcie (headless nie zapisuje bufora MultiMesh). Wycinki AI: `plants/grass_tuft`, `flowers_{yellow,peach,violet}`.
   Shader `shaders/foliage_toon.gdshader`: alpha scissor, cel shading, kołysanie (alfa koloru wierzchołka = siła).
 - Fontanna (`courtyard_fountain.gd`): ośmiopłatkowa niecka z pasem świecących run (`assets/textures/fx/fountain_runes.png`,

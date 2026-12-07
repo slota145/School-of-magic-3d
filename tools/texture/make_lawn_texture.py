@@ -1,7 +1,9 @@
 """Tekstura trawnika widziana z góry (bezszwowa): plamy jaśniejszej/ciemniejszej trawy + krótkie źdźbła.
 
 python3 tools/texture/make_lawn_texture.py → assets/textures/castle/grass_lawn.png
-Bez kępek w profilu – te dają karty 3D (courtyard_plants.gd).
+                                           + assets/textures/castle/plants/grass_blades.png
+Bez kępek w profilu – te dają karty 3D (courtyard_plants.gd): `grass_blades` to niska, gęsta trawa
+w barwach trawnika (ciemna u nasady, jasne czubki, cienki kontur), z alfą.
 """
 import math
 import random
@@ -11,6 +13,8 @@ import numpy as np
 
 S = 1024
 OUT = "assets/textures/castle/grass_lawn.png"
+BLADES_OUT = "assets/textures/castle/plants/grass_blades.png"
+BW, BH = 512, 256
 # RGB
 LIGHT = np.array([102, 152, 66], np.float32)
 MID = np.array([70, 122, 52], np.float32)
@@ -61,6 +65,43 @@ def main() -> None:
 			stroke(img, x, y, pr.uniform(0, math.tau), pr.uniform(7, 14), tuple(float(min(255, v * 1.22)) for v in c), 2)
 	cv2.imwrite(OUT, img.astype(np.uint8))
 	print(OUT)
+	blades()
+
+
+def blades() -> None:
+	"""Kępka źdźbeł (widok z boku) do gęstej trawy: nasada w kolorze trawnika, ku czubkom jaśniej."""
+	pr = random.Random(5)
+	img = np.zeros((BH, BW, 4), np.uint8)
+	base = MID[::-1] * 0.9  # BGR, jak trawnik
+	tip = np.array([80, 192, 150], np.float32)  # BGR: jasne, żółtawe czubki
+	items = []
+	for _ in range(70):
+		x0 = BW * 0.5 + pr.gauss(0, BW * 0.2)
+		if not 12 < x0 < BW - 12:
+			continue
+		h = BH * pr.uniform(0.45, 0.95) * (1.0 - abs(x0 / BW - 0.5) * 0.7)  # wyższe w środku
+		lean = (x0 / BW - 0.5) * pr.uniform(0.6, 1.4) * h + pr.uniform(-12, 12)
+		items.append((pr.random(), x0, h, lean, pr.uniform(7, 12), pr.uniform(0.85, 1.1)))
+	items.sort()
+	for _, x0, h, lean, w, br in items:
+		left, right = [], []
+		n = 10
+		for i in range(n + 1):
+			t = i / n
+			x = x0 + lean * t * t
+			y = BH - 1 - h * t
+			half = w * (1 - t) ** 0.8 * 0.5 + 0.3
+			left.append((x - half, y))
+			right.append((x + half, y))
+		for i in range(n):  # odcinki z gradientem koloru
+			t = (i + 0.5) / n
+			c = (base + (tip - base) * t ** 1.4) * br
+			poly = np.array([left[i], left[i + 1], right[i + 1], right[i]], np.int32)
+			cv2.fillPoly(img, [poly], (*[float(min(255, v)) for v in c], 255), cv2.LINE_AA)
+		outline = np.array(left + right[::-1], np.int32)
+		cv2.polylines(img, [outline], True, (52, 104, 58, 255), 1, cv2.LINE_AA)
+	cv2.imwrite(BLADES_OUT, img)
+	print(BLADES_OUT)
 
 
 if __name__ == "__main__":

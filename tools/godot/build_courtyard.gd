@@ -319,7 +319,7 @@ func _build_garden(g: Node3D) -> void:
 		var q: Vector2 = t[1]
 		trees.tree(g, t[0], Vector3(q.x, terrain.height(q.x, q.y) - 0.05, q.y), t[2], t[3], t[4])
 		avoid.append([q, 0.9 * t[2]])
-	Plants.new(p, terrain, avoid).scatter(b.group("Plants", g), 220, 46, 700)
+	Plants.new(p, terrain, avoid).scatter(b.group("Plants", g), 120, 46, 500, 0.5)
 	for k in 4:
 		p.bench_on_circle(g, c, 7.3, PI * 0.25 + k * PI * 0.5)
 	for k in 4:

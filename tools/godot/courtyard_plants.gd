@@ -1,11 +1,12 @@
 extends RefCounted
 ## Trawa i kwiaty na trawniku: skrzyżowane karty (MultiMesh) z foliage_toon, kołyszące się na wietrze.
-## Trawa i kwiaty rosną skupiskami (kwiaty – łaty jednego gatunku).
+## Niska trawa (`grass_blades`, gwiazdki z 3 kart) pokrywa cały trawnik; wyższe kępy i kwiaty rosną skupiskami.
 
 const FOLIAGE: Shader = preload("res://shaders/foliage_toon.gdshader")
 const DIR: String = "res://assets/textures/castle/plants/"
-## nazwa tekstury -> [wysokość min, max]
+## nazwa tekstury -> [wysokość min, max, zakopanie w ziemi (m)]
 const KINDS: Dictionary = {
+	"grass_blades": [0.3, 0.45, 0.08],
 	"grass_tuft": [0.4, 0.75],
 	"flowers_yellow": [0.45, 0.7],
 	"flowers_peach": [0.4, 0.65],
@@ -25,7 +26,7 @@ func _init(props: RefCounted, ground: RefCounted, avoid_spots: Array) -> void:
 	avoid = avoid_spots
 
 
-func scatter(g: Node3D, grass: int, patches: int, edge: int = 0) -> void:
+func scatter(g: Node3D, grass: int, patches: int, edge: int = 0, lawn_step: float = 0.0) -> void:
 	var spots: Dictionary = {}
 	for kind: String in KINDS:
 		spots[kind] = []
@@ -36,7 +37,9 @@ func scatter(g: Node3D, grass: int, patches: int, edge: int = 0) -> void:
 			if _ok(q, 0.15):
 				spots["grass_tuft"].append(q)
 	spots["grass_tuft"].append_array(_edge_spots(edge))
-	var flowers: Array = KINDS.keys().slice(1)
+	if lawn_step > 0.0:
+		spots["grass_blades"] = _lawn_spots(lawn_step)
+	var flowers: Array = KINDS.keys().slice(2)
 	for i in patches:
 		var c: Vector2 = _random_spot(1.0)
 		if c.x == INF:
@@ -48,6 +51,18 @@ func scatter(g: Node3D, grass: int, patches: int, edge: int = 0) -> void:
 				spots[kind].append(q)
 	for kind: String in spots:
 		_multimesh(g, kind, spots[kind])
+
+
+## Siatka z rozrzutem co `step` m po całym trawniku (poza brukiem i miejscami z `avoid`).
+func _lawn_spots(step: float) -> Array:
+	var out: Array = []
+	var r: Rect2 = terrain.rect
+	for i in int(r.size.x / step):
+		for j in int(r.size.y / step):
+			var q: Vector2 = r.position + Vector2(i + rng.randf(), j + rng.randf()) * step
+			if _ok(q, 0.05):
+				out.append(q)
+	return out
 
 
 ## Gęstsza trawa przy krawężnikach (pas tuż za brukiem) i wokół pni – zakrywa styki.
@@ -93,7 +108,8 @@ func _multimesh(g: Node3D, kind: String, spots: Array) -> void:
 	var hr: Array = KINDS[kind]
 	var data: PackedFloat32Array = PackedFloat32Array()
 	for q: Vector2 in spots:
-		data.append_array([q.x, terrain.height(q.x, q.y) - 0.03, q.y, rng.randf_range(0, TAU), rng.randf_range(hr[0], hr[1])])
+		var sink: float = hr[2] if hr.size() > 2 else 0.03
+		data.append_array([q.x, terrain.height(q.x, q.y) - sink, q.y, rng.randf_range(0, TAU), rng.randf_range(hr[0], hr[1])])
 	var mi: FoliageScatter = FoliageScatter.new()
 	mi.name = kind.to_pascal_case()
 	mi.plant_mesh = _cross_mesh(float(tex.get_width()) / tex.get_height(), kind)
@@ -116,13 +132,14 @@ static func foliage_mat(tex: String, params: Dictionary) -> ShaderMaterial:
 	return m
 
 
-## Dwie skrzyżowane karty o wysokości 1 (skalowane instancją); normalne w górę – równe światło.
+## Skrzyżowane karty o wysokości 1 (skalowane instancją); normalne w górę – równe światło.
 func _cross_mesh(aspect: float, kind: String) -> ArrayMesh:
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var w: float = aspect * 0.5
-	for k in 2:
-		var u: Vector3 = Vector3(cos(k * PI * 0.5), 0, sin(k * PI * 0.5)) * w
+	var cards: int = 3 if kind == "grass_blades" else 2  # gwiazdka z 3 kart / krzyżyk
+	for k in cards:
+		var u: Vector3 = Vector3(cos(k * PI / cards), 0, sin(k * PI / cards)) * w
 		var vs: Array = [[-u, Vector2(0, 1), 0.0], [u, Vector2(1, 1), 0.0], [u + Vector3.UP, Vector2(1, 0), 1.0],
 			[-u + Vector3.UP, Vector2(0, 0), 1.0]]
 		for tri: Array in [[0, 1, 2], [0, 2, 3]]:
@@ -132,8 +149,10 @@ func _cross_mesh(aspect: float, kind: String) -> ArrayMesh:
 				st.set_uv(vs[i][1])
 				st.add_vertex(vs[i][0])
 	var mesh: ArrayMesh = st.commit()
-	var m: ShaderMaterial = foliage_mat(DIR + kind + ".png", {"alpha_cut": 0.4, "wind_strength": 0.1,
-		"shadow_brightness": 0.5, "rim_strength": 0.0,
-		"albedo_color": Color(0.95, 1.0, 0.85) if kind == "grass_tuft" else Color.WHITE})
+	var params: Dictionary = {"alpha_cut": 0.4, "wind_strength": 0.1, "shadow_brightness": 0.5, "rim_strength": 0.0,
+		"albedo_color": Color(0.95, 1.0, 0.85) if kind == "grass_tuft" else Color.WHITE}
+	if kind == "grass_blades":  # cień jak trawnik (toon: fill 0.22), żeby nasada zlewała się z podłożem
+		params.merge({"wind_strength": 0.05, "shadow_brightness": 0.2, "fill_light": 0.22}, true)
+	var m: ShaderMaterial = foliage_mat(DIR + kind + ".png", params)
 	mesh.surface_set_material(0, m)
 	return mesh
