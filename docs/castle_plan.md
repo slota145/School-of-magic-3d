@@ -33,3 +33,18 @@ Północ = góra rysunku.
 
 Legenda szkicu: beżowe wypełnienie = pomieszczenia na tym piętrze; szary obrys bez
 wypełnienia = wysokie przestrzenie z niższego piętra; kreskowanie = schody.
+
+## Referencje wyglądu (`docs/concept/`, obrazki AI)
+
+Klimat i detale, nie wymiary – układ wg planu powyżej.
+
+- `entrance_hall.jpg` – **Główny hol**: sklepienie krzyżowo-żebrowe, galerie na piętrze, schody
+  „cesarskie” (środkowy bieg na podest, z niego dwa boczne biegi na galerie). Ten układ schodów
+  zastępuje opis „dwa biegi z bocznymi podestami”.
+- `dining_hall.jpg` – **Wielka sala**: długie stoły z ławami, kominek z gobelinem między wysokimi oknami,
+  wiszące świece i latarnie, sztandary domów, kręte schody na **antresolę** z balustradą.
+- `courtyard.jpg` – **Dziedziniec**: trawnik, kamienne ścieżki na krzyż, świecąca magiczna fontanna
+  w środku, drzewa (jedno jesienne), ławki, latarnie; wokół gotyckie arkady i blanki.
+- `cloister.jpg` – **Krużganki** (pierścień korytarzy od strony dziedzińca): arkady z maswerkiem,
+  latarnie na łańcuchach, ławki pod ścianą, widok na fontannę.
+- `potion_classroom.png` – sala eliksirów; `student_character_sheet.png` – postać ucznia.
