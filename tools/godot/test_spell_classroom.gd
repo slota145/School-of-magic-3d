@@ -37,8 +37,11 @@ func _init() -> void:
 	targeting.aim = cam
 	var dummy: TrainingDummy = scene.get_node("SpellClassroom/Training/TrainingDummy")
 	var fire: Lightable = scene.get_node("SpellClassroom/Furniture/FireplaceLit")
-	var piorun: SpellData = load("res://data/spells/piorun.tres")  # trafienie natychmiastowe (bez effect_scene)
-	var wind: SpellData = load("res://data/spells/odepchniecie.tres")
+	# trafienie natychmiastowe (kopie bez effect_scene – efekty trafiają same, test_spell_fx)
+	var piorun: SpellData = load("res://data/spells/piorun.tres").duplicate()
+	piorun.effect_scene = null
+	var wind: SpellData = load("res://data/spells/odepchniecie.tres").duplicate()
+	wind.effect_scene = null
 
 	_aim(cam, Vector3(0, 2.5, -2), dummy.get_aim_point())
 	await physics_frame

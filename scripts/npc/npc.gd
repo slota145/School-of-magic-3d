@@ -75,3 +75,23 @@ func _on_animation_finished(_anim: StringName) -> void:
 func _apply_outfit() -> void:
 	Outfit.apply(model, outfit, outfit_match)
 
+
+
+## Odepchnięcie: stojący NPC odsuwa się (do ściany), każdy chwieje się od pchnięcia.
+func push_back(direction: Vector3, force: float) -> void:
+	var dir: Vector3 = Vector3(direction.x, 0.0, direction.z).normalized()
+	var tw: Tween = create_tween().set_parallel()
+	if turn_to_player:  # siedzący zostają na miejscu
+		var dist: float = minf(force * 0.08, 1.2)
+		var from: Vector3 = global_position + Vector3.UP * 0.9
+		var q: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, from + dir * (dist + 0.35))
+		var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
+		if not hit.is_empty():
+			dist = maxf(0.0, from.distance_to(hit.position) - 0.35)
+		tw.tween_property(self, "global_position", global_position + dir * dist, 0.45).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	var local: Vector3 = model.global_basis.inverse() * dir
+	var a: float = clampf(force * 0.03, 0.1, 0.35)
+	model.rotation.x = local.z * a
+	model.rotation.z = -local.x * a
+	tw.tween_property(model, "rotation:x", 0.0, 0.8).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(model, "rotation:z", 0.0, 0.8).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)

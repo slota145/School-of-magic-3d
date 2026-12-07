@@ -38,6 +38,18 @@ func receive_spell(spell: SpellData) -> void:
 	spell_received.emit(spell)
 
 
+## Odepchnięcie: mocne przechylenie od kierunku pchnięcia, potem sprężyste wyprostowanie.
+func push_back(direction: Vector3, force: float) -> void:
+	if _wobble:
+		_wobble.kill()
+	var local: Vector3 = global_basis.inverse() * direction
+	var a: float = clampf(force * 0.08, 0.3, 1.0)
+	model.rotation = Vector3(local.z * a, model.rotation.y, -local.x * a)
+	_wobble = create_tween().set_parallel()
+	_wobble.tween_property(model, "rotation:x", 0.0, 1.4).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	_wobble.tween_property(model, "rotation:z", 0.0, 1.4).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+
+
 func _play_wobble() -> void:
 	if _wobble:
 		_wobble.kill()

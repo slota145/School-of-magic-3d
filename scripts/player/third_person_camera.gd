@@ -26,6 +26,7 @@ var _look_locked: bool = false  # stała kamera (np. lekcja); niezależne od fre
 
 
 func _ready() -> void:
+	add_to_group(&"camera_shake")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	var body: CollisionObject3D = get_parent() as CollisionObject3D
 	if body:

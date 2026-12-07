@@ -1,14 +1,16 @@
-[gd_resource type="Resource" script_class="SpellData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="SpellData" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/spells/spell_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/spells/wand_light.tscn" id="fx"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/spell_swietlik.wav" id="2"]
 
 [resource]
 script = ExtResource("1")
 id = &"swietlik"
 display_name = "Świetlik"
-description = "Kula światła nad różdżką."
+description = "Jasne światło na końcu różdżki. Rzuć ponownie, by je zgasić."
 sequence = PackedStringArray("N", "S")
 base_power = 5.0
 color = Color(1, 0.95, 0.6, 1)
 cast_sound = ExtResource("2")
+effect_scene = ExtResource("fx")

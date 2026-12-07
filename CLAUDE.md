@@ -48,6 +48,10 @@ mechaniki/designu i nie da się go wykonać bez niego.
   `CharacterPreview`, treści zakładek `CharacterTexts`). Zakładka Ekwipunek (klawisz I = akcja `inventory`): siatka `InventoryGrid`
   → `InventorySlot` (ikonka, liczba, dymek z nazwą i jakościami mikstur); ikony `PotionRecipe.icon` (`assets/textures/ui/icons/`). Opisy popularności: `GameRules.popularity_names`. Test: `test_character_screen.gd`
 - Efekty zaklęć: `SpellData.effect_scene` (sceny w `scenes/spells/`, metoda `setup(spell, caster, aim, origin, target)`), tworzy je `SpellEffectSpawner` gracza; błyski światła: `SpellFlash.spawn()`
+  Świetlik `WandLight` (światło na końcu różdżki, ponowne rzucenie/schowanie różdżki gasi), Odepchnięcie `PushWave`
+  (fala `shaders/push_wave.gdshader`), Piorun `LightningStrike` + `LightningBolt`, Kometa `CometStrike`. Wspólne: `SpellFx`
+  (cząsteczki, ślad Decal `assets/textures/fx/scorch.png`, wstrząs kamer z grupy `camera_shake`, promienie), `SpellArea`
+  (trafienie obszarowe; odpycha `RigidBody3D` i węzły z `push_back(dir, siła)` – kukła, NPC). Test: `test_spell_fx.gd`
 
 ## Konwencje kodu
 - Pliki i foldery: `snake_case` (`spell_caster.gd`, `main_menu.tscn`)
