@@ -97,8 +97,18 @@ func grades_of_day(day: int) -> Array[Dictionary]:
 	return out
 
 
+## Lekcja z planu na obecną porę (czekająca albo trwająca); null = po lekcjach.
+func scheduled_lesson() -> ScheduledLesson:
+	return rules.timetable.lesson_at(cycle.day, cycle.current_slot()) if rules.timetable else null
+
+
 ## Przejścia dnia – zapisują stan (sen = koniec dnia, też zapis).
-func start_lesson() -> bool:
+## lesson_id: lekcja musi być tą z planu (pusty = bez sprawdzania).
+func start_lesson(lesson_id: StringName = &"") -> bool:
+	if lesson_id != &"":
+		var due: ScheduledLesson = scheduled_lesson()
+		if due == null or due.id != lesson_id:
+			return false
 	return cycle.start_lesson()
 
 

@@ -18,6 +18,8 @@ const DIRECTION_WORDS: Dictionary = {
 @export var board: LessonBoard
 @export var hud: LessonHud
 @export var demo: LessonDemo
+## Plan lekcji: poza swoją porą lekcja nie rusza (opcjonalne).
+@export var day_link: LessonDayLink
 ## Przerwa po pokazie, zanim gracz zacznie ćwiczyć.
 @export var demo_pause: float = 1.8
 @export var done_animation: StringName = &"gestures/happy_hand_gesture"
@@ -44,12 +46,17 @@ func _on_sat_down(seating: PlayerSeating) -> void:
 
 func _run(id: int) -> void:
 	var spell: SpellData = lesson.spell
-	var known: Node = get_node_or_null(^"/root/KnownSpells")
-	if known and known.knows(spell.id):
-		_say(lesson.known_line)
+	if day_link and not day_link.can_start():
+		_say(day_link.refusal_text())
 		return
+	var known: Node = get_node_or_null(^"/root/KnownSpells")
 	hud.open("Lekcja: %s" % spell.display_name)
 	lesson_started.emit(lesson)
+	if known and known.knows(spell.id):  # powtórka: od razu ćwiczenia
+		board.show_spell(spell)
+		_start_practice(spell)
+		_say(lesson.known_line)
+		return
 	for line in lesson.intro_lines:
 		if not await _say_and_wait(line, id):
 			return
@@ -110,11 +117,12 @@ func _on_attempt_failed(directions: PackedStringArray) -> void:
 func _on_completed() -> void:
 	_stop_practice()
 	var known: Node = get_node_or_null(^"/root/KnownSpells")
+	var review: bool = known != null and known.knows(lesson.spell.id)
 	if known:
 		known.learn(lesson.spell.id)
 	_say(lesson.done_line)
 	_teacher().perform(done_animation)
-	hud.set_info("Nauczono: %s! Esc – wstań" % lesson.spell.display_name)
+	hud.set_info(("Powtórka zaliczona: %s. Esc – wstań" if review else "Nauczono: %s! Esc – wstań") % lesson.spell.display_name)
 	lesson_completed.emit(lesson)
 
 

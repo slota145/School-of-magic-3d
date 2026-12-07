@@ -68,7 +68,7 @@ func _common_room(g: Node3D) -> void:
 	_p(g, "book_open", 2.9, 0.77, -6.5, -60)
 	_p(g, "book_open", 2.3, 0.77, -9.7, 40)
 	_p(g, "bookshelf", 8.0, 0, -2.2, -90)
-	_p(g, "notice_board", 5.2, 1.2, 0.0, 180)
+	_p(g, "res://scenes/dormitory/timetable_board.tscn", 5.2, 1.2, 0.0, 180).name = "TimetableBoard"
 	_p(g, "coat_rack", -4.5, 1.9, -0.05, 180)
 	_p(g, "grandfather_clock", -6.0, 0, -12.41)
 	_p(g, "chest", 5.4, 0, -11.9)

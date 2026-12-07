@@ -5,7 +5,7 @@
 [node name="DayHud" type="CanvasLayer"]
 layer = 4
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." node_paths=PackedStringArray("next_label")]
 offset_left = 20.0
 offset_top = 14.0
 offset_right = 420.0
@@ -17,3 +17,16 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 20
 text = "Dzień 1 · Rano"
 script = ExtResource("1")
+next_label = NodePath("../NextLesson")
+
+[node name="NextLesson" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 44.0
+offset_right = 720.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.88, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 16
+text = "Następnie: …"

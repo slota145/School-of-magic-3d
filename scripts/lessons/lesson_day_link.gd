@@ -1,9 +1,14 @@
 class_name LessonDayLink
 extends Node
-## Łączy lekcję z dniem (GameState): start lekcji zajmuje porę lekcji, ukończenie przesuwa dzień
-## dalej, przerwanie wraca do pory sprzed lekcji.
+## Łączy lekcję (węzeł z sygnałami lesson_started / lesson_completed / lesson_aborted) z dniem
+## (GameState) i planem: lekcja rusza tylko o swojej porze; ukończenie przesuwa dzień dalej,
+## przerwanie wraca do pory sprzed lekcji.
 
-@export var lesson: SpellLesson
+@export var lesson: Node
+## Id pozycji planu (ScheduledLesson.id) tej lekcji.
+@export var lesson_id: StringName
+@export var wrong_time_text: String = "To nie pora na tę lekcję. Teraz masz: {lesson} ({room})."
+@export var no_lessons_text: String = "Na dziś koniec lekcji."
 
 var _active: bool = false
 
@@ -14,12 +19,29 @@ func _ready() -> void:
 	lesson.lesson_aborted.connect(_on_ended.bind(false))
 
 
-func _on_started(_data: LessonData) -> void:
+## Czy lekcja może się teraz zacząć (bez GameState – zawsze).
+func can_start() -> bool:
 	var state: Node = get_node_or_null(^"/root/GameState")
-	_active = state != null and state.start_lesson()
+	if state == null:
+		return true
+	var due: ScheduledLesson = state.scheduled_lesson()
+	return due != null and due.id == lesson_id and not state.cycle.is_in_lesson()
 
 
-func _on_ended(_data: LessonData, completed: bool) -> void:
+func refusal_text() -> String:
+	var state: Node = get_node_or_null(^"/root/GameState")
+	var due: ScheduledLesson = state.scheduled_lesson() if state else null
+	if due == null:
+		return no_lessons_text
+	return wrong_time_text.format({"lesson": due.label(), "room": due.room})
+
+
+func _on_started(_data: Resource) -> void:
+	var state: Node = get_node_or_null(^"/root/GameState")
+	_active = state != null and state.start_lesson(lesson_id)
+
+
+func _on_ended(_data: Resource, completed: bool) -> void:
 	if not _active:
 		return
 	_active = false

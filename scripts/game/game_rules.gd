@@ -1,8 +1,9 @@
 class_name GameRules
 extends Resource
-## Reguły stanu gry do strojenia: domy, popularność.
+## Reguły stanu gry do strojenia: domy, popularność, plan lekcji.
 
 @export var houses: Array[HouseData] = []
+@export var timetable: Timetable
 @export var start_popularity: int = 0
 @export var popularity_min: int = -100
 @export var popularity_max: int = 100

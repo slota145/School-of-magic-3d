@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="GameRules" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="GameRules" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/game_rules.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/game/house_data.gd" id="2"]
@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://data/houses/now.tres" id="h2"]
 [ext_resource type="Resource" path="res://data/houses/jutrzenka.tres" id="h3"]
 
+[ext_resource type="Resource" path="res://data/game/timetable.tres" id="tt"]
+
 [resource]
 script = ExtResource("1")
+timetable = ExtResource("tt")
 houses = Array[ExtResource("2")]([ExtResource("h0"), ExtResource("h1"), ExtResource("h2"), ExtResource("h3")])

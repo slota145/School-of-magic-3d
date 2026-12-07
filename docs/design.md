@@ -69,7 +69,7 @@ i ukryte księgi uczące zaklęć/receptur przed lekcją → wyższa ocena. Lore
 ## 2f. Pierwszy kawałek: jeden pełny dzień
 1. **Stan gry** (autoload): dzień, pora dnia, plan zajęć, oceny, punkty domu, popularność; zapis.
 2. **Dormitorium** z łóżkiem gracza (kit zamku) – start/koniec dnia, podsumowanie przy łóżku.
-3. **Plan zajęć** w danych (na razie 2 lekcje: Płomień + druga, np. praktyka Zasłony).
+3. **Plan zajęć** w danych – zrobione: tydzień Pon–Pt (Zaklęcia – Płomień, Eliksiry – Wywar orzeźwiający), znane zaklęcie = powtórka; HUD, panel (Tab), tablica w dormitorium.
 4. **Ocena lekcji** – pomyłki, przygotowanie, płynność; pora dnia przesuwa się po lekcji.
 5. **Ekran postaci** – plan, oceny, umiejętności, popularność, dom.
 6. Wybór domu na start (proste menu) i nowe kolory szat.

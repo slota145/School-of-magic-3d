@@ -1,545 +1,546 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_b.gltf" id="1_qe563"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_c.gltf" id="2_o7oki"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wainscot.gltf" id="3_qjpv1"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall.gltf" id="4_eqnfa"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_half.gltf" id="5_xroe7"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_window_double.gltf" id="6_vhigj"]
-[ext_resource type="PackedScene" path="res://scenes/castle/kit/window_backdrop.tscn" id="7_tkl4j"]
-[ext_resource type="Texture2D" path="res://assets/textures/castle/backdrop_view.png" id="8_kxi8h"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_corner.gltf" id="9_asmcp"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wainscot_half.gltf" id="10_peasn"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/floor_wood.gltf" id="11_uk6iw"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_floor.gltf" id="12_u450q"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_floor_plain.gltf" id="13_1xrsr"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_partition.gltf" id="14_xhcwf"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_partition_arch.gltf" id="15_jc6yw"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_stairs.gltf" id="16_hdw6l"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_partition_door.gltf" id="17_iux20"]
-[ext_resource type="PackedScene" path="res://scenes/dormitory/dorm_door.tscn" id="18_8ia6o"]
-[ext_resource type="Script" path="res://scripts/castle/castle_door.gd" id="19_8kbf8"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_railing.gltf" id="20_pc0le"]
-[ext_resource type="PackedScene" path="res://scenes/castle/kit/fireplace_low_lit.tscn" id="21_ax2g0"]
-[ext_resource type="Script" path="res://scripts/castle/lightable.gd" id="22_xc7gd"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/rug_square.gltf" id="23_7orlk"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/sofa.gltf" id="24_dpa35"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/armchair.gltf" id="25_k15mt"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/side_table.gltf" id="26_piymc"]
-[ext_resource type="PackedScene" path="res://scenes/castle/kit/candle_lit.tscn" id="27_yl6hi"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/log_basket.gltf" id="28_748sk"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/floor_cushions.gltf" id="29_46edn"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/round_table.gltf" id="30_p3bfx"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/chair.gltf" id="31_10ur5"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/book_stack.gltf" id="32_s1at6"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/book_open.gltf" id="33_akoxd"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/bookshelf.gltf" id="34_vkbsr"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/notice_board.gltf" id="35_fmnb8"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/coat_rack.gltf" id="36_5dga1"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/grandfather_clock.gltf" id="37_qk640"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/chest.gltf" id="38_l5inb"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/plant_pot.gltf" id="39_gxnlq"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/banner_house.gltf" id="40_6emdd"]
-[ext_resource type="PackedScene" path="res://scenes/castle/kit/torch_lit.tscn" id="41_016c6"]
-[ext_resource type="PackedScene" path="res://scenes/castle/kit/chandelier_short_lit.tscn" id="42_peuak"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/desk.gltf" id="43_6gmgg"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/globe.gltf" id="44_ex8ru"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/star_chart.gltf" id="45_t2rcy"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/scroll_basket.gltf" id="46_722k2"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/plant_small.gltf" id="47_r0kj2"]
-[ext_resource type="PackedScene" path="res://scenes/castle/kit/lantern_short_lit.tscn" id="48_n026p"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/game_table.gltf" id="49_dj0dt"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dresser.gltf" id="50_ksd7d"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_shelf.gltf" id="51_fda78"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/rug_runner.gltf" id="52_31kmy"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/portrait_a.gltf" id="53_jy52d"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/portrait_b.gltf" id="54_y70ie"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/portrait_c.gltf" id="55_7byt1"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/bench.gltf" id="56_yg84l"]
-[ext_resource type="PackedScene" path="res://scenes/dormitory/player_bed.tscn" id="57_5rfp2"]
-[ext_resource type="Script" path="res://scripts/dormitory/player_bed.gd" id="58_gsm8y"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/bed_canopy.gltf" id="59_f1jck"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wardrobe.gltf" id="60_6otau"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/washstand.gltf" id="61_i4i8p"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/pouf.gltf" id="62_x1i2j"]
-[ext_resource type="PackedScene" path="res://assets/models/castle_kit/curtains.gltf" id="63_l4of6"]
-[ext_resource type="Script" path="res://scripts/visual/toon_material_applier.gd" id="64_gfn73"]
-[ext_resource type="Texture2D" path="res://assets/textures/castle/macro_noise.png" id="65_msafk"]
-[ext_resource type="Script" path="res://scripts/castle/house_tint.gd" id="66_pclnf"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_b.gltf" id="1_o7oki"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_c.gltf" id="2_qjpv1"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wainscot.gltf" id="3_eqnfa"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall.gltf" id="4_xroe7"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_half.gltf" id="5_vhigj"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_window_double.gltf" id="6_tkl4j"]
+[ext_resource type="PackedScene" path="res://scenes/castle/kit/window_backdrop.tscn" id="7_kxi8h"]
+[ext_resource type="Texture2D" path="res://assets/textures/castle/backdrop_view.png" id="8_asmcp"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_corner.gltf" id="9_peasn"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wainscot_half.gltf" id="10_uk6iw"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/floor_wood.gltf" id="11_u450q"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_floor.gltf" id="12_1xrsr"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_floor_plain.gltf" id="13_xhcwf"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_partition.gltf" id="14_jc6yw"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_partition_arch.gltf" id="15_hdw6l"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_stairs.gltf" id="16_iux20"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_partition_door.gltf" id="17_8ia6o"]
+[ext_resource type="PackedScene" path="res://scenes/dormitory/dorm_door.tscn" id="18_8kbf8"]
+[ext_resource type="Script" path="res://scripts/castle/castle_door.gd" id="19_pc0le"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dorm_railing.gltf" id="20_ax2g0"]
+[ext_resource type="PackedScene" path="res://scenes/castle/kit/fireplace_low_lit.tscn" id="21_xc7gd"]
+[ext_resource type="Script" path="res://scripts/castle/lightable.gd" id="22_7orlk"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/rug_square.gltf" id="23_dpa35"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/sofa.gltf" id="24_k15mt"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/armchair.gltf" id="25_piymc"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/side_table.gltf" id="26_yl6hi"]
+[ext_resource type="PackedScene" path="res://scenes/castle/kit/candle_lit.tscn" id="27_748sk"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/log_basket.gltf" id="28_46edn"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/floor_cushions.gltf" id="29_p3bfx"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/round_table.gltf" id="30_10ur5"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/chair.gltf" id="31_s1at6"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/book_stack.gltf" id="32_akoxd"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/book_open.gltf" id="33_vkbsr"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/bookshelf.gltf" id="34_fmnb8"]
+[ext_resource type="PackedScene" path="res://scenes/dormitory/timetable_board.tscn" id="35_5dga1"]
+[ext_resource type="Script" path="res://scripts/dormitory/timetable_board.gd" id="36_qk640"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/coat_rack.gltf" id="37_l5inb"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/grandfather_clock.gltf" id="38_gxnlq"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/chest.gltf" id="39_6emdd"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/plant_pot.gltf" id="40_016c6"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/banner_house.gltf" id="41_peuak"]
+[ext_resource type="PackedScene" path="res://scenes/castle/kit/torch_lit.tscn" id="42_6gmgg"]
+[ext_resource type="PackedScene" path="res://scenes/castle/kit/chandelier_short_lit.tscn" id="43_ex8ru"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/desk.gltf" id="44_t2rcy"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/globe.gltf" id="45_722k2"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/star_chart.gltf" id="46_r0kj2"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/scroll_basket.gltf" id="47_n026p"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/plant_small.gltf" id="48_dj0dt"]
+[ext_resource type="PackedScene" path="res://scenes/castle/kit/lantern_short_lit.tscn" id="49_ksd7d"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/game_table.gltf" id="50_fda78"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/dresser.gltf" id="51_31kmy"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wall_shelf.gltf" id="52_jy52d"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/rug_runner.gltf" id="53_y70ie"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/portrait_a.gltf" id="54_7byt1"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/portrait_b.gltf" id="55_yg84l"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/portrait_c.gltf" id="56_5rfp2"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/bench.gltf" id="57_gsm8y"]
+[ext_resource type="PackedScene" path="res://scenes/dormitory/player_bed.tscn" id="58_f1jck"]
+[ext_resource type="Script" path="res://scripts/dormitory/player_bed.gd" id="59_6otau"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/bed_canopy.gltf" id="60_i4i8p"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/wardrobe.gltf" id="61_x1i2j"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/washstand.gltf" id="62_l4of6"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/pouf.gltf" id="63_gfn73"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/curtains.gltf" id="64_msafk"]
+[ext_resource type="Script" path="res://scripts/visual/toon_material_applier.gd" id="65_pclnf"]
+[ext_resource type="Texture2D" path="res://assets/textures/castle/macro_noise.png" id="66_dcsyy"]
+[ext_resource type="Script" path="res://scripts/castle/house_tint.gd" id="67_dxnr6"]
 
 [sub_resource type="StandardMaterial3D" id="mat"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
-albedo_texture = ExtResource("8_kxi8h")
+albedo_texture = ExtResource("8_asmcp")
 texture_filter = 4
 
 [sub_resource type="QuadMesh" id="quad"]
 material = SubResource("mat")
 size = Vector2(140, 56)
 
-[node name="Dormitory" type="Node3D" unique_id=51439205]
+[node name="Dormitory" type="Node3D" unique_id=1428710580]
 
-[node name="Architecture" type="Node3D" parent="." unique_id=1588938799]
+[node name="Architecture" type="Node3D" parent="." unique_id=399632094]
 
-[node name="wall_b2" type="Node3D" parent="Architecture" unique_id=81393003 instance=ExtResource("1_qe563")]
+[node name="wall_b2" type="Node3D" parent="Architecture" unique_id=81393003 instance=ExtResource("1_o7oki")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, 0)
 
-[node name="wall_c2" type="Node3D" parent="Architecture" unique_id=1804476382 instance=ExtResource("2_o7oki")]
+[node name="wall_c2" type="Node3D" parent="Architecture" unique_id=1804476382 instance=ExtResource("2_qjpv1")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -4)
 
-[node name="wainscot2" type="Node3D" parent="Architecture" unique_id=1635752943 instance=ExtResource("3_qjpv1")]
+[node name="wainscot2" type="Node3D" parent="Architecture" unique_id=1635752943 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, 0)
 
-[node name="wainscot3" type="Node3D" parent="Architecture" unique_id=2134146857 instance=ExtResource("3_qjpv1")]
+[node name="wainscot3" type="Node3D" parent="Architecture" unique_id=15597330 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -4)
 
-[node name="wainscot4" type="Node3D" parent="Architecture" unique_id=1302581928 instance=ExtResource("3_qjpv1")]
+[node name="wainscot4" type="Node3D" parent="Architecture" unique_id=221084812 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 3.7, 0)
 
-[node name="wainscot5" type="Node3D" parent="Architecture" unique_id=545617022 instance=ExtResource("3_qjpv1")]
+[node name="wainscot5" type="Node3D" parent="Architecture" unique_id=657562319 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 3.7, -4)
 
-[node name="wall_b3" type="Node3D" parent="Architecture" unique_id=1425080627 instance=ExtResource("1_qe563")]
+[node name="wall_b3" type="Node3D" parent="Architecture" unique_id=2129225952 instance=ExtResource("1_o7oki")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -4)
 
-[node name="wall2" type="Node3D" parent="Architecture" unique_id=1872263888 instance=ExtResource("4_eqnfa")]
+[node name="wall2" type="Node3D" parent="Architecture" unique_id=1872263888 instance=ExtResource("4_xroe7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -8)
 
-[node name="wainscot6" type="Node3D" parent="Architecture" unique_id=331286402 instance=ExtResource("3_qjpv1")]
+[node name="wainscot6" type="Node3D" parent="Architecture" unique_id=1964566763 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -4)
 
-[node name="wainscot7" type="Node3D" parent="Architecture" unique_id=1149288664 instance=ExtResource("3_qjpv1")]
+[node name="wainscot7" type="Node3D" parent="Architecture" unique_id=1740055110 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -8)
 
-[node name="wainscot8" type="Node3D" parent="Architecture" unique_id=1707610700 instance=ExtResource("3_qjpv1")]
+[node name="wainscot8" type="Node3D" parent="Architecture" unique_id=22348168 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 3.7, -4)
 
-[node name="wainscot9" type="Node3D" parent="Architecture" unique_id=1220320380 instance=ExtResource("3_qjpv1")]
+[node name="wainscot9" type="Node3D" parent="Architecture" unique_id=919671931 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 3.7, -8)
 
-[node name="wall_b4" type="Node3D" parent="Architecture" unique_id=1991326984 instance=ExtResource("1_qe563")]
+[node name="wall_b4" type="Node3D" parent="Architecture" unique_id=1273097715 instance=ExtResource("1_o7oki")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -8)
 
-[node name="wall3" type="Node3D" parent="Architecture" unique_id=270826201 instance=ExtResource("4_eqnfa")]
+[node name="wall3" type="Node3D" parent="Architecture" unique_id=1412601147 instance=ExtResource("4_xroe7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -12)
 
-[node name="wainscot10" type="Node3D" parent="Architecture" unique_id=1228301377 instance=ExtResource("3_qjpv1")]
+[node name="wainscot10" type="Node3D" parent="Architecture" unique_id=513932024 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -8)
 
-[node name="wainscot11" type="Node3D" parent="Architecture" unique_id=1771931244 instance=ExtResource("3_qjpv1")]
+[node name="wainscot11" type="Node3D" parent="Architecture" unique_id=2100456383 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -12)
 
-[node name="wainscot12" type="Node3D" parent="Architecture" unique_id=973742813 instance=ExtResource("3_qjpv1")]
+[node name="wainscot12" type="Node3D" parent="Architecture" unique_id=518609552 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 3.7, -8)
 
-[node name="wainscot13" type="Node3D" parent="Architecture" unique_id=142255652 instance=ExtResource("3_qjpv1")]
+[node name="wainscot13" type="Node3D" parent="Architecture" unique_id=1787395986 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 3.7, -12)
 
-[node name="wall4" type="Node3D" parent="Architecture" unique_id=490827958 instance=ExtResource("4_eqnfa")]
+[node name="wall4" type="Node3D" parent="Architecture" unique_id=1080334361 instance=ExtResource("4_xroe7")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -12)
 
-[node name="wall_c3" type="Node3D" parent="Architecture" unique_id=413571924 instance=ExtResource("2_o7oki")]
+[node name="wall_c3" type="Node3D" parent="Architecture" unique_id=1297788425 instance=ExtResource("2_qjpv1")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -16)
 
-[node name="wainscot14" type="Node3D" parent="Architecture" unique_id=781527459 instance=ExtResource("3_qjpv1")]
+[node name="wainscot14" type="Node3D" parent="Architecture" unique_id=478670011 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -12)
 
-[node name="wainscot15" type="Node3D" parent="Architecture" unique_id=1632700887 instance=ExtResource("3_qjpv1")]
+[node name="wainscot15" type="Node3D" parent="Architecture" unique_id=1702423752 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -16)
 
-[node name="wainscot16" type="Node3D" parent="Architecture" unique_id=1784465936 instance=ExtResource("3_qjpv1")]
+[node name="wainscot16" type="Node3D" parent="Architecture" unique_id=1955499558 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 3.7, -12)
 
-[node name="wainscot17" type="Node3D" parent="Architecture" unique_id=1177486763 instance=ExtResource("3_qjpv1")]
+[node name="wainscot17" type="Node3D" parent="Architecture" unique_id=765812448 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 3.7, -16)
 
-[node name="wall5" type="Node3D" parent="Architecture" unique_id=1419041643 instance=ExtResource("4_eqnfa")]
+[node name="wall5" type="Node3D" parent="Architecture" unique_id=42019932 instance=ExtResource("4_xroe7")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -16)
 
-[node name="wall_c4" type="Node3D" parent="Architecture" unique_id=740256147 instance=ExtResource("2_o7oki")]
+[node name="wall_c4" type="Node3D" parent="Architecture" unique_id=983034691 instance=ExtResource("2_qjpv1")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -20)
 
-[node name="wainscot18" type="Node3D" parent="Architecture" unique_id=247237643 instance=ExtResource("3_qjpv1")]
+[node name="wainscot18" type="Node3D" parent="Architecture" unique_id=2015111400 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -16)
 
-[node name="wainscot19" type="Node3D" parent="Architecture" unique_id=876588705 instance=ExtResource("3_qjpv1")]
+[node name="wainscot19" type="Node3D" parent="Architecture" unique_id=1888288026 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -20)
 
-[node name="wainscot20" type="Node3D" parent="Architecture" unique_id=1819345465 instance=ExtResource("3_qjpv1")]
+[node name="wainscot20" type="Node3D" parent="Architecture" unique_id=1357870829 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 3.7, -16)
 
-[node name="wainscot21" type="Node3D" parent="Architecture" unique_id=1243082455 instance=ExtResource("3_qjpv1")]
+[node name="wainscot21" type="Node3D" parent="Architecture" unique_id=765554973 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 3.7, -20)
 
-[node name="wall_b5" type="Node3D" parent="Architecture" unique_id=1619992137 instance=ExtResource("1_qe563")]
+[node name="wall_b5" type="Node3D" parent="Architecture" unique_id=966984062 instance=ExtResource("1_o7oki")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -20)
 
-[node name="wall_b6" type="Node3D" parent="Architecture" unique_id=163972321 instance=ExtResource("1_qe563")]
+[node name="wall_b6" type="Node3D" parent="Architecture" unique_id=1270758629 instance=ExtResource("1_o7oki")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -24)
 
-[node name="wainscot22" type="Node3D" parent="Architecture" unique_id=1425033063 instance=ExtResource("3_qjpv1")]
+[node name="wainscot22" type="Node3D" parent="Architecture" unique_id=1821747464 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -20)
 
-[node name="wainscot23" type="Node3D" parent="Architecture" unique_id=1504328564 instance=ExtResource("3_qjpv1")]
+[node name="wainscot23" type="Node3D" parent="Architecture" unique_id=510869254 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -24)
 
-[node name="wainscot24" type="Node3D" parent="Architecture" unique_id=797146305 instance=ExtResource("3_qjpv1")]
+[node name="wainscot24" type="Node3D" parent="Architecture" unique_id=61563656 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 3.7, -20)
 
-[node name="wainscot25" type="Node3D" parent="Architecture" unique_id=384382029 instance=ExtResource("3_qjpv1")]
+[node name="wainscot25" type="Node3D" parent="Architecture" unique_id=440871983 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 3.7, -24)
 
-[node name="wall_half2" type="Node3D" parent="Architecture" unique_id=1725860149 instance=ExtResource("5_xroe7")]
+[node name="wall_half2" type="Node3D" parent="Architecture" unique_id=1725860149 instance=ExtResource("5_vhigj")]
 transform = Transform3D(-1.5298985e-08, 0, 1, 0, 1, 0, -0.35, 0, -4.371139e-08, -8, 0, -24)
 
-[node name="wall_half3" type="Node3D" parent="Architecture" unique_id=987176600 instance=ExtResource("5_xroe7")]
+[node name="wall_half3" type="Node3D" parent="Architecture" unique_id=559622102 instance=ExtResource("5_vhigj")]
 transform = Transform3D(-1.5298985e-08, 0, -1, 0, 1, 0, 0.35, 0, -4.371139e-08, 8, 0, -24.7)
 
-[node name="wall_window_double2" type="Node3D" parent="Architecture" unique_id=335860218 instance=ExtResource("6_vhigj")]
+[node name="wall_window_double2" type="Node3D" parent="Architecture" unique_id=335860218 instance=ExtResource("6_tkl4j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -24.7)
 
-[node name="wall_window_double3" type="Node3D" parent="Architecture" unique_id=690353048 instance=ExtResource("6_vhigj")]
+[node name="wall_window_double3" type="Node3D" parent="Architecture" unique_id=894515042 instance=ExtResource("6_tkl4j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -24.7)
 
-[node name="wall_window_double4" type="Node3D" parent="Architecture" unique_id=788509944 instance=ExtResource("6_vhigj")]
+[node name="wall_window_double4" type="Node3D" parent="Architecture" unique_id=684333849 instance=ExtResource("6_tkl4j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24.7)
 
-[node name="wall_window_double5" type="Node3D" parent="Architecture" unique_id=1324801975 instance=ExtResource("6_vhigj")]
+[node name="wall_window_double5" type="Node3D" parent="Architecture" unique_id=149872964 instance=ExtResource("6_tkl4j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -24.7)
 
-[node name="WindowBackdrop" type="MeshInstance3D" parent="Architecture" unique_id=1527059188 instance=ExtResource("7_tkl4j")]
+[node name="WindowBackdrop" type="MeshInstance3D" parent="Architecture" unique_id=195073333 instance=ExtResource("7_kxi8h")]
 transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 22, -174.7)
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("quad")
 
-[node name="wall_corner2" type="Node3D" parent="Architecture" unique_id=97772132 instance=ExtResource("9_asmcp")]
+[node name="wall_corner2" type="Node3D" parent="Architecture" unique_id=97772132 instance=ExtResource("9_peasn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0, -24.7)
 
-[node name="wall_corner3" type="Node3D" parent="Architecture" unique_id=24391423 instance=ExtResource("9_asmcp")]
+[node name="wall_corner3" type="Node3D" parent="Architecture" unique_id=997364842 instance=ExtResource("9_peasn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -24.7)
 
-[node name="wainscot26" type="Node3D" parent="Architecture" unique_id=1559368400 instance=ExtResource("3_qjpv1")]
+[node name="wainscot26" type="Node3D" parent="Architecture" unique_id=1841704228 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 0, 0)
 
-[node name="wainscot_half2" type="Node3D" parent="Architecture" unique_id=1447189929 instance=ExtResource("10_peasn")]
+[node name="wainscot_half2" type="Node3D" parent="Architecture" unique_id=1447189929 instance=ExtResource("10_uk6iw")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 0, 0)
 
-[node name="wainscot_half3" type="Node3D" parent="Architecture" unique_id=593443894 instance=ExtResource("10_peasn")]
+[node name="wainscot_half3" type="Node3D" parent="Architecture" unique_id=157029116 instance=ExtResource("10_uk6iw")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 0, 0)
 
-[node name="wainscot27" type="Node3D" parent="Architecture" unique_id=1883049168 instance=ExtResource("3_qjpv1")]
+[node name="wainscot27" type="Node3D" parent="Architecture" unique_id=2066416238 instance=ExtResource("3_eqnfa")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 0, 0)
 
-[node name="floor_wood2" type="Node3D" parent="Architecture" unique_id=1547861960 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood2" type="Node3D" parent="Architecture" unique_id=1547861960 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
 
-[node name="floor_wood3" type="Node3D" parent="Architecture" unique_id=309406773 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood3" type="Node3D" parent="Architecture" unique_id=453442943 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
 
-[node name="floor_wood4" type="Node3D" parent="Architecture" unique_id=444887827 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood4" type="Node3D" parent="Architecture" unique_id=2076046603 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
 
-[node name="floor_wood5" type="Node3D" parent="Architecture" unique_id=39286841 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood5" type="Node3D" parent="Architecture" unique_id=692558138 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -12)
 
-[node name="floor_wood6" type="Node3D" parent="Architecture" unique_id=1533841655 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood6" type="Node3D" parent="Architecture" unique_id=1439348794 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -16)
 
-[node name="floor_wood7" type="Node3D" parent="Architecture" unique_id=1111650776 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood7" type="Node3D" parent="Architecture" unique_id=1096356521 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -20)
 
-[node name="floor_wood8" type="Node3D" parent="Architecture" unique_id=299064737 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood8" type="Node3D" parent="Architecture" unique_id=1916450285 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.175, -8, 0, -24)
 
-[node name="floor_wood9" type="Node3D" parent="Architecture" unique_id=1074980092 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood9" type="Node3D" parent="Architecture" unique_id=15448161 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
 
-[node name="floor_wood10" type="Node3D" parent="Architecture" unique_id=422873509 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood10" type="Node3D" parent="Architecture" unique_id=834792225 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
 
-[node name="floor_wood11" type="Node3D" parent="Architecture" unique_id=1067266136 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood11" type="Node3D" parent="Architecture" unique_id=353729375 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
 
-[node name="floor_wood12" type="Node3D" parent="Architecture" unique_id=173690329 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood12" type="Node3D" parent="Architecture" unique_id=772579726 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -12)
 
-[node name="floor_wood13" type="Node3D" parent="Architecture" unique_id=819984426 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood13" type="Node3D" parent="Architecture" unique_id=713841239 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -16)
 
-[node name="floor_wood14" type="Node3D" parent="Architecture" unique_id=821029311 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood14" type="Node3D" parent="Architecture" unique_id=425682420 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -20)
 
-[node name="floor_wood15" type="Node3D" parent="Architecture" unique_id=779113882 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood15" type="Node3D" parent="Architecture" unique_id=23883477 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.175, -4, 0, -24)
 
-[node name="floor_wood16" type="Node3D" parent="Architecture" unique_id=386185016 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood16" type="Node3D" parent="Architecture" unique_id=1398971288 instance=ExtResource("11_u450q")]
 
-[node name="floor_wood17" type="Node3D" parent="Architecture" unique_id=2041677063 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood17" type="Node3D" parent="Architecture" unique_id=1492150931 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
 
-[node name="floor_wood18" type="Node3D" parent="Architecture" unique_id=1996394351 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood18" type="Node3D" parent="Architecture" unique_id=1686749353 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
 
-[node name="floor_wood19" type="Node3D" parent="Architecture" unique_id=1576841306 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood19" type="Node3D" parent="Architecture" unique_id=1904983952 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
 
-[node name="floor_wood20" type="Node3D" parent="Architecture" unique_id=1981993523 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood20" type="Node3D" parent="Architecture" unique_id=2064797775 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
 
-[node name="floor_wood21" type="Node3D" parent="Architecture" unique_id=1487282008 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood21" type="Node3D" parent="Architecture" unique_id=1879512068 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
 
-[node name="floor_wood22" type="Node3D" parent="Architecture" unique_id=961153728 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood22" type="Node3D" parent="Architecture" unique_id=1048578335 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.175, 0, 0, -24)
 
-[node name="floor_wood23" type="Node3D" parent="Architecture" unique_id=945543575 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood23" type="Node3D" parent="Architecture" unique_id=2099281232 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 
-[node name="floor_wood24" type="Node3D" parent="Architecture" unique_id=1814035918 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood24" type="Node3D" parent="Architecture" unique_id=1947243022 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
 
-[node name="floor_wood25" type="Node3D" parent="Architecture" unique_id=762448905 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood25" type="Node3D" parent="Architecture" unique_id=1836538629 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
 
-[node name="floor_wood26" type="Node3D" parent="Architecture" unique_id=847062623 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood26" type="Node3D" parent="Architecture" unique_id=536903601 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -12)
 
-[node name="floor_wood27" type="Node3D" parent="Architecture" unique_id=91621570 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood27" type="Node3D" parent="Architecture" unique_id=196071732 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -16)
 
-[node name="floor_wood28" type="Node3D" parent="Architecture" unique_id=275967792 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood28" type="Node3D" parent="Architecture" unique_id=1943947268 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -20)
 
-[node name="floor_wood29" type="Node3D" parent="Architecture" unique_id=779983195 instance=ExtResource("11_uk6iw")]
+[node name="floor_wood29" type="Node3D" parent="Architecture" unique_id=677056893 instance=ExtResource("11_u450q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.175, 4, 0, -24)
 
-[node name="Floors" type="Node3D" parent="Architecture" unique_id=870730681]
+[node name="Floors" type="Node3D" parent="Architecture" unique_id=368706886]
 
-[node name="dorm_floor2" type="Node3D" parent="Architecture/Floors" unique_id=1122371062 instance=ExtResource("12_u450q")]
+[node name="dorm_floor2" type="Node3D" parent="Architecture/Floors" unique_id=1122371062 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.7, 0)
 
-[node name="dorm_floor3" type="Node3D" parent="Architecture/Floors" unique_id=629648389 instance=ExtResource("12_u450q")]
+[node name="dorm_floor3" type="Node3D" parent="Architecture/Floors" unique_id=12348447 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.7, -4)
 
-[node name="dorm_floor4" type="Node3D" parent="Architecture/Floors" unique_id=521115763 instance=ExtResource("12_u450q")]
+[node name="dorm_floor4" type="Node3D" parent="Architecture/Floors" unique_id=363241139 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.7, -8)
 
-[node name="dorm_floor5" type="Node3D" parent="Architecture/Floors" unique_id=1435928286 instance=ExtResource("12_u450q")]
+[node name="dorm_floor5" type="Node3D" parent="Architecture/Floors" unique_id=504081804 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.7, -12)
 
-[node name="dorm_floor6" type="Node3D" parent="Architecture/Floors" unique_id=67802712 instance=ExtResource("12_u450q")]
+[node name="dorm_floor6" type="Node3D" parent="Architecture/Floors" unique_id=9523416 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.7, -16)
 
-[node name="dorm_floor7" type="Node3D" parent="Architecture/Floors" unique_id=2062422411 instance=ExtResource("12_u450q")]
+[node name="dorm_floor7" type="Node3D" parent="Architecture/Floors" unique_id=1040342692 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.7, -20)
 
-[node name="dorm_floor_plain2" type="Node3D" parent="Architecture/Floors" unique_id=1932790465 instance=ExtResource("13_1xrsr")]
+[node name="dorm_floor_plain2" type="Node3D" parent="Architecture/Floors" unique_id=1932790465 instance=ExtResource("13_xhcwf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.175, -8, 3.7, -24)
 
-[node name="dorm_floor8" type="Node3D" parent="Architecture/Floors" unique_id=791789003 instance=ExtResource("12_u450q")]
+[node name="dorm_floor8" type="Node3D" parent="Architecture/Floors" unique_id=1142362594 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.7, 0)
 
-[node name="dorm_floor9" type="Node3D" parent="Architecture/Floors" unique_id=1663598629 instance=ExtResource("12_u450q")]
+[node name="dorm_floor9" type="Node3D" parent="Architecture/Floors" unique_id=1966889545 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.7, -4)
 
-[node name="dorm_floor10" type="Node3D" parent="Architecture/Floors" unique_id=1946348390 instance=ExtResource("12_u450q")]
+[node name="dorm_floor10" type="Node3D" parent="Architecture/Floors" unique_id=1406041249 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.7, -8)
 
-[node name="dorm_floor11" type="Node3D" parent="Architecture/Floors" unique_id=549367811 instance=ExtResource("12_u450q")]
+[node name="dorm_floor11" type="Node3D" parent="Architecture/Floors" unique_id=189028046 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.7, -12)
 
-[node name="dorm_floor12" type="Node3D" parent="Architecture/Floors" unique_id=2095855411 instance=ExtResource("12_u450q")]
+[node name="dorm_floor12" type="Node3D" parent="Architecture/Floors" unique_id=1065928834 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.7, -16)
 
-[node name="dorm_floor13" type="Node3D" parent="Architecture/Floors" unique_id=224077810 instance=ExtResource("12_u450q")]
+[node name="dorm_floor13" type="Node3D" parent="Architecture/Floors" unique_id=889789787 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.7, -20)
 
-[node name="dorm_floor_plain3" type="Node3D" parent="Architecture/Floors" unique_id=608368031 instance=ExtResource("13_1xrsr")]
+[node name="dorm_floor_plain3" type="Node3D" parent="Architecture/Floors" unique_id=596118967 instance=ExtResource("13_xhcwf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.175, -4, 3.7, -24)
 
-[node name="dorm_floor14" type="Node3D" parent="Architecture/Floors" unique_id=1826697599 instance=ExtResource("12_u450q")]
+[node name="dorm_floor14" type="Node3D" parent="Architecture/Floors" unique_id=2021305112 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
 
-[node name="dorm_floor15" type="Node3D" parent="Architecture/Floors" unique_id=1245753879 instance=ExtResource("12_u450q")]
+[node name="dorm_floor15" type="Node3D" parent="Architecture/Floors" unique_id=547016529 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, -4)
 
-[node name="dorm_floor16" type="Node3D" parent="Architecture/Floors" unique_id=659176719 instance=ExtResource("12_u450q")]
+[node name="dorm_floor16" type="Node3D" parent="Architecture/Floors" unique_id=1269185792 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, -8)
 
-[node name="dorm_floor17" type="Node3D" parent="Architecture/Floors" unique_id=624009618 instance=ExtResource("12_u450q")]
+[node name="dorm_floor17" type="Node3D" parent="Architecture/Floors" unique_id=1645858358 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, -12)
 
-[node name="dorm_floor18" type="Node3D" parent="Architecture/Floors" unique_id=715277156 instance=ExtResource("12_u450q")]
+[node name="dorm_floor18" type="Node3D" parent="Architecture/Floors" unique_id=309039808 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, -16)
 
-[node name="dorm_floor19" type="Node3D" parent="Architecture/Floors" unique_id=1691067656 instance=ExtResource("12_u450q")]
+[node name="dorm_floor19" type="Node3D" parent="Architecture/Floors" unique_id=1550988088 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, -20)
 
-[node name="dorm_floor_plain4" type="Node3D" parent="Architecture/Floors" unique_id=781347420 instance=ExtResource("13_1xrsr")]
+[node name="dorm_floor_plain4" type="Node3D" parent="Architecture/Floors" unique_id=210339907 instance=ExtResource("13_xhcwf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.175, 0, 3.7, -24)
 
-[node name="dorm_floor20" type="Node3D" parent="Architecture/Floors" unique_id=1049014263 instance=ExtResource("12_u450q")]
+[node name="dorm_floor20" type="Node3D" parent="Architecture/Floors" unique_id=1339924789 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(0.6625, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.7, 0)
 
-[node name="dorm_floor21" type="Node3D" parent="Architecture/Floors" unique_id=326842160 instance=ExtResource("12_u450q")]
+[node name="dorm_floor21" type="Node3D" parent="Architecture/Floors" unique_id=653213288 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(0.6625, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.7, -4)
 
-[node name="dorm_floor22" type="Node3D" parent="Architecture/Floors" unique_id=594458029 instance=ExtResource("12_u450q")]
+[node name="dorm_floor22" type="Node3D" parent="Architecture/Floors" unique_id=1667503731 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(0.6625, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.7, -8)
 
-[node name="dorm_floor23" type="Node3D" parent="Architecture/Floors" unique_id=1306339769 instance=ExtResource("12_u450q")]
+[node name="dorm_floor23" type="Node3D" parent="Architecture/Floors" unique_id=1169152835 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(0.6625, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.7, -12)
 
-[node name="dorm_floor24" type="Node3D" parent="Architecture/Floors" unique_id=1760307917 instance=ExtResource("12_u450q")]
+[node name="dorm_floor24" type="Node3D" parent="Architecture/Floors" unique_id=1720829084 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(0.6625, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.7, -16)
 
-[node name="dorm_floor25" type="Node3D" parent="Architecture/Floors" unique_id=2002134231 instance=ExtResource("12_u450q")]
+[node name="dorm_floor25" type="Node3D" parent="Architecture/Floors" unique_id=654199206 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(0.6625, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.7, -20)
 
-[node name="dorm_floor_plain5" type="Node3D" parent="Architecture/Floors" unique_id=672237460 instance=ExtResource("13_1xrsr")]
+[node name="dorm_floor_plain5" type="Node3D" parent="Architecture/Floors" unique_id=2007198748 instance=ExtResource("13_xhcwf")]
 transform = Transform3D(0.6625, 0, 0, 0, 1, 0, 0, 0, 0.175, 4, 3.7, -24)
 
-[node name="dorm_floor26" type="Node3D" parent="Architecture/Floors" unique_id=204804407 instance=ExtResource("12_u450q")]
+[node name="dorm_floor26" type="Node3D" parent="Architecture/Floors" unique_id=195391901 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(0.3375, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 3.7, 0)
 
-[node name="dorm_floor_plain6" type="Node3D" parent="Architecture/Floors" unique_id=274989105 instance=ExtResource("13_1xrsr")]
+[node name="dorm_floor_plain6" type="Node3D" parent="Architecture/Floors" unique_id=175492383 instance=ExtResource("13_xhcwf")]
 transform = Transform3D(0.3375, 0, 0, 0, 1, 0, 0, 0, 0.3625, 6.65, 3.7, -4)
 
-[node name="dorm_floor_plain7" type="Node3D" parent="Architecture/Floors" unique_id=227428737 instance=ExtResource("13_1xrsr")]
+[node name="dorm_floor_plain7" type="Node3D" parent="Architecture/Floors" unique_id=1093684688 instance=ExtResource("13_xhcwf")]
 transform = Transform3D(0.3375, 0, 0, 0, 1, 0, 0, 0, 0.6375, 6.65, 3.7, -9.45)
 
-[node name="dorm_floor27" type="Node3D" parent="Architecture/Floors" unique_id=1498307301 instance=ExtResource("12_u450q")]
+[node name="dorm_floor27" type="Node3D" parent="Architecture/Floors" unique_id=1752277386 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(0.3375, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 3.7, -12)
 
-[node name="dorm_floor28" type="Node3D" parent="Architecture/Floors" unique_id=1748835994 instance=ExtResource("12_u450q")]
+[node name="dorm_floor28" type="Node3D" parent="Architecture/Floors" unique_id=775704483 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(0.3375, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 3.7, -16)
 
-[node name="dorm_floor29" type="Node3D" parent="Architecture/Floors" unique_id=194852475 instance=ExtResource("12_u450q")]
+[node name="dorm_floor29" type="Node3D" parent="Architecture/Floors" unique_id=2048684302 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(0.3375, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 3.7, -20)
 
-[node name="dorm_floor_plain8" type="Node3D" parent="Architecture/Floors" unique_id=637357680 instance=ExtResource("13_1xrsr")]
+[node name="dorm_floor_plain8" type="Node3D" parent="Architecture/Floors" unique_id=1964472077 instance=ExtResource("13_xhcwf")]
 transform = Transform3D(0.3375, 0, 0, 0, 1, 0, 0, 0, 0.175, 6.65, 3.7, -24)
 
-[node name="dorm_floor30" type="Node3D" parent="Architecture/Floors" unique_id=875009316 instance=ExtResource("12_u450q")]
+[node name="dorm_floor30" type="Node3D" parent="Architecture/Floors" unique_id=931877591 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 7.35, 0)
 
-[node name="dorm_floor31" type="Node3D" parent="Architecture/Floors" unique_id=1562719537 instance=ExtResource("12_u450q")]
+[node name="dorm_floor31" type="Node3D" parent="Architecture/Floors" unique_id=864759376 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 7.35, -4)
 
-[node name="dorm_floor32" type="Node3D" parent="Architecture/Floors" unique_id=379239211 instance=ExtResource("12_u450q")]
+[node name="dorm_floor32" type="Node3D" parent="Architecture/Floors" unique_id=487803775 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 7.35, -8)
 
-[node name="dorm_floor33" type="Node3D" parent="Architecture/Floors" unique_id=826422833 instance=ExtResource("12_u450q")]
+[node name="dorm_floor33" type="Node3D" parent="Architecture/Floors" unique_id=930799136 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 7.35, -12)
 
-[node name="dorm_floor34" type="Node3D" parent="Architecture/Floors" unique_id=536139528 instance=ExtResource("12_u450q")]
+[node name="dorm_floor34" type="Node3D" parent="Architecture/Floors" unique_id=1029263714 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 7.35, -16)
 
-[node name="dorm_floor35" type="Node3D" parent="Architecture/Floors" unique_id=1229122927 instance=ExtResource("12_u450q")]
+[node name="dorm_floor35" type="Node3D" parent="Architecture/Floors" unique_id=870087085 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 7.35, -20)
 
-[node name="dorm_floor_plain9" type="Node3D" parent="Architecture/Floors" unique_id=470172411 instance=ExtResource("13_1xrsr")]
+[node name="dorm_floor_plain9" type="Node3D" parent="Architecture/Floors" unique_id=956984046 instance=ExtResource("13_xhcwf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.175, -8, 7.35, -24)
 
-[node name="dorm_floor36" type="Node3D" parent="Architecture/Floors" unique_id=832962478 instance=ExtResource("12_u450q")]
+[node name="dorm_floor36" type="Node3D" parent="Architecture/Floors" unique_id=767870478 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 7.35, 0)
 
-[node name="dorm_floor37" type="Node3D" parent="Architecture/Floors" unique_id=250884937 instance=ExtResource("12_u450q")]
+[node name="dorm_floor37" type="Node3D" parent="Architecture/Floors" unique_id=902924264 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 7.35, -4)
 
-[node name="dorm_floor38" type="Node3D" parent="Architecture/Floors" unique_id=556274974 instance=ExtResource("12_u450q")]
+[node name="dorm_floor38" type="Node3D" parent="Architecture/Floors" unique_id=852879088 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 7.35, -8)
 
-[node name="dorm_floor39" type="Node3D" parent="Architecture/Floors" unique_id=1211791246 instance=ExtResource("12_u450q")]
+[node name="dorm_floor39" type="Node3D" parent="Architecture/Floors" unique_id=1407716126 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 7.35, -12)
 
-[node name="dorm_floor40" type="Node3D" parent="Architecture/Floors" unique_id=1206222699 instance=ExtResource("12_u450q")]
+[node name="dorm_floor40" type="Node3D" parent="Architecture/Floors" unique_id=1052667333 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 7.35, -16)
 
-[node name="dorm_floor41" type="Node3D" parent="Architecture/Floors" unique_id=1748100911 instance=ExtResource("12_u450q")]
+[node name="dorm_floor41" type="Node3D" parent="Architecture/Floors" unique_id=784888453 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 7.35, -20)
 
-[node name="dorm_floor_plain10" type="Node3D" parent="Architecture/Floors" unique_id=174518542 instance=ExtResource("13_1xrsr")]
+[node name="dorm_floor_plain10" type="Node3D" parent="Architecture/Floors" unique_id=1269186122 instance=ExtResource("13_xhcwf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.175, -4, 7.35, -24)
 
-[node name="dorm_floor42" type="Node3D" parent="Architecture/Floors" unique_id=445207231 instance=ExtResource("12_u450q")]
+[node name="dorm_floor42" type="Node3D" parent="Architecture/Floors" unique_id=600148264 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.35, 0)
 
-[node name="dorm_floor43" type="Node3D" parent="Architecture/Floors" unique_id=806450374 instance=ExtResource("12_u450q")]
+[node name="dorm_floor43" type="Node3D" parent="Architecture/Floors" unique_id=1312811546 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.35, -4)
 
-[node name="dorm_floor44" type="Node3D" parent="Architecture/Floors" unique_id=1856371550 instance=ExtResource("12_u450q")]
+[node name="dorm_floor44" type="Node3D" parent="Architecture/Floors" unique_id=1646756432 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.35, -8)
 
-[node name="dorm_floor45" type="Node3D" parent="Architecture/Floors" unique_id=1837805396 instance=ExtResource("12_u450q")]
+[node name="dorm_floor45" type="Node3D" parent="Architecture/Floors" unique_id=1813019494 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.35, -12)
 
-[node name="dorm_floor46" type="Node3D" parent="Architecture/Floors" unique_id=484462942 instance=ExtResource("12_u450q")]
+[node name="dorm_floor46" type="Node3D" parent="Architecture/Floors" unique_id=1058875705 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.35, -16)
 
-[node name="dorm_floor47" type="Node3D" parent="Architecture/Floors" unique_id=1133709540 instance=ExtResource("12_u450q")]
+[node name="dorm_floor47" type="Node3D" parent="Architecture/Floors" unique_id=602767020 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.35, -20)
 
-[node name="dorm_floor_plain11" type="Node3D" parent="Architecture/Floors" unique_id=580960405 instance=ExtResource("13_1xrsr")]
+[node name="dorm_floor_plain11" type="Node3D" parent="Architecture/Floors" unique_id=697854971 instance=ExtResource("13_xhcwf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.175, 0, 7.35, -24)
 
-[node name="dorm_floor48" type="Node3D" parent="Architecture/Floors" unique_id=983011974 instance=ExtResource("12_u450q")]
+[node name="dorm_floor48" type="Node3D" parent="Architecture/Floors" unique_id=153064714 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 7.35, 0)
 
-[node name="dorm_floor49" type="Node3D" parent="Architecture/Floors" unique_id=388188015 instance=ExtResource("12_u450q")]
+[node name="dorm_floor49" type="Node3D" parent="Architecture/Floors" unique_id=1502246918 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 7.35, -4)
 
-[node name="dorm_floor50" type="Node3D" parent="Architecture/Floors" unique_id=1106940726 instance=ExtResource("12_u450q")]
+[node name="dorm_floor50" type="Node3D" parent="Architecture/Floors" unique_id=146775492 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 7.35, -8)
 
-[node name="dorm_floor51" type="Node3D" parent="Architecture/Floors" unique_id=2076686658 instance=ExtResource("12_u450q")]
+[node name="dorm_floor51" type="Node3D" parent="Architecture/Floors" unique_id=531791564 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 7.35, -12)
 
-[node name="dorm_floor52" type="Node3D" parent="Architecture/Floors" unique_id=1294307380 instance=ExtResource("12_u450q")]
+[node name="dorm_floor52" type="Node3D" parent="Architecture/Floors" unique_id=648904071 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 7.35, -16)
 
-[node name="dorm_floor53" type="Node3D" parent="Architecture/Floors" unique_id=1625366418 instance=ExtResource("12_u450q")]
+[node name="dorm_floor53" type="Node3D" parent="Architecture/Floors" unique_id=1152947416 instance=ExtResource("12_1xrsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 7.35, -20)
 
-[node name="dorm_floor_plain12" type="Node3D" parent="Architecture/Floors" unique_id=713198498 instance=ExtResource("13_1xrsr")]
+[node name="dorm_floor_plain12" type="Node3D" parent="Architecture/Floors" unique_id=447535922 instance=ExtResource("13_xhcwf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.175, 4, 7.35, -24)
 
-[node name="GroundFloor" type="Node3D" parent="." unique_id=1332633427]
+[node name="GroundFloor" type="Node3D" parent="." unique_id=1436333411]
 
-[node name="dorm_partition2" type="Node3D" parent="GroundFloor" unique_id=1185640830 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition2" type="Node3D" parent="GroundFloor" unique_id=810788935 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -12.45)
 
-[node name="dorm_partition_arch2" type="Node3D" parent="GroundFloor" unique_id=280088490 instance=ExtResource("15_jc6yw")]
+[node name="dorm_partition_arch2" type="Node3D" parent="GroundFloor" unique_id=270812652 instance=ExtResource("15_hdw6l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -12.45)
 
-[node name="dorm_partition_arch3" type="Node3D" parent="GroundFloor" unique_id=1392797895 instance=ExtResource("15_jc6yw")]
+[node name="dorm_partition_arch3" type="Node3D" parent="GroundFloor" unique_id=1399029992 instance=ExtResource("15_hdw6l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.45)
 
-[node name="dorm_partition3" type="Node3D" parent="GroundFloor" unique_id=1413499212 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition3" type="Node3D" parent="GroundFloor" unique_id=1770874811 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -12.45)
 
-[node name="dorm_partition4" type="Node3D" parent="GroundFloor" unique_id=938623779 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition4" type="Node3D" parent="GroundFloor" unique_id=1836809579 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.125, 0, -12.7)
 
-[node name="dorm_partition_arch4" type="Node3D" parent="GroundFloor" unique_id=1841667313 instance=ExtResource("15_jc6yw")]
+[node name="dorm_partition_arch4" type="Node3D" parent="GroundFloor" unique_id=139209526 instance=ExtResource("15_hdw6l")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.125, 0, -16.7)
 
-[node name="dorm_partition5" type="Node3D" parent="GroundFloor" unique_id=500782304 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition5" type="Node3D" parent="GroundFloor" unique_id=1950648158 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.125, 0, -20.7)
 
-[node name="Stairs" type="Node3D" parent="GroundFloor" unique_id=1600702919 instance=ExtResource("16_hdw6l")]
+[node name="Stairs" type="Node3D" parent="GroundFloor" unique_id=1600702919 instance=ExtResource("16_iux20")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 0, -4.41)
 
-[node name="UpperFloor" type="Node3D" parent="." unique_id=241845475]
+[node name="UpperFloor" type="Node3D" parent="." unique_id=886528357]
 
-[node name="dorm_partition_door2" type="Node3D" parent="UpperFloor" unique_id=1070648312 instance=ExtResource("17_iux20")]
+[node name="dorm_partition_door2" type="Node3D" parent="UpperFloor" unique_id=1027987743 instance=ExtResource("17_8ia6o")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.4, 3.7, -9.45)
 
-[node name="DormDoor" type="Node3D" parent="UpperFloor" unique_id=3138476 node_paths=PackedStringArray("pivot", "body", "zone", "sound") instance=ExtResource("18_8ia6o")]
+[node name="DormDoor" type="Node3D" parent="UpperFloor" unique_id=1408443915 node_paths=PackedStringArray("pivot", "body", "zone", "sound") instance=ExtResource("18_8kbf8")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.4, 3.7, -9.45)
-script = ExtResource("19_8kbf8")
+script = ExtResource("19_pc0le")
 pivot = NodePath("Pivot")
 body = NodePath("Body")
 zone = NodePath("InteractionZone")
@@ -550,15 +551,15 @@ close_time = 0.7
 locked = true
 prompt_locked = "Zamknięte – cudza sypialnia"
 
-[node name="dorm_partition2" type="Node3D" parent="UpperFloor" unique_id=1116150625 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition2" type="Node3D" parent="UpperFloor" unique_id=2096865148 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.4, 3.7, -9.45)
 
-[node name="dorm_partition_door3" type="Node3D" parent="UpperFloor" unique_id=1298563379 instance=ExtResource("17_iux20")]
+[node name="dorm_partition_door3" type="Node3D" parent="UpperFloor" unique_id=393627218 instance=ExtResource("17_8ia6o")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.6, 3.7, -9.45)
 
-[node name="DormDoor2" type="Node3D" parent="UpperFloor" unique_id=647993428 node_paths=PackedStringArray("pivot", "body", "zone", "sound") instance=ExtResource("18_8ia6o")]
+[node name="DormDoor2" type="Node3D" parent="UpperFloor" unique_id=200291418 node_paths=PackedStringArray("pivot", "body", "zone", "sound") instance=ExtResource("18_8kbf8")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.6, 3.7, -9.45)
-script = ExtResource("19_8kbf8")
+script = ExtResource("19_pc0le")
 pivot = NodePath("Pivot")
 body = NodePath("Body")
 zone = NodePath("InteractionZone")
@@ -569,18 +570,18 @@ close_time = 0.7
 locked = true
 prompt_locked = "Zamknięte – cudza sypialnia"
 
-[node name="dorm_partition3" type="Node3D" parent="UpperFloor" unique_id=1693230253 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition3" type="Node3D" parent="UpperFloor" unique_id=1514913605 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-0.6, 0, -8.742278e-08, 0, 1, 0, 5.2453668e-08, 0, -1, -5.6, 3.7, -9.45)
 
-[node name="dorm_partition4" type="Node3D" parent="UpperFloor" unique_id=26474005 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition4" type="Node3D" parent="UpperFloor" unique_id=1414257115 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.7, -12.45)
 
-[node name="dorm_partition_door4" type="Node3D" parent="UpperFloor" unique_id=990312588 instance=ExtResource("17_iux20")]
+[node name="dorm_partition_door4" type="Node3D" parent="UpperFloor" unique_id=759276434 instance=ExtResource("17_8ia6o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.7, -12.45)
 
-[node name="PlayerRoomDoor" type="Node3D" parent="UpperFloor" unique_id=1953001997 node_paths=PackedStringArray("pivot", "body", "zone", "sound") instance=ExtResource("18_8ia6o")]
+[node name="PlayerRoomDoor" type="Node3D" parent="UpperFloor" unique_id=377823220 node_paths=PackedStringArray("pivot", "body", "zone", "sound") instance=ExtResource("18_8kbf8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.7, -12.45)
-script = ExtResource("19_8kbf8")
+script = ExtResource("19_pc0le")
 pivot = NodePath("Pivot")
 body = NodePath("Body")
 zone = NodePath("InteractionZone")
@@ -590,12 +591,12 @@ open_time = 0.9
 close_time = 0.7
 prompt_locked = "Zamknięte – cudza sypialnia"
 
-[node name="dorm_partition_door5" type="Node3D" parent="UpperFloor" unique_id=1351271540 instance=ExtResource("17_iux20")]
+[node name="dorm_partition_door5" type="Node3D" parent="UpperFloor" unique_id=1117569221 instance=ExtResource("17_8ia6o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, -12.45)
 
-[node name="DormDoor3" type="Node3D" parent="UpperFloor" unique_id=1475440086 node_paths=PackedStringArray("pivot", "body", "zone", "sound") instance=ExtResource("18_8ia6o")]
+[node name="DormDoor3" type="Node3D" parent="UpperFloor" unique_id=1879179044 node_paths=PackedStringArray("pivot", "body", "zone", "sound") instance=ExtResource("18_8kbf8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, -12.45)
-script = ExtResource("19_8kbf8")
+script = ExtResource("19_pc0le")
 pivot = NodePath("Pivot")
 body = NodePath("Body")
 zone = NodePath("InteractionZone")
@@ -606,510 +607,512 @@ close_time = 0.7
 locked = true
 prompt_locked = "Zamknięte – cudza sypialnia"
 
-[node name="dorm_partition5" type="Node3D" parent="UpperFloor" unique_id=547969205 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition5" type="Node3D" parent="UpperFloor" unique_id=1983103507 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.7, -12.45)
 
-[node name="dorm_partition6" type="Node3D" parent="UpperFloor" unique_id=21795346 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition6" type="Node3D" parent="UpperFloor" unique_id=1340216547 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.125, 3.7, 0)
 
-[node name="dorm_partition7" type="Node3D" parent="UpperFloor" unique_id=201286157 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition7" type="Node3D" parent="UpperFloor" unique_id=1462009014 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.125, 3.7, -4)
 
-[node name="dorm_partition8" type="Node3D" parent="UpperFloor" unique_id=286093667 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition8" type="Node3D" parent="UpperFloor" unique_id=874828536 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-1.3113417e-08, 0, 1, 0, 1, 0, -0.3, 0, -4.371139e-08, 0.125, 3.7, -8)
 
-[node name="dorm_partition9" type="Node3D" parent="UpperFloor" unique_id=1804942055 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition9" type="Node3D" parent="UpperFloor" unique_id=951282805 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.125, 3.7, -12.7)
 
-[node name="dorm_partition10" type="Node3D" parent="UpperFloor" unique_id=108054340 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition10" type="Node3D" parent="UpperFloor" unique_id=1757071317 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.125, 3.7, -16.7)
 
-[node name="dorm_partition11" type="Node3D" parent="UpperFloor" unique_id=817185682 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition11" type="Node3D" parent="UpperFloor" unique_id=1498998149 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.125, 3.7, -20.7)
 
-[node name="dorm_partition12" type="Node3D" parent="UpperFloor" unique_id=607233249 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition12" type="Node3D" parent="UpperFloor" unique_id=1008346401 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4, 3.7, -9.2)
 
-[node name="dorm_partition13" type="Node3D" parent="UpperFloor" unique_id=2053072217 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition13" type="Node3D" parent="UpperFloor" unique_id=1106905867 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4, 3.7, -5.2)
 
-[node name="dorm_partition14" type="Node3D" parent="UpperFloor" unique_id=559870345 instance=ExtResource("14_xhcwf")]
+[node name="dorm_partition14" type="Node3D" parent="UpperFloor" unique_id=28291705 instance=ExtResource("14_jc6yw")]
 transform = Transform3D(-1.3113417e-08, 0, -1, 0, 1, 0, 0.3, 0, -4.371139e-08, 6.4, 3.7, -1.2)
 
-[node name="dorm_railing2" type="Node3D" parent="UpperFloor" unique_id=1445768107 instance=ExtResource("20_pc0le")]
+[node name="dorm_railing2" type="Node3D" parent="UpperFloor" unique_id=1445768107 instance=ExtResource("20_ax2g0")]
 transform = Transform3D(0.3375, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 3.7, -5.45)
 
-[node name="CommonRoom" type="Node3D" parent="." unique_id=1067542094]
+[node name="CommonRoom" type="Node3D" parent="." unique_id=1759557009]
 
-[node name="FireplaceLit" type="Node3D" parent="CommonRoom" unique_id=32206866 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("21_ax2g0")]
+[node name="FireplaceLit" type="Node3D" parent="CommonRoom" unique_id=1009674770 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("21_xc7gd")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -6)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Fire"), NodePath("Light")]
 aim_offset = Vector3(0, 0.5, 0.6)
 
-[node name="rug_square2" type="Node3D" parent="CommonRoom" unique_id=346643986 instance=ExtResource("23_7orlk")]
+[node name="rug_square2" type="Node3D" parent="CommonRoom" unique_id=346643986 instance=ExtResource("23_dpa35")]
 transform = Transform3D(-0.04191784, 0, 0.99912107, 0, 1, 0, -0.99912107, 0, -0.04191784, -4.606849, 0.005, -5.979293)
 
-[node name="sofa2" type="Node3D" parent="CommonRoom" unique_id=838381588 instance=ExtResource("24_dpa35")]
+[node name="sofa2" type="Node3D" parent="CommonRoom" unique_id=838381588 instance=ExtResource("24_k15mt")]
 transform = Transform3D(0.062434647, 0, -0.9980491, 0, 1, 0, 0.9980491, 0, 0.062434647, -2.4727082, 0, -5.9519486)
 
-[node name="sofa3" type="Node3D" parent="CommonRoom" unique_id=573236600 instance=ExtResource("24_dpa35")]
+[node name="sofa3" type="Node3D" parent="CommonRoom" unique_id=1407605776 instance=ExtResource("24_k15mt")]
 transform = Transform3D(-0.996071, 0, -0.08855823, 0, 1, 0, 0.08855823, 0, -0.996071, -4.7723145, 0, -3.448565)
 
-[node name="sofa4" type="Node3D" parent="CommonRoom" unique_id=2055271132 instance=ExtResource("24_dpa35")]
+[node name="sofa4" type="Node3D" parent="CommonRoom" unique_id=1026840054 instance=ExtResource("24_k15mt")]
 transform = Transform3D(0.9994825, 0, -0.032167625, 0, 1, 0, 0.032167625, 0, 0.9994825, -4.7188754, 0, -8.673478)
 
-[node name="armchair2" type="Node3D" parent="CommonRoom" unique_id=443249134 instance=ExtResource("25_k15mt")]
+[node name="armchair2" type="Node3D" parent="CommonRoom" unique_id=443249134 instance=ExtResource("25_piymc")]
 transform = Transform3D(-0.94474316, 0, 0.32781154, 0, 1, 0, -0.32781154, 0, -0.94474316, -6.9149017, 0, -2.9809892)
 
-[node name="armchair3" type="Node3D" parent="CommonRoom" unique_id=1793140374 instance=ExtResource("25_k15mt")]
+[node name="armchair3" type="Node3D" parent="CommonRoom" unique_id=493730677 instance=ExtResource("25_piymc")]
 transform = Transform3D(0.82261753, 0, 0.5685952, 0, 1, 0, -0.5685952, 0, 0.82261753, -6.8204336, 0, -8.998997)
 
-[node name="side_table2" type="Node3D" parent="CommonRoom" unique_id=954419442 instance=ExtResource("26_piymc")]
+[node name="side_table2" type="Node3D" parent="CommonRoom" unique_id=954419442 instance=ExtResource("26_yl6hi")]
 transform = Transform3D(0.9962024, 0, -0.08706727, 0, 1, 0, 0.08706727, 0, 0.9962024, -2.5859132, 0, -3.4949307)
 
-[node name="CandleLit" type="Node3D" parent="CommonRoom" unique_id=1102466995 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_yl6hi")]
+[node name="CandleLit" type="Node3D" parent="CommonRoom" unique_id=687008153 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_748sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.745, -3.5)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="side_table3" type="Node3D" parent="CommonRoom" unique_id=1836873554 instance=ExtResource("26_piymc")]
+[node name="side_table3" type="Node3D" parent="CommonRoom" unique_id=1461110034 instance=ExtResource("26_yl6hi")]
 transform = Transform3D(0.98828375, 0, -0.15262783, 0, 1, 0, 0.15262783, 0, 0.98828375, -2.614078, 0, -8.478826)
 
-[node name="CandleLit2" type="Node3D" parent="CommonRoom" unique_id=294844017 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_yl6hi")]
+[node name="CandleLit2" type="Node3D" parent="CommonRoom" unique_id=2005111489 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_748sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.745, -8.5)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="log_basket2" type="Node3D" parent="CommonRoom" unique_id=1268978357 instance=ExtResource("28_748sk")]
+[node name="log_basket2" type="Node3D" parent="CommonRoom" unique_id=1268978357 instance=ExtResource("28_46edn")]
 transform = Transform3D(0.8788113, 0, -0.47716945, 0, 1, 0, 0.47716945, 0, 0.8788113, -7.2553244, 0, -4.368771)
 
-[node name="floor_cushions2" type="Node3D" parent="CommonRoom" unique_id=694873771 instance=ExtResource("29_46edn")]
+[node name="floor_cushions2" type="Node3D" parent="CommonRoom" unique_id=694873771 instance=ExtResource("29_p3bfx")]
 transform = Transform3D(0.98450243, 0, 0.17537086, 0, 1, 0, -0.17537086, 0, 0.98450243, -0.981544, 0.01, -11.132425)
 
-[node name="round_table2" type="Node3D" parent="CommonRoom" unique_id=408102261 instance=ExtResource("30_p3bfx")]
+[node name="round_table2" type="Node3D" parent="CommonRoom" unique_id=408102261 instance=ExtResource("30_10ur5")]
 transform = Transform3D(0.83792776, 0, -0.5457812, 0, 1, 0, 0.5457812, 0, 0.83792776, 2.5788372, 0, -6.18936)
 
-[node name="CandleLit3" type="Node3D" parent="CommonRoom" unique_id=1220024364 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_yl6hi")]
+[node name="CandleLit3" type="Node3D" parent="CommonRoom" unique_id=1240697630 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_748sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0.77, -6.1)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="chair2" type="Node3D" parent="CommonRoom" unique_id=1768082550 instance=ExtResource("31_10ur5")]
+[node name="chair2" type="Node3D" parent="CommonRoom" unique_id=1768082550 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.99179107, 0, 0.12786919, 0, 1, 0, -0.12786919, 0, -0.99179107, 2.4451113, 0, -5.357293)
 
-[node name="chair3" type="Node3D" parent="CommonRoom" unique_id=157756605 instance=ExtResource("31_10ur5")]
+[node name="chair3" type="Node3D" parent="CommonRoom" unique_id=1785645895 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.16076401, 0, -0.9869929, 0, 1, 0, 0.9869929, 0, -0.16076401, 3.548924, 0, -6.34569)
 
-[node name="chair4" type="Node3D" parent="CommonRoom" unique_id=1808590502 instance=ExtResource("31_10ur5")]
+[node name="chair4" type="Node3D" parent="CommonRoom" unique_id=1258243000 instance=ExtResource("31_s1at6")]
 transform = Transform3D(0.99967515, 0, -0.025486395, 0, 1, 0, 0.025486395, 0, 0.99967515, 2.5417955, 0, -7.141266)
 
-[node name="chair5" type="Node3D" parent="CommonRoom" unique_id=307455371 instance=ExtResource("31_10ur5")]
+[node name="chair5" type="Node3D" parent="CommonRoom" unique_id=251040634 instance=ExtResource("31_s1at6")]
 transform = Transform3D(0.23048171, 0, 0.97307664, 0, 1, 0, -0.97307664, 0, 0.23048171, 1.8989267, 0, -6.3166933)
 
-[node name="round_table3" type="Node3D" parent="CommonRoom" unique_id=384220265 instance=ExtResource("30_p3bfx")]
+[node name="round_table3" type="Node3D" parent="CommonRoom" unique_id=1662144706 instance=ExtResource("30_10ur5")]
 transform = Transform3D(0.9712776, 0, -0.23794928, 0, 1, 0, 0.23794928, 0, 0.9712776, 2.5590584, 0, -9.845082)
 
-[node name="CandleLit4" type="Node3D" parent="CommonRoom" unique_id=1513906264 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_yl6hi")]
+[node name="CandleLit4" type="Node3D" parent="CommonRoom" unique_id=1723571375 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_748sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0.77, -9.799999)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="chair6" type="Node3D" parent="CommonRoom" unique_id=320425769 instance=ExtResource("31_10ur5")]
+[node name="chair6" type="Node3D" parent="CommonRoom" unique_id=1277419876 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.9306882, 0, 0.3658134, 0, 1, 0, -0.3658134, 0, -0.9306882, 2.4710965, 0, -9.108978)
 
-[node name="chair7" type="Node3D" parent="CommonRoom" unique_id=756993366 instance=ExtResource("31_10ur5")]
+[node name="chair7" type="Node3D" parent="CommonRoom" unique_id=1854139754 instance=ExtResource("31_s1at6")]
 transform = Transform3D(0.4059681, 0, -0.91388726, 0, 1, 0, 0.91388726, 0, 0.4059681, 3.570675, 0, -10.019926)
 
-[node name="chair8" type="Node3D" parent="CommonRoom" unique_id=960720242 instance=ExtResource("31_10ur5")]
+[node name="chair8" type="Node3D" parent="CommonRoom" unique_id=1199956963 instance=ExtResource("31_s1at6")]
 transform = Transform3D(0.9454179, 0, 0.3258605, 0, 1, 0, -0.3258605, 0, 0.9454179, 2.4787407, 0, -10.680578)
 
-[node name="chair9" type="Node3D" parent="CommonRoom" unique_id=2024119914 instance=ExtResource("31_10ur5")]
+[node name="chair9" type="Node3D" parent="CommonRoom" unique_id=1581725605 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.17989992, 0, 0.9836849, 0, 1, 0, -0.9836849, 0, -0.17989992, 1.8145674, 0, -10.037141)
 
-[node name="round_table4" type="Node3D" parent="CommonRoom" unique_id=996365630 instance=ExtResource("30_p3bfx")]
+[node name="round_table4" type="Node3D" parent="CommonRoom" unique_id=1548690544 instance=ExtResource("30_10ur5")]
 transform = Transform3D(0.9827131, 0, -0.18513484, 0, 1, 0, 0.18513484, 0, 0.9827131, 4.587904, 0, -2.6147242)
 
-[node name="CandleLit5" type="Node3D" parent="CommonRoom" unique_id=1422582309 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_yl6hi")]
+[node name="CandleLit5" type="Node3D" parent="CommonRoom" unique_id=1477585951 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_748sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0.77, -2.5)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="chair10" type="Node3D" parent="CommonRoom" unique_id=419170082 instance=ExtResource("31_10ur5")]
+[node name="chair10" type="Node3D" parent="CommonRoom" unique_id=1488153162 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.9676142, 0, 0.2524337, 0, 1, 0, -0.2524337, 0, -0.9676142, 4.6936307, 0, -1.6466663)
 
-[node name="chair11" type="Node3D" parent="CommonRoom" unique_id=769866744 instance=ExtResource("31_10ur5")]
+[node name="chair11" type="Node3D" parent="CommonRoom" unique_id=818101705 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.1365242, 0, -0.9906367, 0, 1, 0, 0.9906367, 0, -0.1365242, 5.3471336, 0, -2.6013017)
 
-[node name="chair12" type="Node3D" parent="CommonRoom" unique_id=123847606 instance=ExtResource("31_10ur5")]
+[node name="chair12" type="Node3D" parent="CommonRoom" unique_id=774821883 instance=ExtResource("31_s1at6")]
 transform = Transform3D(0.93774253, 0, 0.34733123, 0, 1, 0, -0.34733123, 0, 0.93774253, 4.6759624, 0, -3.3701348)
 
-[node name="chair13" type="Node3D" parent="CommonRoom" unique_id=1699335132 instance=ExtResource("31_10ur5")]
+[node name="chair13" type="Node3D" parent="CommonRoom" unique_id=1555276073 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.24046874, 0, 0.9706569, 0, 1, 0, -0.9706569, 0, -0.24046874, 3.7270079, 0, -2.6007986)
 
-[node name="book_stack2" type="Node3D" parent="CommonRoom" unique_id=599308137 instance=ExtResource("32_s1at6")]
+[node name="book_stack2" type="Node3D" parent="CommonRoom" unique_id=599308137 instance=ExtResource("32_akoxd")]
 transform = Transform3D(0.99539727, 0, 0.09583472, 0, 1, 0, -0.09583472, 0, 0.99539727, 2.3820987, 0.77, -6.0176163)
 
-[node name="book_open2" type="Node3D" parent="CommonRoom" unique_id=2055188592 instance=ExtResource("33_akoxd")]
+[node name="book_open2" type="Node3D" parent="CommonRoom" unique_id=2055188592 instance=ExtResource("33_vkbsr")]
 transform = Transform3D(0.6837298, 0, -0.72973526, 0, 1, 0, 0.72973526, 0, 0.6837298, 2.8840258, 0.77, -6.505259)
 
-[node name="book_open3" type="Node3D" parent="CommonRoom" unique_id=190085972 instance=ExtResource("33_akoxd")]
+[node name="book_open3" type="Node3D" parent="CommonRoom" unique_id=989396273 instance=ExtResource("33_vkbsr")]
 transform = Transform3D(0.59452754, 0, 0.80407524, 0, 1, 0, -0.80407524, 0, 0.59452754, 2.3039567, 0.77, -9.688117)
 
-[node name="bookshelf2" type="Node3D" parent="CommonRoom" unique_id=959589527 instance=ExtResource("34_vkbsr")]
+[node name="bookshelf2" type="Node3D" parent="CommonRoom" unique_id=959589527 instance=ExtResource("34_fmnb8")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, -2.2)
 
-[node name="notice_board2" type="Node3D" parent="CommonRoom" unique_id=1192542134 instance=ExtResource("35_fmnb8")]
+[node name="TimetableBoard" type="Node3D" parent="CommonRoom" unique_id=1881627031 node_paths=PackedStringArray("zone") instance=ExtResource("35_5dga1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.2, 1.2, 0)
+script = ExtResource("36_qk640")
+zone = NodePath("InteractionZone")
 
-[node name="coat_rack2" type="Node3D" parent="CommonRoom" unique_id=485106338 instance=ExtResource("36_5dga1")]
+[node name="coat_rack2" type="Node3D" parent="CommonRoom" unique_id=485106338 instance=ExtResource("37_l5inb")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.5, 1.9, -0.05)
 
-[node name="grandfather_clock2" type="Node3D" parent="CommonRoom" unique_id=1775636181 instance=ExtResource("37_qk640")]
+[node name="grandfather_clock2" type="Node3D" parent="CommonRoom" unique_id=1775636181 instance=ExtResource("38_gxnlq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -12.41)
 
-[node name="chest2" type="Node3D" parent="CommonRoom" unique_id=870720280 instance=ExtResource("38_l5inb")]
+[node name="chest2" type="Node3D" parent="CommonRoom" unique_id=870720280 instance=ExtResource("39_6emdd")]
 transform = Transform3D(0.9998013, 0, -0.019935211, 0, 1, 0, 0.019935211, 0, 0.9998013, 5.439728, 0, -11.85831)
 
-[node name="plant_pot2" type="Node3D" parent="CommonRoom" unique_id=2060411800 instance=ExtResource("39_gxnlq")]
+[node name="plant_pot2" type="Node3D" parent="CommonRoom" unique_id=2060411800 instance=ExtResource("40_016c6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0, -11.8)
 
-[node name="banner_house2" type="Node3D" parent="CommonRoom" unique_id=1263263678 instance=ExtResource("40_6emdd")]
+[node name="banner_house2" type="Node3D" parent="CommonRoom" unique_id=1263263678 instance=ExtResource("41_peuak")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 3.15, -12.4)
 
-[node name="banner_house3" type="Node3D" parent="CommonRoom" unique_id=686933269 instance=ExtResource("40_6emdd")]
+[node name="banner_house3" type="Node3D" parent="CommonRoom" unique_id=458544863 instance=ExtResource("41_peuak")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 3.15, -0.05)
 
-[node name="TorchLit" type="Node3D" parent="CommonRoom" unique_id=1511710126 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("41_016c6")]
+[node name="TorchLit" type="Node3D" parent="CommonRoom" unique_id=1408035760 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("42_6gmgg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.95, 2.1, -2.6)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.6, 0.3)
 
-[node name="TorchLit2" type="Node3D" parent="CommonRoom" unique_id=628954732 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("41_016c6")]
+[node name="TorchLit2" type="Node3D" parent="CommonRoom" unique_id=172895555 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("42_6gmgg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.95, 2.1, -9.6)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.6, 0.3)
 
-[node name="TorchLit3" type="Node3D" parent="CommonRoom" unique_id=1291397594 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("41_016c6")]
+[node name="TorchLit3" type="Node3D" parent="CommonRoom" unique_id=138928009 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("42_6gmgg")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3, 2.1, -0.05)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.6, 0.3)
 
-[node name="ChandelierLit" type="Node3D" parent="CommonRoom" unique_id=711773763 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("42_peuak")]
+[node name="ChandelierLit" type="Node3D" parent="CommonRoom" unique_id=1663364872 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("43_ex8ru")]
 transform = Transform3D(0.9238795, 0, 0.38268346, 0, 1, 0, -0.38268346, 0, 0.9238795, 0, 2.55, -6.2)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flames"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="ReadingRoom" type="Node3D" parent="." unique_id=1948614495]
+[node name="ReadingRoom" type="Node3D" parent="." unique_id=1239057110]
 
-[node name="bookshelf2" type="Node3D" parent="ReadingRoom" unique_id=1075134488 instance=ExtResource("34_vkbsr")]
+[node name="bookshelf2" type="Node3D" parent="ReadingRoom" unique_id=1128386398 instance=ExtResource("34_fmnb8")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -14.6)
 
-[node name="bookshelf3" type="Node3D" parent="ReadingRoom" unique_id=712513959 instance=ExtResource("34_vkbsr")]
+[node name="bookshelf3" type="Node3D" parent="ReadingRoom" unique_id=99053357 instance=ExtResource("34_fmnb8")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 0, -18.4)
 
-[node name="rug_square2" type="Node3D" parent="ReadingRoom" unique_id=341716910 instance=ExtResource("23_7orlk")]
+[node name="rug_square2" type="Node3D" parent="ReadingRoom" unique_id=936497349 instance=ExtResource("23_dpa35")]
 transform = Transform3D(-0.026297681, 0, 0.9996542, 0, 1, 0, -0.9996542, 0, -0.026297681, -4.0196586, 0.005, -18.605392)
 
-[node name="desk2" type="Node3D" parent="ReadingRoom" unique_id=1577578612 instance=ExtResource("43_6gmgg")]
+[node name="desk2" type="Node3D" parent="ReadingRoom" unique_id=1577578612 instance=ExtResource("44_t2rcy")]
 transform = Transform3D(0.013246463, 0, 0.99991226, 0, 1, 0, -0.99991226, 0, 0.013246463, -3.9750526, 0, -18.574228)
 
-[node name="chair2" type="Node3D" parent="ReadingRoom" unique_id=1538283900 instance=ExtResource("31_10ur5")]
+[node name="chair2" type="Node3D" parent="ReadingRoom" unique_id=1834079812 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.28335527, 0, -0.959015, 0, 1, 0, 0.959015, 0, -0.28335527, -3.2286131, 0, -19.35132)
 
-[node name="chair3" type="Node3D" parent="ReadingRoom" unique_id=1734019378 instance=ExtResource("31_10ur5")]
+[node name="chair3" type="Node3D" parent="ReadingRoom" unique_id=1452408708 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.06294823, 0, 0.9980168, 0, 1, 0, -0.9980168, 0, -0.06294823, -4.948256, 0, -19.227743)
 
-[node name="chair4" type="Node3D" parent="ReadingRoom" unique_id=2009918530 instance=ExtResource("31_10ur5")]
+[node name="chair4" type="Node3D" parent="ReadingRoom" unique_id=573044546 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.08333584, 0, -0.99652153, 0, 1, 0, 0.99652153, 0, -0.08333584, -3.2031872, 0, -17.86669)
 
-[node name="chair5" type="Node3D" parent="ReadingRoom" unique_id=847055568 instance=ExtResource("31_10ur5")]
+[node name="chair5" type="Node3D" parent="ReadingRoom" unique_id=152259705 instance=ExtResource("31_s1at6")]
 transform = Transform3D(0.3516815, 0, 0.93611974, 0, 1, 0, -0.93611974, 0, 0.3516815, -4.70694, 0, -18.045303)
 
-[node name="book_stack2" type="Node3D" parent="ReadingRoom" unique_id=609612370 instance=ExtResource("32_s1at6")]
+[node name="book_stack2" type="Node3D" parent="ReadingRoom" unique_id=434488543 instance=ExtResource("32_akoxd")]
 transform = Transform3D(0.9952891, 0, -0.09695145, 0, 1, 0, 0.09695145, 0, 0.9952891, -3.9949658, 0.8, -18.996532)
 
-[node name="book_open2" type="Node3D" parent="ReadingRoom" unique_id=1374541316 instance=ExtResource("33_akoxd")]
+[node name="book_open2" type="Node3D" parent="ReadingRoom" unique_id=525512984 instance=ExtResource("33_vkbsr")]
 transform = Transform3D(0.01646583, 0, -0.9998644, 0, 1, 0, 0.9998644, 0, 0.01646583, -3.9045463, 0.8, -18.197412)
 
-[node name="CandleLit" type="Node3D" parent="ReadingRoom" unique_id=573181104 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_yl6hi")]
+[node name="CandleLit" type="Node3D" parent="ReadingRoom" unique_id=39700418 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_748sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0.8, -18.6)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="armchair2" type="Node3D" parent="ReadingRoom" unique_id=612974413 instance=ExtResource("25_k15mt")]
+[node name="armchair2" type="Node3D" parent="ReadingRoom" unique_id=1588584477 instance=ExtResource("25_piymc")]
 transform = Transform3D(-0.9064549, 0, 0.4223026, 0, 1, 0, -0.4223026, 0, -0.9064549, -6.68197, 0, -23.366087)
 
-[node name="side_table2" type="Node3D" parent="ReadingRoom" unique_id=614193219 instance=ExtResource("26_piymc")]
+[node name="side_table2" type="Node3D" parent="ReadingRoom" unique_id=1066956567 instance=ExtResource("26_yl6hi")]
 transform = Transform3D(0.95932406, 0, -0.28230718, 0, 1, 0, 0.28230718, 0, 0.95932406, -7.3128943, 0, -22.18685)
 
-[node name="CandleLit2" type="Node3D" parent="ReadingRoom" unique_id=1757927946 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_yl6hi")]
+[node name="CandleLit2" type="Node3D" parent="ReadingRoom" unique_id=300278474 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_748sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0.745, -22.2)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="globe2" type="Node3D" parent="ReadingRoom" unique_id=1419831423 instance=ExtResource("44_ex8ru")]
+[node name="globe2" type="Node3D" parent="ReadingRoom" unique_id=1419831423 instance=ExtResource("45_722k2")]
 transform = Transform3D(0.9797869, 0, 0.20004418, 0, 1, 0, -0.20004418, 0, 0.9797869, -1.1841755, 0, -23.602243)
 
-[node name="star_chart2" type="Node3D" parent="ReadingRoom" unique_id=1708606830 instance=ExtResource("45_t2rcy")]
+[node name="star_chart2" type="Node3D" parent="ReadingRoom" unique_id=1708606830 instance=ExtResource("46_r0kj2")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.17, 1, -22.6)
 
-[node name="scroll_basket2" type="Node3D" parent="ReadingRoom" unique_id=1176243287 instance=ExtResource("46_722k2")]
+[node name="scroll_basket2" type="Node3D" parent="ReadingRoom" unique_id=1176243287 instance=ExtResource("47_n026p")]
 transform = Transform3D(0.93601465, 0, -0.35196105, 0, 1, 0, 0.35196105, 0, 0.93601465, -0.99806625, 0, -13.378341)
 
-[node name="plant_small2" type="Node3D" parent="ReadingRoom" unique_id=469610659 instance=ExtResource("47_r0kj2")]
+[node name="plant_small2" type="Node3D" parent="ReadingRoom" unique_id=469610659 instance=ExtResource("48_dj0dt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -13.3)
 
-[node name="LanternShortLit" type="Node3D" parent="ReadingRoom" unique_id=1087915670 instance=ExtResource("48_n026p")]
+[node name="LanternShortLit" type="Node3D" parent="ReadingRoom" unique_id=1909868857 instance=ExtResource("49_ksd7d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.5, -15)
 
-[node name="LanternShortLit2" type="Node3D" parent="ReadingRoom" unique_id=1026128947 instance=ExtResource("48_n026p")]
+[node name="LanternShortLit2" type="Node3D" parent="ReadingRoom" unique_id=1996024325 instance=ExtResource("49_ksd7d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.5, -21.8)
 
-[node name="GameRoom" type="Node3D" parent="." unique_id=1352045209]
+[node name="GameRoom" type="Node3D" parent="." unique_id=1797107226]
 
-[node name="rug_square2" type="Node3D" parent="GameRoom" unique_id=1329925704 instance=ExtResource("23_7orlk")]
+[node name="rug_square2" type="Node3D" parent="GameRoom" unique_id=1761842754 instance=ExtResource("23_dpa35")]
 transform = Transform3D(0.9999803, 0, 0.0062801335, 0, 1, 0, -0.0062801335, 0, 0.9999803, 3.7126882, 0.005, -15.210595)
 
-[node name="game_table2" type="Node3D" parent="GameRoom" unique_id=1832223216 instance=ExtResource("49_dj0dt")]
+[node name="game_table2" type="Node3D" parent="GameRoom" unique_id=1832223216 instance=ExtResource("50_fda78")]
 transform = Transform3D(0.99478614, 0, -0.10198298, 0, 1, 0, 0.10198298, 0, 0.99478614, 2.428434, 0, -15.199955)
 
-[node name="chair2" type="Node3D" parent="GameRoom" unique_id=554195284 instance=ExtResource("31_10ur5")]
+[node name="chair2" type="Node3D" parent="GameRoom" unique_id=2115943576 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.94036293, 0, 0.3401728, 0, 1, 0, -0.3401728, 0, -0.94036293, 2.2509468, 0, -14.708246)
 
-[node name="chair3" type="Node3D" parent="GameRoom" unique_id=480092779 instance=ExtResource("31_10ur5")]
+[node name="chair3" type="Node3D" parent="GameRoom" unique_id=754220658 instance=ExtResource("31_s1at6")]
 transform = Transform3D(0.97541714, 0, -0.2203665, 0, 1, 0, 0.2203665, 0, 0.97541714, 2.2473238, 0, -15.694214)
 
-[node name="game_table3" type="Node3D" parent="GameRoom" unique_id=667584750 instance=ExtResource("49_dj0dt")]
+[node name="game_table3" type="Node3D" parent="GameRoom" unique_id=425776781 instance=ExtResource("50_fda78")]
 transform = Transform3D(0.99347734, 0, 0.11402947, 0, 1, 0, -0.11402947, 0, 0.99347734, 4.9585996, 0, -15.144068)
 
-[node name="chair4" type="Node3D" parent="GameRoom" unique_id=77983908 instance=ExtResource("31_10ur5")]
+[node name="chair4" type="Node3D" parent="GameRoom" unique_id=1241915850 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.98719615, 0, -0.15951115, 0, 1, 0, 0.15951115, 0, -0.98719615, 5.09499, 0, -14.433503)
 
-[node name="chair5" type="Node3D" parent="GameRoom" unique_id=230718705 instance=ExtResource("31_10ur5")]
+[node name="chair5" type="Node3D" parent="GameRoom" unique_id=393607691 instance=ExtResource("31_s1at6")]
 transform = Transform3D(0.99328583, 0, 0.1156861, 0, 1, 0, -0.1156861, 0, 0.99328583, 5.1329656, 0, -15.87506)
 
-[node name="game_table4" type="Node3D" parent="GameRoom" unique_id=1868552408 instance=ExtResource("49_dj0dt")]
+[node name="game_table4" type="Node3D" parent="GameRoom" unique_id=997515950 instance=ExtResource("50_fda78")]
 transform = Transform3D(0.9948592, 0, 0.10126793, 0, 1, 0, -0.10126793, 0, 0.9948592, 2.3848698, 0, -21.391108)
 
-[node name="chair6" type="Node3D" parent="GameRoom" unique_id=41756605 instance=ExtResource("31_10ur5")]
+[node name="chair6" type="Node3D" parent="GameRoom" unique_id=1119617577 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.96086043, 0, -0.27703294, 0, 1, 0, 0.27703294, 0, -0.96086043, 2.2484658, 0, -20.757473)
 
-[node name="chair7" type="Node3D" parent="GameRoom" unique_id=813344923 instance=ExtResource("31_10ur5")]
+[node name="chair7" type="Node3D" parent="GameRoom" unique_id=1234602738 instance=ExtResource("31_s1at6")]
 transform = Transform3D(0.97637814, 0, -0.21606869, 0, 1, 0, 0.21606869, 0, 0.97637814, 2.4186754, 0, -22.208971)
 
-[node name="rug_square3" type="Node3D" parent="GameRoom" unique_id=1350653510 instance=ExtResource("23_7orlk")]
+[node name="rug_square3" type="Node3D" parent="GameRoom" unique_id=1134080340 instance=ExtResource("23_dpa35")]
 transform = Transform3D(-0.029548798, 0, 0.99956334, 0, 1, 0, -0.99956334, 0, -0.029548798, 5.960727, 0.005, -19.362293)
 
-[node name="sofa2" type="Node3D" parent="GameRoom" unique_id=1603688173 instance=ExtResource("24_dpa35")]
+[node name="sofa2" type="Node3D" parent="GameRoom" unique_id=340958771 instance=ExtResource("24_k15mt")]
 transform = Transform3D(0.00010986725, 0, -1, 0, 1, 0, 1, 0, 0.00010986725, 7.447454, 0, -19.347456)
 
-[node name="sofa3" type="Node3D" parent="GameRoom" unique_id=1997359236 instance=ExtResource("24_dpa35")]
+[node name="sofa3" type="Node3D" parent="GameRoom" unique_id=309158805 instance=ExtResource("24_k15mt")]
 transform = Transform3D(-0.055963036, 0, 0.9984328, 0, 1, 0, -0.9984328, 0, -0.055963036, 4.627481, 0, -19.463943)
 
-[node name="armchair2" type="Node3D" parent="GameRoom" unique_id=1216059301 instance=ExtResource("25_k15mt")]
+[node name="armchair2" type="Node3D" parent="GameRoom" unique_id=755374093 instance=ExtResource("25_piymc")]
 transform = Transform3D(-0.99940693, 0, -0.034434512, 0, 1, 0, 0.034434512, 0, -0.99940693, 5.996194, 0, -17.68302)
 
-[node name="side_table2" type="Node3D" parent="GameRoom" unique_id=97983580 instance=ExtResource("26_piymc")]
+[node name="side_table2" type="Node3D" parent="GameRoom" unique_id=1318696160 instance=ExtResource("26_yl6hi")]
 transform = Transform3D(0.98786604, 0, -0.15530844, 0, 1, 0, 0.15530844, 0, 0.98786604, 6.028278, 0, -19.367165)
 
-[node name="CandleLit" type="Node3D" parent="GameRoom" unique_id=1691841114 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_yl6hi")]
+[node name="CandleLit" type="Node3D" parent="GameRoom" unique_id=705668336 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_748sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.745, -19.4)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="round_table2" type="Node3D" parent="GameRoom" unique_id=1023396616 instance=ExtResource("30_p3bfx")]
+[node name="round_table2" type="Node3D" parent="GameRoom" unique_id=1715491210 instance=ExtResource("30_10ur5")]
 transform = Transform3D(0.82261837, 0, -0.56859386, 0, 1, 0, 0.56859386, 0, 0.82261837, 5.6247315, 0, -22.934223)
 
-[node name="CandleLit2" type="Node3D" parent="GameRoom" unique_id=581286232 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_yl6hi")]
+[node name="CandleLit2" type="Node3D" parent="GameRoom" unique_id=1570572456 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_748sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0.77, -22.8)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="chair8" type="Node3D" parent="GameRoom" unique_id=965129315 instance=ExtResource("31_10ur5")]
+[node name="chair8" type="Node3D" parent="GameRoom" unique_id=578600648 instance=ExtResource("31_s1at6")]
 transform = Transform3D(-0.97453856, 0, 0.22421998, 0, 1, 0, -0.22421998, 0, -0.97453856, 5.4406724, 0, -22.181137)
 
-[node name="chair9" type="Node3D" parent="GameRoom" unique_id=444833997 instance=ExtResource("31_10ur5")]
+[node name="chair9" type="Node3D" parent="GameRoom" unique_id=1095402037 instance=ExtResource("31_s1at6")]
 transform = Transform3D(0.22640382, 0, -0.97403353, 0, 1, 0, 0.97403353, 0, 0.22640382, 6.564549, 0, -23.041435)
 
-[node name="chair10" type="Node3D" parent="GameRoom" unique_id=456020695 instance=ExtResource("31_10ur5")]
+[node name="chair10" type="Node3D" parent="GameRoom" unique_id=921537521 instance=ExtResource("31_s1at6")]
 transform = Transform3D(0.91987246, 0, 0.39221755, 0, 1, 0, -0.39221755, 0, 0.91987246, 5.6310163, 0, -23.766687)
 
-[node name="chair11" type="Node3D" parent="GameRoom" unique_id=495495272 instance=ExtResource("31_10ur5")]
+[node name="chair11" type="Node3D" parent="GameRoom" unique_id=935021303 instance=ExtResource("31_s1at6")]
 transform = Transform3D(0.3875503, 0, 0.92184854, 0, 1, 0, -0.92184854, 0, 0.3875503, 4.6140256, 0, -23.037695)
 
-[node name="floor_cushions2" type="Node3D" parent="GameRoom" unique_id=1452428301 instance=ExtResource("29_46edn")]
+[node name="floor_cushions2" type="Node3D" parent="GameRoom" unique_id=691843723 instance=ExtResource("29_p3bfx")]
 transform = Transform3D(0.997829, 0, -0.06585742, 0, 1, 0, 0.06585742, 0, 0.997829, 1.2337936, 0.01, -23.536953)
 
-[node name="dresser2" type="Node3D" parent="GameRoom" unique_id=811012519 instance=ExtResource("50_ksd7d")]
+[node name="dresser2" type="Node3D" parent="GameRoom" unique_id=811012519 instance=ExtResource("51_31kmy")]
 transform = Transform3D(0.003116559, 0, 0.9999952, 0, 1, 0, -0.9999952, 0, 0.003116559, 0.42691183, 0, -14.3884)
 
-[node name="wall_shelf2" type="Node3D" parent="GameRoom" unique_id=196058747 instance=ExtResource("51_fda78")]
+[node name="wall_shelf2" type="Node3D" parent="GameRoom" unique_id=196058747 instance=ExtResource("52_jy52d")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.17, 1.6, -22.4)
 
-[node name="banner_house2" type="Node3D" parent="GameRoom" unique_id=1962579127 instance=ExtResource("40_6emdd")]
+[node name="banner_house2" type="Node3D" parent="GameRoom" unique_id=1484340399 instance=ExtResource("41_peuak")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.95, 3.15, -20.8)
 
-[node name="plant_pot2" type="Node3D" parent="GameRoom" unique_id=667249418 instance=ExtResource("39_gxnlq")]
+[node name="plant_pot2" type="Node3D" parent="GameRoom" unique_id=224299677 instance=ExtResource("40_016c6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 0, -24)
 
-[node name="LanternShortLit" type="Node3D" parent="GameRoom" unique_id=259855011 instance=ExtResource("48_n026p")]
+[node name="LanternShortLit" type="Node3D" parent="GameRoom" unique_id=681955004 instance=ExtResource("49_ksd7d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 2.5, -15.2)
 
-[node name="LanternShortLit2" type="Node3D" parent="GameRoom" unique_id=1118978148 instance=ExtResource("48_n026p")]
+[node name="LanternShortLit2" type="Node3D" parent="GameRoom" unique_id=390235245 instance=ExtResource("49_ksd7d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.5, -21.4)
 
-[node name="TorchLit" type="Node3D" parent="GameRoom" unique_id=1079916441 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("41_016c6")]
+[node name="TorchLit" type="Node3D" parent="GameRoom" unique_id=1147767680 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("42_6gmgg")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.95, 2.1, -23)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.6, 0.3)
 
-[node name="Corridor" type="Node3D" parent="." unique_id=1725570251]
+[node name="Corridor" type="Node3D" parent="." unique_id=1851272825]
 
-[node name="rug_runner2" type="Node3D" parent="Corridor" unique_id=452263113 instance=ExtResource("52_31kmy")]
+[node name="rug_runner2" type="Node3D" parent="Corridor" unique_id=452263113 instance=ExtResource("53_y70ie")]
 transform = Transform3D(-4.371139e-08, 0, 0.9692308, 0, 1, 0, -1, 0, -4.2366423e-08, 6.2, 3.705, -10.95)
 
-[node name="portrait_a2" type="Node3D" parent="Corridor" unique_id=1543705081 instance=ExtResource("53_jy52d")]
+[node name="portrait_a2" type="Node3D" parent="Corridor" unique_id=1543705081 instance=ExtResource("54_7byt1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.4, 5.2, -9.49)
 
-[node name="portrait_b2" type="Node3D" parent="Corridor" unique_id=1191174935 instance=ExtResource("54_y70ie")]
+[node name="portrait_b2" type="Node3D" parent="Corridor" unique_id=1191174935 instance=ExtResource("55_yg84l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 5.2, -12.41)
 
-[node name="portrait_c2" type="Node3D" parent="Corridor" unique_id=1859617433 instance=ExtResource("55_7byt1")]
+[node name="portrait_c2" type="Node3D" parent="Corridor" unique_id=1859617433 instance=ExtResource("56_5rfp2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 5.2, -12.41)
 
-[node name="bench2" type="Node3D" parent="Corridor" unique_id=1308963159 instance=ExtResource("56_yg84l")]
+[node name="bench2" type="Node3D" parent="Corridor" unique_id=1308963159 instance=ExtResource("57_gsm8y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 3.7, -12)
 
-[node name="plant_pot2" type="Node3D" parent="Corridor" unique_id=1794171020 instance=ExtResource("39_gxnlq")]
+[node name="plant_pot2" type="Node3D" parent="Corridor" unique_id=159892616 instance=ExtResource("40_016c6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 3.7, -10.95)
 
-[node name="banner_house2" type="Node3D" parent="Corridor" unique_id=778982598 instance=ExtResource("40_6emdd")]
+[node name="banner_house2" type="Node3D" parent="Corridor" unique_id=1182777899 instance=ExtResource("41_peuak")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.95, 6.8, -10.95)
 
-[node name="LanternShortLit" type="Node3D" parent="Corridor" unique_id=1961695435 instance=ExtResource("48_n026p")]
+[node name="LanternShortLit" type="Node3D" parent="Corridor" unique_id=642996500 instance=ExtResource("49_ksd7d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 6.1, -10.95)
 
-[node name="LanternShortLit2" type="Node3D" parent="Corridor" unique_id=531375478 instance=ExtResource("48_n026p")]
+[node name="LanternShortLit2" type="Node3D" parent="Corridor" unique_id=1819636977 instance=ExtResource("49_ksd7d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.1, -10.95)
 
-[node name="LanternShortLit3" type="Node3D" parent="Corridor" unique_id=1937906283 instance=ExtResource("48_n026p")]
+[node name="LanternShortLit3" type="Node3D" parent="Corridor" unique_id=369694993 instance=ExtResource("49_ksd7d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 6.1, -10.95)
 
-[node name="Bedroom" type="Node3D" parent="." unique_id=1121203372]
+[node name="Bedroom" type="Node3D" parent="." unique_id=784858487]
 
-[node name="PlayerBed" type="Node3D" parent="Bedroom" unique_id=1109479414 node_paths=PackedStringArray("zone", "wake_point") instance=ExtResource("57_5rfp2")]
+[node name="PlayerBed" type="Node3D" parent="Bedroom" unique_id=390088151 node_paths=PackedStringArray("zone", "wake_point") instance=ExtResource("58_f1jck")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.85, 3.7, -15.6)
-script = ExtResource("58_gsm8y")
+script = ExtResource("59_6otau")
 zone = NodePath("InteractionZone")
 wake_point = NodePath("WakePoint")
 
-[node name="chest2" type="Node3D" parent="Bedroom" unique_id=1143753685 instance=ExtResource("38_l5inb")]
+[node name="chest2" type="Node3D" parent="Bedroom" unique_id=822367646 instance=ExtResource("39_6emdd")]
 transform = Transform3D(0.07445694, 0, 0.9972242, 0, 1, 0, -0.9972242, 0, 0.07445694, -5.2719398, 3.7, -15.564037)
 
-[node name="bed_canopy2" type="Node3D" parent="Bedroom" unique_id=1310251626 instance=ExtResource("59_f1jck")]
+[node name="bed_canopy2" type="Node3D" parent="Bedroom" unique_id=1310251626 instance=ExtResource("60_i4i8p")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.3, 3.7, -15.6)
 
-[node name="chest3" type="Node3D" parent="Bedroom" unique_id=1186679956 instance=ExtResource("38_l5inb")]
+[node name="chest3" type="Node3D" parent="Bedroom" unique_id=949777650 instance=ExtResource("39_6emdd")]
 transform = Transform3D(0.025744291, 0, -0.99966854, 0, 1, 0, 0.99966854, 0, 0.025744291, -2.8807397, 3.7, -15.588478)
 
-[node name="bed_canopy3" type="Node3D" parent="Bedroom" unique_id=2086857286 instance=ExtResource("59_f1jck")]
+[node name="bed_canopy3" type="Node3D" parent="Bedroom" unique_id=1560436505 instance=ExtResource("60_i4i8p")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.85, 3.7, -20.2)
 
-[node name="chest4" type="Node3D" parent="Bedroom" unique_id=538193539 instance=ExtResource("38_l5inb")]
+[node name="chest4" type="Node3D" parent="Bedroom" unique_id=1133804672 instance=ExtResource("39_6emdd")]
 transform = Transform3D(0.041588426, 0, 0.99913484, 0, 1, 0, -0.99913484, 0, 0.041588426, -5.348063, 3.7, -20.189676)
 
-[node name="bed_canopy4" type="Node3D" parent="Bedroom" unique_id=1856363627 instance=ExtResource("59_f1jck")]
+[node name="bed_canopy4" type="Node3D" parent="Bedroom" unique_id=96253853 instance=ExtResource("60_i4i8p")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.3, 3.7, -20.2)
 
-[node name="chest5" type="Node3D" parent="Bedroom" unique_id=1508378274 instance=ExtResource("38_l5inb")]
+[node name="chest5" type="Node3D" parent="Bedroom" unique_id=1122832183 instance=ExtResource("39_6emdd")]
 transform = Transform3D(0.13246536, 0, -0.99118763, 0, 1, 0, 0.99118763, 0, 0.13246536, -2.8802626, 3.7, -20.244865)
 
-[node name="side_table2" type="Node3D" parent="Bedroom" unique_id=375285439 instance=ExtResource("26_piymc")]
+[node name="side_table2" type="Node3D" parent="Bedroom" unique_id=185293215 instance=ExtResource("26_yl6hi")]
 transform = Transform3D(0.9914712, 0, 0.13032638, 0, 1, 0, -0.13032638, 0, 0.9914712, -7.433818, 3.7, -17.932802)
 
-[node name="CandleLit" type="Node3D" parent="Bedroom" unique_id=1485519600 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_yl6hi")]
+[node name="CandleLit" type="Node3D" parent="Bedroom" unique_id=1221627467 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_748sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 4.445, -17.9)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="side_table3" type="Node3D" parent="Bedroom" unique_id=1717478433 instance=ExtResource("26_piymc")]
+[node name="side_table3" type="Node3D" parent="Bedroom" unique_id=39190878 instance=ExtResource("26_yl6hi")]
 transform = Transform3D(0.96602803, 0, 0.25843722, 0, 1, 0, -0.25843722, 0, 0.96602803, -0.70314956, 3.7, -17.876589)
 
-[node name="CandleLit2" type="Node3D" parent="Bedroom" unique_id=671403405 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_yl6hi")]
+[node name="CandleLit2" type="Node3D" parent="Bedroom" unique_id=712837805 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("27_748sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 4.445, -17.9)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flame"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="rug_square2" type="Node3D" parent="Bedroom" unique_id=714744777 instance=ExtResource("23_7orlk")]
+[node name="rug_square2" type="Node3D" parent="Bedroom" unique_id=262064255 instance=ExtResource("23_dpa35")]
 transform = Transform3D(0.022919413, 0, 0.99988323, 0, 1, 0, -1.4998249, 0, 0.015279609, -3.952149, 3.705, -17.938356)
 
-[node name="wardrobe2" type="Node3D" parent="Bedroom" unique_id=495971716 instance=ExtResource("60_6otau")]
+[node name="wardrobe2" type="Node3D" parent="Bedroom" unique_id=495971716 instance=ExtResource("61_x1i2j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.7, -24.25)
 
-[node name="wardrobe3" type="Node3D" parent="Bedroom" unique_id=79314272 instance=ExtResource("60_6otau")]
+[node name="wardrobe3" type="Node3D" parent="Bedroom" unique_id=1030051018 instance=ExtResource("61_x1i2j")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.3, 3.7, -13.05)
 
-[node name="washstand2" type="Node3D" parent="Bedroom" unique_id=1258906907 instance=ExtResource("61_i4i8p")]
+[node name="washstand2" type="Node3D" parent="Bedroom" unique_id=1258906907 instance=ExtResource("62_l4of6")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.4, 3.7, -12.98)
 
-[node name="dresser2" type="Node3D" parent="Bedroom" unique_id=775533112 instance=ExtResource("50_ksd7d")]
+[node name="dresser2" type="Node3D" parent="Bedroom" unique_id=601014416 instance=ExtResource("51_31kmy")]
 transform = Transform3D(0.002231433, 0, -0.9999975, 0, 1, 0, 0.9999975, 0, 0.002231433, -0.46122673, 3.7, -23.003695)
 
-[node name="pouf2" type="Node3D" parent="Bedroom" unique_id=1417997084 instance=ExtResource("62_x1i2j")]
+[node name="pouf2" type="Node3D" parent="Bedroom" unique_id=1417997084 instance=ExtResource("63_gfn73")]
 transform = Transform3D(0.92562956, 0, -0.3784308, 0, 1, 0, 0.3784308, 0, 0.92562956, -5.627188, 3.7, -23.380577)
 
-[node name="plant_small2" type="Node3D" parent="Bedroom" unique_id=1891863610 instance=ExtResource("47_r0kj2")]
+[node name="plant_small2" type="Node3D" parent="Bedroom" unique_id=787595163 instance=ExtResource("48_dj0dt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 3.7, -24)
 
-[node name="curtains2" type="Node3D" parent="Bedroom" unique_id=703642372 instance=ExtResource("63_l4of6")]
+[node name="curtains2" type="Node3D" parent="Bedroom" unique_id=703642372 instance=ExtResource("64_msafk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6.65, -24.58)
 
-[node name="curtains3" type="Node3D" parent="Bedroom" unique_id=1950626189 instance=ExtResource("63_l4of6")]
+[node name="curtains3" type="Node3D" parent="Bedroom" unique_id=317560779 instance=ExtResource("64_msafk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 6.65, -24.58)
 
-[node name="banner_house2" type="Node3D" parent="Bedroom" unique_id=569859399 instance=ExtResource("40_6emdd")]
+[node name="banner_house2" type="Node3D" parent="Bedroom" unique_id=854297678 instance=ExtResource("41_peuak")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.17, 6.7, -17.9)
 
-[node name="banner_house3" type="Node3D" parent="Bedroom" unique_id=960674581 instance=ExtResource("40_6emdd")]
+[node name="banner_house3" type="Node3D" parent="Bedroom" unique_id=866466852 instance=ExtResource("41_peuak")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.95, 6.7, -17.9)
 
-[node name="ChandelierLit" type="Node3D" parent="Bedroom" unique_id=1666930096 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("42_peuak")]
+[node name="ChandelierLit" type="Node3D" parent="Bedroom" unique_id=880138636 node_paths=PackedStringArray("fire_nodes") instance=ExtResource("43_ex8ru")]
 transform = Transform3D(0.9238795, 0, 0.38268346, 0, 1, 0, -0.38268346, 0, 0.9238795, -4, 5.8, -17.9)
-script = ExtResource("22_xc7gd")
+script = ExtResource("22_7orlk")
 fire_nodes = [NodePath("Flames"), NodePath("Light")]
 aim_offset = Vector3(0, 0.2, 0)
 
-[node name="EntranceSpawn" type="Marker3D" parent="." unique_id=702301285]
+[node name="EntranceSpawn" type="Marker3D" parent="." unique_id=1024377390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
 
-[node name="ToonMaterials" type="Node" parent="." unique_id=1892498157]
-script = ExtResource("64_gfn73")
+[node name="ToonMaterials" type="Node" parent="." unique_id=53125074]
+script = ExtResource("65_pclnf")
 outline_width = 0.006
 normal_strength = 0.5
-macro_noise = ExtResource("65_msafk")
+macro_noise = ExtResource("66_dcsyy")
 macro_strength = 0.6
 grime_height = 1.6
 fill_light = 0.14
 
-[node name="HouseTint" type="Node" parent="." unique_id=1846160730]
-script = ExtResource("66_pclnf")
+[node name="HouseTint" type="Node" parent="." unique_id=6264700]
+script = ExtResource("67_dxnr6")
 material_names = PackedStringArray("HouseFabric", "HouseBanner")
 
-[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1451886586]
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=183128075]

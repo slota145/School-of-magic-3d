@@ -28,6 +28,16 @@ func next_lesson_slot() -> int:
 	return -1
 
 
+## Slot lekcji, której dotyczy pora: oczekiwana albo trwająca (0 lub 1); -1 = wieczór.
+func current_slot() -> int:
+	match phase:
+		Phase.MORNING, Phase.LESSON_1:
+			return 0
+		Phase.AFTERNOON, Phase.LESSON_2:
+			return 1
+	return -1
+
+
 func is_in_lesson() -> bool:
 	return phase == Phase.LESSON_1 or phase == Phase.LESSON_2
 

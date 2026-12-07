@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dormitory/timetable_board.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/castle_kit/notice_board.gltf" id="2"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_zone.gd" id="3"]
+
+[sub_resource type="SphereShape3D" id="zone"]
+radius = 1.5
+
+[node name="TimetableBoard" type="Node3D" node_paths=PackedStringArray("zone")]
+script = ExtResource("1")
+zone = NodePath("InteractionZone")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="InteractionZone" type="Area3D" parent="." node_paths=PackedStringArray("prompt_label")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+script = ExtResource("3")
+prompt_label = NodePath("Prompt")
+prompt_text = "[E] Plan lekcji"
+
+[node name="Shape" type="CollisionShape3D" parent="InteractionZone"]
+shape = SubResource("zone")
+
+[node name="Prompt" type="Label3D" parent="InteractionZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.8)
+billboard = 1
+no_depth_test = true
+pixel_size = 0.004
+modulate = Color(1, 0.95, 0.8, 1)
+outline_modulate = Color(0.05, 0.03, 0.08, 1)
+font_size = 48
+outline_size = 12
+text = "[E] Plan lekcji"

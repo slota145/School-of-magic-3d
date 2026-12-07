@@ -30,6 +30,11 @@ mechaniki/designu i nie da się go wykonać bez niego.
   Kit: `kit_dorm.py`, `kit_dorm_arch.py` (ścianki, strop, schody, drzwi `scenes/dormitory/dorm_door.tscn`), `kit_dorm_props.py`;
   tkaniny barwi `HouseTint`. Łóżko gracza `scenes/dormitory/player_bed.tscn` (`PlayerBed`: podsumowanie dnia, sen, start gry).
   F9 (debug) = następna pora dnia. Test: `test_dormitory.gd`. Testy na scenie dev wyłączają `PlayerBed.start_here`
+- Plan lekcji: `data/game/timetable.tres` (`Timetable` → `TimetableDay` → `ScheduledLesson` z `data/timetable/`),
+  w `GameRules.timetable`; `GameState.scheduled_lesson()`, `start_lesson(id)`. Lekcja rusza tylko o swojej porze
+  (`LessonDayLink.lesson_id`, `can_start()`). HUD: `DayHud/NextLesson`; panel `TimetablePanel` (Tab), tablica
+  w pokoju wspólnym `TimetableBoard`. Lekcja eliksirów `scenes/lessons/potion_lesson.tscn` (`PotionLesson` przy
+  `BrewingEntry`, jakość = ocena). Test: `test_timetable.gd`
 - Lekcje: `data/lessons/*.tres` (`LessonData`), scena `scenes/lessons/flame_lesson.tscn` (`SpellLesson`, `LessonSeat`,
   `LessonBoard`, `LessonDemo`); siadanie gracza: `PlayerSeating`. Test: `test_spell_lesson.gd`
 - Efekty zaklęć: `SpellData.effect_scene` (sceny w `scenes/spells/`, metoda `setup(spell, caster, aim, origin, target)`), tworzy je `SpellEffectSpawner` gracza; błyski światła: `SpellFlash.spawn()`

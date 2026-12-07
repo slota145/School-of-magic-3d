@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Timetable" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/timetable.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/game/timetable_day.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/game/scheduled_lesson.gd" id="3"]
+[ext_resource type="Resource" path="res://data/timetable/spells_plomien.tres" id="spells"]
+[ext_resource type="Resource" path="res://data/timetable/potions_refreshing.tres" id="potions"]
+
+[sub_resource type="Resource" id="d0"]
+script = ExtResource("2")
+name = "Poniedziałek"
+lessons = Array[ExtResource("3")]([ExtResource("spells"), ExtResource("potions")])
+
+[sub_resource type="Resource" id="d1"]
+script = ExtResource("2")
+name = "Wtorek"
+lessons = Array[ExtResource("3")]([ExtResource("spells"), ExtResource("potions")])
+
+[sub_resource type="Resource" id="d2"]
+script = ExtResource("2")
+name = "Środa"
+lessons = Array[ExtResource("3")]([ExtResource("spells"), ExtResource("potions")])
+
+[sub_resource type="Resource" id="d3"]
+script = ExtResource("2")
+name = "Czwartek"
+lessons = Array[ExtResource("3")]([ExtResource("spells"), ExtResource("potions")])
+
+[sub_resource type="Resource" id="d4"]
+script = ExtResource("2")
+name = "Piątek"
+lessons = Array[ExtResource("3")]([ExtResource("spells"), ExtResource("potions")])
+
+[resource]
+script = ExtResource("1")
+days = Array[ExtResource("2")]([SubResource("d0"), SubResource("d1"), SubResource("d2"), SubResource("d3"), SubResource("d4")])

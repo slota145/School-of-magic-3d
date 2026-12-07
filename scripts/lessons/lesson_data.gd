@@ -14,8 +14,8 @@ extends Resource
 ## Po pomyłce; %s = poprawna sekwencja słownie.
 @export var hint_lines: Array[String] = []
 @export var done_line: String = "Doskonale! Zaklęcie jest twoje."
-## Gdy gracz już zna zaklęcie.
-@export var known_line: String = "Ty już to umiesz. Poćwicz na korytarzu."
+## Gdy gracz już zna zaklęcie – lekcja jest powtórką (od razu ćwiczenia).
+@export var known_line: String = "Powtórka! Pokaż, że pamiętasz gest."
 ## Czas wyświetlania dymka nauczyciela na znak (s) + stała część.
 @export var line_time_base: float = 1.6
 @export var line_time_per_char: float = 0.045

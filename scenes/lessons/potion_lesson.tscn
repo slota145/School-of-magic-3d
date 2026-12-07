@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lessons/potion_lesson.gd" id="1"]
+[ext_resource type="Resource" path="res://data/potions/refreshing_draught.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/lesson_hud.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/lessons/lesson_day_link.gd" id="4"]
+
+[node name="PotionLesson" type="Node" node_paths=PackedStringArray("hud", "day_link")]
+script = ExtResource("1")
+recipe = ExtResource("2")
+hud = NodePath("LessonHud")
+day_link = NodePath("DayLink")
+
+[node name="LessonHud" parent="." instance=ExtResource("3")]
+layer = 25
+
+[node name="DayLink" type="Node" parent="." node_paths=PackedStringArray("lesson")]
+script = ExtResource("4")
+lesson = NodePath("..")
+lesson_id = &"potions_refreshing"
