@@ -2,7 +2,8 @@
 # twarz (piksele skóry) -> broda i głowa, skrajne piksele -> dłonie, kostki -> rozstaw nóg;
 # reszta z proporcji starego ucznia (względem wysokości brody). Głębokość stawów = środek
 # grubości siatki (raycast przód/tył). Skaluje siatkę (broda na chin_height, stopy na 0).
-# blender -b -P tools/blender/fit_rig_joints.py -- in.glb front.png out.glb joints.json [chin_height=1.49]
+# blender -b -P tools/blender/fit_rig_joints.py -- in.glb front.png out.glb joints.json [chin_height=1.49] [hand_twist=90]
+# Dłonie: przedramię skręcane tak, by wnętrze dłoni patrzyło na tułów; normalne wygładzone (toon).
 import bpy
 import json
 import os
@@ -66,17 +67,36 @@ def _measure(px: np.ndarray) -> dict:
 		rows = np.nonzero(band.any(1))[0]
 		tips.append((side * (xe - face_cx), float(rows.mean())))
 	tip = (0.5 * (tips[0][0] + tips[1][0]), 0.5 * (tips[0][1] + tips[1][1]))
+	# oś ramienia: środek zewnętrznego paska (rękaw) w połowie między barkiem a dłonią,
+	# przedłużony od czubków palców do wysokości barku -> rozstaw barków
+	y_sh = y1 - SHOULDER_R[2] * (y1 - chin)
+	y_e = int(0.5 * (y_sh + tip[1]))
+	sh_dx = []
+	for side in (1, -1):
+		cols = np.nonzero(fg[y_e])[0]
+		cols = cols[(cols - face_cx) * side > 0]
+		if len(cols) == 0:
+			continue
+		runs = np.split(cols, np.nonzero(np.diff(cols) > 2)[0] + 1)
+		if len(runs) < 2:
+			continue  # rękaw zlany z tułowiem – zostają proporcje
+		outer = runs[-1] if side > 0 else runs[0]
+		ex = abs(float(outer.mean()) - face_cx)
+		t = (y_sh - tip[1]) / (y_e - tip[1])
+		sh_dx.append(tip[0] + (ex - tip[0]) * t)
 	# rąbek szaty: idąc w górę środkiem od ziemi, pierwszy wiersz z postacią
 	col = fg[:, int(face_cx) - 2:int(face_cx) + 3].any(1)
 	hem = next((y for y in range(int(y1), int(chin), -1) if col[y]), y1)
 	return {"bbox": [int(x0), int(y0), int(x1), int(y1)], "cx": face_cx, "chin": chin, "ground": float(y1),
-		"leg_dx": float(leg_dx), "tip": tip, "hem": float(hem), "size": [px.shape[1], px.shape[0]]}
+		"leg_dx": float(leg_dx), "tip": tip, "hem": float(hem),
+		"sh_dx": float(np.mean(sh_dx)) if sh_dx else None, "size": [px.shape[1], px.shape[0]]}
 
 
 def main() -> None:
 	a = sys.argv[sys.argv.index("--") + 1:]
 	src, ref, dst, joints_path = a[:4]
 	chin_h = float(a[4]) if len(a) > 4 else 1.49
+	hand_twist = float(a[5]) if len(a) > 5 else 90.0  # dłonie wnętrzem do przodu -> do ciała
 	bpy.ops.wm.read_factory_settings(use_empty=True)
 	bpy.ops.import_scene.gltf(filepath=src)
 	obj = [o for o in bpy.context.scene.objects if o.type == "MESH"][0]
@@ -115,14 +135,17 @@ def main() -> None:
 	pts = [J(0.0, r * c) for _n, r in SPINE_R] + [J(0.0, HEAD_TOP_R * c)]
 	for i, (n, _r) in enumerate(SPINE_R):
 		spine.append([n, SPINE_R[i - 1][0] if i else None, pts[i], pts[i + 1]])
-	sh = J(SHOULDER_R[1] * c, SHOULDER_R[2] * c)
+	sh_x = SHOULDER_R[1] * c
+	if m["sh_dx"] is not None:
+		sh_x = min(max(m["sh_dx"] * px_m, SHOULDER_R[1] * c), 0.2 * c)  # nie węziej niż stary uczeń
+	sh = J(sh_x, SHOULDER_R[2] * c)
 	sh_in = J(SHOULDER_R[0] * c, SHOULDER_R[2] * c + 0.01)
 	tip = Vector((m["tip"][0] * px_m, gy(m["tip"][1]), 0.0))
 	tip.z = depth(tip.x, tip.y)
 	s = Vector(sh)
 	hand_len = OLD_HAND_LEN * c / 1.49
 	wrist = tip + (s - tip).normalized() * hand_len
-	elbow = (s + wrist) / 2 + Vector((0.0, 0.0, 0.05 * c / 1.49))
+	elbow = (s + wrist) / 2 + Vector((0.0, 0.0, -0.02 * c / 1.49))  # łokieć lekko z tyłu (zgięcie naturalne)
 	hand_tail = wrist + (tip - wrist) * HAND_BONE_FRAC
 	lx = m["leg_dx"] * px_m
 	hip = J(lx * 0.9, SPINE_R[0][1] * c)
@@ -145,9 +168,53 @@ def main() -> None:
 	for name in SCALED:
 		out[name] = scale(consts[name])
 	json.dump(out, open(joints_path, "w", encoding="utf-8"), indent=1)
+	twisted = sum(_twist_hand(obj, sd, Vector(elbow), wrist, tip, 0.1 * c / 1.49, hand_twist) for sd in (1, -1))
+	_smooth_normals(obj, 10)
 	obj.name = "Student"
 	bpy.ops.export_scene.gltf(filepath=dst, export_format="GLB")
-	print("FIT_OK chin=%.2f scale=%.3f hand=%.3f hem=%.2f leg_dx=%.3f" % (c, k, hand_len, out["ROBE_HEM"], lx))
+	print("FIT_OK chin=%.2f scale=%.3f hand=%.3f hem=%.2f leg_dx=%.3f shoulder_x=%.3f twisted=%d" % (
+		c, k, hand_len, out["ROBE_HEM"], lx, sh_x, twisted))
+
+
+def _to_b(p) -> Vector:
+	return Vector((p[0], -p[2], p[1]))  # glTF -> Blender
+
+
+def _twist_hand(obj, side: int, elbow, wrist, tip, radius: float, deg: float) -> int:
+	# Obraca przedramię i dłoń wokół osi łokieć->nadgarstek (płynnie od połowy przedramienia),
+	# żeby wnętrze dłoni patrzyło na tułów jak u starego ucznia.
+	e, w, t = [_to_b((p.x * side, p.y, p.z)) for p in (elbow, wrist, tip)]
+	axis = (w - e).normalized()
+	length = (t - e).length
+	sign = 1.0 if (Matrix.Rotation(np.radians(90.0), 3, axis) @ Vector((0, -1, 0))).x * side < 0 else -1.0
+	n = 0
+	for v in obj.data.vertices:
+		d = v.co - e
+		u = d.dot((t - e).normalized()) / length
+		if u < 0.0 or u > 1.15 or (d - (t - e).normalized() * d.dot((t - e).normalized())).length > radius:
+			continue
+		f = min(1.0, max(0.0, (u - 0.3) / 0.4))
+		f = f * f * (3 - 2 * f)
+		v.co = e + Matrix.Rotation(np.radians(deg) * sign * f, 3, axis) @ d
+		n += 1
+	obj.data.update()
+	print("TWIST side=%d e=%s t=%s sign=%.0f n=%d" % (side, tuple(round(x, 3) for x in e), tuple(round(x, 3) for x in t), sign, n))
+	return n
+
+
+def _smooth_normals(obj, iters: int) -> None:
+	# normalne z wygładzonej kopii siatki (kształt bez zmian) – cieniowanie toon bez plam
+	tmp = obj.copy()
+	tmp.data = obj.data.copy()
+	bpy.context.scene.collection.objects.link(tmp)
+	mod = tmp.modifiers.new("Smooth", "SMOOTH")
+	mod.factor, mod.iterations = 0.5, iters
+	dg = bpy.context.evaluated_depsgraph_get()
+	sm = tmp.evaluated_get(dg).to_mesh()
+	normals = [v.normal.copy() for v in sm.vertices]
+	tmp.evaluated_get(dg).to_mesh_clear()
+	bpy.data.objects.remove(tmp)
+	obj.data.normals_split_custom_set_from_vertices(normals)
 
 
 def _rig_constants() -> dict:

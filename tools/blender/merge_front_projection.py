@@ -17,6 +17,9 @@ sys.path.append(os.path.dirname(__file__))
 from ref_projection import RefProjection
 import project_texture as pt
 import back_gate
+import texture_fill
+
+SENTINEL = (1.0, 0.0, 1.0, 1.0)
 
 
 def _load(path: str) -> tuple:
@@ -129,6 +132,7 @@ def main() -> None:
 	back = _color_matched(obj, tex, ref_px, proj, w)
 	size = p.get("tex_size", 2048)
 	target = bpy.data.images.new("baked", size, size)
+	target.generated_color = SENTINEL  # niewypalone piksele -> wypełnienie po bake
 	obj.data.materials.clear()
 	pt._bake_material(obj, front, back, proj, target, back_uv=True)
 	if p.get("back_ref"):
@@ -149,7 +153,14 @@ def main() -> None:
 	sc.cycles.device = "CPU"
 	sc.cycles.samples = 1
 	sc.render.bake.margin = 16
+	sc.render.bake.use_clear = False  # zostaw SENTINEL w niewypalonych pikselach
+	sc.render.bake.margin_type = "EXTEND"  # ADJACENT_FACES czyta też niewypalone piksele
 	bpy.ops.object.bake(type="EMIT")
+	px = np.array(target.pixels[:], np.float32).reshape(size, size, 4)
+	empty = np.all(np.abs(px - np.array(SENTINEL, np.float32)) < 1e-3, axis=2)
+	px = texture_fill.fill(px, ~empty)
+	px[:, :, 3] = 1.0
+	target.pixels.foreach_set(px.ravel())
 	tex_path = os.path.splitext(dst)[0] + "_basecolor.png"
 	target.filepath_raw = tex_path
 	target.file_format = "PNG"

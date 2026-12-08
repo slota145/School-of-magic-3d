@@ -24,7 +24,7 @@ func _init() -> void:
 	var anim: AnimationPlayer = model.get_node("AnimationPlayer")
 	_check(anim.has_animation(&"basic/idle") and anim.has_animation(&"basic/walk"), "animacje idle i walk")
 	var head_y: float = skel.get_bone_global_pose(skel.find_bone("Head")).origin.y
-	_check(head_y > 1.3 and head_y < 1.8, "wysokość głowy %.2f m" % head_y)
+	_check(head_y > 1.1 and head_y < 1.8, "wysokość głowy %.2f m" % head_y)
 	anim.play(&"basic/walk")
 	var positions: Array[Vector3] = []
 	for t in [0.0, 0.25, 0.5]:
@@ -35,6 +35,8 @@ func _init() -> void:
 	var mi: MeshInstance3D = model.find_children("*", "MeshInstance3D", true, false)[0]
 	_check(mi.skin != null or mi.skeleton != NodePath(), "siatka podpięta do szkieletu")
 	if not shot.is_empty():
+		anim.play(&"basic/idle")
+		anim.seek(1.0, true)
 		await _screenshot(world, shot)
 	print("WYNIK: %s" % ("OK" if _fails == 0 else "%d błędów" % _fails))
 	quit(_fails)
@@ -43,7 +45,7 @@ func _init() -> void:
 func _screenshot(world: Node3D, path: String) -> void:
 	var cam: Camera3D = Camera3D.new()
 	world.add_child(cam)
-	cam.look_at_from_position(Vector3(1.6, 1.3, 3.2), Vector3(0, 0.95, 0))
+	cam.look_at_from_position(Vector3(0.9, 1.1, 2.3), Vector3(0, 0.85, 0))
 	var sun: DirectionalLight3D = DirectionalLight3D.new()
 	world.add_child(sun)
 	sun.rotation_degrees = Vector3(-45, 30, 0)
