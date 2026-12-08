@@ -17,6 +17,7 @@ import cuff_shell  # noqa: E402
 
 HAND_BONE_FRAC = 0.144 / 0.155  # kość Hand / cała dłoń (jak w fit_rig_joints.py)
 HAND_GROUPS = ("Hand", "Fingers1", "Fingers2", "Fingers3", "Thumb1", "Thumb2")
+CUT_R = 0.65  # promień wycinania dłoni AI (w długościach dłoni): szerzej gryzie pelerynę wiszącą za dłonią
 ARM_BINS, ARM_SLICE, ARM_GAP = 16, 0.1, 0.025  # rękaw: kierunki, plasterki (część odcinka), szczelina (m)
 JUNK_REACH = 2.6  # odłamki dłoni AI usuwane do tylu długości dłoni za nadgarstkiem
 STUB_LEN = 0.025  # kikut przedramienia: tylko za zaślepkę mankietu (jedn. starego modelu); dłuższy przebija ciasny rękaw
@@ -43,7 +44,7 @@ def _cut_ai_hand(obj, wrist: Vector, d: Vector, length: float, prof) -> int:
 	def inside(v) -> bool:  # za nadgarstkiem szeroko, w mankiecie tylko blisko osi (sam mankiet zostaje)
 		t = (v.co - wrist).dot(d)
 		r = ((v.co - wrist) - d * t).length
-		return (0.0 < t < 1.3 * length and r < 0.9 * length) or (-0.3 * length < t <= 0.0 and r < 0.4 * length)
+		return (0.0 < t < 1.3 * length and r < CUT_R * length) or (-0.3 * length < t <= 0.0 and r < 0.4 * length)
 	cand = {v for v in bm.verts if inside(v) and not prof.shell(v.co)}
 	same = {}
 	for v in cand:
@@ -190,7 +191,8 @@ def _arm_weights(obj, side: str, sh: Vector, el: Vector, wr: Vector, radius: flo
 			continue
 		du, tu = _seg(v.co, sh, el)
 		dl, tl = _seg(v.co, el, wr)
-		s = tu if du < dl else 1.0 + tl
+		# za połową przedramienia (rzut) zawsze przedramię: dzwon zwisa w pozie A ku tułowiowi i bywa bliżej linii ramienia
+		s = tu if du < dl and tl < 0.5 else 1.0 + tl
 		cuff = s >= 1.5 and prof.shell(v.co)  # zwisający koniec dzwonu za nadgarstkiem też za przedramieniem
 		if not cuff and (s < 0.4 or min(du, dl) > (radius if s < 1.0 else 1.3 * radius) or (s >= 2.0 and dl > 0.5 * radius)):
 			continue

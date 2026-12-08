@@ -6,6 +6,9 @@ extends Node
 @export var target: Node
 @export var toon_shader: Shader = preload("res://shaders/toon.gdshader")
 @export var outline_shader: Shader = preload("res://shaders/outline.gdshader")
+## Materiały (nazwa z importu) rysowane z obu stron: płaty bez grubości w siatkach z AI (peleryny).
+@export var double_sided_materials: PackedStringArray = []
+@export var double_sided_shader: Shader = preload("res://shaders/toon_double.gdshader")
 @export var outline_color: Color = Color(0.07, 0.05, 0.1)
 @export_range(0.0, 0.05, 0.0005) var outline_width: float = 0.004
 ## Mapa normalnych: z materiału albo plik `<tekstura>_normal.png` obok tekstury.
@@ -43,7 +46,7 @@ func _apply(mesh_instance: MeshInstance3D) -> void:
 			mesh_instance.set_surface_override_material(i, _cache[src])
 			continue
 		var toon: ShaderMaterial = ShaderMaterial.new()
-		toon.shader = toon_shader
+		toon.shader = double_sided_shader if src.resource_name in double_sided_materials else toon_shader
 		toon.set_shader_parameter("albedo_texture", src.albedo_texture)
 		toon.set_shader_parameter("albedo_color", src.albedo_color)
 		var normal: Texture2D = _find_normal(src)

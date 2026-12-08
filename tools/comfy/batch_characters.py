@@ -1,7 +1,8 @@
 # Wsadowo robi postacie z referencji (przód + tył): TripoSG (siatka) -> Hunyuan3D Paint (tekstura)
 # -> Blender merge_front_projection (ostry rzut przodu i tyłu) -> GLB + rendery podglądu.
 # Wymaga działającego ComfyUI (127.0.0.1:8188) z TripoSG-Bridge i Hunyuan3DWrapper.
-# python batch_characters.py <refs_dir> <paint_api.json> <out_dir> [nazwa ...]
+# [TRIPOSG_SEED=42] python batch_characters.py <refs_dir> <paint_api.json> <out_dir> [nazwa ...]
+# (inne ziarno = inna siatka, gdy generacja wyszła z dziurami)
 # refs_dir: <nazwa>_front.png, <nazwa>_back.png (te same pliki w ComfyUI input/characters/)
 import glob
 import json
@@ -16,6 +17,7 @@ from PIL import Image
 URL = "http://127.0.0.1:8188"
 COMFY_OUT = r"C:\TOOLDasiwaComfyui_dasiwaComfyui(3)\ComfyUI\output"
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
+SEED = int(os.environ.get("TRIPOSG_SEED", "42"))
 TOOLS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "blender")
 
 
@@ -60,7 +62,7 @@ def mesh(name: str) -> str:
 	t = time.time()
 	_run({
 		"1": {"class_type": "LoadImage", "inputs": {"image": "characters/%s_front.png" % name}},
-		"2": {"class_type": "TripoSGBridge", "inputs": {"image": ["1", 0], "seed": 42, "steps": 50,
+		"2": {"class_type": "TripoSGBridge", "inputs": {"image": ["1", 0], "seed": SEED, "steps": 50,
 			"guidance_scale": 7.0, "faces": 800000, "octree_depth": 9, "num_tokens": 2048}},
 		"3": {"class_type": "Preview3D", "inputs": {"model_file": ["2", 1]}},
 	})

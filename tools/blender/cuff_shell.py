@@ -88,6 +88,12 @@ def _finish(me, side: str, name: str, own_weights: bool = True) -> bpy.types.Obj
 		attr = me.attributes.new("_w_%sLowerArm" % side, "FLOAT", "POINT")
 		for a in attr.data:
 			a.value = 1.0
+	else:  # podszewka: wierzchołki bez gotowych wag (poza rękawem z _arm_weights) też za przedramieniem
+		ws = [at for at in me.attributes if at.name.startswith("_w_")]
+		lower = me.attributes.get("_w_%sLowerArm" % side) or me.attributes.new("_w_%sLowerArm" % side, "FLOAT", "POINT")
+		for i in range(len(me.vertices)):
+			if sum(at.data[i].value for at in ws) <= 0.0:
+				lower.data[i].value = 1.0
 	me.materials.clear()
 	me.materials.append(_dark_material())
 	ob = bpy.data.objects.new(name + side, me)

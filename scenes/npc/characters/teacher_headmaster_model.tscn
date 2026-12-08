@@ -23,6 +23,7 @@ libraries = {
 [node name="ToonMaterialApplier" type="Node" parent="." node_paths=PackedStringArray("target")]
 script = ExtResource("5")
 target = NodePath("../Model")
+double_sided_materials = PackedStringArray("Character")
 
 [node name="RobePhysics" type="Node" parent="." node_paths=PackedStringArray("target")]
 script = ExtResource("6")

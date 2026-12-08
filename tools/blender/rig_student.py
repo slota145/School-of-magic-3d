@@ -6,6 +6,7 @@
 import json
 import sys
 from math import atan2, cos, degrees, pi, radians, sin
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
@@ -47,6 +48,9 @@ ROBE_TOP: float = 0.88
 ROBE_HEM: float = 0.25
 ROBE_SEGMENTS: int = 3
 ROBE_RADIUS: float = 0.17
+ARM_KEEP: float = 0.1  # z gotowymi wagami rękawów: auto-wagi ręki zostają tylko tak blisko kości
+WEB_REACH: float = 0.12  # błony dłoń-szata usuwane tak blisko kości dłoni/przedramienia
+ROBE_FLOOR: float = 0.12  # niżej tylko buty: zostają przy nogach
 LEG_CORE: float = 0.055  # bliżej osi nogi = noga
 LEG_BLEND: float = 0.09  # strefa przejścia noga -> szata
 
@@ -87,6 +91,7 @@ def seg_dist(p: Vector, a: Vector, b: Vector) -> tuple:
 def weight_robe(mesh, arm_data) -> int:
 	# Wierzchołki szaty (daleko od nóg, poniżej bioder) -> łańcuchy szaty zamiast nóg
 	legs = [arm_data.bones[n] for n in ("LeftUpperLeg", "LeftLowerLeg", "RightUpperLeg", "RightLowerLeg")]
+	arm_bones = [arm_data.bones[sd + n] for sd in ("Left", "Right") for n in ("LowerArm", "Hand")]
 	groups = {g.name: g for g in mesh.vertex_groups}
 	for name, _ang in ROBE_CHAINS:
 		for i in range(ROBE_SEGMENTS):
@@ -98,10 +103,16 @@ def weight_robe(mesh, arm_data) -> int:
 	count = 0
 	for v in mesh.data.vertices:
 		x, z, y = v.co.x, -v.co.y, v.co.z  # -> glTF
-		if y > ROBE_TOP + 0.03 or y < ROBE_HEM - 0.08:
+		# poniżej rąbka (np. peleryna dłuższa od sukienki) też szata, jeśli daleko od nóg; buty nie
+		if y > ROBE_TOP + 0.03 or y < ROBE_FLOOR:
 			continue
 		arm_w = sum(g.weight for g in v.groups if "Arm" in mesh.vertex_groups[g.group].name or "Hand" in mesh.vertex_groups[g.group].name)
-		if arm_w > 0.2 and abs(x) > 0.23:  # dłonie i rękawy (z dala od tułowia) zostają przy rękach
+		# dłonie i rękawy zostają przy rękach; z gotowymi wagami (swap_hands) rękaw = tylko one,
+		# a róg peleryny wiszący w pozie A przy dłoni (auto-wagi ręki) idzie za szatą
+		if _preset:
+			if v.index in _preset or (arm_w > 0.2 and min(seg_dist(v.co, b.head_local, b.tail_local)[0] for b in arm_bones) < ARM_KEEP):
+				continue
+		elif arm_w > 0.2 and abs(x) > 0.23:
 			continue
 		d = min(seg_dist(v.co, b.head_local, b.tail_local)[0] for b in legs)
 		robe = max(0.0, min(1.0, (d - LEG_CORE) / LEG_BLEND))
@@ -285,6 +296,35 @@ for _i, _ws in _preset.items():
 		mesh.vertex_groups[_n].add([_i], _w, "REPLACE")
 bpy.ops.object.vertex_group_limit_total(limit=4)
 bpy.ops.object.vertex_group_normalize_all(lock_active=False)
+
+
+def cut_hand_webs(mesh, arm_data) -> int:
+	# Błony siatki AI między dłonią a szatą (poza A): ścianka z wierzchołkami na ręce i poza nią
+	# przy dłoni rozciąga się w drzazgę, gdy ręka opada -> usunięta. Tylko z gotowymi wagami dłoni (swap_hands).
+	if not _preset:
+		return 0
+	near = [arm_data.bones[sd + n] for sd in ("Left", "Right") for n in ("Hand", "LowerArm")]
+	names = [g.name for g in mesh.vertex_groups]
+	armish = [any(k in n for k in ("Arm", "Hand", "Fingers", "Thumb")) for n in names]
+	dom = [armish[max(v.groups, key=lambda g: g.weight).group] if v.groups else False for v in mesh.data.vertices]
+	bm = bmesh.new()
+	bm.from_mesh(mesh.data)
+	bm.verts.ensure_lookup_table()
+	webs = []
+	for f in bm.faces:
+		kinds = {dom[v.index] for v in f.verts}
+		if len(kinds) == 2:
+			c = f.calc_center_median()
+			if min(seg_dist(c, b.head_local, b.tail_local)[0] for b in near) < WEB_REACH:
+				webs.append(f)
+	bmesh.ops.delete(bm, geom=webs, context="FACES_ONLY")
+	bm.to_mesh(mesh.data)
+	bm.free()
+	return len(webs)
+
+
+web_count: int = cut_hand_webs(mesh, arm_data)
+print("WEBS usunięto %d ścianek" % web_count)
 print("RIG_OK bones=%d unweighted_fixed=%d robe_verts=%d finger_verts=%d preset_verts=%d" % (len(arm_data.bones), fixed, robe_count, finger_count, len(_preset)))
 
 bpy.ops.object.select_all(action="SELECT")
