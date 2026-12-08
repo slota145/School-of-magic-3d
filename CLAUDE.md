@@ -60,7 +60,8 @@ mechaniki/designu i nie da się go wykonać bez niego.
   (`<nazwa>_model.tscn`, `npc_<nazwa>.tscn`; uczniowie na dziedzińcu, w korytarzach i salach, alchemik = eliksiry,
   astronom = zaklęcia, dyrektor i zielarka na dziedzińcu; stare `npc_student`/`npc_professor` nieużywane).
   Cały potok po generacji: `[CHIN_FRAC=0.235] [GLOVE=#rrggbb] sh tools/build_character.sh <nazwa> <wys. brody: uczeń 1.30,
-  uczennica 1.28, nauczyciel ~1.5> 2 <katalog z chars/ i refs/>` (CHIN_FRAC gdy wykrycie twarzy się myli).
+  uczennica 1.28, nauczyciel ~1.5> 2 <katalog z chars/ i refs/>` (CHIN_FRAC gdy wykrycie twarzy się myli; GLOVE: alchemik #7a5038, zielarka #d9a07c = skóra).
+  Same dłonie i rig od nowa (bez czyszczenia tekstury): `swap_hands.py` → `rig_student.py` na `prep.glb`/`joints.json` z katalogu roboczego.
   Siatka z dziurami / złym tyłem: nowa generacja `TRIPOSG_SEED=<n> python tools/comfy/batch_characters.py ...`.
   Ciało z AI (materiał `Character`) rysowane dwustronnie: `ToonMaterialApplier.double_sided_materials` → `shaders/toon_double.gdshader`
   (wspólna treść toon: `toon_body.gdshaderinc`). Test: `test_character_model.gd`

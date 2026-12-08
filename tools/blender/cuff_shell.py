@@ -12,6 +12,8 @@ BINS = 12
 SLICE = 0.01
 SHELL_FRAC = 0.8  # powłoka: promień >= 0.8 największego promienia w danym kierunku i plasterku
 RIM_FRAC = 0.85  # rękaw trwa, dopóki największy promień >= 0.85 promienia rękawu przed nadgarstkiem
+SHELL_FLARE = 1.1  # za nadgarstkiem powłoka najwyżej tyle x promień rękawu: szersze to płaska dłoń AI (płaty)
+R_OUT_MAX = 1.5  # promień rękawu w danym kierunku najwyżej tyle x mediana kierunków
 RIM_MAX = 2  # najdalszy plasterek rękawu (cm za nadgarstkiem): dalej TripoSG lepi pod dłonią "język" w kolorze skóry
 CAP_DEPTH = 0.015  # zaślepka: tyle w głąb od najkrótszej strony brzegu
 CAP_INSET = 0.92
@@ -33,9 +35,16 @@ class CuffProfile:
 				key = (loc[2], loc[3])
 				self.maxr[key] = max(self.maxr.get(key, 0.0), loc[1])
 		self.rim = {}  # kierunek -> ostatni plasterek rękawu
+		self.r_out = {}  # kierunek -> promień rękawu przed nadgarstkiem
 		for b in range(BINS):
 			ref = sorted(self.maxr.get((b, s), 0.0) for s in range(-4, 0))
-			r_out = ref[len(ref) // 2] if ref[-1] > 0.0 else 0.0
+			self.r_out[b] = ref[len(ref) // 2] if ref[-1] > 0.0 else 0.0
+		radii = sorted(r for r in self.r_out.values() if r > 0.0)
+		for b in range(BINS):  # fartuch/peleryna tuż obok gołej ręki nie zawyża promienia rękawu
+			if radii:
+				self.r_out[b] = min(self.r_out[b], R_OUT_MAX * radii[len(radii) // 2])
+		for b in range(BINS):
+			r_out = self.r_out[b]
 			s = -1
 			while r_out > 0.0 and s < RIM_MAX and max(self._mr(b, s + 1), self._mr(b, s + 2)) >= RIM_FRAC * r_out:
 				s += 1 if self._mr(b, s + 1) >= RIM_FRAC * r_out else 2  # jedna pusta warstwa dozwolona
@@ -64,6 +73,8 @@ class CuffProfile:
 			return False
 		t, r, b, s = loc
 		if s > self.rim[b] or s < -8:
+			return False
+		if s >= 0 and r > SHELL_FLARE * self.r_out[b]:
 			return False
 		return r >= SHELL_FRAC * self._mr(b, s)
 
@@ -114,6 +125,8 @@ def cap(prof: CuffProfile, obj, side: str) -> bpy.types.Object:
 			ang = (math.atan2(rv.dot(prof.w), rv.dot(prof.u)) / math.tau) % 1.0
 			bins[int(ang * n) % n].append(loc[1])
 	rad = [min(b) * CAP_INSET if b else None for b in bins]
+	known = sorted(r for r in rad if r)
+	rad = [min(r, R_OUT_MAX * known[len(known) // 2]) if r else None for r in rad]  # bez wchodzenia w fartuch
 	safe = min(r for r in rad if r)
 	rad = [r if r else safe for r in rad]  # puste kierunki: najmniejszy promień (nie wystaje)
 	c = prof.wrist + prof.d * t_cap
@@ -138,7 +151,9 @@ def lining(prof: CuffProfile, obj, side: str) -> bpy.types.Object:
 	keep = set()
 	for f in bm.faces:
 		locs = [prof.local(v.co) for v in f.verts]
-		if any(loc and t0 <= loc[0] <= t1 for loc in locs):
+		# tylko rękaw: wszystkie wierzchołki nie dalej od osi niż rękaw (peleryna obok dłoni bez podszewki)
+		sleeve = all(loc and loc[1] <= SHELL_FLARE * prof.r_out[loc[2]] for loc in locs)
+		if sleeve and any(t0 <= loc[0] <= t1 for loc in locs):
 			keep.add(f)
 	bmesh.ops.delete(bm, geom=[f for f in bm.faces if f not in keep], context="FACES")
 	bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")

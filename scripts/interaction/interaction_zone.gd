@@ -13,6 +13,10 @@ var _player_inside: bool = false
 func _ready() -> void:
 	body_entered.connect(_on_body.bind(true))
 	body_exited.connect(_on_body.bind(false))
+	if prompt_label:  # podpowiedź zawsze na wierzchu (trawa, poręcze jej nie zasłaniają)
+		prompt_label.no_depth_test = true
+		prompt_label.render_priority = 10
+		prompt_label.outline_render_priority = 9
 	_update_label()
 
 

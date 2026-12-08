@@ -19,6 +19,9 @@ HAND_BONE_FRAC = 0.144 / 0.155  # kość Hand / cała dłoń (jak w fit_rig_join
 HAND_GROUPS = ("Hand", "Fingers1", "Fingers2", "Fingers3", "Thumb1", "Thumb2")
 CUT_R = 0.65  # promień wycinania dłoni AI (w długościach dłoni): szerzej gryzie pelerynę wiszącą za dłonią
 ARM_BINS, ARM_SLICE, ARM_GAP = 16, 0.1, 0.025  # rękaw: kierunki, plasterki (część odcinka), szczelina (m)
+CORE_T, CORE_R = (0.25, 1.8), 0.3  # środek dłoni AI (ziarna wycinania): zakres wzdłuż osi, promień (długości dłoni)
+BEYOND_T, BEYOND_R = 0.12, 0.5  # za nadgarstkiem w tym obszarze wszystko poza powłoką rękawu wycinane
+BELL_MAX, BELL_KEEP, BELL_T = 1.25, 0.3, (-0.6, 0.3)  # dzwon rękawu: promień ponad 1.25 x rękaw ściśnięty do 0.3
 JUNK_REACH = 2.6  # odłamki dłoni AI usuwane do tylu długości dłoni za nadgarstkiem
 STUB_LEN = 0.025  # kikut przedramienia: tylko za zaślepkę mankietu (jedn. starego modelu); dłuższy przebija ciasny rękaw
 STUB_REACH = 0.08  # brzeg nadgarstka: krawędzie bliżej głowy kości Hand
@@ -45,18 +48,29 @@ def _cut_ai_hand(obj, wrist: Vector, d: Vector, length: float, prof) -> int:
 		t = (v.co - wrist).dot(d)
 		r = ((v.co - wrist) - d * t).length
 		return (0.0 < t < 1.3 * length and r < CUT_R * length) or (-0.3 * length < t <= 0.0 and r < 0.4 * length)
-	cand = {v for v in bm.verts if inside(v) and not prof.shell(v.co)}
+	def core(v) -> bool:  # środek dłoni: na osi, za nadgarstkiem (palce AI bywają dłuższe)
+		t = (v.co - wrist).dot(d)
+		return CORE_T[0] * length < t < CORE_T[1] * length and ((v.co - wrist) - d * t).length < CORE_R * length
+
+	cand = {v for v in bm.verts if (inside(v) or core(v)) and not prof.shell(v.co)}
 	same = {}
 	for v in cand:
 		same.setdefault(key(v), []).append(v)
-	start = max(cand, key=lambda v: (v.co - wrist).dot(d))
-	seen, stack = {start}, [start]
+	# ziarna: cały środek dłoni (najdalszy punkt bywa rogiem peleryny i dłoń AI zostawała)
+	seeds = {v for v in cand if core(v)} or {max(cand, key=lambda v: (v.co - wrist).dot(d))}
+	seen, stack = set(seeds), list(seeds)
 	while stack:
 		v = stack.pop()
 		for nb in [e.other_vert(v) for e in v.link_edges] + same[key(v)]:
 			if nb in cand and nb not in seen:
 				seen.add(nb)
 				stack.append(nb)
+	# poszarpany brzeg rękawu i płaty dłoni AI za nadgarstkiem, niepołączone z dłonią (nie powłoka rękawu)
+	def beyond(v) -> bool:
+		t = (v.co - wrist).dot(d)
+		return t > BEYOND_T * length and ((v.co - wrist) - d * t).length < BEYOND_R * length
+
+	seen |= {v for v in cand if beyond(v)}
 	bmesh.ops.delete(bm, geom=list(seen), context="VERTS")
 	# oderwane odłamki dłoni AI (małe wyspy przy nadgarstku i dalej wzdłuż osi dłoni: palce AI bywają dłuższe)
 	def near_axis(v) -> bool:
@@ -213,6 +227,30 @@ def _arm_weights(obj, side: str, sh: Vector, el: Vector, wr: Vector, radius: flo
 	return n
 
 
+def _tighten_bell(obj, side: str, wrist: Vector, d: Vector, length: float, prof) -> int:
+	# Zwisający dzwon rękawu (poza A) przy opuszczonej ręce sztywno sterczy w bok płatem:
+	# część rękawu (waga przedramienia) dalej od osi niż BELL_MAX x promień rękawu ściągnięta do osi.
+	attr = obj.data.attributes.get("_w_%sLowerArm" % side)
+	radii = sorted(r for r in prof.r_out.values() if r > 0.0)
+	if attr is None or not radii:
+		return 0
+	r_max = BELL_MAX * radii[len(radii) // 2]
+	n = 0
+	for v in obj.data.vertices:
+		if attr.data[v.index].value < 0.5:
+			continue
+		rel = v.co - wrist
+		t = rel.dot(d)
+		if not BELL_T[0] * length < t < BELL_T[1] * length:
+			continue
+		rv = rel - d * t
+		r = rv.length
+		if r > r_max:
+			v.co = wrist + d * t + rv * ((r_max + (r - r_max) * BELL_KEEP) / r)
+			n += 1
+	return n
+
+
 def _glove(ob, hex_color: str) -> None:
 	# rękawice z referencji: jednolity kolor zamiast skóry dłoni
 	c = [int(hex_color.lstrip("#")[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
@@ -252,7 +290,7 @@ def main() -> None:
 		print("CUFF %s brzeg (cm) %s" % (side, " ".join(str(s + 1) for s in prof.rim.values())))
 		cut = _cut_ai_hand(obj, w, d, length, prof)
 		arm_n = _arm_weights(obj, side, mirror(upper[2]), mirror(lower[2]), mirror(lower[3]), 0.9 * length, prof)
-		print("ARM %s rękaw %d wierzchołków" % (side, arm_n))
+		print("ARM %s rękaw %d wierzchołków, dzwon %d" % (side, arm_n, _tighten_bell(obj, side, w, d, length, prof)))
 		hands.append(_old_hand(old_mesh, arm, side, w, d, length))
 		if glove:
 			_glove(hands[-1], glove)

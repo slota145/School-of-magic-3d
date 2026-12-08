@@ -49,7 +49,9 @@ ROBE_HEM: float = 0.25
 ROBE_SEGMENTS: int = 3
 ROBE_RADIUS: float = 0.17
 ARM_KEEP: float = 0.1  # z gotowymi wagami rękawów: auto-wagi ręki zostają tylko tak blisko kości
-WEB_REACH: float = 0.12  # błony dłoń-szata usuwane tak blisko kości dłoni/przedramienia
+WEB_REACH: float = 0.2  # błony dłoń-szata usuwane tak blisko kości dłoni/przedramienia
+SPLIT_REACH: float = 0.2  # przy dłoni/przedramieniu wierzchołki AI całe za ręką albo za szatą
+SPLIT_ARM: float = 0.5  # tyle wagi ręki, żeby wierzchołek spoza rękawu poszedł za ręką
 ROBE_FLOOR: float = 0.12  # niżej tylko buty: zostają przy nogach
 LEG_CORE: float = 0.055  # bliżej osi nogi = noga
 LEG_BLEND: float = 0.09  # strefa przejścia noga -> szata
@@ -294,26 +296,77 @@ for _i, _ws in _preset.items():
 		g.remove([_i])
 	for _n, _w in _ws.items():
 		mesh.vertex_groups[_n].add([_i], _w, "REPLACE")
+
+
+def hand_to_forearm(mesh) -> int:
+	# Dłoń AI wycięta (swap_hands): reszta siatki AI (brzeg rękawu, kolce mankietu, peleryna przy dłoni)
+	# nie idzie za dłonią i palcami, bo przy zgięciu nadgarstka rozciąga się w płaty -> waga na przedramię.
+	if not _preset:
+		return 0
+	vg = mesh.vertex_groups
+	moves = {g.index: vg[side + "LowerArm"] for side in ("Left", "Right") for g in vg
+		if g.name.startswith(side) and any(k in g.name for k in ("Hand", "Fingers", "Thumb"))}
+	n = 0
+	for v in mesh.data.vertices:
+		if v.index in _preset:
+			continue
+		for g in [g for g in v.groups if g.group in moves and g.weight > 0.0]:
+			moves[g.group].add([v.index], g.weight, "ADD")
+			vg[g.group].remove([v.index])
+			n += 1
+	return n
+
+
+def split_arm_robe(mesh, arm_data) -> int:
+	# Przy dłoni wierzchołek AI idzie w całości za ręką albo za szatą: mieszane wagi (przedramię + szata/noga)
+	# ciągną się przy ruchu w odłamki; ścianki na granicy usuwa potem cut_hand_webs.
+	if not _preset:
+		return 0
+	vg = mesh.vertex_groups
+	segs = [(arm_data.bones[sd + n].head_local, arm_data.bones[sd + n].tail_local) for sd in ("Left", "Right") for n in ("Hand", "LowerArm")]
+	armish = {g.index for g in vg if any(k in g.name for k in ("Arm", "Hand", "Fingers", "Thumb"))}
+	n = 0
+	for v in mesh.data.vertices:
+		if v.index in _preset or min(seg_dist(v.co, a, b)[0] for a, b in segs) > SPLIT_REACH:
+			continue
+		ws = [(g.group, g.weight) for g in v.groups if g.weight > 0.0]
+		arm_w = sum(w for gi, w in ws if gi in armish)
+		total = sum(w for _gi, w in ws)
+		if arm_w <= 0.0 or arm_w >= total - 1e-4:
+			continue
+		keep_arm = arm_w >= SPLIT_ARM * total  # poza rękawem (ten ma gotowe wagi) zwykle szata
+		for gi, _w in ws:
+			if (gi in armish) != keep_arm:
+				vg[gi].remove([v.index])
+		n += 1
+	return n
+
+
+print("HAND_TO_FOREARM %d" % hand_to_forearm(mesh))
+print("SPLIT_ARM_ROBE %d" % split_arm_robe(mesh, arm_data))
 bpy.ops.object.vertex_group_limit_total(limit=4)
 bpy.ops.object.vertex_group_normalize_all(lock_active=False)
 
 
 def cut_hand_webs(mesh, arm_data) -> int:
-	# Błony siatki AI między dłonią a szatą (poza A): ścianka z wierzchołkami na ręce i poza nią
-	# przy dłoni rozciąga się w drzazgę, gdy ręka opada -> usunięta. Tylko z gotowymi wagami dłoni (swap_hands).
+	# Błony siatki AI między ręką a szatą (poza A): ścianka z wierzchołkami na ręce i poza nią
+	# rozciąga się w drzazgę, gdy ręka opada -> usunięta. Tylko z gotowymi wagami dłoni (swap_hands).
 	if not _preset:
 		return 0
 	near = [arm_data.bones[sd + n] for sd in ("Left", "Right") for n in ("Hand", "LowerArm")]
 	names = [g.name for g in mesh.vertex_groups]
 	armish = [any(k in n for k in ("Arm", "Hand", "Fingers", "Thumb")) for n in names]
-	dom = [armish[max(v.groups, key=lambda g: g.weight).group] if v.groups else False for v in mesh.data.vertices]
 	bm = bmesh.new()
 	bm.from_mesh(mesh.data)
-	bm.verts.ensure_lookup_table()
+	dl = bm.verts.layers.deform.active
+
+	def is_arm(v) -> bool:
+		w = v[dl]
+		return bool(w) and armish[max(w.items(), key=lambda kv: kv[1])[0]]
+
 	webs = []
 	for f in bm.faces:
-		kinds = {dom[v.index] for v in f.verts}
-		if len(kinds) == 2:
+		if len({is_arm(v) for v in f.verts}) == 2:
 			c = f.calc_center_median()
 			if min(seg_dist(c, b.head_local, b.tail_local)[0] for b in near) < WEB_REACH:
 				webs.append(f)
