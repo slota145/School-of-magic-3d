@@ -16,7 +16,10 @@ k = (p1.z - p0.z) / (c1.z - c0.z)
 off = p0 - c0 * k
 print("XFORM k=%.4f off=%s" % (k, tuple(round(x, 4) for x in off)))
 load(a[0])
-arm = [o for o in bpy.data.objects if o.type == "ARMATURE"][0]
+arms = [o for o in bpy.data.objects if o.type == "ARMATURE"]
+if not arms:  # model bez rigu: zostają stawy z fit_rig_joints
+    print("TRIPO_JOINTS_SKIP no armature"); sys.exit(0)
+arm = arms[0]
 def P(n):
     p = (arm.matrix_world @ arm.data.bones["mixamorig:" + n].head_local) * k + off
     return [round(p.x, 4), round(p.z, 4), round(-p.y, 4)]  # Blender -> glTF

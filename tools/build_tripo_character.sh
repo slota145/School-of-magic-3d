@@ -1,5 +1,5 @@
 #!/bin/sh
-# Postać z Tripo AI (GLB z rigiem Mixamo, ręce z palcami): bez podmiany dłoni i czyszczenia tekstury.
+# Postać z Tripo AI (GLB z rigiem Mixamo lub bez – wtedy stawy z obrazka; ręce z palcami): bez podmiany dłoni i czyszczenia tekstury.
 # rig Tripo zdjęty -> fit_rig_joints (skala, stałe szaty) -> stawy z rigu Tripo -> rig_student -> assets.
 # Użycie: [CHIN_FRAC=0.235] sh tools/build_tripo_character.sh <nazwa> <tripo.glb> <chin_height> <referencja_przód.png> [katalog_roboczy]
 set -e
@@ -16,7 +16,7 @@ mkdir -p "$R" "$D"
 cd "$ROOT/tools/blender"
 "$B" -b -P tripo_strip.py -- "$SRC" "$R/clean.glb" "$NAME" | grep STRIP_OK
 "$B" -b -P fit_rig_joints.py -- "$R/clean.glb" "$FRONT" "$R/prep.glb" "$R/joints.json" "$CHIN" 0 ${CHIN_FRAC:-0} > "$R/fit.log"
-"$B" -b -P tripo_joints.py -- "$SRC" "$R/clean.glb" "$R/prep.glb" "$R/joints.json" | grep TRIPO_JOINTS_OK
+"$B" -b -P tripo_joints.py -- "$SRC" "$R/clean.glb" "$R/prep.glb" "$R/joints.json" | grep TRIPO_JOINTS
 "$B" -b -P rig_student.py -- "$R/prep.glb" "$R/rig.glb" --joints "$R/joints.json" > "$R/rig.log"
 cp "$R/rig.glb" "$D/$NAME.glb"
 rm -f "$D/${NAME}"_*.png* "$D/${NAME}"_*.jpg* "$ROOT/.godot/imported/$NAME.glb-"* "$ROOT/.godot/imported/${NAME}_"*

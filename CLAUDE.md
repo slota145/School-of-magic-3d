@@ -64,7 +64,10 @@ mechaniki/designu i nie da się go wykonać bez niego.
   Same dłonie i rig od nowa (bez czyszczenia tekstury): `swap_hands.py` → `rig_student.py` na `prep.glb`/`joints.json` z katalogu roboczego.
   Postać z Tripo AI (GLB z rigiem Mixamo; bez podmiany dłoni i czyszczenia tekstury, stawy z rigu Tripo):
   `[CHIN_FRAC=0.235] sh tools/build_tripo_character.sh <nazwa> <tripo.glb> <wys. brody> <referencja_przód.png> <katalog>`
-  (`tripo_strip.py`, `tripo_joints.py`; sprawdź `scale` w `fit.log`, ~1.67 dla uczennicy). Z Tripo: `student_purple_girl`.
+  (`tripo_strip.py`, `tripo_joints.py`; referencja = render przodu samego modelu na białym tle; sprawdź `scale` w `fit.log`,
+  ~1.65 dla uczennicy; CHIN_FRAC ≈ 1 − (z Neck + z Head)/2 z rigu Mixamo przy wysokości 1.0). Model bez rigu: stawy
+  z obrazka, szyję/głowę poprawić ręcznie (inaczej patrzy w górę) – lepiej eksportować z Tripo z rigiem.
+  Z Tripo: `student_purple_girl`, `student_navy_girl`, `student_coral_girl`.
   Siatka z dziurami / złym tyłem: nowa generacja `TRIPOSG_SEED=<n> python tools/comfy/batch_characters.py ...`.
   Ciało z AI (materiał `Character`) rysowane dwustronnie: `ToonMaterialApplier.double_sided_materials` → `shaders/toon_double.gdshader`
   (wspólna treść toon: `toon_body.gdshaderinc`). Test: `test_character_model.gd`

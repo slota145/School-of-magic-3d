@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwtw3j2pnuvms"
-path="res://.godot/imported/student_coral_girl_basecolor.png-d608029e97e93fb47331641c422ed01a.ctex"
+uid="uid://da1wwbmu88ano"
+path="res://.godot/imported/student_coral_girl_student_coral_girl_basecolor.jpg-1259a17dabd714087d8a209b316eda1d.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "68526f24465e86ce34aeb2550a3c23d5"
+"md5": "edbe91a1e0c3c1d6fd7d4187e1b317ab"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/student_coral_girl/student_coral_girl_basecolor.png"
-dest_files=["res://.godot/imported/student_coral_girl_basecolor.png-d608029e97e93fb47331641c422ed01a.ctex"]
+source_file="res://assets/models/characters/student_coral_girl/student_coral_girl_student_coral_girl_basecolor.jpg"
+dest_files=["res://.godot/imported/student_coral_girl_student_coral_girl_basecolor.jpg-1259a17dabd714087d8a209b316eda1d.ctex"]
 
 [params]
 

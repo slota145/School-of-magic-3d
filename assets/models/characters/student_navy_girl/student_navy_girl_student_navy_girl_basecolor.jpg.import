@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blir3y3lb6x6q"
-path="res://.godot/imported/student_navy_girl_basecolor.png-55799971fe0fedaf676be2b5ded3f341.ctex"
+uid="uid://bdefw0rowfmmy"
+path="res://.godot/imported/student_navy_girl_student_navy_girl_basecolor.jpg-e19e5380e25c67fb6b9afadedbc32d5f.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "68526f24465e86ce34aeb2550a3c23d5"
+"md5": "4d6fd5c4fd2f87ab60f81e5876590404"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/student_navy_girl/student_navy_girl_basecolor.png"
-dest_files=["res://.godot/imported/student_navy_girl_basecolor.png-55799971fe0fedaf676be2b5ded3f341.ctex"]
+source_file="res://assets/models/characters/student_navy_girl/student_navy_girl_student_navy_girl_basecolor.jpg"
+dest_files=["res://.godot/imported/student_navy_girl_student_navy_girl_basecolor.jpg-e19e5380e25c67fb6b9afadedbc32d5f.ctex"]
 
 [params]
 
