@@ -3,10 +3,11 @@
 # z assets/models/student/student.glb (grupy *Hand, *Fingers*, *Thumb*) dopasowaną do kości
 # Hand z joints.json (kciuk do przodu = wnętrze dłoni do ciała), z własnym materiałem i wagami
 # (atrybuty "_w_<kość>": rig_student.py zachowuje te wagi zamiast liczyć automatyczne).
-# blender -b -P tools/blender/swap_hands.py -- prep.glb joints.json student.glb out.glb
+# blender -b -P tools/blender/swap_hands.py -- prep.glb joints.json student.glb out.glb [rękawice=#rrggbb]
 import bpy
 import bmesh
 import json
+import math
 import os
 import sys
 from mathutils import Matrix, Vector
@@ -16,6 +17,8 @@ import cuff_shell  # noqa: E402
 
 HAND_BONE_FRAC = 0.144 / 0.155  # kość Hand / cała dłoń (jak w fit_rig_joints.py)
 HAND_GROUPS = ("Hand", "Fingers1", "Fingers2", "Fingers3", "Thumb1", "Thumb2")
+ARM_BINS, ARM_SLICE, ARM_GAP = 16, 0.1, 0.025  # rękaw: kierunki, plasterki (część odcinka), szczelina (m)
+JUNK_REACH = 2.6  # odłamki dłoni AI usuwane do tylu długości dłoni za nadgarstkiem
 STUB_LEN = 0.025  # kikut przedramienia: tylko za zaślepkę mankietu (jedn. starego modelu); dłuższy przebija ciasny rękaw
 STUB_REACH = 0.08  # brzeg nadgarstka: krawędzie bliżej głowy kości Hand
 STUB_SHRINK = 1.0
@@ -54,8 +57,12 @@ def _cut_ai_hand(obj, wrist: Vector, d: Vector, length: float, prof) -> int:
 				seen.add(nb)
 				stack.append(nb)
 	bmesh.ops.delete(bm, geom=list(seen), context="VERTS")
-	# oderwane odłamki dłoni AI (małe wyspy przy nadgarstku)
-	near = {v for v in bm.verts if (v.co - wrist).length < 1.6 * length}
+	# oderwane odłamki dłoni AI (małe wyspy przy nadgarstku i dalej wzdłuż osi dłoni: palce AI bywają dłuższe)
+	def near_axis(v) -> bool:
+		t = (v.co - wrist).dot(d)
+		return 0.0 < t < JUNK_REACH * length and ((v.co - wrist) - d * t).length < length
+
+	near = {v for v in bm.verts if (v.co - wrist).length < 1.6 * length or near_axis(v)}
 	same = {}
 	for v in near:
 		same.setdefault(key(v), []).append(v)
@@ -168,11 +175,16 @@ def _seg(p: Vector, a: Vector, b: Vector) -> tuple:
 def _arm_weights(obj, side: str, sh: Vector, el: Vector, wr: Vector, radius: float, prof) -> int:
 	# Rękaw od połowy ramienia do nadgarstka: tylko UpperArm/LowerArm (auto-wagi przy szerokich
 	# rękawach blisko tułowia łapią biodra i mankiet zostaje przy ciele).
+	# W każdym kierunku i plasterku wokół osi tylko warstwa najbliższa osi (do pierwszej szczeliny):
+	# rogi szerokiej peleryny obok dłoni w pozie A nie idą za ręką.
 	me = obj.data
 	names = [side + "UpperArm", side + "LowerArm"]
 	attrs = {n: me.attributes.get("_w_" + n) or me.attributes.new("_w_" + n, "FLOAT", "POINT") for n in names}
 	x_min = abs(sh.x) + 0.03
-	n = 0
+	axis = (wr - el).normalized()
+	u = axis.orthogonal().normalized()
+	w = axis.cross(u)
+	cells: dict = {}
 	for v in me.vertices:
 		if v.co.x * (1 if sh.x > 0 else -1) < x_min:
 			continue
@@ -182,16 +194,39 @@ def _arm_weights(obj, side: str, sh: Vector, el: Vector, wr: Vector, radius: flo
 		cuff = s >= 1.5 and prof.shell(v.co)  # zwisający koniec dzwonu za nadgarstkiem też za przedramieniem
 		if not cuff and (s < 0.4 or min(du, dl) > (radius if s < 1.0 else 1.3 * radius) or (s >= 2.0 and dl > 0.5 * radius)):
 			continue
-		lower = min(1.0, max(0.0, (s - 0.85) / 0.3))
-		attrs[names[0]].data[v.index].value = 1.0 - lower
-		attrs[names[1]].data[v.index].value = lower
-		n += 1
+		rel = v.co - (el if s >= 1.0 else sh)
+		ang = (math.atan2(rel.dot(w), rel.dot(u)) / math.tau) % 1.0
+		key = (int(ang * ARM_BINS) % ARM_BINS, int(s / ARM_SLICE))
+		cells.setdefault(key, []).append((min(du, dl), v.index, s))
+	n = 0
+	for pts in cells.values():
+		pts.sort()
+		for i, (r, vi, s) in enumerate(pts):
+			if i and r - pts[i - 1][0] > ARM_GAP:
+				break  # dalej już coś innego niż rękaw
+			lower = min(1.0, max(0.0, (s - 0.85) / 0.3))
+			attrs[names[0]].data[vi].value = 1.0 - lower
+			attrs[names[1]].data[vi].value = lower
+			n += 1
 	return n
+
+
+def _glove(ob, hex_color: str) -> None:
+	# rękawice z referencji: jednolity kolor zamiast skóry dłoni
+	c = [int(hex_color.lstrip("#")[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+	col = tuple(x ** 2.2 for x in c) + (1.0,)  # sRGB -> liniowy
+	mat = bpy.data.materials.get("Glove") or bpy.data.materials.new("Glove")
+	mat.use_nodes = True
+	mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = col
+	mat.diffuse_color = col
+	ob.data.materials.clear()
+	ob.data.materials.append(mat)
 
 
 def main() -> None:
 	a = sys.argv[sys.argv.index("--") + 1:]
 	src, joints_path, old_path, dst = a[:4]
+	glove = a[4] if len(a) > 4 and a[4] else ""
 	j = json.load(open(joints_path, encoding="utf-8"))
 	hand = [b for b in j["SIDE"] if b[0] == "Hand"][0]
 	upper = [b for b in j["SIDE"] if b[0] == "UpperArm"][0]
@@ -217,6 +252,8 @@ def main() -> None:
 		arm_n = _arm_weights(obj, side, mirror(upper[2]), mirror(lower[2]), mirror(lower[3]), 0.9 * length, prof)
 		print("ARM %s rękaw %d wierzchołków" % (side, arm_n))
 		hands.append(_old_hand(old_mesh, arm, side, w, d, length))
+		if glove:
+			_glove(hands[-1], glove)
 		parts.append(cuff_shell.cap(prof, obj, side))
 		parts.append(cuff_shell.lining(prof, obj, side))
 		print("HAND %s wycięto %d wierzchołków AI" % (side, cut))

@@ -2,7 +2,7 @@
 # twarz (piksele skóry) -> broda i głowa, skrajne piksele -> dłonie, kostki -> rozstaw nóg;
 # reszta z proporcji starego ucznia (względem wysokości brody). Głębokość stawów = środek
 # grubości siatki (raycast przód/tył). Skaluje siatkę (broda na chin_height, stopy na 0).
-# blender -b -P tools/blender/fit_rig_joints.py -- in.glb front.png out.glb joints.json [chin_height=1.49] [hand_twist=0]
+# blender -b -P tools/blender/fit_rig_joints.py -- in.glb front.png out.glb joints.json [chin_height=1.49] [hand_twist=0] [chin_frac=0]
 # Normalne wygładzone (toon). Dalej: swap_hands.py (dłonie ze starego ucznia), rig_student.py --joints.
 import bmesh
 import bpy
@@ -23,6 +23,10 @@ SHOULDER_MIN = 0.135  # min. rozstaw barku (ręce nie wchodzą w pelerynę/tuł�
 KNEE_R, ANKLE_R = 0.329, 0.06
 OLD_HAND_LEN = 0.155  # nasada dłoni -> czubki palców (stary uczeń)
 HAND_BONE_FRAC = 0.144 / 0.155
+# boczne kości szaty poza kapsułą kolizji nogi (RobePhysics: leg_radius 0.09 + joint_radius 0.03):
+# w środku sprężyny wypychają je na boki i rogi szerokiej peleryny sterczą
+ROBE_LEG_CLEAR = 0.135
+TIP_WIN = 0.04  # okno (m) wokół czubka palców przy wyznaczaniu jego głębokości
 SMOOTH_ITERS = 20  # wygładzanie normalnych (plamy cienia toon na nierównej siatce AI)
 SCALED = ["FINGERS", "THUMB", "KNUCKLE_T", "FINGER_JOINT_BLEND", "THUMB_S", "THUMB_T_MAX", "HAND_BOX"]
 
@@ -33,7 +37,7 @@ def _image(path: str) -> np.ndarray:
 	return np.array(img.pixels[:], np.float32).reshape(h, w, 4)[::-1, :, :3]  # wiersz 0 = góra
 
 
-def _measure(px: np.ndarray) -> dict:
+def _measure(px: np.ndarray, chin_frac: float = 0.0) -> dict:
 	fg = px.min(2) < 0.9
 	ys, xs = np.nonzero(fg)
 	x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
@@ -42,8 +46,7 @@ def _measure(px: np.ndarray) -> dict:
 	cx = 0.5 * (x0 + x1)
 	top = np.zeros_like(skin)
 	top[y0:y0 + int(0.45 * (y1 - y0)), int(cx - 0.15 * (x1 - x0)):int(cx + 0.15 * (x1 - x0))] = True
-	# twarz = pas wierszy ze skórą o największej liczbie pikseli (ozdoby kapelusza i jasny
-	# medalion na piersi są mniejsze)
+	# twarz = pas wierszy ze skórą (ozdoby kapelusza są małe)
 	cnt = (skin & top).sum(1)
 	runs, cur = [], None
 	for y in np.nonzero(cnt > 5)[0]:
@@ -55,6 +58,8 @@ def _measure(px: np.ndarray) -> dict:
 	start, end = max(runs, key=lambda r: cnt[r[0]:r[1] + 1].sum())
 	fy, fx = np.nonzero((skin & top)[start:end + 1])
 	chin = float(start + np.percentile(fy, 99))
+	if chin_frac > 0.0:  # ręcznie: włosy/fartuch w kolorze skóry albo broda zasłaniają szczękę
+		chin = y0 + chin_frac * (y1 - y0)
 	face_cx = float(np.median(fx))
 	# kostki: wiersz 5% nad ziemią, dwa skupiska
 	row = fg[int(y1 - 0.05 * (y1 - y0))]
@@ -99,7 +104,8 @@ def main() -> None:
 	a = sys.argv[sys.argv.index("--") + 1:]
 	src, ref, dst, joints_path = a[:4]
 	chin_h = float(a[4]) if len(a) > 4 else 1.49
-	hand_twist = float(a[5]) if len(a) > 5 else 0.0  # skręt przedramienia (0: dłonie podmienia swap_hands.py)
+	hand_twist = float(a[5]) if len(a) > 5 else 0.0
+	chin_frac = float(a[6]) if len(a) > 6 else 0.0  # broda jako ułamek wysokości od góry (0 = wykryj)  # skręt przedramienia (0: dłonie podmienia swap_hands.py)
 	bpy.ops.wm.read_factory_settings(use_empty=True)
 	bpy.ops.import_scene.gltf(filepath=src)
 	obj = [o for o in bpy.context.scene.objects if o.type == "MESH"][0]
@@ -107,7 +113,7 @@ def main() -> None:
 	obj.select_set(True)
 	bpy.context.view_layer.objects.active = obj
 	bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-	m = _measure(_image(ref))
+	m = _measure(_image(ref), chin_frac)
 	co = [v.co for v in obj.data.vertices]
 	lo = [min(c[i] for c in co) for i in range(3)]
 	hi = [max(c[i] for c in co) for i in range(3)]
@@ -144,7 +150,10 @@ def main() -> None:
 	sh = J(sh_x, SHOULDER_R[2] * c)
 	sh_in = J(SHOULDER_R[0] * c, SHOULDER_R[2] * c + 0.01)
 	tip = Vector((m["tip"][0] * px_m, gy(m["tip"][1]), 0.0))
-	tip.z = depth(tip.x, tip.y)
+	# głębokość czubków palców z wierzchołków w pobliżu (dłoń AI bywa wysunięta przed szatę:
+	# średnia z trafień przód/tył wypada wtedy w pustce między dłonią a szatą)
+	near = [-v.co.y for v in obj.data.vertices if abs(v.co.x - tip.x) < TIP_WIN and abs(v.co.z - tip.y) < TIP_WIN]
+	tip.z = float(np.median(near)) if near else depth(tip.x, tip.y)
 	s = Vector(sh)
 	hand_len = OLD_HAND_LEN * c / 1.49
 	wrist = tip + (s - tip).normalized() * hand_len
@@ -168,7 +177,8 @@ def main() -> None:
 		["Foot", "LowerLeg", ankle, foot], ["Toes", "Foot", foot, toes]]
 	hips_y = SPINE_R[0][1] * c
 	out = {"_note": "z fit_rig_joints.py (%s)" % os.path.basename(ref), "SPINE": spine, "SIDE": side,
-		"ROBE_TOP": round(hips_y - 0.02, 3), "ROBE_HEM": round(min(gy(m["hem"]) + 0.03, hips_y - 0.1), 3)}
+		"ROBE_TOP": round(hips_y - 0.02, 3), "ROBE_HEM": round(min(gy(m["hem"]) + 0.03, hips_y - 0.1), 3),
+		"ROBE_RADIUS": round(max(0.17, lx + ROBE_LEG_CLEAR), 3)}
 	# palce: stałe modułu rig_student skalowane do długości dłoni
 	f = hand_len / OLD_HAND_LEN
 	scale = lambda x: [scale(e) for e in x] if isinstance(x, (list, tuple)) else (x * f if isinstance(x, float) else x)  # noqa: E731
@@ -282,4 +292,5 @@ def _rig_constants() -> dict:
 	return out
 
 
-main()
+if __name__ == "__main__":
+	main()

@@ -1,14 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/npc/npc_spot.gd" id="1_cxwtv"]
-[ext_resource type="PackedScene" path="res://scenes/npc/npc_professor.tscn" id="2_rxukx"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_teacher_astronomer.tscn" id="2_rxukx"]
 [ext_resource type="Resource" path="res://data/npc/professor_spells_lines.tres" id="3_vheu0"]
-[ext_resource type="PackedScene" path="res://scenes/npc/npc_student.tscn" id="4_oxoan"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_purple_girl.tscn" id="ai_purple_girl"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_navy_boy.tscn" id="ai_navy_boy"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_coral_girl.tscn" id="ai_coral_girl"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_purple_boy.tscn" id="ai_purple_boy"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_navy_girl.tscn" id="ai_navy_girl"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_coral_boy.tscn" id="ai_coral_boy"]
 [ext_resource type="Resource" path="res://data/npc/student_lines.tres" id="5_k3ub1"]
-[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_purple.png" id="6_ofr0g"]
-[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_silver.png" id="7_oaerm"]
-[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_navy.png" id="8_gmjou"]
-[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_coral.png" id="9_seb8q"]
 
 [node name="SpellClassroomNpcs" type="Node3D" unique_id=889875472]
 
@@ -23,53 +24,47 @@ scale_jitter = 0.0
 [node name="Student0" type="Marker3D" parent="." unique_id=483833231]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.5, 0, 4.263)
 script = ExtResource("1_cxwtv")
-npc_scene = ExtResource("4_oxoan")
+npc_scene = ExtResource("ai_purple_girl")
 base_animation = &"basic/sitting_1"
 lines = ExtResource("5_k3ub1")
-outfit_pool = Array[Texture2D]([ExtResource("6_ofr0g"), ExtResource("7_oaerm"), ExtResource("8_gmjou"), ExtResource("9_seb8q")])
 turn_to_player = false
 
 [node name="Student1" type="Marker3D" parent="." unique_id=1709093706]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.5, 0, 5.963)
 script = ExtResource("1_cxwtv")
-npc_scene = ExtResource("4_oxoan")
+npc_scene = ExtResource("ai_navy_boy")
 base_animation = &"basic/sitting_1"
 lines = ExtResource("5_k3ub1")
-outfit_pool = Array[Texture2D]([ExtResource("6_ofr0g"), ExtResource("7_oaerm"), ExtResource("8_gmjou"), ExtResource("9_seb8q")])
 turn_to_player = false
 
 [node name="Student2" type="Marker3D" parent="." unique_id=821868654]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.5, 0, 9.363)
 script = ExtResource("1_cxwtv")
-npc_scene = ExtResource("4_oxoan")
+npc_scene = ExtResource("ai_coral_girl")
 base_animation = &"basic/sitting_1"
 lines = ExtResource("5_k3ub1")
-outfit_pool = Array[Texture2D]([ExtResource("6_ofr0g"), ExtResource("7_oaerm"), ExtResource("8_gmjou"), ExtResource("9_seb8q")])
 turn_to_player = false
 
 [node name="Student3" type="Marker3D" parent="." unique_id=1714688186]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.7, 0, 0.863)
 script = ExtResource("1_cxwtv")
-npc_scene = ExtResource("4_oxoan")
+npc_scene = ExtResource("ai_purple_boy")
 base_animation = &"basic/sitting_1"
 lines = ExtResource("5_k3ub1")
-outfit_pool = Array[Texture2D]([ExtResource("6_ofr0g"), ExtResource("7_oaerm"), ExtResource("8_gmjou"), ExtResource("9_seb8q")])
 turn_to_player = false
 
 [node name="Student4" type="Marker3D" parent="." unique_id=111108043]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.7, 0, 2.563)
 script = ExtResource("1_cxwtv")
-npc_scene = ExtResource("4_oxoan")
+npc_scene = ExtResource("ai_navy_girl")
 base_animation = &"basic/sitting_1"
 lines = ExtResource("5_k3ub1")
-outfit_pool = Array[Texture2D]([ExtResource("6_ofr0g"), ExtResource("7_oaerm"), ExtResource("8_gmjou"), ExtResource("9_seb8q")])
 turn_to_player = false
 
 [node name="Student5" type="Marker3D" parent="." unique_id=195667375]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.5, 0, 5.963)
 script = ExtResource("1_cxwtv")
-npc_scene = ExtResource("4_oxoan")
+npc_scene = ExtResource("ai_coral_boy")
 base_animation = &"basic/sitting_1"
 lines = ExtResource("5_k3ub1")
-outfit_pool = Array[Texture2D]([ExtResource("6_ofr0g"), ExtResource("7_oaerm"), ExtResource("8_gmjou"), ExtResource("9_seb8q")])
 turn_to_player = false

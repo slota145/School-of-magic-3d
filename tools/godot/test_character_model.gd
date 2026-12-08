@@ -1,17 +1,32 @@
 extends SceneTree
 ## Test modelu postaci z AI: szkielet (BoneMap -> GeneralSkeleton), animacje ruszają kośćmi i siatką,
 ## tekstura własna (nie podmieniana przez strój). Opcjonalnie zapisuje zrzut (bez --headless).
+## Bez argumentów: wszystkie scenes/npc/characters/*_model.tscn.
 ## Użycie: godot --headless -s tools/godot/test_character_model.gd [-- scena.tscn zrzut.png]
 
-const DEFAULT_SCENE: String = "res://scenes/npc/characters/student_silver_boy_model.tscn"
+const CHAR_DIR: String = "res://scenes/npc/characters/"
 
 var _fails: int = 0
 
 
 func _init() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
-	var scene_path: String = args[0] if args.size() > 0 else DEFAULT_SCENE
-	var shot: String = args[1] if args.size() > 1 else ""
+	var scenes: Array[String] = []
+	if args.size() > 0:
+		scenes.append(args[0])
+	else:
+		for f in DirAccess.get_files_at(CHAR_DIR):
+			if f.ends_with("_model.tscn"):
+				scenes.append(CHAR_DIR + f)
+	_check(scenes.size() >= 1, "sceny postaci (%d)" % scenes.size())
+	for path in scenes:
+		print("--- ", path.get_file())
+		await _test_scene(path, args[1] if args.size() > 1 else "")
+	print("WYNIK: %s" % ("OK" if _fails == 0 else "%d błędów" % _fails))
+	quit(_fails)
+
+
+func _test_scene(scene_path: String, shot: String) -> void:
 	var world: Node3D = Node3D.new()
 	root.add_child(world)
 	var model: Node3D = load(scene_path).instantiate()
@@ -25,6 +40,13 @@ func _init() -> void:
 	_check(anim.has_animation(&"basic/idle") and anim.has_animation(&"basic/walk"), "animacje idle i walk")
 	var head_y: float = skel.get_bone_global_pose(skel.find_bone("Head")).origin.y
 	_check(head_y > 1.1 and head_y < 1.8, "wysokość głowy %.2f m" % head_y)
+	var hand_rest: Vector3 = skel.get_bone_global_rest(hand).origin
+	anim.play(&"basic/idle")
+	anim.seek(1.0, true)
+	await process_frame
+	await process_frame
+	var hand_idle: Vector3 = skel.get_bone_global_pose(hand).origin
+	_check(hand_idle.distance_to(hand_rest) > 0.05, "idle opuszcza rękę z pozy A (%.2f m)" % hand_idle.distance_to(hand_rest))
 	anim.play(&"basic/walk")
 	var positions: Array[Vector3] = []
 	for t in [0.0, 0.25, 0.5]:
@@ -38,8 +60,7 @@ func _init() -> void:
 		anim.play(&"basic/idle")
 		anim.seek(1.0, true)
 		await _screenshot(world, shot)
-	print("WYNIK: %s" % ("OK" if _fails == 0 else "%d błędów" % _fails))
-	quit(_fails)
+	world.queue_free()
 
 
 func _screenshot(world: Node3D, path: String) -> void:

@@ -56,7 +56,9 @@ mechaniki/designu i nie da się go wykonać bez niego.
 - Postacie z AI: referencje `docs/references/characters/` (przód+tył), `tools/comfy/batch_characters.py` (TripoSG →
   Hunyuan3D Paint → `merge_front_projection.py` rzut przodu i tyłu), czyszczenie tekstury `tools/images/clean_character_texture.py --ref <przód> <tył> --facing <npz z uv_facing.py>` (jasność wyrównana w obrębie kolorów referencji, boki bez rzutu mocniej; + `replace_texture.py`), rig: `fit_rig_joints.py` (stawy z referencji, środek rękawa) →
   `swap_hands.py` (dłonie ze starego ucznia z kikutem przedramienia; `cuff_shell.py`: powłoka mankietu zostaje do brzegu, ciemna zaślepka i podszewka + wagi rękawów jako atrybuty `_w_<kość>`) → `rig_student.py --joints`. Modele `assets/models/characters/<nazwa>/` (Godot nie nadpisuje wyodrębnionych tekstur: po podmianie GLB usuń `<nazwa>_*.png(.import)` i `.godot/imported/<nazwa>.glb-*`), sceny `scenes/npc/characters/`
-  (próbnie srebrny chłopak = Walker0 na dziedzińcu). Test: `test_character_model.gd`
+  (`<nazwa>_model.tscn`, `npc_<nazwa>.tscn`; 8 uczniów na dziedzińcu i w salach, alchemik = eliksiry, astronom = zaklęcia).
+  Cały potok po generacji: `[CHIN_FRAC=0.235] [GLOVE=#rrggbb] sh tools/build_character.sh <nazwa> <wys. brody: uczeń 1.30,
+  uczennica 1.28, nauczyciel ~1.5> 2 <katalog z chars/ i refs/>` (CHIN_FRAC gdy wykrycie twarzy się myli). Test: `test_character_model.gd`
 - Dziedziniec: `godot --headless -s tools/godot/build_courtyard.gd` → `scenes/castle/courtyard/courtyard.tscn` (parter y=−7,
   krużganki z maswerkiem, latarniami i sztandarami, fontanna, schody kręcone w wieży do korytarza N, pofałdowany trawnik, drzewa, trawa i kwiaty – `FoliageScatter`,
   `shaders/foliage_toon.gdshader`; uczniowie `scenes/npc/placements/courtyard_npcs.tscn`). Opis w `docs/castle_kit.md`. Test: `test_courtyard.gd`

@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/teacher_herbalist_model.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_zone.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/npc/npc_speech.gd" id="4"]
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.28
+height = 1.85
+
+[sub_resource type="SphereShape3D" id="zone"]
+radius = 1.1
+
+[node name="NpcTeacherHerbalist" type="Node3D" node_paths=PackedStringArray("model", "zone", "speech")]
+script = ExtResource("1")
+model = NodePath("Model")
+zone = NodePath("InteractionZone")
+speech = NodePath("Speech")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="Body" type="AnimatableBody3D" parent="."]
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("body")
+
+[node name="InteractionZone" type="Area3D" parent="." node_paths=PackedStringArray("prompt_label")]
+script = ExtResource("3")
+prompt_label = NodePath("Prompt")
+prompt_text = "[E] Porozmawiaj"
+
+[node name="Shape" type="CollisionShape3D" parent="InteractionZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("zone")
+
+[node name="Prompt" type="Label3D" parent="InteractionZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+pixel_size = 0.003
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.95, 0.8, 1)
+outline_modulate = Color(0.05, 0.03, 0.08, 1)
+font_size = 40
+outline_size = 10
+text = "[E] Porozmawiaj"
+
+[node name="Speech" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+pixel_size = 0.0028
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.05, 0.03, 0.08, 1)
+font_size = 40
+outline_size = 12
+autowrap_mode = 3
+width = 700.0
+script = ExtResource("4")
