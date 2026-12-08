@@ -10,7 +10,10 @@
 [ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_navy_girl.tscn" id="ai_navy_girl"]
 [ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_coral_boy.tscn" id="ai_coral_boy"]
 [ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_silver_girl.tscn" id="ai_silver_girl"]
-
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_teacher_headmaster.tscn" id="ai_headmaster"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_teacher_herbalist.tscn" id="ai_herbalist"]
+[ext_resource type="Resource" path="res://data/npc/headmaster_lines.tres" id="lines_headmaster"]
+[ext_resource type="Resource" path="res://data/npc/herbalist_lines.tres" id="lines_herbalist"]
 [sub_resource type="Curve3D" id="Curve3D_koyee"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, -58, -7, -44.1, 0, 0, 0, 0.825, 0, 0, -7.5, -7, -44.1, 0, 0, -0.825, 0, 0, 0, -6, -7, -42.6, 0, 0, 0, 0, 0, 0.825, -6, -7, 13.2, 0.825, 0, 0, 0, 0, 0, -7.5, -7, 14.7, 0, 0, 0, 0, 0, 0, -58, -7, 14.7),
@@ -165,3 +168,19 @@ script = ExtResource("1_wb50e")
 npc_scene = ExtResource("ai_navy_boy")
 lines = ExtResource("3_bblij")
 gestures = Array[StringName]([&"gestures/head_nod_yes", &"gestures/happy_hand_gesture", &"gestures/thoughtful_head_shake", &"gestures/acknowledging", &"gestures/weight_shift", &"gestures/look_away_gesture"])
+
+[node name="Headmaster" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.65, -7, -9.2)
+script = ExtResource("1_wb50e")
+npc_scene = ExtResource("ai_headmaster")
+lines = ExtResource("lines_headmaster")
+gestures = Array[StringName]([&"gestures/head_nod_yes", &"gestures/acknowledging", &"gestures/thoughtful_head_shake"])
+scale_jitter = 0.0
+
+[node name="Herbalist" type="Marker3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.65, -7, -27)
+script = ExtResource("1_wb50e")
+npc_scene = ExtResource("ai_herbalist")
+lines = ExtResource("lines_herbalist")
+gestures = Array[StringName]([&"gestures/happy_hand_gesture", &"gestures/head_nod_yes", &"gestures/weight_shift"])
+scale_jitter = 0.0

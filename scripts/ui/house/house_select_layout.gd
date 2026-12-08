@@ -28,8 +28,13 @@ static func build(screen: HouseSelect) -> void:
 	var frame: PanelContainer = PanelContainer.new()
 	frame.add_theme_stylebox_override(&"panel", _box(Color(0.14, 0.11, 0.09), Color(0.55, 0.42, 0.25), 2, 6))
 	frame.custom_minimum_size = Vector2(300, 0)
+	var left: VBoxContainer = VBoxContainer.new()
+	left.add_theme_constant_override(&"separation", 10)
+	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_child(screen.preview)
-	cols.add_child(frame)
+	left.add_child(frame)
+	left.add_child(_body_row(screen))
+	cols.add_child(left)
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -60,6 +65,27 @@ static func build(screen: HouseSelect) -> void:
 	screen.confirm_button.add_theme_color_override(&"font_color", screen.accent)
 	screen.confirm_button.add_theme_color_override(&"font_hover_color", Color.WHITE)
 	root.add_child(screen.confirm_button)
+
+
+static func _body_row(screen: HouseSelect) -> HBoxContainer:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override(&"separation", 10)
+	for item in [[&"boy", "Chłopak"], [&"girl", "Dziewczyna"]]:
+		var b: Button = Button.new()
+		b.text = item[1]
+		b.toggle_mode = true
+		b.button_pressed = item[0] == screen.body
+		b.custom_minimum_size = Vector2(140, 40)
+		b.add_theme_font_size_override(&"font_size", 18)
+		b.add_theme_stylebox_override(&"normal", _box(Color(0.14, 0.11, 0.09), Color(0.4, 0.3, 0.18), 2, 8))
+		b.add_theme_stylebox_override(&"hover", _box(Color(0.24, 0.17, 0.1), screen.accent.darkened(0.2), 2, 8))
+		b.add_theme_stylebox_override(&"pressed", _box(Color(0.32, 0.22, 0.11), screen.accent, 2, 8))
+		b.add_theme_color_override(&"font_pressed_color", screen.accent)
+		b.pressed.connect(screen.pick_body.bind(item[0]))
+		row.add_child(b)
+		screen.body_buttons[item[0]] = b
+	return row
 
 
 static func _title(text: String, size: int, color: Color) -> Label:

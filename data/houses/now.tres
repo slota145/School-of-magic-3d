@@ -1,8 +1,10 @@
-[gd_resource type="Resource" script_class="HouseData" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="HouseData" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/house_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/models/student/variants/student_navy.png" id="robe"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/houses/emblem_now.png" id="emblem"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/student_navy_boy/student_navy_boy.glb" id="body_boy"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/student_navy_girl/student_navy_girl.glb" id="body_girl"]
 
 [resource]
 script = ExtResource("1")
@@ -13,3 +15,5 @@ description = "Dom tajemnic. Odkrywcy ukrytych przejść i zapomnianych ksiąg."
 trait_text = "Tajemnice · odkrywanie"
 robe_texture = ExtResource("robe")
 emblem = ExtResource("emblem")
+body_boy = ExtResource("body_boy")
+body_girl = ExtResource("body_girl")

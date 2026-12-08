@@ -12,3 +12,10 @@ extends Resource
 @export var robe_texture: Texture2D
 ## Herb domu (`assets/textures/ui/houses/`).
 @export var emblem: Texture2D
+## Postać ucznia domu (GLB z AI, szkielet rig_student): chłopak / dziewczyna.
+@export var body_boy: PackedScene
+@export var body_girl: PackedScene
+
+
+func body(type: StringName) -> PackedScene:
+	return body_girl if type == &"girl" and body_girl else body_boy

@@ -23,6 +23,8 @@ func _ready() -> void:
 	var sim: SpringBoneSimulator3D = SpringBoneSimulator3D.new()
 	sim.name = "RobeSimulator"
 	skeleton.add_child(sim)
+	if get_parent().has_signal(&"body_changed"):  # nowe pozycje spoczynkowe kości: symulacja od nowa
+		get_parent().connect(&"body_changed", sim.reset)
 	sim.set_setting_count(chains.size())
 	for i in chains.size():
 		sim.set_root_bone_name(i, chains[i] + "1")

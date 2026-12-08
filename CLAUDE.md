@@ -26,8 +26,9 @@ mechaniki/designu i nie da się go wykonać bez niego.
   `user://save_game.cfg` po każdej zmianie). Reguły i domy: `data/game/game_rules.tres`, `data/houses/`. Test: `test_game_state.gd`
 - Domy: `HouseData` (kolor, cecha, `robe_texture` = `assets/models/student/variants/student_{purple,silver,navy,coral}.png`,
   `emblem` = `assets/textures/ui/houses/`, obrazki AI z tłem usuniętym przez `remove_fake_bg.py --mode gray`). Wybór na start nowej gry: `scenes/ui/house_select.tscn`
-  (`HouseSelect` + `HouseSelectLayout`, `HouseCard`; pauza; testy wyłączają `open_on_start`). Strój gracza: `HouseOutfit`
-  (podmiana tekstury przez `Outfit.apply`). Test: `test_house_select.gd`
+  (`HouseSelect` + `HouseSelectLayout`, `HouseCard`, przyciski Chłopak/Dziewczyna; pauza; testy wyłączają `open_on_start`).
+  Ciało gracza: uczeń z AI domu i płci (`HouseData.body_boy`/`body_girl`, `GameState.body_type`) – `HouseOutfit` woła
+  `StudentModel.set_body` (podmiana siatek w tym samym szkielecie, sygnał `body_changed` → toon, fizyka szaty). Test: `test_house_select.gd`
 - Dormitorium: `godot --headless -s tools/godot/build_dormitory.gd` (+ `dormitory_rooms.gd` wyposażenie, `dorm_builder.gd`)
   → `scenes/castle/rooms/dormitory.tscn`, instancja w (-25.3, 0, -46.8). Dwa piętra (strop y=3.7): parter – pokój wspólny,
   czytelnia, pokój gier, schody; piętro – korytarz, 3 zamknięte sypialnie, sypialnia gracza (`Bedroom/PlayerBed`).
@@ -56,7 +57,8 @@ mechaniki/designu i nie da się go wykonać bez niego.
 - Postacie z AI: referencje `docs/references/characters/` (przód+tył), `tools/comfy/batch_characters.py` (TripoSG →
   Hunyuan3D Paint → `merge_front_projection.py` rzut przodu i tyłu), czyszczenie tekstury `tools/images/clean_character_texture.py --ref <przód> <tył> --facing <npz z uv_facing.py>` (jasność wyrównana w obrębie kolorów referencji, boki bez rzutu mocniej; + `replace_texture.py`), rig: `fit_rig_joints.py` (stawy z referencji, środek rękawa) →
   `swap_hands.py` (dłonie ze starego ucznia z kikutem przedramienia; `cuff_shell.py`: powłoka mankietu zostaje do brzegu, ciemna zaślepka i podszewka + wagi rękawów jako atrybuty `_w_<kość>`) → `rig_student.py --joints`. Modele `assets/models/characters/<nazwa>/` (Godot nie nadpisuje wyodrębnionych tekstur: po podmianie GLB usuń `<nazwa>_*.png(.import)` i `.godot/imported/<nazwa>.glb-*`), sceny `scenes/npc/characters/`
-  (`<nazwa>_model.tscn`, `npc_<nazwa>.tscn`; 8 uczniów na dziedzińcu i w salach, alchemik = eliksiry, astronom = zaklęcia).
+  (`<nazwa>_model.tscn`, `npc_<nazwa>.tscn`; uczniowie na dziedzińcu, w korytarzach i salach, alchemik = eliksiry,
+  astronom = zaklęcia, dyrektor i zielarka na dziedzińcu; stare `npc_student`/`npc_professor` nieużywane).
   Cały potok po generacji: `[CHIN_FRAC=0.235] [GLOVE=#rrggbb] sh tools/build_character.sh <nazwa> <wys. brody: uczeń 1.30,
   uczennica 1.28, nauczyciel ~1.5> 2 <katalog z chars/ i refs/>` (CHIN_FRAC gdy wykrycie twarzy się myli).
   Siatka z dziurami / złym tyłem: nowa generacja `TRIPOSG_SEED=<n> python tools/comfy/batch_characters.py ...`.

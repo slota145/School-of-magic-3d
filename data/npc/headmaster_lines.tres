@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="NpcLines" format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_lines.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Array[String](["Witaj w naszej szkole. Mam nadzieję, że zamek już cię nie gubi.", "Każdy punkt dla twojego domu ma znaczenie.", "Magia rośnie z każdym użyciem. Ćwicz, ćwicz i jeszcze raz ćwicz.", "Ta fontanna pamięta jeszcze moich nauczycieli.", "Nie spóźniaj się na zajęcia, młody adepcie."])

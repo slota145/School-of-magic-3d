@@ -21,6 +21,8 @@ var rules: GameRules
 var cycle: DayCycle
 ## Id domu gracza; puste = jeszcze nie wybrany.
 var house_id: StringName = &""
+## Postać gracza: &"boy" / &"girl" (HouseData.body).
+var body_type: StringName = &"boy"
 var house_points: Dictionary = {}  # StringName -> int
 var popularity: int = 0
 ## Oceny: {"day": int, "lesson": StringName, "score": float 0..1}.
@@ -55,11 +57,13 @@ func house() -> HouseData:
 	return rules.find_house(house_id)
 
 
-func choose_house(id: StringName) -> bool:
+func choose_house(id: StringName, body: StringName = &"") -> bool:
 	var h: HouseData = rules.find_house(id)
 	if h == null:
 		return false
 	house_id = id
+	if body != &"":
+		body_type = body
 	house_chosen.emit(h)
 	save()
 	return true
@@ -134,6 +138,7 @@ func save() -> void:
 	cfg.set_value("time", "cycle", cycle.to_dict())
 	cfg.set_value("time", "day_start", day_start)
 	cfg.set_value("player", "house", String(house_id))
+	cfg.set_value("player", "body", String(body_type))
 	cfg.set_value("player", "popularity", popularity)
 	cfg.set_value("school", "house_points", house_points)
 	cfg.set_value("school", "grades", grades)
@@ -145,6 +150,7 @@ func _reset() -> void:
 	cycle.phase_changed.connect(_on_phase_changed)
 	cycle.day_started.connect(_on_day_started)
 	house_id = &""
+	body_type = &"boy"
 	popularity = rules.start_popularity
 	house_points.clear()
 	for h in rules.houses:
@@ -161,6 +167,7 @@ func _load() -> void:
 	day_start = cfg.get_value("time", "day_start", day_start)
 	var h: StringName = StringName(cfg.get_value("player", "house", ""))
 	house_id = h if rules.find_house(h) else &""
+	body_type = StringName(cfg.get_value("player", "body", "boy"))
 	popularity = clampi(cfg.get_value("player", "popularity", popularity), rules.popularity_min, rules.popularity_max)
 	var points: Dictionary = cfg.get_value("school", "house_points", {})
 	for id in house_points:

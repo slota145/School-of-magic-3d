@@ -28,6 +28,12 @@ var _cache: Dictionary = {}  # BaseMaterial3D -> ShaderMaterial (wspólne dla po
 
 
 func _ready() -> void:
+	apply_all()
+	if get_parent().has_signal(&"body_changed"):  # StudentModel.set_body: nowe siatki
+		get_parent().connect(&"body_changed", apply_all)
+
+
+func apply_all() -> void:
 	var root: Node = target if target else get_parent()
 	for node in root.find_children("*", "MeshInstance3D", true, false):
 		_apply(node as MeshInstance3D)

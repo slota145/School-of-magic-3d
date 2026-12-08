@@ -1,12 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/npc/npc_spot.gd" id="1_cbmkl"]
-[ext_resource type="PackedScene" path="res://scenes/npc/npc_student.tscn" id="2_d2dm6"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_coral_girl.tscn" id="ai_coral_girl"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_silver_boy.tscn" id="ai_silver_boy"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_navy_girl.tscn" id="ai_navy_girl"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_purple_boy.tscn" id="ai_purple_boy"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_silver_girl.tscn" id="ai_silver_girl"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_coral_boy.tscn" id="ai_coral_boy"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_purple_girl.tscn" id="ai_purple_girl"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_navy_boy.tscn" id="ai_navy_boy"]
 [ext_resource type="Resource" path="res://data/npc/student_lines.tres" id="3_jl70v"]
-[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_purple.png" id="4_jtqxo"]
-[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_silver.png" id="5_a6207"]
-[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_navy.png" id="6_vh5na"]
-[ext_resource type="Texture2D" path="res://assets/models/student/variants/student_coral.png" id="7_ii1wt"]
 
 [sub_resource type="Curve3D" id="Curve3D_r3qqb"]
 _data = {
@@ -22,82 +25,72 @@ curve = SubResource("Curve3D_r3qqb")
 
 [node name="Walker0" type="Marker3D" parent="." unique_id=1100778993 node_paths=PackedStringArray("walk_path")]
 script = ExtResource("1_cbmkl")
-npc_scene = ExtResource("2_d2dm6")
+npc_scene = ExtResource("ai_coral_girl")
 lines = ExtResource("3_jl70v")
-outfit_pool = Array[Texture2D]([ExtResource("4_jtqxo"), ExtResource("5_a6207"), ExtResource("6_vh5na"), ExtResource("7_ii1wt")])
 walk_path = NodePath("../WalkPath")
 walk_start = 0.04
 
 [node name="Walker1" type="Marker3D" parent="." unique_id=1815635149 node_paths=PackedStringArray("walk_path")]
 script = ExtResource("1_cbmkl")
-npc_scene = ExtResource("2_d2dm6")
+npc_scene = ExtResource("ai_silver_boy")
 lines = ExtResource("3_jl70v")
-outfit_pool = Array[Texture2D]([ExtResource("4_jtqxo"), ExtResource("5_a6207"), ExtResource("6_vh5na"), ExtResource("7_ii1wt")])
 walk_path = NodePath("../WalkPath")
 walk_start = 0.22
 walk_forward = false
 
 [node name="Walker2" type="Marker3D" parent="." unique_id=1488886284 node_paths=PackedStringArray("walk_path")]
 script = ExtResource("1_cbmkl")
-npc_scene = ExtResource("2_d2dm6")
+npc_scene = ExtResource("ai_navy_girl")
 lines = ExtResource("3_jl70v")
-outfit_pool = Array[Texture2D]([ExtResource("4_jtqxo"), ExtResource("5_a6207"), ExtResource("6_vh5na"), ExtResource("7_ii1wt")])
 walk_path = NodePath("../WalkPath")
 walk_start = 0.45
 
 [node name="Walker3" type="Marker3D" parent="." unique_id=521282253 node_paths=PackedStringArray("walk_path")]
 script = ExtResource("1_cbmkl")
-npc_scene = ExtResource("2_d2dm6")
+npc_scene = ExtResource("ai_purple_boy")
 lines = ExtResource("3_jl70v")
-outfit_pool = Array[Texture2D]([ExtResource("4_jtqxo"), ExtResource("5_a6207"), ExtResource("6_vh5na"), ExtResource("7_ii1wt")])
 walk_path = NodePath("../WalkPath")
 walk_start = 0.63
 walk_forward = false
 
 [node name="Walker4" type="Marker3D" parent="." unique_id=1084256432 node_paths=PackedStringArray("walk_path")]
 script = ExtResource("1_cbmkl")
-npc_scene = ExtResource("2_d2dm6")
+npc_scene = ExtResource("ai_silver_girl")
 lines = ExtResource("3_jl70v")
-outfit_pool = Array[Texture2D]([ExtResource("4_jtqxo"), ExtResource("5_a6207"), ExtResource("6_vh5na"), ExtResource("7_ii1wt")])
 walk_path = NodePath("../WalkPath")
 walk_start = 0.86
 
 [node name="Chat0" type="Marker3D" parent="." unique_id=597196889]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.2, 0, 16)
 script = ExtResource("1_cbmkl")
-npc_scene = ExtResource("2_d2dm6")
+npc_scene = ExtResource("ai_coral_boy")
 lines = ExtResource("3_jl70v")
-outfit_pool = Array[Texture2D]([ExtResource("4_jtqxo"), ExtResource("5_a6207"), ExtResource("6_vh5na"), ExtResource("7_ii1wt")])
 gestures = Array[StringName]([&"gestures/head_nod_yes", &"gestures/happy_hand_gesture", &"gestures/thoughtful_head_shake", &"gestures/acknowledging", &"gestures/weight_shift", &"gestures/look_away_gesture"])
 
 [node name="Chat1" type="Marker3D" parent="." unique_id=1838276640]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7, 0, 16)
 script = ExtResource("1_cbmkl")
-npc_scene = ExtResource("2_d2dm6")
+npc_scene = ExtResource("ai_purple_girl")
 lines = ExtResource("3_jl70v")
-outfit_pool = Array[Texture2D]([ExtResource("4_jtqxo"), ExtResource("5_a6207"), ExtResource("6_vh5na"), ExtResource("7_ii1wt")])
 gestures = Array[StringName]([&"gestures/head_nod_yes", &"gestures/happy_hand_gesture", &"gestures/thoughtful_head_shake", &"gestures/acknowledging", &"gestures/weight_shift", &"gestures/look_away_gesture"])
 
 [node name="Chat2" type="Marker3D" parent="." unique_id=710256730]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.6, 0, 15.6)
 script = ExtResource("1_cbmkl")
-npc_scene = ExtResource("2_d2dm6")
+npc_scene = ExtResource("ai_navy_boy")
 lines = ExtResource("3_jl70v")
-outfit_pool = Array[Texture2D]([ExtResource("4_jtqxo"), ExtResource("5_a6207"), ExtResource("6_vh5na"), ExtResource("7_ii1wt")])
 gestures = Array[StringName]([&"gestures/head_nod_yes", &"gestures/happy_hand_gesture", &"gestures/thoughtful_head_shake", &"gestures/acknowledging", &"gestures/weight_shift", &"gestures/look_away_gesture"])
 
 [node name="Chat3" type="Marker3D" parent="." unique_id=756173955]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, -45.4)
 script = ExtResource("1_cbmkl")
-npc_scene = ExtResource("2_d2dm6")
+npc_scene = ExtResource("ai_coral_girl")
 lines = ExtResource("3_jl70v")
-outfit_pool = Array[Texture2D]([ExtResource("4_jtqxo"), ExtResource("5_a6207"), ExtResource("6_vh5na"), ExtResource("7_ii1wt")])
 gestures = Array[StringName]([&"gestures/head_nod_yes", &"gestures/happy_hand_gesture", &"gestures/thoughtful_head_shake", &"gestures/acknowledging", &"gestures/weight_shift", &"gestures/look_away_gesture"])
 
 [node name="Chat4" type="Marker3D" parent="." unique_id=360444142]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.2, 0, -45.4)
 script = ExtResource("1_cbmkl")
-npc_scene = ExtResource("2_d2dm6")
+npc_scene = ExtResource("ai_silver_boy")
 lines = ExtResource("3_jl70v")
-outfit_pool = Array[Texture2D]([ExtResource("4_jtqxo"), ExtResource("5_a6207"), ExtResource("6_vh5na"), ExtResource("7_ii1wt")])
 gestures = Array[StringName]([&"gestures/head_nod_yes", &"gestures/happy_hand_gesture", &"gestures/thoughtful_head_shake", &"gestures/acknowledging", &"gestures/weight_shift", &"gestures/look_away_gesture"])

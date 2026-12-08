@@ -40,8 +40,7 @@ func _init() -> void:
 	_check(state.house_id == &"now" and not sel.visible and not paused, "zatwierdzenie: dom, zamknięcie, wznowienie")
 	for i in 5:
 		await process_frame
-	var tex: Texture2D = _robe(sel.preview.model)
-	_check(tex == now_card.house.robe_texture, "podgląd w szacie domu")
+	_check(sel.preview.model.body() == now_card.house.body_boy, "podgląd: ciało ucznia domu")
 	# Strój gracza: HouseOutfit nadąża za zmianą domu
 	var model: Node = load("res://scenes/player/student_model.tscn").instantiate()
 	var outfit: HouseOutfit = HouseOutfit.new()
@@ -50,9 +49,10 @@ func _init() -> void:
 	root.add_child(model)
 	for i in 5:
 		await process_frame
-	_check(_robe(model) == now_card.house.robe_texture, "strój domu gracza na starcie")
-	state.choose_house(&"jutrzenka")
-	_check(_robe(model) == state.house().robe_texture, "strój zmienia się z domem")
+	_check(model.body() == now_card.house.body_boy, "ciało ucznia domu gracza na starcie")
+	state.choose_house(&"jutrzenka", &"girl")
+	_check(model.body() == state.house().body_girl and state.body_type == &"girl", "ciało zmienia się z domem i płcią")
+	_check(not model.find_children("*", "MeshInstance3D", true, false).is_empty(), "ciało ma siatki")
 	var sel2: HouseSelect = load("res://scenes/ui/house_select.tscn").instantiate()
 	root.add_child(sel2)
 	for i in 3:
@@ -61,14 +61,3 @@ func _init() -> void:
 	print("HOUSE_SELECT_TESTS ", "OK" if _fails == 0 else "FAILED", " FAILS: ", _fails)
 	quit()
 
-
-func _robe(model: Node) -> Texture2D:
-	for node in model.find_children("*", "MeshInstance3D", true, false):
-		var mi: MeshInstance3D = node
-		for i in mi.mesh.get_surface_count():
-			var mat: ShaderMaterial = mi.get_active_material(i) as ShaderMaterial
-			if mat:
-				var t: Texture2D = mat.get_shader_parameter("albedo_texture")
-				if t and "/student/" in t.resource_path:
-					return t
-	return null
