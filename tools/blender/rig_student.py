@@ -221,6 +221,17 @@ bpy.ops.mesh.select_all(action="SELECT")
 bpy.ops.mesh.remove_doubles(threshold=0.0001)
 bpy.ops.object.mode_set(mode="OBJECT")
 
+# Wierzchołki z atrybutami "_w_<kość>" (np. dłonie ze swap_hands.py) mają gotowe wagi – zachowaj je
+_preset: dict = {}
+_bone_names: dict = {b[0].upper(): b[0] for b in build_bones() + finger_bones()}  # glTF pisze nazwy wielkimi
+for _a in [a for a in mesh.data.attributes if a.name.lower().startswith("_w_")]:
+	_bone = _bone_names[_a.name[3:].upper()]
+	for _i, _d in enumerate(_a.data):
+		if _d.value > 0.0:
+			_preset.setdefault(_i, {})[_bone] = _d.value
+for _a in [a.name for a in mesh.data.attributes if a.name.lower().startswith("_w_")]:
+	mesh.data.attributes.remove(mesh.data.attributes[_a])
+
 arm_data = bpy.data.armatures.new("StudentSkeleton")
 arm = bpy.data.objects.new("Skeleton", arm_data)
 bpy.context.scene.collection.objects.link(arm)
@@ -267,9 +278,14 @@ finger_count: int = weight_fingers(mesh)
 bpy.ops.object.select_all(action="DESELECT")
 mesh.select_set(True)
 bpy.context.view_layer.objects.active = mesh
+for _i, _ws in _preset.items():
+	for g in mesh.vertex_groups:
+		g.remove([_i])
+	for _n, _w in _ws.items():
+		mesh.vertex_groups[_n].add([_i], _w, "REPLACE")
 bpy.ops.object.vertex_group_limit_total(limit=4)
 bpy.ops.object.vertex_group_normalize_all(lock_active=False)
-print("RIG_OK bones=%d unweighted_fixed=%d robe_verts=%d finger_verts=%d" % (len(arm_data.bones), fixed, robe_count, finger_count))
+print("RIG_OK bones=%d unweighted_fixed=%d robe_verts=%d finger_verts=%d preset_verts=%d" % (len(arm_data.bones), fixed, robe_count, finger_count, len(_preset)))
 
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.export_scene.gltf(filepath=args[1], export_format="GLB", export_image_format="AUTO", export_animations=False)
