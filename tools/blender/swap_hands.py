@@ -7,19 +7,18 @@
 import bpy
 import bmesh
 import json
-import math
+import os
 import sys
 from mathutils import Matrix, Vector
 
+sys.path.append(os.path.dirname(__file__))
+import cuff_shell  # noqa: E402
+
 HAND_BONE_FRAC = 0.144 / 0.155  # kość Hand / cała dłoń (jak w fit_rig_joints.py)
 HAND_GROUPS = ("Hand", "Fingers1", "Fingers2", "Fingers3", "Thumb1", "Thumb2")
-STUB_LEN = 0.07  # długość kikuta przedramienia (jednostki starego modelu, przed skalowaniem)
+STUB_LEN = 0.025  # kikut przedramienia: tylko za zaślepkę mankietu (jedn. starego modelu); dłuższy przebija ciasny rękaw
 STUB_REACH = 0.08  # brzeg nadgarstka: krawędzie bliżej głowy kości Hand
 STUB_SHRINK = 1.0
-CAP_DEPTH = 0.02  # zaślepka mankietu: tyle w głąb od końca rękawu (m)
-CAP_BINS = 24
-CAP_INSET = 0.92  # promień zaślepki względem wnętrza rękawu
-CAP_COLOR = (0.06, 0.065, 0.09, 1.0)
 
 
 def _b(p) -> Vector:
@@ -32,8 +31,9 @@ def _import(path: str) -> list:
 	return [o for o in bpy.data.objects if o not in before]
 
 
-def _cut_ai_hand(obj, wrist: Vector, d: Vector, length: float) -> int:
-	# wierzchołki za nadgarstkiem połączone z czubkiem palców (z uwzględnieniem szwów UV)
+def _cut_ai_hand(obj, wrist: Vector, d: Vector, length: float, prof) -> int:
+	# wierzchołki za nadgarstkiem połączone z czubkiem palców (z uwzględnieniem szwów UV);
+	# zewnętrzna powłoka rękawu aż do brzegu zostaje (prof.shell)
 	bm = bmesh.new()
 	bm.from_mesh(obj.data)
 	key = lambda v: tuple(round(c, 5) for c in v.co)  # noqa: E731
@@ -41,7 +41,7 @@ def _cut_ai_hand(obj, wrist: Vector, d: Vector, length: float) -> int:
 		t = (v.co - wrist).dot(d)
 		r = ((v.co - wrist) - d * t).length
 		return (0.0 < t < 1.3 * length and r < 0.9 * length) or (-0.3 * length < t <= 0.0 and r < 0.4 * length)
-	cand = {v for v in bm.verts if inside(v)}
+	cand = {v for v in bm.verts if inside(v) and not prof.shell(v.co)}
 	same = {}
 	for v in cand:
 		same.setdefault(key(v), []).append(v)
@@ -159,60 +159,13 @@ def _old_hand(src, arm, side: str, wrist: Vector, d: Vector, length: float) -> b
 	return ob
 
 
-def _cuff_cap(obj, side: str, wrist: Vector, d: Vector, length: float, x_min: float) -> bpy.types.Object:
-	# Ciemny dysk w głębi mankietu (kształt z przekroju rękawu): nie widać pustego wnętrza dzwonu
-	# i śmieci z tekstury w środku rękawa. Waga 100% LowerArm, jak koniec rękawa.
-	sgn = 1.0 if wrist.x > 0 else -1.0
-	pts = []
-	for v in obj.data.vertices:
-		rel = v.co - wrist
-		t = rel.dot(d)
-		if v.co.x * sgn > x_min and -0.6 * length < t < 0.6 * length and (rel - d * t).length < 0.8 * length:
-			pts.append((t, rel - d * t))
-	ts = sorted(p[0] for p in pts)
-	t_cap = ts[int(0.98 * (len(ts) - 1))] - CAP_DEPTH
-	u = d.orthogonal().normalized()
-	w = d.cross(u)
-	bins = [[] for _i in range(CAP_BINS)]
-	for t, r in pts:
-		if abs(t - t_cap) < 0.012:
-			ang = (math.atan2(r.dot(w), r.dot(u)) / math.tau) % 1.0
-			bins[int(ang * CAP_BINS) % CAP_BINS].append(r.length)
-	rad = [min(b) * CAP_INSET if b else None for b in bins]
-	known = [i for i, r in enumerate(rad) if r]
-	safe = min(rad[k] for k in known)
-	rad = [r if r else safe for r in rad]  # puste kierunki: najmniejszy promień (nie wystaje z rękawu)
-	c = wrist + d * t_cap
-	verts = [c] + [c + (u * math.cos(a) + w * math.sin(a)) * rad[i]
-		for i, a in enumerate(math.tau * (i + 0.5) / CAP_BINS for i in range(CAP_BINS))]
-	faces = [(0, 1 + i, 1 + (i + 1) % CAP_BINS) for i in range(CAP_BINS)]
-	me = bpy.data.meshes.new("CuffCap")
-	me.from_pydata(verts, [], faces)
-	for p in me.polygons:  # przód dysku w stronę dłoni
-		if p.normal.dot(d) < 0.0:
-			p.flip()
-	me.uv_layers.new()
-	attr = me.attributes.new("_w_%sLowerArm" % side, "FLOAT", "POINT")
-	for a in attr.data:
-		a.value = 1.0
-	mat = bpy.data.materials.get("CuffShadow") or bpy.data.materials.new("CuffShadow")
-	mat.diffuse_color = CAP_COLOR
-	mat.use_nodes = True
-	mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = CAP_COLOR
-	me.materials.append(mat)
-	ob = bpy.data.objects.new("CuffCap" + side, me)
-	bpy.context.scene.collection.objects.link(ob)
-	print("CAP %s promień %.3f-%.3f, %d pustych kierunków" % (side, min(rad), max(rad), CAP_BINS - len(known)))
-	return ob
-
-
 def _seg(p: Vector, a: Vector, b: Vector) -> tuple:
 	ab = b - a
 	t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
 	return (p - (a + ab * t)).length, t
 
 
-def _arm_weights(obj, side: str, sh: Vector, el: Vector, wr: Vector, radius: float) -> int:
+def _arm_weights(obj, side: str, sh: Vector, el: Vector, wr: Vector, radius: float, prof) -> int:
 	# Rękaw od połowy ramienia do nadgarstka: tylko UpperArm/LowerArm (auto-wagi przy szerokich
 	# rękawach blisko tułowia łapią biodra i mankiet zostaje przy ciele).
 	me = obj.data
@@ -226,7 +179,8 @@ def _arm_weights(obj, side: str, sh: Vector, el: Vector, wr: Vector, radius: flo
 		du, tu = _seg(v.co, sh, el)
 		dl, tl = _seg(v.co, el, wr)
 		s = tu if du < dl else 1.0 + tl
-		if s < 0.4 or min(du, dl) > (radius if s < 1.0 else 1.3 * radius) or (s >= 2.0 and dl > 0.5 * radius):
+		cuff = s >= 1.5 and prof.shell(v.co)  # zwisający koniec dzwonu za nadgarstkiem też za przedramieniem
+		if not cuff and (s < 0.4 or min(du, dl) > (radius if s < 1.0 else 1.3 * radius) or (s >= 2.0 and dl > 0.5 * radius)):
 			continue
 		lower = min(1.0, max(0.0, (s - 0.85) / 0.3))
 		attrs[names[0]].data[v.index].value = 1.0 - lower
@@ -250,21 +204,25 @@ def main() -> None:
 	old_mesh.data.transform(old_mesh.matrix_world)
 	old_mesh.parent = None
 	old_mesh.matrix_world = Matrix.Identity(4)
-	parts = []
+	parts, hands = [], []
 	for side, sx in (("Left", 1.0), ("Right", -1.0)):
 		w = _b((hand[2][0] * sx, hand[2][1], hand[2][2]))
 		t = _b((hand[3][0] * sx, hand[3][1], hand[3][2]))
 		d = (t - w).normalized()
 		length = (t - w).length / HAND_BONE_FRAC
-		cut = _cut_ai_hand(obj, w, d, length)
 		mirror = lambda p: _b((p[0] * sx, p[1], p[2]))  # noqa: E731
-		arm_n = _arm_weights(obj, side, mirror(upper[2]), mirror(lower[2]), mirror(lower[3]), 0.9 * length)
+		prof = cuff_shell.CuffProfile(obj.data.vertices, w, d, length, abs(mirror(upper[2]).x) + 0.03)
+		print("CUFF %s brzeg (cm) %s" % (side, " ".join(str(s + 1) for s in prof.rim.values())))
+		cut = _cut_ai_hand(obj, w, d, length, prof)
+		arm_n = _arm_weights(obj, side, mirror(upper[2]), mirror(lower[2]), mirror(lower[3]), 0.9 * length, prof)
 		print("ARM %s rękaw %d wierzchołków" % (side, arm_n))
-		parts.append(_old_hand(old_mesh, arm, side, w, d, length))
-		parts.append(_cuff_cap(obj, side, w, d, length, abs(mirror(upper[2]).x) + 0.03))
+		hands.append(_old_hand(old_mesh, arm, side, w, d, length))
+		parts.append(cuff_shell.cap(prof, obj, side))
+		parts.append(cuff_shell.lining(prof, obj, side))
 		print("HAND %s wycięto %d wierzchołków AI" % (side, cut))
 	for o in old:
 		bpy.data.objects.remove(o)
+	parts += hands
 	for p in parts:  # wspólna nazwa UV, żeby join nie zrobił drugiej mapy
 		if not p.data.uv_layers:
 			p.data.uv_layers.new()

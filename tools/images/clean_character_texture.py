@@ -13,6 +13,9 @@ import argparse
 import cv2
 import numpy as np
 
+SIDE_FRONT = (0.35, 0.7)  # |normalna przód| od - do: poniżej pełna "boczność" (mocne czyszczenie)
+OUTLIER = (14.0, 28.0)  # odległość (LAB) od najbliższego koloru referencji: od - do pełnego przyciągnięcia
+
 
 def clean(img: np.ndarray, passes: int, flatten: float, shift: tuple) -> np.ndarray:
 	out = img
@@ -52,13 +55,17 @@ def snap_to_palette(img: np.ndarray, centers: np.ndarray, sigma: float, strength
 	wzory w innych kolorach zostają (jasność liczy się w odległości słabiej niż barwa)."""
 	lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB).astype(np.float32)
 	out = np.empty_like(lab)
+	far = np.empty(lab.shape[:2], np.float32)
 	wl = np.array([l_weight, 1.0, 1.0], np.float32)
 	for y in range(0, lab.shape[0], 256):
 		blk = lab[y:y + 256]
 		d2 = np.stack([(((blk - c) * wl) ** 2).sum(2) for c in centers])
 		w = np.exp(-(d2 - d2.min(0)) / (2.0 * sigma * sigma))
 		out[y:y + 256] = np.tensordot(w, centers, (0, 0)) / w.sum(0)[:, :, None]
-	res = lab + (out - lab) * strength
+		far[y:y + 256] = np.sqrt(d2.min(0))
+	# kolory spoza rysunku (rude/czerwone śmieci Hunyuana) przyciągane w pełni
+	k = strength + (1.0 - strength) * np.clip((far - OUTLIER[0]) / (OUTLIER[1] - OUTLIER[0]), 0.0, 1.0)
+	res = lab + (out - lab) * k[:, :, None]
 	return cv2.cvtColor(np.clip(res, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
 
 
@@ -82,6 +89,29 @@ def even_material_light(img: np.ndarray, ref_paths: list, k: int, radius: float,
 	return cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
 
 
+def side_mask(npz_path: str, shape: tuple) -> np.ndarray:
+	"""Maska tekseli patrzących w bok (1) - tam tylko malowanie Hunyuana, bez rzutu referencji."""
+	data = np.load(npz_path)
+	h, w = shape
+	mask = np.zeros((h, w), np.float32)
+	side = np.clip((SIDE_FRONT[1] - data["front"]) / (SIDE_FRONT[1] - SIDE_FRONT[0]), 0.0, 1.0)
+	for tri, val in zip(data["uv"], side):
+		pts = np.round(np.stack([tri[:, 0] * w, (1.0 - tri[:, 1]) * h], 1)).astype(np.int32)
+		cv2.fillConvexPoly(mask, pts, float(val))
+	return cv2.GaussianBlur(cv2.dilate(mask, np.ones((5, 5), np.uint8)), (0, 0), 3.0)
+
+
+def clean_sides(out: np.ndarray, mask: np.ndarray, refs: list, a) -> np.ndarray:
+	# drobne plamki (mediana), miękkie wygładzenie z zachowaniem granic, mocniej do kolorów rysunku
+	strong = cv2.medianBlur(out, 7)
+	for _i in range(2):
+		strong = cv2.bilateralFilter(strong, 9, 40, 9)
+	strong = snap_to_palette(strong, ref_palette(refs, a.colors), 6.0, 0.75, a.l_weight)
+	strong = even_material_light(strong, refs, a.hues, 30.0, 0.8, a.even_l_weight)
+	m = mask[:, :, None]
+	return (out * (1.0 - m) + strong * m).astype(np.uint8)
+
+
 def main() -> None:
 	ap = argparse.ArgumentParser()
 	ap.add_argument("src")
@@ -97,6 +127,7 @@ def main() -> None:
 	ap.add_argument("--even-radius", type=float, default=50.0)
 	ap.add_argument("--hues", type=int, default=16)
 	ap.add_argument("--even-l-weight", type=float, default=0.35)
+	ap.add_argument("--facing", help="trójkąty UV z tools/blender/uv_facing.py: boki czyszczone mocniej")
 	ap.add_argument("--l-weight", type=float, default=0.25, help="waga jasności w doborze koloru (mniej = mocniej znika brud)")
 	a = ap.parse_args()
 	img = cv2.imread(a.src, cv2.IMREAD_COLOR)
@@ -105,6 +136,10 @@ def main() -> None:
 		out = snap_to_palette(out, ref_palette(a.ref, a.colors), a.sigma, a.snap, a.l_weight)
 		if a.even > 0.0:
 			out = even_material_light(out, a.ref, a.hues, a.even_radius, a.even, a.even_l_weight)
+		if a.facing:
+			mask = side_mask(a.facing, out.shape[:2])
+			cv2.imwrite(a.dst.rsplit(".", 1)[0] + "_side.png", (mask * 255).astype(np.uint8))
+			out = clean_sides(out, mask, a.ref, a)
 	cv2.imwrite(a.dst, out)
 	print("CLEAN_OK", a.dst)
 
