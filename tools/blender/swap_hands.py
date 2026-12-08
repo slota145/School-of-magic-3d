@@ -12,6 +12,9 @@ from mathutils import Matrix, Vector
 
 HAND_BONE_FRAC = 0.144 / 0.155  # kość Hand / cała dłoń (jak w fit_rig_joints.py)
 HAND_GROUPS = ("Hand", "Fingers1", "Fingers2", "Fingers3", "Thumb1", "Thumb2")
+STUB_LEN = 0.07  # długość kikuta przedramienia (jednostki starego modelu, przed skalowaniem)
+STUB_REACH = 0.08  # brzeg nadgarstka: krawędzie bliżej głowy kości Hand
+STUB_SHRINK = 1.0
 
 
 def _b(p) -> Vector:
@@ -74,6 +77,29 @@ def _cut_ai_hand(obj, wrist: Vector, d: Vector, length: float) -> int:
 	return len(seen) + len(junk)
 
 
+def _add_stub(bm, arm, side: str) -> None:
+	# Otwarty brzeg nadgarstka wyciągnięty w głąb mankietu (kawałek przedramienia, waga LowerArm):
+	# przy zgięciu nadgarstka nie widać przerwy między dłonią a rękawem.
+	h0 = arm.matrix_world @ arm.data.bones[side + "Hand"].head_local
+	back = (arm.matrix_world @ arm.data.bones[side + "LowerArm"].head_local - h0).normalized()
+	layer = bm.verts.layers.float.new("_stub")
+	edges = [e for e in bm.edges if e.is_boundary and all((v.co - h0).length < STUB_REACH for v in e.verts)]
+	ring = {v for e in edges for v in e.verts}
+	center = sum((v.co for v in ring), Vector()) / max(len(ring), 1)
+	geom = bmesh.ops.extrude_edge_only(bm, edges=edges)["geom"]
+	for v in (g for g in geom if isinstance(g, bmesh.types.BMVert)):
+		v.co = center + (v.co - center) * STUB_SHRINK + back * STUB_LEN
+		v[layer] = 1.0
+	# nowe ścianki na zewnątrz (od osi kikuta)
+	inward = []
+	for f in (g for g in geom if isinstance(g, bmesh.types.BMFace)):
+		c = f.calc_center_median() - center
+		if f.normal.dot(c - back * c.dot(back)) < 0.0:
+			inward.append(f)
+	bmesh.ops.reverse_faces(bm, faces=inward)
+	print("STUB %s brzeg %d krawędzi" % (side, len(edges)))
+
+
 def _old_hand(src, arm, side: str, wrist: Vector, d: Vector, length: float) -> bpy.types.Object:
 	ob = src.copy()
 	ob.data = src.data.copy()
@@ -82,17 +108,26 @@ def _old_hand(src, arm, side: str, wrist: Vector, d: Vector, length: float) -> b
 	gid = {g.index for g in ob.vertex_groups if g.name in names}
 	bm = bmesh.new()
 	bm.from_mesh(ob.data)
+	# import glTF rozcina siatkę na szwach UV: zszycie, żeby brzegiem był tylko otwór nadgarstka
+	bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
 	dl = bm.verts.layers.deform.active
 	drop = [v for v in bm.verts if sum(w for g, w in v[dl].items() if g in gid) < 0.5]
 	bmesh.ops.delete(bm, geom=drop, context="VERTS")
+	_add_stub(bm, arm, side)
 	bm.to_mesh(ob.data)
 	bm.free()
+	stub = ob.data.attributes["_stub"]
+	lower = ob.data.attributes.new("_w_%sLowerArm" % side, "FLOAT", "POINT")
+	for i, s in enumerate(stub.data):
+		lower.data[i].value = s.value
 	# wagi dłoni -> atrybuty "_w_<kość>" (glTF zapisuje atrybuty z "_", grup wierzchołków bez szkieletu nie)
 	for g in ob.vertex_groups:
 		if g.name in names:
 			attr = ob.data.attributes.new("_w_" + g.name, "FLOAT", "POINT")
 			for v in ob.data.vertices:
-				attr.data[v.index].value = next((x.weight for x in v.groups if x.group == g.index), 0.0)
+				w = next((x.weight for x in v.groups if x.group == g.index), 0.0)
+				attr.data[v.index].value = w * (1.0 - stub.data[v.index].value)
+	ob.data.attributes.remove(ob.data.attributes["_stub"])
 	ob.vertex_groups.clear()
 	bones = arm.data.bones
 	h0 = arm.matrix_world @ bones[side + "Hand"].head_local
@@ -111,6 +146,11 @@ def _old_hand(src, arm, side: str, wrist: Vector, d: Vector, length: float) -> b
 	ob.data.transform(rot.to_4x4() @ Matrix.Scale(k, 4))
 	ob.data.transform(Matrix.Translation(offset))
 	ob.matrix_world = Matrix.Identity(4)
+	# zapisane normalne starej dłoni miejscami patrzą do środka -> otoczka (outline) przebija grzbiet
+	bpy.context.view_layer.objects.active = ob
+	bpy.ops.mesh.customdata_custom_splitnormals_clear()
+	for p in ob.data.polygons:
+		p.use_smooth = True
 	return ob
 
 
