@@ -62,6 +62,9 @@ mechaniki/designu i nie da się go wykonać bez niego.
   Cały potok po generacji: `[CHIN_FRAC=0.235] [GLOVE=#rrggbb] sh tools/build_character.sh <nazwa> <wys. brody: uczeń 1.30,
   uczennica 1.28, nauczyciel ~1.5> 2 <katalog z chars/ i refs/>` (CHIN_FRAC gdy wykrycie twarzy się myli; GLOVE: alchemik #7a5038, zielarka #d9a07c = skóra).
   Same dłonie i rig od nowa (bez czyszczenia tekstury): `swap_hands.py` → `rig_student.py` na `prep.glb`/`joints.json` z katalogu roboczego.
+  Postać z Tripo AI (GLB z rigiem Mixamo; bez podmiany dłoni i czyszczenia tekstury, stawy z rigu Tripo):
+  `[CHIN_FRAC=0.235] sh tools/build_tripo_character.sh <nazwa> <tripo.glb> <wys. brody> <referencja_przód.png> <katalog>`
+  (`tripo_strip.py`, `tripo_joints.py`; sprawdź `scale` w `fit.log`, ~1.67 dla uczennicy). Z Tripo: `student_purple_girl`.
   Siatka z dziurami / złym tyłem: nowa generacja `TRIPOSG_SEED=<n> python tools/comfy/batch_characters.py ...`.
   Ciało z AI (materiał `Character`) rysowane dwustronnie: `ToonMaterialApplier.double_sided_materials` → `shaders/toon_double.gdshader`
   (wspólna treść toon: `toon_body.gdshaderinc`). Test: `test_character_model.gd`

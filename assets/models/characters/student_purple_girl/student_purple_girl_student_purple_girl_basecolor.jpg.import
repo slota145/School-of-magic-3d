@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cphy3ay8m18o6"
-path="res://.godot/imported/student_purple_girl_basecolor.png-c45b50ac9b981120a63054c969eeb82a.ctex"
+uid="uid://uvww34f480mu"
+path="res://.godot/imported/student_purple_girl_student_purple_girl_basecolor.jpg-f078097a5bcc2792d0e4f154fb1669bd.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "68526f24465e86ce34aeb2550a3c23d5"
+"md5": "5b6d0b55e19cf3438bbce2680c56318c"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/student_purple_girl/student_purple_girl_basecolor.png"
-dest_files=["res://.godot/imported/student_purple_girl_basecolor.png-c45b50ac9b981120a63054c969eeb82a.ctex"]
+source_file="res://assets/models/characters/student_purple_girl/student_purple_girl_student_purple_girl_basecolor.jpg"
+dest_files=["res://.godot/imported/student_purple_girl_student_purple_girl_basecolor.jpg-f078097a5bcc2792d0e4f154fb1669bd.ctex"]
 
 [params]
 
