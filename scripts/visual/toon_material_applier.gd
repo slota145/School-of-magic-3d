@@ -9,6 +9,8 @@ extends Node
 ## Materiały (nazwa z importu) rysowane z obu stron: płaty bez grubości w siatkach z AI (peleryny).
 @export var double_sided_materials: PackedStringArray = []
 @export var double_sided_shader: Shader = preload("res://shaders/toon_double.gdshader")
+## Materiały bez obrysu: podszewka i zaślepka mankietu (obrys odwróconych ścianek czerni nadgarstek).
+@export var no_outline_materials: PackedStringArray = ["CuffShadow", "CuffCap"]
 @export var outline_color: Color = Color(0.07, 0.05, 0.1)
 @export_range(0.0, 0.05, 0.0005) var outline_width: float = 0.004
 ## Mapa normalnych: z materiału albo plik `<tekstura>_normal.png` obok tekstury.
@@ -64,7 +66,7 @@ func _apply(mesh_instance: MeshInstance3D) -> void:
 			toon.set_shader_parameter("macro_strength", macro_strength)
 		toon.set_shader_parameter("grime_height", grime_height)
 		toon.set_shader_parameter("fill_light", fill_light)
-		if outline_width > 0.0:
+		if outline_width > 0.0 and not src.resource_name in no_outline_materials:
 			var outline: ShaderMaterial = ShaderMaterial.new()
 			outline.shader = outline_shader
 			outline.set_shader_parameter("outline_color", outline_color)

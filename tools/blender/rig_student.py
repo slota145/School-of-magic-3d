@@ -55,10 +55,11 @@ SPLIT_ARM: float = 0.5  # tyle wagi ręki, żeby wierzchołek spoza rękawu posz
 ROBE_FLOOR: float = 0.12  # niżej tylko buty: zostają przy nogach
 LEG_CORE: float = 0.055  # bliżej osi nogi = noga
 LEG_BLEND: float = 0.09  # strefa przejścia noga -> szata
+HAND_BONES: dict = {}  # z joints.json (swap_hands.py): kości palców starej dłoni; puste = szablon FINGERS/THUMB
 
 
 if _joints:
-	globals().update(json.load(open(_joints)))
+	globals().update(json.load(open(_joints, encoding="utf-8")))
 
 
 def to_blender(p: tuple) -> Vector:
@@ -172,6 +173,11 @@ def hand_frame(side: str) -> tuple:
 
 def finger_bones() -> list:
 	bones: list = []
+	if HAND_BONES:  # kości palców przeniesione ze starej dłoni (swap_hands.py)
+		for side in ("Left", "Right"):
+			for name, parent, a, b in HAND_BONES[side]:
+				bones.append((side + name, side + parent, tuple(a), tuple(b)))
+		return bones
 	for side in ("Left", "Right"):
 		h, ax, lat, nrm = hand_frame(side)
 		pt = lambda c: tuple(h + ax * c[0] + lat * c[1] + nrm * c[2])  # noqa: E731
@@ -344,6 +350,36 @@ def split_arm_robe(mesh, arm_data) -> int:
 
 print("HAND_TO_FOREARM %d" % hand_to_forearm(mesh))
 print("SPLIT_ARM_ROBE %d" % split_arm_robe(mesh, arm_data))
+
+
+def cuff_follow_sleeve(mesh) -> int:
+	# Podszewka i zaślepka mankietu (materiał CuffShadow) z wagami najbliższego wierzchołka rękawu AI:
+	# z innymi wagami rozjeżdża się z rękawem w ruchu i wystaje na zewnątrz ciemnymi łatami.
+	from mathutils import kdtree
+	me = mesh.data
+	mats = [m.name if m else "" for m in me.materials]
+	if "CuffShadow" not in mats or "Character" not in mats:
+		return 0
+	dark, body = mats.index("CuffShadow"), mats.index("Character")
+	dark_v, body_v = set(), set()
+	for p in me.polygons:
+		(dark_v if p.material_index == dark else body_v if p.material_index == body else set()).update(p.vertices)
+	body_v -= dark_v
+	tree = kdtree.KDTree(len(body_v))
+	for i in body_v:
+		tree.insert(me.vertices[i].co, i)
+	tree.balance()
+	vg = mesh.vertex_groups
+	for i in dark_v:
+		src = me.vertices[tree.find(me.vertices[i].co)[1]]
+		for g in list(me.vertices[i].groups):
+			vg[g.group].remove([i])
+		for g in src.groups:
+			vg[g.group].add([i], g.weight, "REPLACE")
+	return len(dark_v)
+
+
+print("CUFF_FOLLOW %d" % cuff_follow_sleeve(mesh))
 bpy.ops.object.vertex_group_limit_total(limit=4)
 bpy.ops.object.vertex_group_normalize_all(lock_active=False)
 

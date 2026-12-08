@@ -82,8 +82,8 @@ class CuffProfile:
 		return self.t_rim_min - CAP_DEPTH
 
 
-def _dark_material() -> bpy.types.Material:
-	mat = bpy.data.materials.get("CuffShadow") or bpy.data.materials.new("CuffShadow")
+def _dark_material(name: str = "CuffShadow") -> bpy.types.Material:
+	mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
 	mat.diffuse_color = DARK
 	mat.use_nodes = True
 	mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = DARK
@@ -106,7 +106,7 @@ def _finish(me, side: str, name: str, own_weights: bool = True) -> bpy.types.Obj
 			if sum(at.data[i].value for at in ws) <= 0.0:
 				lower.data[i].value = 1.0
 	me.materials.clear()
-	me.materials.append(_dark_material())
+	me.materials.append(_dark_material("CuffCap" if own_weights else "CuffShadow"))  # zaślepka: tylko przedramię
 	ob = bpy.data.objects.new(name + side, me)
 	bpy.context.scene.collection.objects.link(ob)
 	return ob
