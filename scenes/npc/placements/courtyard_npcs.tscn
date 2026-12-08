@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/models/student/variants/student_silver.png" id="5_wp7he"]
 [ext_resource type="Texture2D" path="res://assets/models/student/variants/student_navy.png" id="6_vvsdk"]
 [ext_resource type="Texture2D" path="res://assets/models/student/variants/student_coral.png" id="7_fws0c"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_silver_boy.tscn" id="8_silver"]
 
 [sub_resource type="Curve3D" id="Curve3D_koyee"]
 _data = {
@@ -22,9 +23,8 @@ curve = SubResource("Curve3D_koyee")
 
 [node name="Walker0" type="Marker3D" parent="." unique_id=678168078 node_paths=PackedStringArray("walk_path")]
 script = ExtResource("1_wb50e")
-npc_scene = ExtResource("2_nip3e")
+npc_scene = ExtResource("8_silver")
 lines = ExtResource("3_bblij")
-outfit_pool = Array[Texture2D]([ExtResource("4_04ji3"), ExtResource("5_wp7he"), ExtResource("6_vvsdk"), ExtResource("7_fws0c")])
 walk_path = NodePath("../CloisterPath")
 walk_start = 0.1
 walk_forward = false

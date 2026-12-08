@@ -53,6 +53,10 @@ mechaniki/designu i nie da się go wykonać bez niego.
   (cząsteczki, ślad Decal `assets/textures/fx/scorch.png`, wstrząs kamer z grupy `camera_shake`, promienie), `SpellArea`
   (trafienie obszarowe; odpycha `RigidBody3D` i węzły z `push_back(dir, siła)` – kukła, NPC). Test: `test_spell_fx.gd`
 
+- Postacie z AI: referencje `docs/references/characters/` (przód+tył), `tools/comfy/batch_characters.py` (TripoSG →
+  Hunyuan3D Paint → `merge_front_projection.py` rzut przodu i tyłu), rig: `fit_rig_joints.py` (stawy z referencji) →
+  `rig_student.py --joints`. Modele `assets/models/characters/<nazwa>/`, sceny `scenes/npc/characters/`
+  (próbnie srebrny chłopak = Walker0 na dziedzińcu). Test: `test_character_model.gd`
 - Dziedziniec: `godot --headless -s tools/godot/build_courtyard.gd` → `scenes/castle/courtyard/courtyard.tscn` (parter y=−7,
   krużganki z maswerkiem, latarniami i sztandarami, fontanna, schody kręcone w wieży do korytarza N, pofałdowany trawnik, drzewa, trawa i kwiaty – `FoliageScatter`,
   `shaders/foliage_toon.gdshader`; uczniowie `scenes/npc/placements/courtyard_npcs.tscn`). Opis w `docs/castle_kit.md`. Test: `test_courtyard.gd`

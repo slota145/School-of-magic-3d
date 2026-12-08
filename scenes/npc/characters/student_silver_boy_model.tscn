@@ -1,0 +1,33 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/student_model.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/student_silver_boy/student_silver_boy.glb" id="2"]
+[ext_resource type="AnimationLibrary" path="res://assets/animations/basic.glb" id="3"]
+[ext_resource type="AnimationLibrary" path="res://assets/animations/gestures.glb" id="4"]
+[ext_resource type="Script" path="res://scripts/visual/toon_material_applier.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/player/robe_physics.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/player/wand_holder.gd" id="7"]
+
+[node name="StudentSilverBoyModel" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Model")
+libraries = {
+&"basic": ExtResource("3"),
+&"gestures": ExtResource("4")
+}
+
+[node name="ToonMaterialApplier" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("5")
+target = NodePath("../Model")
+
+[node name="RobePhysics" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("6")
+target = NodePath("../Model")
+
+[node name="WandHolder" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("7")
+target = NodePath("../Model")
