@@ -54,8 +54,8 @@ mechaniki/designu i nie da się go wykonać bez niego.
   (trafienie obszarowe; odpycha `RigidBody3D` i węzły z `push_back(dir, siła)` – kukła, NPC). Test: `test_spell_fx.gd`
 
 - Postacie z AI: referencje `docs/references/characters/` (przód+tył), `tools/comfy/batch_characters.py` (TripoSG →
-  Hunyuan3D Paint → `merge_front_projection.py` rzut przodu i tyłu), czyszczenie tekstury `tools/images/clean_character_texture.py` (+ `replace_texture.py`), rig: `fit_rig_joints.py` (stawy z referencji, środek rękawa) →
-  `swap_hands.py` (dłonie ze starego ucznia z kikutem przedramienia w mankiecie + wagi rękawów jako atrybuty `_w_<kość>`) → `rig_student.py --joints`. Modele `assets/models/characters/<nazwa>/`, sceny `scenes/npc/characters/`
+  Hunyuan3D Paint → `merge_front_projection.py` rzut przodu i tyłu), czyszczenie tekstury `tools/images/clean_character_texture.py --ref <przód> <tył>` (jasność wyrównana w obrębie kolorów referencji; + `replace_texture.py`), rig: `fit_rig_joints.py` (stawy z referencji, środek rękawa) →
+  `swap_hands.py` (dłonie ze starego ucznia z kikutem przedramienia, ciemna zaślepka wnętrza mankietu + wagi rękawów jako atrybuty `_w_<kość>`) → `rig_student.py --joints`. Modele `assets/models/characters/<nazwa>/`, sceny `scenes/npc/characters/`
   (próbnie srebrny chłopak = Walker0 na dziedzińcu). Test: `test_character_model.gd`
 - Dziedziniec: `godot --headless -s tools/godot/build_courtyard.gd` → `scenes/castle/courtyard/courtyard.tscn` (parter y=−7,
   krużganki z maswerkiem, latarniami i sztandarami, fontanna, schody kręcone w wieży do korytarza N, pofałdowany trawnik, drzewa, trawa i kwiaty – `FoliageScatter`,

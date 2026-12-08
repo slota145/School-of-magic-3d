@@ -2,11 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgb713ap0avx4"
-path.s3tc="res://.godot/imported/student_silver_boy_student_silver_boy_basecolor.png-9bed796a7fbe4054bde8bba3e1bec328.s3tc.ctex"
+uid="uid://c3dmshcrunoae"
+path="res://.godot/imported/student_silver_boy_tex_final.png-382783156ddffd9f4ed7911521030c28.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "64986b692d593ea36a7578924a78f250"
@@ -14,12 +13,12 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/models/characters/student_silver_boy/student_silver_boy_student_silver_boy_basecolor.png"
-dest_files=["res://.godot/imported/student_silver_boy_student_silver_boy_basecolor.png-9bed796a7fbe4054bde8bba3e1bec328.s3tc.ctex"]
+source_file="res://assets/models/characters/student_silver_boy/student_silver_boy_tex_final.png"
+dest_files=["res://.godot/imported/student_silver_boy_tex_final.png-382783156ddffd9f4ed7911521030c28.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -41,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

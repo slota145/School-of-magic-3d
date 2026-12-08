@@ -7,6 +7,7 @@
 import bpy
 import bmesh
 import json
+import math
 import sys
 from mathutils import Matrix, Vector
 
@@ -15,6 +16,10 @@ HAND_GROUPS = ("Hand", "Fingers1", "Fingers2", "Fingers3", "Thumb1", "Thumb2")
 STUB_LEN = 0.07  # długość kikuta przedramienia (jednostki starego modelu, przed skalowaniem)
 STUB_REACH = 0.08  # brzeg nadgarstka: krawędzie bliżej głowy kości Hand
 STUB_SHRINK = 1.0
+CAP_DEPTH = 0.02  # zaślepka mankietu: tyle w głąb od końca rękawu (m)
+CAP_BINS = 24
+CAP_INSET = 0.92  # promień zaślepki względem wnętrza rękawu
+CAP_COLOR = (0.06, 0.065, 0.09, 1.0)
 
 
 def _b(p) -> Vector:
@@ -154,6 +159,53 @@ def _old_hand(src, arm, side: str, wrist: Vector, d: Vector, length: float) -> b
 	return ob
 
 
+def _cuff_cap(obj, side: str, wrist: Vector, d: Vector, length: float, x_min: float) -> bpy.types.Object:
+	# Ciemny dysk w głębi mankietu (kształt z przekroju rękawu): nie widać pustego wnętrza dzwonu
+	# i śmieci z tekstury w środku rękawa. Waga 100% LowerArm, jak koniec rękawa.
+	sgn = 1.0 if wrist.x > 0 else -1.0
+	pts = []
+	for v in obj.data.vertices:
+		rel = v.co - wrist
+		t = rel.dot(d)
+		if v.co.x * sgn > x_min and -0.6 * length < t < 0.6 * length and (rel - d * t).length < 0.8 * length:
+			pts.append((t, rel - d * t))
+	ts = sorted(p[0] for p in pts)
+	t_cap = ts[int(0.98 * (len(ts) - 1))] - CAP_DEPTH
+	u = d.orthogonal().normalized()
+	w = d.cross(u)
+	bins = [[] for _i in range(CAP_BINS)]
+	for t, r in pts:
+		if abs(t - t_cap) < 0.012:
+			ang = (math.atan2(r.dot(w), r.dot(u)) / math.tau) % 1.0
+			bins[int(ang * CAP_BINS) % CAP_BINS].append(r.length)
+	rad = [min(b) * CAP_INSET if b else None for b in bins]
+	known = [i for i, r in enumerate(rad) if r]
+	safe = min(rad[k] for k in known)
+	rad = [r if r else safe for r in rad]  # puste kierunki: najmniejszy promień (nie wystaje z rękawu)
+	c = wrist + d * t_cap
+	verts = [c] + [c + (u * math.cos(a) + w * math.sin(a)) * rad[i]
+		for i, a in enumerate(math.tau * (i + 0.5) / CAP_BINS for i in range(CAP_BINS))]
+	faces = [(0, 1 + i, 1 + (i + 1) % CAP_BINS) for i in range(CAP_BINS)]
+	me = bpy.data.meshes.new("CuffCap")
+	me.from_pydata(verts, [], faces)
+	for p in me.polygons:  # przód dysku w stronę dłoni
+		if p.normal.dot(d) < 0.0:
+			p.flip()
+	me.uv_layers.new()
+	attr = me.attributes.new("_w_%sLowerArm" % side, "FLOAT", "POINT")
+	for a in attr.data:
+		a.value = 1.0
+	mat = bpy.data.materials.get("CuffShadow") or bpy.data.materials.new("CuffShadow")
+	mat.diffuse_color = CAP_COLOR
+	mat.use_nodes = True
+	mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = CAP_COLOR
+	me.materials.append(mat)
+	ob = bpy.data.objects.new("CuffCap" + side, me)
+	bpy.context.scene.collection.objects.link(ob)
+	print("CAP %s promień %.3f-%.3f, %d pustych kierunków" % (side, min(rad), max(rad), CAP_BINS - len(known)))
+	return ob
+
+
 def _seg(p: Vector, a: Vector, b: Vector) -> tuple:
 	ab = b - a
 	t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
@@ -209,10 +261,13 @@ def main() -> None:
 		arm_n = _arm_weights(obj, side, mirror(upper[2]), mirror(lower[2]), mirror(lower[3]), 0.9 * length)
 		print("ARM %s rękaw %d wierzchołków" % (side, arm_n))
 		parts.append(_old_hand(old_mesh, arm, side, w, d, length))
+		parts.append(_cuff_cap(obj, side, w, d, length, abs(mirror(upper[2]).x) + 0.03))
 		print("HAND %s wycięto %d wierzchołków AI" % (side, cut))
 	for o in old:
 		bpy.data.objects.remove(o)
 	for p in parts:  # wspólna nazwa UV, żeby join nie zrobił drugiej mapy
+		if not p.data.uv_layers:
+			p.data.uv_layers.new()
 		p.data.uv_layers[0].name = obj.data.uv_layers[0].name
 	bpy.ops.object.select_all(action="DESELECT")
 	for o in parts + [obj]:

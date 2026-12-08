@@ -4,6 +4,7 @@
 # grubości siatki (raycast przód/tył). Skaluje siatkę (broda na chin_height, stopy na 0).
 # blender -b -P tools/blender/fit_rig_joints.py -- in.glb front.png out.glb joints.json [chin_height=1.49] [hand_twist=0]
 # Normalne wygładzone (toon). Dalej: swap_hands.py (dłonie ze starego ucznia), rig_student.py --joints.
+import bmesh
 import bpy
 import json
 import os
@@ -22,6 +23,7 @@ SHOULDER_MIN = 0.135  # min. rozstaw barku (ręce nie wchodzą w pelerynę/tuł�
 KNEE_R, ANKLE_R = 0.329, 0.06
 OLD_HAND_LEN = 0.155  # nasada dłoni -> czubki palców (stary uczeń)
 HAND_BONE_FRAC = 0.144 / 0.155
+SMOOTH_ITERS = 20  # wygładzanie normalnych (plamy cienia toon na nierównej siatce AI)
 SCALED = ["FINGERS", "THUMB", "KNUCKLE_T", "FINGER_JOINT_BLEND", "THUMB_S", "THUMB_T_MAX", "HAND_BOX"]
 
 
@@ -175,7 +177,7 @@ def main() -> None:
 		out[name] = scale(consts[name])
 	json.dump(out, open(joints_path, "w", encoding="utf-8"), indent=1)
 	twisted = sum(_twist_hand(obj, sd, Vector(elbow), wrist, tip, 0.1 * c / 1.49, hand_twist) for sd in (1, -1)) if hand_twist else 0
-	_smooth_normals(obj, 10)
+	_smooth_normals(obj, SMOOTH_ITERS)
 	obj.name = "Student"
 	bpy.ops.export_scene.gltf(filepath=dst, export_format="GLB")
 	print("FIT_OK chin=%.2f scale=%.3f hand=%.3f hem=%.2f leg_dx=%.3f shoulder_x=%.3f twisted=%d" % (
@@ -245,10 +247,18 @@ def _twist_hand(obj, side: int, elbow, wrist, tip, radius: float, deg: float) ->
 
 
 def _smooth_normals(obj, iters: int) -> None:
-	# normalne z wygładzonej kopii siatki (kształt bez zmian) – cieniowanie toon bez plam
+	# normalne z wygładzonej kopii siatki (kształt bez zmian) – cieniowanie toon bez plam.
+	# Siatka z AI to osobne trójkąty: kopia jest najpierw zszywana, normalne wracają po pozycji.
 	tmp = obj.copy()
 	tmp.data = obj.data.copy()
 	bpy.context.scene.collection.objects.link(tmp)
+	bm = bmesh.new()
+	bm.from_mesh(tmp.data)
+	bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
+	bm.to_mesh(tmp.data)
+	bm.free()
+	key = lambda co: (round(co.x, 4), round(co.y, 4), round(co.z, 4))  # noqa: E731
+	before = {key(v.co): v.index for v in tmp.data.vertices}
 	mod = tmp.modifiers.new("Smooth", "SMOOTH")
 	mod.factor, mod.iterations = 0.5, iters
 	dg = bpy.context.evaluated_depsgraph_get()
@@ -256,7 +266,7 @@ def _smooth_normals(obj, iters: int) -> None:
 	normals = [v.normal.copy() for v in sm.vertices]
 	tmp.evaluated_get(dg).to_mesh_clear()
 	bpy.data.objects.remove(tmp)
-	obj.data.normals_split_custom_set_from_vertices(normals)
+	obj.data.normals_split_custom_set_from_vertices([normals[before[key(v.co)]] for v in obj.data.vertices])
 
 
 def _rig_constants() -> dict:
