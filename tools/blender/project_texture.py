@@ -54,7 +54,7 @@ def _shift(a, dy: int, dx: int):
 	return np.roll(np.roll(a, dy, 0), dx, 1)
 
 
-def _bleed_background(img: bpy.types.Image, grow: int = 60) -> np.ndarray:
+def _bleed_background(img: bpy.types.Image, grow: int = 60, with_mask: bool = False):
 	# Tło (białe, połączone z krawędzią obrazka) zastępuje kolorami postaci rozlanymi na zewnątrz,
 	# żeby boki siatki nie łapały bieli.
 	w, h = img.size
@@ -71,6 +71,7 @@ def _bleed_background(img: bpy.types.Image, grow: int = 60) -> np.ndarray:
 	fg = ~bg
 	for _i in range(4):  # zjedz jasną, wygładzoną krawędź konturu
 		fg &= _shift(fg, 1, 0) & _shift(fg, -1, 0) & _shift(fg, 0, 1) & _shift(fg, 0, -1)
+	mask = fg.copy()
 	for _i in range(grow):
 		acc = np.zeros_like(px)
 		cnt = np.zeros((h, w), np.float32)
@@ -81,7 +82,7 @@ def _bleed_background(img: bpy.types.Image, grow: int = 60) -> np.ndarray:
 		new = (~fg) & (cnt > 0)
 		px[new] = acc[new] / cnt[new][:, None]
 		fg |= new
-	return px
+	return (px, mask) if with_mask else px
 
 
 def _image_from(name: str, px: np.ndarray) -> bpy.types.Image:

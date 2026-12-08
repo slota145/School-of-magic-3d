@@ -82,6 +82,10 @@ def merge(name: str, painted: str, refs: str, out: str) -> str:
 	params = {"tex_size": 2048, "blend": [0.15, 0.55], "img_bbox": f["bbox"], "img_size": f["size"],
 		"back_ref": os.path.join(refs, name + "_back.png"), "back_bbox": b["bbox"], "back_size": b["size"],
 		"front_cx": f["cx"], "back_cx": b["cx"]}
+	# poprawki na postać, np. {"student_coral_boy": {"back_ref": null}} – tył tylko z Hunyuana
+	ov = os.path.join(refs, "overrides.json")
+	if os.path.exists(ov):
+		params.update(json.load(open(ov, encoding="utf-8")).get(name, {}))
 	pp = os.path.join(out, name + "_merge.json")
 	json.dump(params, open(pp, "w", encoding="utf-8"))
 	dst = os.path.join(out, name + ".glb")

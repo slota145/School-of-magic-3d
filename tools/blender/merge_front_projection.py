@@ -4,7 +4,8 @@
 # blender -b -P tools/blender/merge_front_projection.py -- painted.glb ref.png proj.json out.glb params.json
 # params.json: {"tex_size":2048, "blend":[0.15,0.55]}  (blend: zakres -normal.y przejścia bok→przód)
 #   proj.json = "auto": rzut z params "img_bbox", "img_size" i granic siatki
-#   tył: "back_ref": ścieżka, "back_bbox", "back_size", "front_cx", "back_cx" (środek tułowia, px)
+#   tył: "back_ref": ścieżka, "back_bbox", "back_size", "front_cx", "back_cx" (środek tułowia, px),
+#   "back_tol": [0.12, 0.2] (opcjonalnie: różnica koloru ref–siatka, od której tył ustępuje siatce)
 import bpy
 import json
 import os
@@ -15,6 +16,7 @@ from mathutils import Vector
 sys.path.append(os.path.dirname(__file__))
 from ref_projection import RefProjection
 import project_texture as pt
+import back_gate
 
 
 def _load(path: str) -> tuple:
@@ -121,8 +123,7 @@ def main() -> None:
 	proj = _projection(obj, proj_path, p)
 	lo, hi = p.get("blend", [0.15, 0.55])
 	w = _front_weight(obj, lo, hi)
-	if p.get("back_ref"):
-		_front_weight(obj, lo, hi, 1.0, "proj_back")
+	wb = _front_weight(obj, lo, hi, 1.0, "proj_back") if p.get("back_ref") else None
 	ref_px = pt._bleed_background(bpy.data.images.load(ref_path))
 	front = pt._image_from("ref_front", ref_px)
 	back = _color_matched(obj, tex, ref_px, proj, w)
@@ -131,10 +132,17 @@ def main() -> None:
 	obj.data.materials.clear()
 	pt._bake_material(obj, front, back, proj, target, back_uv=True)
 	if p.get("back_ref"):
-		back_ref = pt._image_from("ref_back", pt._bleed_background(bpy.data.images.load(p["back_ref"])))
+		back_px, back_mask = pt._bleed_background(bpy.data.images.load(p["back_ref"]), with_mask=True)
+		uvmap = proj.back_uv_mapping(p["back_bbox"], p["back_size"], p["front_cx"], p["back_cx"])
+		tw, th = back.size
+		tex_px = np.array(back.pixels[:], np.float32).reshape(th, tw, 4)
+		wb = back_gate.gate(obj, wb, back_px, back_mask, tex_px, uvmap, p.get("back_tol"))
+		attr = obj.data.color_attributes["proj_back"]
+		for i, x in enumerate(wb):
+			attr.data[i].color = (float(x),) * 3 + (1.0,)
 		nt = obj.data.materials[0].node_tree
 		mix_front = [n for n in nt.nodes if n.type == "MIX"][0]
-		_add_back(nt, mix_front, back_ref, proj.back_uv_mapping(p["back_bbox"], p["back_size"], p["front_cx"], p["back_cx"]))
+		_add_back(nt, mix_front, pt._image_from("ref_back", back_px), uvmap)
 		nt.nodes.active = [n for n in nt.nodes if n.type == "TEX_IMAGE" and n.image == target][0]
 	sc = bpy.context.scene
 	sc.render.engine = "CYCLES"
