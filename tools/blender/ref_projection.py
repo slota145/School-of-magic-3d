@@ -30,6 +30,14 @@ class RefProjection:
 		ov = 1.0 - (self.img_bbox[3] + self.lo[2] * self.sz) / h
 		return su, ou, sv, ov
 
+	def back_uv_mapping(self, bbox: list, size: list, front_cx_px: float, back_cx_px: float) -> tuple:
+		# Widok z tyłu: X odbity, skala z wysokości (szerokość zależy od rąk), środek = środek tułowia.
+		w, h = size
+		sz = (bbox[3] - bbox[1]) / (self.hi[2] - self.lo[2])
+		sx = sz * self.sx / self.sz
+		xc = self.px_to_xz(front_cx_px, 0)[0]
+		return -sx / w, (back_cx_px + xc * sx) / w, sz / h, 1.0 - (bbox[3] + self.lo[2] * sz) / h
+
 	def save(self, path: str) -> None:
 		with open(path, "w", encoding="utf-8") as f:
 			json.dump({"img_bbox": self.img_bbox, "img_size": self.img_size, "lo": self.lo, "hi": self.hi}, f)
