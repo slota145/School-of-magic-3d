@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://berjlidukjrx1"
-path="res://.godot/imported/student_navy_boy_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png-42aa4fd8ea54bad9bf9c74470da2ff40.ctex"
+uid="uid://gfiyhq0gnm2l"
+path="res://.godot/imported/teacher_alchemist_teacher_alchemist_basecolor.jpg-bc6fd2470cdd3d246895446b0b85a3ad.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "2e3d394c775aacdac84527dfe9cb1e29"
+"md5": "9c741eba6223333a680f0ef23e2d5544"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/student_navy_boy/student_navy_boy_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png"
-dest_files=["res://.godot/imported/student_navy_boy_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png-42aa4fd8ea54bad9bf9c74470da2ff40.ctex"]
+source_file="res://assets/models/characters/teacher_alchemist/teacher_alchemist_teacher_alchemist_basecolor.jpg"
+dest_files=["res://.godot/imported/teacher_alchemist_teacher_alchemist_basecolor.jpg-bc6fd2470cdd3d246895446b0b85a3ad.ctex"]
 
 [params]
 

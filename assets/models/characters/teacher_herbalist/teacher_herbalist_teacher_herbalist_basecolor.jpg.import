@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbhg72ydslrgg"
-path="res://.godot/imported/teacher_herbalist_texture_pbr_20250901_normal.png-faf505ffdf951ee02d7aebc5a1fc2fa5.ctex"
+uid="uid://b1lpt3aoikr0i"
+path="res://.godot/imported/teacher_herbalist_teacher_herbalist_basecolor.jpg-c259ff485c80cc856ed2a3ad6e33e8b5.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "50898e2bd81ebf23d75f4fc475bb45fd"
+"md5": "e744b8d4e6212ea88438123d08eb1493"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/teacher_herbalist/teacher_herbalist_texture_pbr_20250901_normal.png"
-dest_files=["res://.godot/imported/teacher_herbalist_texture_pbr_20250901_normal.png-faf505ffdf951ee02d7aebc5a1fc2fa5.ctex"]
+source_file="res://assets/models/characters/teacher_herbalist/teacher_herbalist_teacher_herbalist_basecolor.jpg"
+dest_files=["res://.godot/imported/teacher_herbalist_teacher_herbalist_basecolor.jpg-c259ff485c80cc856ed2a3ad6e33e8b5.ctex"]
 
 [params]
 

@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsx75r5fqihjc"
-path="res://.godot/imported/teacher_astronomer_basecolor.png-0bd255c1a72969f9bb2d0d1a89b6b29f.ctex"
+uid="uid://b6uxe6bvttfx4"
+path="res://.godot/imported/student_purple_boy_student_purple_boy_basecolor.jpg-c85a0ea3a55f29b06d4cb418622566c3.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "68526f24465e86ce34aeb2550a3c23d5"
+"md5": "bcba8b990f83b98b1e63af9231a57a95"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/teacher_astronomer/teacher_astronomer_basecolor.png"
-dest_files=["res://.godot/imported/teacher_astronomer_basecolor.png-0bd255c1a72969f9bb2d0d1a89b6b29f.ctex"]
+source_file="res://assets/models/characters/student_purple_boy/student_purple_boy_student_purple_boy_basecolor.jpg"
+dest_files=["res://.godot/imported/student_purple_boy_student_purple_boy_basecolor.jpg-c85a0ea3a55f29b06d4cb418622566c3.ctex"]
 
 [params]
 

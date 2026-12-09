@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpneuxq1k7pg3"
-path="res://.godot/imported/teacher_headmaster_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png-ebd6e8744fa7492e9f3d6aa671593e4d.ctex"
+uid="uid://0al6nyr56u3t"
+path="res://.godot/imported/teacher_headmaster_teacher_headmaster_basecolor.jpg-70d0aeba5d4a61667dc31ea14bf616e1.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "2e3d394c775aacdac84527dfe9cb1e29"
+"md5": "f6710f76b6b6cdf127622e7c089b175a"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/teacher_headmaster/teacher_headmaster_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png"
-dest_files=["res://.godot/imported/teacher_headmaster_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png-ebd6e8744fa7492e9f3d6aa671593e4d.ctex"]
+source_file="res://assets/models/characters/teacher_headmaster/teacher_headmaster_teacher_headmaster_basecolor.jpg"
+dest_files=["res://.godot/imported/teacher_headmaster_teacher_headmaster_basecolor.jpg-70d0aeba5d4a61667dc31ea14bf616e1.ctex"]
 
 [params]
 

@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxximgocbyhlt"
-path="res://.godot/imported/teacher_herbalist_tex_final.png-edd9f6634be4a8ea2b95253d8ffcaafa.ctex"
+uid="uid://b3egnbrvkfsop"
+path="res://.godot/imported/student_coral_boy_student_coral_boy_basecolor.jpg-375de0ba5ebc22d7843959610013a03f.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "c963f7cb5da2198dcbaa110c63934198"
+"md5": "cb2b8a8b0edae27447e34f9295216e08"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/teacher_herbalist/teacher_herbalist_tex_final.png"
-dest_files=["res://.godot/imported/teacher_herbalist_tex_final.png-edd9f6634be4a8ea2b95253d8ffcaafa.ctex"]
+source_file="res://assets/models/characters/student_coral_boy/student_coral_boy_student_coral_boy_basecolor.jpg"
+dest_files=["res://.godot/imported/student_coral_boy_student_coral_boy_basecolor.jpg-375de0ba5ebc22d7843959610013a03f.ctex"]
 
 [params]
 

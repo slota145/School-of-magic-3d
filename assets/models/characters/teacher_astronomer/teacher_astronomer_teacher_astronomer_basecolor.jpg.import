@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://80hw4p0qyum5"
-path="res://.godot/imported/teacher_herbalist_basecolor.png-26b992146bb9752c770feba0571ff7fc.ctex"
+uid="uid://cbtk154uthoy5"
+path="res://.godot/imported/teacher_astronomer_teacher_astronomer_basecolor.jpg-629434b625ccfdf6319fdfc0f565b2e2.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "68526f24465e86ce34aeb2550a3c23d5"
+"md5": "56ef8305587e800cf0ad743237fb4f89"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/teacher_herbalist/teacher_herbalist_basecolor.png"
-dest_files=["res://.godot/imported/teacher_herbalist_basecolor.png-26b992146bb9752c770feba0571ff7fc.ctex"]
+source_file="res://assets/models/characters/teacher_astronomer/teacher_astronomer_teacher_astronomer_basecolor.jpg"
+dest_files=["res://.godot/imported/teacher_astronomer_teacher_astronomer_basecolor.jpg-629434b625ccfdf6319fdfc0f565b2e2.ctex"]
 
 [params]
 

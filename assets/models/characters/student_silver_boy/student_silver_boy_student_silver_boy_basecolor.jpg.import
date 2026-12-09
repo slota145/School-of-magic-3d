@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qt4usl7el46p"
-path="res://.godot/imported/teacher_headmaster_basecolor.png-6e18aefc37c4f37db9cc3121236cb8e2.ctex"
+uid="uid://hq7cbjsgnke2"
+path="res://.godot/imported/student_silver_boy_student_silver_boy_basecolor.jpg-c11c71d21d31dbb72b6ae163e31eb757.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "68526f24465e86ce34aeb2550a3c23d5"
+"md5": "d1008f16f79756ed1ec455beff0e6e04"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/teacher_headmaster/teacher_headmaster_basecolor.png"
-dest_files=["res://.godot/imported/teacher_headmaster_basecolor.png-6e18aefc37c4f37db9cc3121236cb8e2.ctex"]
+source_file="res://assets/models/characters/student_silver_boy/student_silver_boy_student_silver_boy_basecolor.jpg"
+dest_files=["res://.godot/imported/student_silver_boy_student_silver_boy_basecolor.jpg-c11c71d21d31dbb72b6ae163e31eb757.ctex"]
 
 [params]
 

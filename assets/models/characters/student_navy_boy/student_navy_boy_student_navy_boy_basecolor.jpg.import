@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cokx2lo4okoje"
-path="res://.godot/imported/student_coral_boy_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png-8cc3468eaaac3ca1071b94fa59b64ddc.ctex"
+uid="uid://baprxnq6tjutq"
+path="res://.godot/imported/student_navy_boy_student_navy_boy_basecolor.jpg-2a49781518284c5b9d11bda201056d53.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "2e3d394c775aacdac84527dfe9cb1e29"
+"md5": "fa8a242aae31b027553cf1e5c464bf34"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/student_coral_boy/student_coral_boy_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png"
-dest_files=["res://.godot/imported/student_coral_boy_texture_pbr_20250901_metallic-texture_pbr_20250901_roughness.png-8cc3468eaaac3ca1071b94fa59b64ddc.ctex"]
+source_file="res://assets/models/characters/student_navy_boy/student_navy_boy_student_navy_boy_basecolor.jpg"
+dest_files=["res://.godot/imported/student_navy_boy_student_navy_boy_basecolor.jpg-2a49781518284c5b9d11bda201056d53.ctex"]
 
 [params]
 
