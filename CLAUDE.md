@@ -17,6 +17,8 @@ mechaniki/designu i nie da się go wykonać bez niego.
 - `data/` – dane gry; `data/spells/` definicje zaklęć (`.tres` lub JSON)
 - `docs/` – dokumentacja
 - `assets/animations/` – biblioteki animacji (Mixamo → `tools/blender/pack_mixamo.py`, retarget przez BoneMap)
+  `wand.glb` (`wand_ready`, `wand_run`) z Tripo: text-to-motion → retarget na rig Mixamo ucznia z Tripo → `pack_tripo_motion.py`
+  (`--in-place`, `--left-down`); gracz z różdżką (`PlayerAnimator.set_wand_drawn`), rękę z różdżką ustawia `WandArmPose`
 - `tools/blender/` – skrypty Blendera (`blender -b -P skrypt.py -- args`); `tools/godot/` – skrypty `godot --headless -s`
 - `tools/images/` – obróbka obrazków AI (python3 + opencv): `remove_fake_bg.py` (tło → alfa), `make_tileable.py` (tekstura seamless), `make_normal_map.py` (wypukłość → `<tekstura>_normal.png`)
 - Testy: `godot --headless -s tools/godot/test_*.gd` (np. `test_stroke_recognizer.gd`) – uruchamiaj po zmianach w logice

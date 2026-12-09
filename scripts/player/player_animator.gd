@@ -1,12 +1,15 @@
 class_name PlayerAnimator
 extends Node
 ## Wybiera animację (stanie / chód / bieg) z prędkości ciała; obsługuje skok (sygnał `jumped`).
+## Z wyciągniętą różdżką: postawa do rzucania i bieg z różdżką (rękę z różdżką ustawia WandArmPose).
 
 @export var body: CharacterBody3D
 @export var model: StudentModel
 @export var idle_animation: StringName = &"basic/idle"
 @export var walk_animation: StringName = &"basic/walk"
 @export var run_animation: StringName = &"basic/run"
+@export var wand_idle_animation: StringName = &"wand/wand_ready"
+@export var wand_run_animation: StringName = &"wand/wand_run"
 @export var move_threshold: float = 0.2
 @export var run_threshold: float = 2.6
 @export var jump_animation: StringName = &"basic/jump"
@@ -18,11 +21,17 @@ extends Node
 var suspended: bool = false
 
 var _jumping: bool = false
+var _wand_drawn: bool = false
 
 
 func _ready() -> void:
 	if body and body.has_signal("jumped"):
 		body.connect("jumped", _on_jumped)
+
+
+func set_wand_drawn(drawn: bool) -> void:
+	_wand_drawn = drawn
+
 
 
 func _process(_delta: float) -> void:
@@ -32,11 +41,11 @@ func _process(_delta: float) -> void:
 	if _jumping and _update_jump(speed):
 		return
 	if speed < move_threshold:
-		model.play(idle_animation)
+		model.play(wand_idle_animation if _wand_drawn else idle_animation)
 	elif speed < run_threshold:
 		model.play(walk_animation)
 	else:
-		model.play(run_animation)
+		model.play(wand_run_animation if _wand_drawn else run_animation)
 
 
 func _on_jumped() -> void:
