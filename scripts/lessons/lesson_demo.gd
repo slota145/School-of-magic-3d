@@ -1,6 +1,6 @@
 class_name LessonDemo
 extends Node
-## Pokaz nauczyciela: odwraca się do celu (np. świecy), macha ręką i rzuca zaklęcie
+## Pokaz nauczyciela: odwraca się do celu (np. świecy), wyciąga różdżkę (postawa do rzucania) albo macha ręką, rzuca zaklęcie
 ## (SpellData.effect_scene), potem wraca wzrokiem do ucznia.
 
 signal demo_cast(spell: SpellData)
@@ -10,6 +10,8 @@ signal demo_cast(spell: SpellData)
 @export var target: Node3D
 @export var sound: AudioStreamPlayer3D
 @export var animation: StringName = &"gestures/dismissing_gesture"
+## Wyciąga różdżkę na czas pokazu zamiast gestu `animation`.
+@export var draw_wand: bool = true
 @export var turn_time: float = 0.45
 @export var cast_delay: float = 0.7
 ## Dłoń nauczyciela względem postaci (lokalnie, model patrzy w +Z).
@@ -27,9 +29,17 @@ func play(spell: SpellData, look_back_at: Vector3) -> void:
 	var npc: Npc = teacher_spot.npc
 	npc.face(target.global_position)
 	await get_tree().create_timer(turn_time).timeout
-	npc.perform(animation)
+	if draw_wand:
+		npc.set_wand_drawn(true)
+		npc.aim_wand(target.global_position)
+	else:
+		npc.perform(animation)
 	await get_tree().create_timer(cast_delay).timeout
-	get_tree().create_timer(look_back_delay).timeout.connect(func() -> void: npc.face(look_back_at))
+	get_tree().create_timer(look_back_delay).timeout.connect(func() -> void:
+		npc.face(look_back_at)
+		if draw_wand:
+			npc.aim_wand(Vector3.ZERO, 0.0)
+			npc.set_wand_drawn(false))
 	if spell.effect_scene == null or not is_inside_tree():
 		return
 	var origin: Vector3 = npc.to_global(hand_offset)

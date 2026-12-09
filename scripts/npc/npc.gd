@@ -14,6 +14,9 @@ signal talked
 @export var base_animation: StringName = &"basic/idle"
 @export var gestures: Array[StringName] = []
 @export var gesture_interval: Vector2 = Vector2(7.0, 16.0)
+## Wyciągnięta różdżka: stanie w postawie do rzucania (`wand_idle_animation`), rękę ustawia WandHolder.
+@export var wand_drawn: bool = false
+@export var wand_idle_animation: StringName = &"wand/wand_ready"
 ## Obraca się do gracza przy rozmowie (stojący; siedzący nie).
 @export var turn_to_player: bool = true
 
@@ -23,6 +26,8 @@ var _gesturing: bool = false
 func _ready() -> void:
 	if outfit:
 		_apply_outfit.call_deferred()  # po ToonMaterialApplier modelu
+	if wand_drawn:
+		set_wand_drawn.call_deferred(true)  # po _ready WandHolder modelu
 	model.play(base_animation, 0.0, randf() * 1.0)
 	model.animation_finished.connect(_on_animation_finished)
 	zone.interacted.connect(_talk)
@@ -33,7 +38,27 @@ func _ready() -> void:
 func set_base_animation(anim: StringName) -> void:
 	base_animation = anim
 	if not _gesturing:
-		model.play(anim)
+		model.play(_current_base())
+
+
+func set_wand_drawn(drawn: bool) -> void:
+	wand_drawn = drawn
+	var holder: WandHolder = model.get_node_or_null(^"WandHolder") as WandHolder
+	if holder:
+		holder.set_drawn(drawn)
+	if not _gesturing:
+		model.play(_current_base())
+
+
+## Celuje różdżką w punkt (globalnie); weight 0 = zwykła poza ręki.
+func aim_wand(point: Vector3, weight: float = 1.0) -> void:
+	var holder: WandHolder = model.get_node_or_null(^"WandHolder") as WandHolder
+	if holder:
+		holder.set_aim(weight, point, Vector2.ZERO)
+
+
+func _current_base() -> StringName:
+	return wand_idle_animation if wand_drawn and base_animation == &"basic/idle" else base_animation
 
 
 ## Obraca się w stronę punktu (model patrzy w +Z).
@@ -61,7 +86,7 @@ func _talk() -> void:
 func _gesture_loop() -> void:
 	while is_inside_tree():
 		await get_tree().create_timer(randf_range(gesture_interval.x, gesture_interval.y)).timeout
-		if base_animation == &"basic/idle" and not _gesturing:
+		if base_animation == &"basic/idle" and not wand_drawn and not _gesturing:
 			_gesturing = true
 			model.play(gestures.pick_random())
 
@@ -69,7 +94,7 @@ func _gesture_loop() -> void:
 func _on_animation_finished(_anim: StringName) -> void:
 	if _gesturing:
 		_gesturing = false
-		model.play(base_animation)
+		model.play(_current_base())
 
 
 func _apply_outfit() -> void:

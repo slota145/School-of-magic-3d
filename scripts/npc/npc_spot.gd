@@ -10,6 +10,8 @@ extends Marker3D
 @export var outfit_pool: Array[Texture2D] = []
 @export var gestures: Array[StringName] = []
 @export var turn_to_player: bool = true
+## Postać z wyciągniętą różdżką (postawa do rzucania).
+@export var wand_drawn: bool = false
 @export_range(0.0, 0.2) var scale_jitter: float = 0.04
 @export_group("Walk")
 @export var walk_path: Path3D
@@ -28,6 +30,7 @@ func _ready() -> void:
 	npc.outfit = outfit if outfit else (outfit_pool.pick_random() if not outfit_pool.is_empty() else null)
 	npc.gestures = gestures
 	npc.turn_to_player = turn_to_player
+	npc.wand_drawn = wand_drawn
 	npc.scale = Vector3.ONE * (1.0 + randf_range(-scale_jitter, scale_jitter))
 	if walk_path:
 		var walker: NpcWalker = NpcWalker.new()
