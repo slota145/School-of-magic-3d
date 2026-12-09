@@ -70,8 +70,8 @@ mechaniki/designu i nie da się go wykonać bez niego.
   Z Tripo: `student_purple_girl`, `student_navy_girl`, `student_coral_girl`, `student_silver_girl`; przez konektor Tripo MCP
   wszyscy uczniowie i nauczyciele (przód z referencji, boki i tył z Tripo; nauczyciele brodę 1.50, przy brodzie/rudych włosach
   `CHIN_FRAC` ≈ 0.23–0.245 – sprawdź `scale` w `fit.log`: uczniowie ~1.75, nauczyciele ~1.95).
-  Dłonie wnętrzem do kamery → `HAND_TWIST=<stopnie>` (skręt przedramienia i dłoni w siatce, `fit_rig_joints.py`;
-  kąt z normalnej dłoni w rigu Mixamo Tripo, zwykle 62–76; uczniowie ze skrętem: chłopcy, astronom, dyrektor).
+  Dłonie bokiem (kciuk do kamery): `tripo_hand_twist.py` w `build_tripo_character.sh` sam obraca kość Hand wokół osi
+  nadgarstek→HandMiddle1 (wnętrze do tułowia) i nakłada pozę jako spoczynkową; pomija dłonie odchylone < 15°.
   Plik z Tripo MCP: rozpakuj meshopt (`npx @gltf-transform/cli copy in.glb out.glb`), model z rigiem patrzy w +X →
   `rotate_glb.py -- in.glb out.glb -90` przed potokiem.
   Siatka z dziurami / złym tyłem: nowa generacja `TRIPOSG_SEED=<n> python tools/comfy/batch_characters.py ...`.
