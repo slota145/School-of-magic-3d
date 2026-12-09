@@ -67,7 +67,9 @@ mechaniki/designu i nie da się go wykonać bez niego.
   (`tripo_strip.py`, `tripo_joints.py`; referencja = render przodu samego modelu na białym tle; sprawdź `scale` w `fit.log`,
   ~1.65 dla uczennicy; CHIN_FRAC ≈ 1 − (z Neck + z Head)/2 z rigu Mixamo przy wysokości 1.0). Model bez rigu: stawy
   z obrazka, szyję/głowę poprawić ręcznie (inaczej patrzy w górę) – lepiej eksportować z Tripo z rigiem.
-  Z Tripo: `student_purple_girl`, `student_navy_girl`, `student_coral_girl`.
+  Z Tripo: `student_purple_girl`, `student_navy_girl`, `student_coral_girl`, `student_silver_girl` (przez konektor Tripo MCP).
+  Plik z Tripo MCP: rozpakuj meshopt (`npx @gltf-transform/cli copy in.glb out.glb`), model z rigiem patrzy w +X →
+  `rotate_glb.py -- in.glb out.glb -90` przed potokiem.
   Siatka z dziurami / złym tyłem: nowa generacja `TRIPOSG_SEED=<n> python tools/comfy/batch_characters.py ...`.
   Ciało z AI (materiał `Character`) rysowane dwustronnie: `ToonMaterialApplier.double_sided_materials` → `shaders/toon_double.gdshader`
   (wspólna treść toon: `toon_body.gdshaderinc`). Test: `test_character_model.gd`

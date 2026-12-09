@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnde2f10ms12r"
-path="res://.godot/imported/student_silver_girl_basecolor.png-c3393c86439cd14068637845cf9f9dc4.ctex"
+uid="uid://dmavx3n2keehw"
+path="res://.godot/imported/student_silver_girl_student_silver_girl_basecolor.jpg-9527c585da5d68240c58a091d8d621b3.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "68526f24465e86ce34aeb2550a3c23d5"
+"md5": "2a324f792af3f6f9e8fa05c08164e587"
 }
 
 [deps]
 
-source_file="res://assets/models/characters/student_silver_girl/student_silver_girl_basecolor.png"
-dest_files=["res://.godot/imported/student_silver_girl_basecolor.png-c3393c86439cd14068637845cf9f9dc4.ctex"]
+source_file="res://assets/models/characters/student_silver_girl/student_silver_girl_student_silver_girl_basecolor.jpg"
+dest_files=["res://.godot/imported/student_silver_girl_student_silver_girl_basecolor.jpg-9527c585da5d68240c58a091d8d621b3.ctex"]
 
 [params]
 
