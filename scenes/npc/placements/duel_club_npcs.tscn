@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_spot.gd" id="1_li8pq"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_purple_girl.tscn" id="2_pvpqm"]
+[ext_resource type="Resource" path="res://data/npc/student_lines.tres" id="3_6nfjw"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_navy_boy.tscn" id="4_ebb50"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_coral_girl.tscn" id="5_rgcfy"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_silver_boy.tscn" id="6_olayd"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_purple_boy.tscn" id="7_svlot"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_navy_girl.tscn" id="8_g814i"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_coral_boy.tscn" id="9_s2lfm"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_student_silver_girl.tscn" id="10_qr84p"]
+[ext_resource type="Script" path="res://scripts/npc/duel_practice.gd" id="11_lxe8c"]
+[ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_teacher_astronomer.tscn" id="12_wlrfc"]
+[ext_resource type="Resource" path="res://data/npc/professor_spells_lines.tres" id="13_6yplb"]
+
+[node name="DuelClubNpcs" type="Node3D" unique_id=1843801408]
+
+[node name="Spectator0" type="Marker3D" parent="." unique_id=1380868375]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.91, 0.08, 11)
+script = ExtResource("1_li8pq")
+npc_scene = ExtResource("2_pvpqm")
+base_animation = &"basic/sitting_1"
+lines = ExtResource("3_6nfjw")
+turn_to_player = false
+scale_jitter = 0.0
+
+[node name="Spectator1" type="Marker3D" parent="." unique_id=495024093]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.95, 0.53, 13.5)
+script = ExtResource("1_li8pq")
+npc_scene = ExtResource("4_ebb50")
+base_animation = &"basic/sitting_1"
+lines = ExtResource("3_6nfjw")
+turn_to_player = false
+scale_jitter = 0.0
+
+[node name="Spectator2" type="Marker3D" parent="." unique_id=349831137]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.99, 0.98, 20)
+script = ExtResource("1_li8pq")
+npc_scene = ExtResource("5_rgcfy")
+base_animation = &"basic/sitting_1"
+lines = ExtResource("3_6nfjw")
+turn_to_player = false
+scale_jitter = 0.0
+
+[node name="Spectator3" type="Marker3D" parent="." unique_id=1102737162]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.91, 0.08, 23.5)
+script = ExtResource("1_li8pq")
+npc_scene = ExtResource("6_olayd")
+base_animation = &"basic/sitting_1"
+lines = ExtResource("3_6nfjw")
+turn_to_player = false
+scale_jitter = 0.0
+
+[node name="Spectator4" type="Marker3D" parent="." unique_id=1883036043]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.95, 0.53, 10)
+script = ExtResource("1_li8pq")
+npc_scene = ExtResource("7_svlot")
+base_animation = &"basic/sitting_1"
+lines = ExtResource("3_6nfjw")
+turn_to_player = false
+scale_jitter = 0.0
+
+[node name="Spectator5" type="Marker3D" parent="." unique_id=199516173]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.91, 0.08, 16)
+script = ExtResource("1_li8pq")
+npc_scene = ExtResource("8_g814i")
+base_animation = &"basic/sitting_1"
+lines = ExtResource("3_6nfjw")
+turn_to_player = false
+scale_jitter = 0.0
+
+[node name="Spectator6" type="Marker3D" parent="." unique_id=621213134]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.99, 0.98, 18.5)
+script = ExtResource("1_li8pq")
+npc_scene = ExtResource("9_s2lfm")
+base_animation = &"basic/sitting_1"
+lines = ExtResource("3_6nfjw")
+turn_to_player = false
+scale_jitter = 0.0
+
+[node name="Spectator7" type="Marker3D" parent="." unique_id=553986688]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.95, 0.53, 25)
+script = ExtResource("1_li8pq")
+npc_scene = ExtResource("10_qr84p")
+base_animation = &"basic/sitting_1"
+lines = ExtResource("3_6nfjw")
+turn_to_player = false
+scale_jitter = 0.0
+
+[node name="DuelPractice" type="Node3D" parent="." unique_id=166688808 node_paths=PackedStringArray("spot_a", "spot_b")]
+script = ExtResource("11_lxe8c")
+spot_a = NodePath("Duelist0")
+spot_b = NodePath("Duelist1")
+
+[node name="Duelist0" type="Marker3D" parent="DuelPractice" unique_id=2004692130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 12.3)
+script = ExtResource("1_li8pq")
+npc_scene = ExtResource("9_s2lfm")
+lines = ExtResource("3_6nfjw")
+turn_to_player = false
+wand_drawn = true
+
+[node name="Duelist1" type="Marker3D" parent="DuelPractice" unique_id=1302937462]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.8, 23.1)
+script = ExtResource("1_li8pq")
+npc_scene = ExtResource("2_pvpqm")
+lines = ExtResource("3_6nfjw")
+turn_to_player = false
+wand_drawn = true
+
+[node name="Teacher" type="Marker3D" parent="." unique_id=1493854319]
+transform = Transform3D(-0.95782626, 0, 0.28734794, 0, 1, 0, -0.28734794, 0, -0.95782626, -3.4, 0, 30.2)
+script = ExtResource("1_li8pq")
+npc_scene = ExtResource("12_wlrfc")
+lines = ExtResource("13_6yplb")
+turn_to_player = false

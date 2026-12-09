@@ -112,6 +112,20 @@ Parter y = −7, otwarta część x −62.6..−8.7, z −41.4..12.0, środek (f
 - Pomocniki: `courtyard_meshes.gd` (bryły obrotowe z płatkami, arkady, mur wieży z otworami, stopnie), `courtyard_props.gd`.
   Materiały zamienia `ToonMaterialApplier` (bez `grime_height` – liczy się od y = 0). Test: `tools/godot/test_courtyard.gd`.
 
+## Klub pojedynków i sala treningowa
+`godot --headless -s tools/godot/build_duel_club.gd` → `scenes/castle/rooms/duel_club.tscn` (+ widzowie
+`scenes/npc/placements/duel_club_npcs.tscn`), instancja w (−78, −7, 12) – parter, w miejscu dawnej wieży SW.
+- Wejście: odblokowane drzwi w zachodniej ścianie końca krużganka południowego → przedsionek (lokalnie x 10.7..14.7,
+  z 0.7..4.7, pod końcem korytarza piętra) → drzwi `Architecture/EntranceDoor` w ścianie wschodniej sali.
+- Sala x −10..10, z 0.7..32.7, ściany w dwóch kondygnacjach (14 m, górna z oknami i sztandarami domów), `vault_16`
+  skalowane 1.25 w x od y = 7. Wnętrze (`duel_hall.gd`): scena 6×18 m, wys. 0.8, ze schodkami na końcach,
+  balustradą, koszami ognia i kręgami runicznymi; kamienne trybuny (5 stopni) z deskami, `DuelHall.seat()` = miejsce widza.
+- Sala treningowa za drzwiami `Architecture/TrainingDoor` (z 33.4..49.4, 7 m; `duel_training.gd`): 3 kukły z działkiem
+  (`training_dummy.tscn`), tarcze, bele siana, rama z wahadłami, kółka, stojak na różdżki, krąg runiczny.
+- Siatki z prostopadłościanów/walców z UV w metrach: `box_batch.gd` (jedna siatka na materiał + kolizje BoxShape).
+  Tekstury: `python3 tools/texture/make_duel_textures.py` → `assets/textures/duel/` (krąg, tarcza, siano).
+  LightmapGI do wypalenia w edytorze. Test: `tools/godot/test_duel_club.gd`.
+
 ## Połączenia z resztą zamku
 Sala ma węzły `Connections/EntranceDoor` (tył, na środku w osi przejścia między ławkami), `Connections/OfficeDoor` (gabinet nad schodami)
 i `PlayerSpawn` – do dopinania korytarzy i kolejnych pomieszczeń.

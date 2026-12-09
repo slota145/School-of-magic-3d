@@ -86,6 +86,9 @@ mechaniki/designu i nie da się go wykonać bez niego.
 - Dziedziniec: `godot --headless -s tools/godot/build_courtyard.gd` → `scenes/castle/courtyard/courtyard.tscn` (parter y=−7,
   krużganki z maswerkiem, latarniami i sztandarami, fontanna, schody kręcone w wieży do korytarza N, pofałdowany trawnik, drzewa, trawa i kwiaty – `FoliageScatter`,
   `shaders/foliage_toon.gdshader`; uczniowie `scenes/npc/placements/courtyard_npcs.tscn`, w tym dwóch ćwiczących pojedynek – `DuelPractice`). Opis w `docs/castle_kit.md`. Test: `test_courtyard.gd`
+- Klub pojedynków (parter, drzwi z zachodniego końca krużganka płd.): `godot --headless -s tools/godot/build_duel_club.gd`
+  (+ `duel_hall.gd` scena i trybuny, `duel_training.gd` sala treningowa, `box_batch.gd`) → `scenes/castle/rooms/duel_club.tscn`
+  i `scenes/npc/placements/duel_club_npcs.tscn` (widzowie, `DuelPractice` na scenie), instancje w (−78, −7, 12). Test: `test_duel_club.gd`
 
 ## Konwencje kodu
 - Pliki i foldery: `snake_case` (`spell_caster.gd`, `main_menu.tscn`)

@@ -32,6 +32,9 @@ Północ = góra rysunku.
   w narożniku południowo-wschodnim. **Niepodpisane pomieszczenia to tylko wypełniacze** –
   mogą mieć zupełnie inny kształt, wielkość i liczbę; ustalone są tylko podpisane.
 
+Parter (y = −7): **Klub pojedynków** na zachód od końca krużganka południowego (wysoka sala przez dwa piętra
+ze sceną i trybunami) i **sala treningowa** na południe od niego. `scenes/castle/rooms/duel_club.tscn`.
+
 Legenda szkicu: beżowe wypełnienie = pomieszczenia na tym piętrze; szary obrys bez
 wypełnienia = wysokie przestrzenie z niższego piętra; kreskowanie = schody.
 

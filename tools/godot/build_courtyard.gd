@@ -195,12 +195,12 @@ func _build_cloisters(g: Node3D) -> void:
 		[Vector3(BACK_E, G, BACK_S), 180.0, BACK_E - X_W, [4, 10], [1, 6, 8, 12], [2, 7, 13]],
 		[Vector3(BACK_E, G, BACK_N), -90.0, BACK_S - BACK_N, [5, 11], [1, 3, 8, 13], [2, 9, 14]],
 		[Vector3(X_W, G, Z_N - 0.7), 90.0, 4.0, [], [], []],
-		[Vector3(X_W, G, BACK_S), 90.0, 4.0, [], [], []],
+		[Vector3(X_W, G, BACK_S), 90.0, 4.0, [0], [], [], false],  # wejście do klubu pojedynków
 	]
 	var deco: Node3D = b.group("CloisterDecor", g)
 	var banner: int = 0
 	for r in runs_back:
-		_wall_run(g, r[0], r[1], r[2], r[3], r[4], r[5])
+		_wall_run(g, r[0], r[1], r[2], r[3], r[4], r[5], r.size() < 7 or r[6])
 		var dir: Vector3 = Vector3.RIGHT.rotated(Vector3.UP, deg_to_rad(r[1]))
 		var inward: Vector3 = Vector3.BACK.rotated(Vector3.UP, deg_to_rad(r[1]))
 		for k: int in r[5]:
@@ -233,7 +233,8 @@ func _vaults(g: Node3D, start: Vector3, dir: Vector3, length: float) -> void:
 		b.place(g, "corridor_vault", end, rot, Vector3(1, 0.81, bay / 4.0))
 
 
-func _wall_run(g: Node3D, start: Vector3, rot: float, length: float, doors: Array, torches: Array, benches: Array) -> void:
+func _wall_run(g: Node3D, start: Vector3, rot: float, length: float, doors: Array, torches: Array, benches: Array,
+		locked: bool = true) -> void:
 	var dir: Vector3 = Vector3.RIGHT.rotated(Vector3.UP, deg_to_rad(rot))
 	var inward: Vector3 = Vector3.BACK.rotated(Vector3.UP, deg_to_rad(rot))
 	var n: int = ceili(length / 4.0 - 0.01)
@@ -244,7 +245,7 @@ func _wall_run(g: Node3D, start: Vector3, rot: float, length: float, doors: Arra
 		if k in doors and is_equal_approx(w, 4.0):
 			b.place(g, "wall_doorway", pos, rot)
 			var d: Node3D = b.place(g, "res://scenes/castle/kit/castle_door.tscn", pos, rot)
-			d.set("locked", true)
+			d.set("locked", locked)
 			d.set("prompt_locked", "Zamknięte")
 		else:
 			b.place(g, ["wall", "wall_b", "wall_c"][p.rng.randi() % 3], pos, rot, Vector3(w / 4.0, 1, 1))
@@ -290,7 +291,7 @@ func _build_roofs(g: Node3D) -> void:
 	var hx: float = X_W - 8.0
 	_panel(g, "GreatHallRoof", [Vector3(hx, EAVE, Z_S), Vector3(hx, EAVE, Z_N + 6.0), Vector3(hx - 9.0, EAVE + 11.0, Z_N + 6.0),
 		Vector3(hx - 9.0, EAVE + 11.0, Z_S)], Vector3(11, 9, 0), (Z_S - Z_N) / 2.0, 7.0, roof)
-	for t in [[Vector3(X_W - 14.0, G, Z_N - 10.0), "TowerNW"], [Vector3(X_W - 14.0, G, Z_S + 10.0), "TowerSW"]]:
+	for t in [[Vector3(X_W - 14.0, G, Z_N - 10.0), "TowerNW"]]:  # na SW stoi klub pojedynków
 		var body: CylinderMesh = CylinderMesh.new()
 		body.top_radius = 4.0
 		body.bottom_radius = 4.0
