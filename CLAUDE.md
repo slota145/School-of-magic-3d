@@ -73,7 +73,8 @@ mechaniki/designu i nie da się go wykonać bez niego.
   Dłonie bokiem (kciuk do kamery): `tripo_hand_twist.py` w `build_tripo_character.sh` sam obraca kość Hand wokół osi
   nadgarstek→HandMiddle1 (wnętrze do tułowia) i nakłada pozę jako spoczynkową; pomija dłonie odchylone < 15°.
   Animacje Mixamo nadpisują to ułożenie: w `<nazwa>_model.tscn` modyfikator `HandSideModifier` (dziecko `GeneralSkeleton`)
-  po animacji skręca opuszczone dłonie jak w pozie spoczynkowej (+`extra_angle_deg`; przedramię `forearm_share`).
+  po animacji skręca opuszczone dłonie jak w pozie spoczynkowej (+`extra_angle_deg`; przedramię `forearm_share`);
+  gracz (`scenes/player/student_model.tscn`) tylko lewa (`sides`), prawa trzyma różdżkę.
   Plik z Tripo MCP: rozpakuj meshopt (`npx @gltf-transform/cli copy in.glb out.glb`), model z rigiem patrzy w +X →
   `rotate_glb.py -- in.glb out.glb -90` przed potokiem.
   Siatka z dziurami / złym tyłem: nowa generacja `TRIPOSG_SEED=<n> python tools/comfy/batch_characters.py ...`.

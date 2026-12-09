@@ -3,6 +3,8 @@ extends SkeletonModifier3D
 ## Po animacji obraca opuszczone dłonie kciukiem do przodu (wnętrze do uda): animacje Mixamo
 ## kierują je wnętrzem do kamery. Skręt dzielony między przedramię i dłoń; uniesionych rąk nie rusza.
 
+## Które ręce (gracz: tylko lewa, prawa trzyma różdżkę).
+@export var sides: PackedStringArray = ["Left", "Right"]
 @export_range(0.0, 1.0, 0.05) var forearm_share: float = 0.4
 @export_range(0.0, 120.0, 1.0) var max_angle_deg: float = 90.0
 ## Dodatkowy skręt ponad pozę spoczynkową (ujemny = wnętrze dłoni bardziej do uda).
@@ -16,7 +18,7 @@ func _process_modification() -> void:
 	var skel: Skeleton3D = get_skeleton()
 	if skel == null:
 		return
-	for side in ["Left", "Right"]:
+	for side in sides:
 		_turn_hand(skel, side)
 
 
