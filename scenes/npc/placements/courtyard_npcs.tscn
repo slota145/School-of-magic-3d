@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/npc/characters/npc_teacher_herbalist.tscn" id="ai_herbalist"]
 [ext_resource type="Resource" path="res://data/npc/headmaster_lines.tres" id="lines_headmaster"]
 [ext_resource type="Resource" path="res://data/npc/herbalist_lines.tres" id="lines_herbalist"]
+[ext_resource type="Script" path="res://scripts/npc/duel_practice.gd" id="duel_practice"]
 [sub_resource type="Curve3D" id="Curve3D_koyee"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, -58, -7, -44.1, 0, 0, 0, 0.825, 0, 0, -7.5, -7, -44.1, 0, 0, -0.825, 0, 0, 0, -6, -7, -42.6, 0, 0, 0, 0, 0, 0.825, -6, -7, 13.2, 0.825, 0, 0, 0, 0, 0, -7.5, -7, 14.7, 0, 0, 0, 0, 0, 0, -58, -7, 14.7),
@@ -184,3 +185,24 @@ npc_scene = ExtResource("ai_herbalist")
 lines = ExtResource("lines_herbalist")
 gestures = Array[StringName]([&"gestures/happy_hand_gesture", &"gestures/head_nod_yes", &"gestures/weight_shift"])
 scale_jitter = 0.0
+
+[node name="DuelPractice" type="Node3D" parent="." node_paths=PackedStringArray("spot_a", "spot_b")]
+script = ExtResource("duel_practice")
+spot_a = NodePath("Duelist0")
+spot_b = NodePath("Duelist1")
+
+[node name="Duelist0" type="Marker3D" parent="DuelPractice"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, -7, -16.2)
+script = ExtResource("1_wb50e")
+npc_scene = ExtResource("ai_coral_boy")
+lines = ExtResource("3_bblij")
+turn_to_player = false
+wand_drawn = true
+
+[node name="Duelist1" type="Marker3D" parent="DuelPractice"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, -7, -16.2)
+script = ExtResource("1_wb50e")
+npc_scene = ExtResource("ai_navy_girl")
+lines = ExtResource("3_bblij")
+turn_to_player = false
+wand_drawn = true

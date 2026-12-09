@@ -85,7 +85,7 @@ mechaniki/designu i nie da się go wykonać bez niego.
   (wspólna treść toon: `toon_body.gdshaderinc`). Test: `test_character_model.gd`
 - Dziedziniec: `godot --headless -s tools/godot/build_courtyard.gd` → `scenes/castle/courtyard/courtyard.tscn` (parter y=−7,
   krużganki z maswerkiem, latarniami i sztandarami, fontanna, schody kręcone w wieży do korytarza N, pofałdowany trawnik, drzewa, trawa i kwiaty – `FoliageScatter`,
-  `shaders/foliage_toon.gdshader`; uczniowie `scenes/npc/placements/courtyard_npcs.tscn`). Opis w `docs/castle_kit.md`. Test: `test_courtyard.gd`
+  `shaders/foliage_toon.gdshader`; uczniowie `scenes/npc/placements/courtyard_npcs.tscn`, w tym dwóch ćwiczących pojedynek – `DuelPractice`). Opis w `docs/castle_kit.md`. Test: `test_courtyard.gd`
 
 ## Konwencje kodu
 - Pliki i foldery: `snake_case` (`spell_caster.gd`, `main_menu.tscn`)
